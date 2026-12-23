@@ -20,7 +20,7 @@ export function distractors(target, pool, count = 3) {
   return ranked.slice(0, count).map(r => r.item);
 }
 
-export function createQuiz() {
+function createQuiz() {
   let session = null;
   const length = 10;
 
@@ -31,6 +31,7 @@ export function createQuiz() {
   }
 
   function start(hooks, kind) {
+    bind();
     stop();
     const pool = hooks.pool(kind);
     if (pool.length < 4) return false;
@@ -128,8 +129,13 @@ export function createQuiz() {
     hooks.clear();
   }
 
-  $('quiz-next').addEventListener('click', next);
-  $('quiz-quit').addEventListener('click', stop);
+  let bound = false;
+  function bind() {
+    if (bound) return;
+    bound = true;
+    $('quiz-next').addEventListener('click', next);
+    $('quiz-quit').addEventListener('click', stop);
+  }
   return {
     start, stop, picked,
     get active() { return !!session; },
@@ -137,3 +143,6 @@ export function createQuiz() {
     get answered() { return session?.answered; },
   };
 }
+
+// Un seul exercice a la fois, partage par le corps entier et les organes.
+export const quiz = createQuiz();

@@ -1,0 +1,75 @@
+/* ---------- Panneaux du corps entier ---------- */
+#systems { top: 70px; left: 14px; width: 232px; max-height: calc((100% - 130px) / var(--zoom)); overflow: auto; padding: 16px; z-index: 3; }
+#layers { list-style: none; }
+#layers li button { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: none; padding: 6px; text-align: left; }
+#layers li button:hover { background: var(--hover); }
+.dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--c); background: var(--c); flex: none; }
+li.glass .dot { background: transparent; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 35%, transparent); }
+li.off .dot { background: transparent; border-color: var(--faint); }
+li.off span { color: var(--faint); }
+#layers small { margin-left: auto; color: var(--faint); font-variant-numeric: tabular-nums; }
+
+#info { top: 70px; right: 14px; width: 312px; max-height: calc((100% - 130px) / var(--zoom)); overflow: auto; padding: 18px; z-index: 3; }
+#info p { color: var(--muted); }
+.close { display: none; position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; padding: 0; }
+#tour-list { display: grid; gap: 6px; }
+#tour-list button { text-align: left; display: flex; justify-content: space-between; gap: 8px; padding: 10px 12px; }
+#tour-list small { color: var(--faint); white-space: nowrap; }
+#name { font: 400 23px/1.2 var(--serif); padding-right: 24px; text-wrap: balance; }
+#latin { font: italic 13px var(--serif); margin: 2px 0 12px; }
+#act-studio { margin-top: 8px; }
+#card { margin-top: 14px; }
+#card ul { list-style: none; display: grid; gap: 8px; }
+#card li { padding-left: 14px; position: relative; color: var(--ink); }
+#card li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 1px; background: var(--accent); }
+#card .source { margin-top: 10px; font-size: 11px; }
+#parents-block, #children-block { margin-top: 16px; }
+
+#views { right: 340px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; padding: 6px; gap: 2px; border-radius: 12px; }
+#views button { border: 0; background: none; font-size: 11px; color: var(--muted); padding: 7px 8px; }
+#views button:hover { color: var(--ink); background: var(--hover); }
+
+#dock { left: 50%; bottom: 30px; transform: translateX(-50%); display: flex; gap: 2px; padding: 6px; max-width: calc((100vw - 20px) / var(--zoom)); overflow-x: auto; z-index: 4; }
+#dock button { border-color: transparent; background: none; white-space: nowrap; display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 66px; padding: 6px 8px; font-size: 11.5px; color: var(--muted); }
+#dock button svg { width: 19px; height: 19px; }
+#dock button:hover:not(:disabled) { background: var(--hover); color: var(--ink); }
+#dock button.on { background: var(--tint); color: var(--accent); }
+#dock .small-only { display: none; }
+.pop { left: 50%; bottom: 100px; transform: translateX(-50%); width: min(340px, calc(100vw - 20px)); padding: 14px; display: grid; gap: 10px; z-index: 5; }
+.pop label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+
+#tour, #quiz { left: 50%; bottom: 100px; transform: translateX(-50%); width: min(520px, calc((100vw - 20px) / var(--zoom))); max-height: calc((100% - 180px) / var(--zoom)); overflow: auto; padding: 16px 18px; z-index: 4; }
+.eyebrow { font-size: 12px; font-weight: 600; color: var(--accent); }
+#tour-text, #quiz-text { font: 400 17px/1.45 var(--serif); margin: 6px 0 4px; }
+.progress { height: 2px; background: var(--line); margin: 10px 0 12px; overflow: hidden; }
+.progress span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .25s; }
+#quiz-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+#quiz-choices:empty { display: none; }
+#quiz-choices button { text-align: left; padding: 9px 12px; }
+#quiz-choices button.right { border-color: var(--accent); background: var(--tint); color: var(--accent); font-weight: 600; }
+#quiz-choices button.wrong { border-color: #d9665a; color: #d9665a; }
+#quiz-choices button:disabled { opacity: 1; }
+#quiz-recap:empty { display: none; }
+#quiz-recap { margin-top: 8px; }
+#quiz .meta { margin: 0 0 10px; }
+
+#tip { position: fixed; pointer-events: none; z-index: 6; padding: 5px 10px; border-radius: 8px; background: var(--solid); border: 1px solid var(--line); font: 13px var(--serif); white-space: nowrap; box-shadow: var(--shadow); }
+#lines, #s-lines { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+#lines line, #s-lines line { stroke: var(--leader); stroke-width: 1; }
+#lines line.measure { stroke: var(--accent); stroke-width: 2; }
+#lines circle { fill: var(--accent); }
+#labels, #s-labels { position: fixed; inset: 0; pointer-events: none; z-index: 2; transition: opacity .12s; }
+#labels span, #s-labels span { position: absolute; white-space: nowrap; font: calc(12.5px * var(--zoom)) var(--serif); padding: 2px 8px; border-radius: 6px; background: var(--solid); border: 1px solid var(--line); }
+#labels span.value { font-family: var(--sans); color: var(--accent); transform: translate(-50%, -130%); }
+#legal { position: fixed; left: 0; right: 0; bottom: 8px; text-align: center; font-size: 10.5px; color: var(--on-stage); pointer-events: none; padding: 0 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#toast { top: 72px; z-index: 9; white-space: normal; }
+#streaming { bottom: 108px; font-size: 11.5px; color: var(--muted); padding: 4px 12px; z-index: 2; }
+
+#loading { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; background: var(--stage); background-color: var(--stage-base); z-index: 10; transition: opacity .45s; }
+#loading.done { opacity: 0; pointer-events: none; }
+#loading h1 { font: 400 34px var(--serif); color: var(--on-stage); }
+#loading p { color: var(--on-stage); }
+#loading .progress { width: 240px; margin: 0; }
+.mark.big { width: 56px; height: 56px; }
+.mark.big::before { top: 10px; bottom: 10px; }
+.mark.big::after { left: 14px; right: 14px; }

@@ -8,7 +8,9 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { acceleratedRaycast, computeBoundsTree } from 'three-mesh-bvh';
-import { MeshoptDecoder } from 'meshoptimizer/decoder';
+import { decodePart, principalAxis, ready } from './geometry.js';
+import { surfaceMaterial, glassMaterial } from './materials.js';
+import { STAGES, turntable } from './stages.js';
 
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
 THREE.Mesh.prototype.raycast = acceleratedRaycast;
@@ -17,87 +19,6 @@ THREE.Mesh.prototype.raycast = acceleratedRaycast;
 const breathe = () => new Promise(done => setTimeout(done, 0));
 const idle = window.requestIdleCallback || (hook => setTimeout(() => hook({ timeRemaining: () => 8 }), 30));
 
-// Categories dans l'ordre de l'enum anatomia::Category. Couleurs illustratives.
-const LOOKS = [
-  { color: '#c99a83', rough: 0.62 },              // peau
-  { color: '#8e2f27', rough: 0.50, fiber: 1 },    // muscle
-  { color: '#d9ccae', rough: 0.58, grain: 1.4 },  // os
-  { color: '#a9bfc2', rough: 0.34 },              // cartilage
-  { color: '#d8d0bd', rough: 0.40, fiber: 0.55 }, // ligament, tendon
-  { color: '#b4251f', rough: 0.36 },              // artere
-  { color: '#3553a0', rough: 0.40 },              // veine
-  { color: '#d9b545', rough: 0.46 },              // nerf
-  { color: '#c3948c', rough: 0.52, grain: 1.2 },  // encephale
-  { color: '#922f2c', rough: 0.40, fiber: 0.6 },  // coeur
-  { color: '#6e2a20', rough: 0.40 },              // foie
-  { color: '#c57f7d', rough: 0.55, grain: 2.0 },  // poumon
-  { color: '#81382c', rough: 0.42 },              // rein
-  { color: '#5f2338', rough: 0.40 },              // rate
-  { color: '#bb7c66', rough: 0.44 },              // digestif et autres organes
-  { color: '#8c7468', rough: 0.50 },              // non classe
-];
-
-const SURFACE_PARS = /* glsl */`
-uniform vec3 uAxis;
-uniform float uFiber;
-uniform float uGrain;
-uniform float uSelected;
-uniform float uHover;
-uniform vec3 uCapColor;
-varying vec3 vObject;
-float hash3(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
-float noise3(vec3 x) {
-  vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
-  return mix(mix(mix(hash3(i), hash3(i + vec3(1,0,0)), f.x), mix(hash3(i + vec3(0,1,0)), hash3(i + vec3(1,1,0)), f.x), f.y),
-             mix(mix(hash3(i + vec3(0,0,1)), hash3(i + vec3(1,0,1)), f.x), mix(hash3(i + vec3(0,1,1)), hash3(i + vec3(1,1,1)), f.x), f.y), f.z);
-}
-`;
-
-// Teinte variee, stries le long du plus grand axe (illustratif, pas histologique).
-const SURFACE_COLOR = /* glsl */`
-#include <color_fragment>
-{
-  float mottle = noise3(vObject * 95.0) * 0.65 + noise3(vObject * 330.0) * 0.35;
-  diffuseColor.rgb *= 1.0 + (mottle - 0.5) * 0.22 * (1.0 + uGrain * 0.35);
-  if (uFiber > 0.0) {
-    float along = dot(vObject, uAxis);
-    vec3 across = vObject - along * uAxis;
-    float streak = noise3(across * 720.0 + uAxis * along * 34.0);
-    float fine = noise3(across * 1600.0 + uAxis * along * 70.0);
-    float s = (streak - 0.5) * 0.55 + (fine - 0.5) * 0.25;
-    diffuseColor.rgb *= 1.0 + s * uFiber;
-    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.62, 0.45, 0.38), smoothstep(0.22, 0.42, s) * 0.35 * uFiber);
-  }
-}
-`;
-
-const SURFACE_LIGHT = /* glsl */`
-#include <emissivemap_fragment>
-{
-  float facing = abs(dot(normalize(normal), normalize(vViewPosition)));
-  float rim = pow(max(0.0, 1.0 - facing), 3.0);
-  totalEmissiveRadiance += diffuseColor.rgb * rim * 0.28;
-  totalEmissiveRadiance += vec3(0.02, 0.50, 0.43) * uSelected * (0.16 + rim * 1.5);
-  totalEmissiveRadiance += vec3(0.35, 0.55, 0.60) * uHover * (0.07 + rim * 0.45);
-}
-`;
-
-// Faces arriere visibles pendant une coupe : teinte unie pour figurer la section.
-const SURFACE_END = /* glsl */`
-if (!gl_FrontFacing) gl_FragColor = linearToOutputTexel(vec4(uCapColor, 1.0));
-#include <dithering_fragment>
-`;
-
-// Fonds de la vue 3D. light : les contours translucides sont assombris pour rester lisibles.
-export const STAGES = {
-  graphite: { label: 'Graphite', stops: ['#263341', '#121a24', '#070a0f'], light: false, floor: '150,185,210', shadow: 0.62, credit: 'rgba(220,232,242,0.72)' },
-  nuit: { label: 'Nuit bleue', stops: ['#1c3a5e', '#0d1d38', '#040914'], light: false, floor: '130,180,240', shadow: 0.55, credit: 'rgba(214,230,250,0.75)' },
-  noir: { label: 'Noir (projection)', stops: ['#000000', '#000000', '#000000'], light: false, floor: '120,140,160', shadow: 0, credit: 'rgba(210,220,230,0.7)' },
-  ivoire: { label: 'Planche ivoire', stops: ['#fbf6ea', '#f0e8d6', '#ddd2bb'], light: true, floor: '110,90,60', shadow: 0.22, credit: 'rgba(60,48,30,0.72)' },
-  blanc: { label: 'Blanc (impression)', stops: ['#ffffff', '#ffffff', '#ffffff'], light: true, floor: '90,110,130', shadow: 0.16, credit: 'rgba(40,52,66,0.72)' },
-};
-
-export { SURFACE_PARS };
 export class Viewer {
   constructor(canvas, meta) {
     this.canvas = canvas;
@@ -230,7 +151,7 @@ export class Viewer {
 
   // ---- Chargement d'une couche (tampons meshoptimizer). Rend la main regulierement a la page.
   async addLayer(layer, bytes) {
-    await MeshoptDecoder.ready;
+    await ready();
     const generation = this.generation = this.generation || 1;
     let since = performance.now();
     for (let index = 0; index < this.meta.parts.length; index++) {
@@ -242,23 +163,8 @@ export class Viewer {
         since = performance.now();
         if (generation !== this.generation) return;
       }
-      const m = part.mesh;
-      const packed = new Uint8Array(m.v * 8);
-      MeshoptDecoder.decodeVertexBuffer(packed, m.v, 8, bytes.subarray(m.vo, m.vo + m.vl));
-      const raw = new Uint8Array(m.i * 4);
-      MeshoptDecoder.decodeIndexBuffer(raw, m.i, 4, bytes.subarray(m.io, m.io + m.il));
-      const q = new Uint16Array(packed.buffer);
-      const positions = new Float32Array(m.v * 3);
-      for (let v = 0; v < m.v; v++) for (let a = 0; a < 3; a++) {
-        positions[v * 3 + a] = m.min[a] + (q[v * 4 + a] / 65535) * (m.max[a] - m.min[a]);
-      }
-      const geometry = new THREE.BufferGeometry();
-      geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-      geometry.setIndex(new THREE.BufferAttribute(new Uint32Array(raw.buffer), 1));
-      geometry.computeVertexNormals();
-      geometry.computeBoundingBox();
-      geometry.computeBoundingSphere();
-      const mesh = new THREE.Mesh(geometry, this.material(part, principalAxis(positions)));
+      const geometry = decodePart(part.mesh, bytes);
+      const mesh = new THREE.Mesh(geometry, this.material(part, principalAxis(geometry.attributes.position.array)));
       mesh.userData.index = index;
       mesh.visible = false; // affiche par apply() : rien ne clignote pendant le chargement
       const item = {
@@ -289,67 +195,13 @@ export class Viewer {
   }
 
   material(part, axis) {
-    const look = LOOKS[part.cat] || LOOKS[15];
-    const material = new THREE.MeshStandardMaterial({
-      color: look.color, roughness: look.rough, metalness: 0, side: THREE.DoubleSide, dithering: true,
-      clippingPlanes: this.planes,
-    });
-    return this.decorate(material, look, axis);
+    return surfaceMaterial(part, axis, this.planes);
   }
 
-  // Ajoute teinte variee, stries, liseres, surbrillance et teinte de coupe a un materiau standard.
-  decorate(material, look, axis, extra) {
-    const uniforms = {
-      uAxis: { value: axis }, uFiber: { value: look.fiber || 0 }, uGrain: { value: look.grain || 0 },
-      uSelected: { value: 0 }, uHover: { value: 0 },
-      uCapColor: { value: new THREE.Color(material.color).multiplyScalar(0.55) },
-    };
-    material.userData.uniforms = uniforms;
-    material.onBeforeCompile = shader => {
-      Object.assign(shader.uniforms, uniforms);
-      shader.vertexShader = shader.vertexShader
-        .replace('#include <common>', '#include <common>\nvarying vec3 vObject;')
-        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObject = position;');
-      shader.fragmentShader = shader.fragmentShader
-        .replace('#include <common>', '#include <common>\n' + SURFACE_PARS)
-        .replace('#include <color_fragment>', SURFACE_COLOR)
-        .replace('#include <emissivemap_fragment>', SURFACE_LIGHT)
-        .replace('#include <dithering_fragment>', SURFACE_END);
-      extra?.(shader);
-    };
-    material.customProgramCacheKey = () => extra ? 'anatomia-organe' : 'anatomia-surface';
-    return material;
-  }
-
-  // Materiau translucide partage par couche : contours denses, centre clair (aspect radiographique).
+  // Materiau translucide partage par couche.
   glassFor(index) {
     const layer = this.meta.parts[index].layer;
-    if (!this.glass[layer]) {
-      const tints = ['#d9b7a4', '#c4766c', '#cfd9e6', '#d9605a', '#6d8fe0', '#e0c566', '#c99b93', '#b9a69c'];
-      this.glass[layer] = new THREE.ShaderMaterial({
-        transparent: true, depthWrite: false, side: THREE.FrontSide, clipping: true, clippingPlanes: this.planes,
-        uniforms: { uColor: { value: new THREE.Color(tints[layer]) }, uStrength: { value: layer === 1 || layer === 0 ? 0.55 : 0.85 }, uFade: this.fade, uLift: this.lift },
-        vertexShader: /* glsl */`
-          #include <clipping_planes_pars_vertex>
-          varying vec3 vNormalView; varying vec3 vView;
-          void main() {
-            #include <begin_vertex>
-            #include <project_vertex>
-            #include <clipping_planes_vertex>
-            vNormalView = normalize(normalMatrix * normal); vView = -mvPosition.xyz;
-          }`,
-        fragmentShader: /* glsl */`
-          #include <clipping_planes_pars_fragment>
-          uniform vec3 uColor; uniform float uStrength; uniform float uFade; uniform float uLift; varying vec3 vNormalView; varying vec3 vView;
-          void main() {
-            #include <clipping_planes_fragment>
-            float f = 1.0 - abs(dot(normalize(vNormalView), normalize(vView)));
-            gl_FragColor = vec4(uColor * (1.0 - 0.62 * uLift), (0.012 + 0.30 * f * f * f) * uStrength * uFade * (1.0 + 0.9 * uLift));
-            #include <colorspace_fragment>
-          }`,
-      });
-    }
-    return this.glass[layer];
+    return this.glass[layer] ||= glassMaterial(layer, { planes: this.planes, fade: this.fade, lift: this.lift });
   }
 
   // states : par piece, { shown, ghost, selected }.
@@ -539,51 +391,4 @@ export class Viewer {
     };
     requestAnimationFrame(loop);
   }
-}
-
-// Plus grand axe d'un nuage de points (iteration de puissance sur la covariance).
-function principalAxis(p) {
-  const n = p.length / 3, step = Math.max(1, Math.floor(n / 600));
-  let cx = 0, cy = 0, cz = 0, count = 0;
-  for (let i = 0; i < n; i += step) { cx += p[i * 3]; cy += p[i * 3 + 1]; cz += p[i * 3 + 2]; count++; }
-  cx /= count; cy /= count; cz /= count;
-  const c = new Float64Array(9);
-  for (let i = 0; i < n; i += step) {
-    const d = [p[i * 3] - cx, p[i * 3 + 1] - cy, p[i * 3 + 2] - cz];
-    for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) c[a * 3 + b] += d[a] * d[b];
-  }
-  const v = new THREE.Vector3(0.3, 1, 0.2).normalize();
-  for (let k = 0; k < 24; k++) {
-    v.set(c[0] * v.x + c[1] * v.y + c[2] * v.z, c[3] * v.x + c[4] * v.y + c[5] * v.z, c[6] * v.x + c[7] * v.y + c[8] * v.z).normalize();
-  }
-  return v;
-}
-
-// Socle : ombre douce et graduations.
-function turntable(stage) {
-  const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = 1024;
-  const g = canvas.getContext('2d');
-  const shadow = g.createRadialGradient(512, 512, 10, 512, 512, 500);
-  shadow.addColorStop(0, `rgba(0,0,0,${stage.shadow})`);
-  shadow.addColorStop(0.45, `rgba(0,0,0,${stage.shadow * 0.4})`);
-  shadow.addColorStop(1, 'rgba(0,0,0,0)');
-  g.fillStyle = shadow;
-  g.fillRect(0, 0, 1024, 1024);
-  g.strokeStyle = `rgba(${stage.floor},0.22)`;
-  for (const [radius, width] of [[330, 2], [430, 1]]) {
-    g.lineWidth = width;
-    g.beginPath(); g.arc(512, 512, radius, 0, Math.PI * 2); g.stroke();
-  }
-  for (let i = 0; i < 72; i++) {
-    const a = i / 72 * Math.PI * 2, r = i % 6 ? 420 : 405;
-    g.beginPath(); g.moveTo(512 + Math.cos(a) * r, 512 + Math.sin(a) * r);
-    g.lineTo(512 + Math.cos(a) * 430, 512 + Math.sin(a) * 430); g.stroke();
-  }
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.5),
-    new THREE.MeshBasicMaterial({ map: texture, transparent: true, depthWrite: false, toneMapped: false }));
-  mesh.rotation.x = -Math.PI / 2;
-  return mesh;
 }

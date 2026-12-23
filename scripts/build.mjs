@@ -12,7 +12,7 @@ import { PATHS } from './lib/paths.mjs';
 import { cards, correct, INCOMPLETE, tours } from './lib/content.mjs';
 import { licences } from './lib/licences.mjs';
 
-const ENTRY = { script: 'app.js', style: 'style.css' };
+const ENTRY = { script: 'main.js', style: 'styles/index.css' };
 const source = name => path.join(PATHS.src, name);
 const text = file => readFile(file, 'utf8');
 const json = async file => JSON.parse(await text(file));
@@ -74,7 +74,7 @@ export async function build({ offline = true } = {}) {
   const script = await bundle(ENTRY.script, { format: 'iife', target: 'es2022', define: { BUILD: JSON.stringify(version) } });
   const style = await bundle(ENTRY.style, {});
   const html = await expand(await text(source('index.html')));
-  const boot = await text(source('boot.js'));
+  const boot = await text(source('pwa/boot.js'));
   const notices = await licences();
 
   // ---- site
@@ -98,8 +98,8 @@ export async function build({ offline = true } = {}) {
   await writeFile(out('app.js'), script);
   await writeFile(out('style.css'), style);
   await writeFile(out('boot.js'), boot);
-  await writeFile(out('sw.js'), (await text(source('sw.js'))).replaceAll('__BUILD__', version));
-  await cp(source('site'), PATHS.public, { recursive: true });
+  await writeFile(out('sw.js'), (await text(source('pwa/sw.js'))).replaceAll('__BUILD__', version));
+  await cp(source('static'), PATHS.public, { recursive: true });
   await writeFile(out('licences.txt'), notices);
 
   // ---- version hors ligne : tout dans un seul fichier

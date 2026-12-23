@@ -1,0 +1,58 @@
+/* ---------- Atelier d'organes ---------- */
+#studio { display: none; }
+body.studio #studio { display: block; }
+body.studio :is(#view, #lines, #labels, #systems, #info, #views, #dock, .pop, #tour, #legal, #streaming) { display: none !important; }
+body.studio .search { visibility: hidden; }
+#studio-view { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+body.studio.quizzing #studio-view { cursor: default; }
+#organ-list { top: 70px; left: 14px; width: 236px; max-height: calc((100% - 160px) / var(--zoom)); overflow: auto; padding: 8px; display: flex; flex-direction: column; gap: 4px; z-index: 3; }
+#organ-list button { display: flex; align-items: center; gap: 10px; text-align: left; border-color: transparent; background: none; padding: 6px; border-radius: 11px; flex: none; }
+#organ-list button:hover { background: var(--hover); }
+#organ-list button.on { background: var(--tint); border-color: var(--accent); color: var(--ink); }
+#organ-list img { width: 52px; height: 52px; border-radius: 9px; object-fit: cover; flex: none; background: #121a24; }
+#organ-list b { display: block; font: 400 15px var(--serif); }
+#organ-list small { display: block; font-size: 11px; color: var(--muted); line-height: 1.3; }
+#organ-list .lock { font-size: 10px; color: var(--accent); border: 1px solid var(--accent); border-radius: 6px; padding: 0 5px; margin-left: 6px; vertical-align: 2px; font-family: var(--sans); }
+#studio-info { top: 70px; right: 14px; width: 320px; height: calc((100% - 160px) / var(--zoom)); overflow: auto; padding: 18px; z-index: 3; }
+#studio-title { font: 400 25px/1.2 var(--serif); }
+#studio-sub { color: var(--muted); margin-bottom: 10px; }
+#studio-card ul { list-style: none; display: grid; gap: 6px; margin-top: 12px; }
+#studio-card li { padding-left: 14px; position: relative; }
+#studio-card li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 1px; background: var(--accent); }
+.legend { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 8px; margin-top: 12px; font-size: 11.5px; color: var(--muted); }
+.legend span { display: flex; align-items: center; gap: 6px; }
+.legend i { width: 9px; height: 9px; border-radius: 3px; flex: none; }
+#picked { position: relative; margin-top: 12px; padding: 12px; border-radius: 12px; border: 1px solid var(--accent); background: var(--tint); }
+#picked-name { font: 400 18px/1.3 var(--serif); padding-right: 26px; }
+#picked-latin { font: italic 12px var(--serif); color: var(--muted); margin-bottom: 8px; }
+.x { position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; padding: 0; }
+#s-filter { padding: 7px 11px; }
+#part-list { list-style: none; margin-top: 8px; }
+#part-list li { display: flex; align-items: center; gap: 4px; }
+#part-list .part { flex: 1; display: flex; gap: 9px; align-items: center; text-align: left; border: 0; background: none; padding: 4px 6px; min-width: 0; }
+#part-list .part:hover { background: var(--hover); }
+#part-list i { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+#part-list li.on .part { background: var(--tint); color: var(--accent); }
+#part-list li.off .part { opacity: .4; text-decoration: line-through; }
+#part-list .eye { width: 24px; height: 24px; padding: 0; border: 0; background: none; position: relative; flex: none; }
+#part-list .eye::before { content: ""; position: absolute; left: 5px; top: 8px; width: 14px; height: 8px; border: 1px solid var(--faint); border-radius: 50%; }
+#part-list .eye::after { content: ""; position: absolute; left: 10.5px; top: 10.5px; width: 3px; height: 3px; border-radius: 50%; background: var(--faint); }
+#part-list li.off .eye::after { left: 4px; top: 11.5px; width: 16px; height: 1px; border-radius: 0; transform: rotate(-35deg); }
+#studio-dock { left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 7px 10px; max-width: calc((100vw - 20px) / var(--zoom)); overflow-x: auto; z-index: 4; white-space: nowrap; }
+#studio-dock label, #studio-dock .group { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; }
+#studio-dock input[type="range"] { width: 92px; flex: none; }
+#studio-dock button { flex: none; display: flex; align-items: center; gap: 6px; }
+#studio-loading { top: 50%; z-index: 5; }
+/* Sur grand ecran l'exercice se place sur le cote : il ne masque jamais le modele. */
+@media (min-width: 861px) {
+  #quiz { left: auto; right: 14px; top: 70px; bottom: auto; transform: none; width: 340px; }
+  body:has(#quiz:not([hidden])) :is(#info, #studio-info) { display: none !important; }
+  #quiz-choices { grid-template-columns: 1fr; }
+}
+body.studio #quiz { bottom: 74px; }
+@media (min-width: 861px) { body.studio #quiz { bottom: auto; } }
+body.present :is(#organ-list, #studio-info, #top .brand, #top .actions) { display: none !important; }
+
+/* Pendant un exercice, rien ne doit donner la reponse. */
+body.quizzing :is(.search, #info, #picked, #studio-card, #part-list, #s-filter, #studio-info h2, #studio-count, #s-quiz, #labels, #s-labels, #lines, #s-lines, #tip) { display: none !important; }
+body.studio.quizzing :is(#studio-info, #organ-list, #studio-dock) { display: none !important; }

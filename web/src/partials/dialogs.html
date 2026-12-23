@@ -1,0 +1,49 @@
+<dialog id="intro" aria-labelledby="intro-title">
+  <h3 id="intro-title">Bienvenue dans Anatomia <em>MD</em></h3>
+  <p>Par où voulez-vous commencer ?</p>
+  <div class="doors">
+    <button data-door="body"><b>Explorer le corps</b><small>Faire tourner, isoler, couper, suivre une visite guidée</small></button>
+    <button data-door="organs"><b>Voir les organes</b><small>Onze ensembles détaillés, structure par structure</small></button>
+    <button data-door="quiz"><b>S'exercer</b><small>Localiser et nommer, avec correction immédiate</small></button>
+  </div>
+  <p class="meta">Outil pédagogique. Les noms et les fiches n'ont pas encore été relus par un professionnel de santé. Aucun usage diagnostique.</p>
+</dialog>
+
+<dialog id="share">
+  <h3>Partager cette vue</h3>
+  <p>Le lien rouvre exactement ce que vous voyez : structure, coupe, éclaté et angle de vue. À coller dans un cours, ou à faire scanner en classe.</p>
+  <canvas id="qr" width="232" height="232" aria-label="QR code du lien"></canvas>
+  <div class="row"><input id="share-url" readonly aria-label="Lien de la vue"><button id="share-copy" class="primary">Copier</button></div>
+  <p class="meta" id="share-note"></p>
+  <form method="dialog"><button>Fermer</button></form>
+</dialog>
+
+<dialog id="report-dialog">
+  <h3>Signaler une erreur</h3>
+  <p>Nom faux, fiche inexacte, structure mal placée : décrivez ce que vous voyez.</p>
+  <textarea id="report-text" rows="7" aria-label="Description de l'erreur"></textarea>
+  <p class="meta" id="report-note"></p>
+  <div class="row end"><button id="report-send" class="primary">Envoyer</button><button id="report-close">Fermer</button></div>
+</dialog>
+
+<dialog id="account" aria-labelledby="account-title"></dialog>
+
+<dialog id="help">
+  <h3>Commandes</h3>
+  <dl>
+    <dt>Glisser</dt><dd>tourner</dd><dt>Clic droit + glisser, ou deux doigts</dt><dd>déplacer</dd>
+    <dt>Molette ou pincement</dt><dd>zoomer vers le curseur</dd><dt>Clic · Ctrl + clic</dt><dd>sélectionner · ajouter</dd>
+    <dt>Double clic</dt><dd>isoler</dd><dt>/ </dt><dd>rechercher</dd><dt>I · H · F</dt><dd>isoler · masquer · centrer</dd>
+    <dt>T · M</dt><dd>étiquettes · mesurer</dd><dt>1 à 5</dt><dd>face, dos, profils, dessus</dd>
+    <dt>Espace · Échap</dt><dd>étape suivante · quitter</dd><dt>Ctrl + Z</dt><dd>annuler</dd>
+  </dl>
+  <h3>Sources et limites</h3>
+  <p>Modèles : <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">BodyParts3D</a> version 3.0, © The Database Center for Life Science, licence
+  <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC BY-SA 2.1 Japon</a>, copie obtenue via
+  <a href="https://github.com/Kevin-Mattheus-Moerman/BodyParts3D" target="_blank" rel="noopener">K. M. Moerman</a>. Surfaces simplifiées pour le web ; ces modèles dérivés sont partagés sous la même licence.</p>
+  <p>Organes en détail : <a href="https://humanatlas.io" target="_blank" rel="noopener">Human Reference Atlas</a> (HuBMAP, NIH), corps masculin version 2.0, licence
+  <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a>, construit à partir du Visible Human (NLM) et de l'atlas cérébral Allen.</p>
+  <p>Un seul sujet masculin ; certaines pièces manquent ou se chevauchent. Couleurs, stries et coupes sont illustratives. Noms français et fiches non relus par un professionnel de santé. Aucun usage diagnostique.</p>
+  <p id="privacy-line">Aucune mesure d'audience ajoutée par l'application. <a href="confidentialite.html" target="_blank" rel="noopener">Confidentialité</a> · <a href="mentions.html" target="_blank" rel="noopener">Mentions légales</a></p>
+  <form method="dialog"><button class="primary">Fermer</button></form>
+</dialog>

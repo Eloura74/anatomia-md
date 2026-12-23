@@ -1,5 +1,5 @@
 // Preferences d'affichage, conservees uniquement sur l'appareil.
-import { STAGES } from './viewer.js';
+import { STAGES } from '../engine/stages.js';
 
 const KEY = 'anatomia.prefs';
 const DEFAULTS = { ui: 'sombre', stage: 'graphite', quality: 'auto', text: 'normal' };

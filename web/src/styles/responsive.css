@@ -1,0 +1,44 @@
+/* ---------- Ecrans moyens et petits ---------- */
+@media (max-width: 1360px) {
+  .actions button span { display: none; }
+}
+@media (max-width: 1180px) {
+  #views { right: auto; left: 260px; }
+  #info { width: 280px; }
+  #studio-info { width: 270px; }
+  #organ-list { width: 210px; }
+  .brand div { display: none; }
+  .brand { width: auto; padding: 4px; }
+}
+@media (max-width: 860px) {
+  .search kbd, #btn-capture, #views, #legal, .brand { display: none; }
+  #top { gap: 8px; padding: 8px; flex-wrap: wrap; }
+  .search { order: 3; flex-basis: 100%; max-width: none; }
+  .modes button { padding: 6px 9px; font-size: 12px; }
+  .actions button { padding: 6px 8px; }
+  #toast { top: 108px; }
+  #dock .small-only { display: flex; }
+  #systems { display: none; top: auto; bottom: 74px; left: 10px; right: 10px; width: auto; max-height: 55vh; }
+  #systems.open { display: block; }
+  #info { top: auto; bottom: 74px; left: 10px; right: 10px; width: auto; max-height: 40vh; display: none; }
+  #info.open { display: block; }
+  .close { display: block; }
+  #dock { bottom: 8px; width: calc((100vw - 16px) / var(--zoom)); }
+  #dock button { min-width: 56px; }
+  .pop, #tour, #quiz { bottom: 78px; }
+  #streaming { bottom: 84px; }
+  body.studio .search { display: none; }
+  #organ-list { top: 56px; left: 8px; right: 8px; width: auto; flex-direction: row; padding: 5px; }
+  #organ-list img { width: 36px; height: 36px; }
+  #organ-list small { display: none; }
+  #organ-list button { white-space: nowrap; }
+  #studio-info { top: auto; bottom: 66px; left: 8px; right: 8px; width: auto; height: auto; max-height: 30vh; padding: 12px; }
+  #studio-dock { bottom: 8px; width: calc((100vw - 16px) / var(--zoom)); }
+  #studio-view { top: 112px; height: calc(100% - 30vh - 174px); }
+  body.present #studio-view { top: 56px; height: calc(100% - 118px); }
+  body.quizzing #view, body.studio.quizzing #studio-view { top: 56px; height: max(180px, calc(100% - 56px - var(--quiz-room, 330px))); }
+  body.quizzing #dock { display: none; }
+  body.quizzing #quiz, body.studio.quizzing #quiz { bottom: 10px; }
+  #tour-text, #quiz-text { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

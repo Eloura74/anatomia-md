@@ -1,0 +1,30 @@
+/* ---------- Themes d'interface ---------- */
+:root {
+  --ink: #e9eef4; --muted: #9aa8ba; --faint: #6f7e92;
+  --accent: #55d8c6; --accent-ink: #04201c; --tint: rgba(85,216,198,.14);
+  --glass: rgba(14,20,28,.78); --solid: #101722; --line: rgba(150,180,210,.16); --line-strong: rgba(150,180,210,.36);
+  --chip: rgba(255,255,255,.035); --hover: rgba(255,255,255,.08); --field: rgba(0,0,0,.25);
+  --shadow: 0 18px 50px rgba(0,0,0,.35); --scrim: rgba(3,5,8,.68);
+  --on-stage: #6f7e92; --leader: rgba(150,205,225,.55);
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --zoom: 1;
+  color-scheme: dark;
+}
+:root[data-theme="clair"] {
+  --ink: #16202d; --muted: #47566a; --faint: #66758a;
+  --accent: #0a7468; --accent-ink: #ffffff; --tint: rgba(10,116,104,.12);
+  --glass: rgba(255,255,255,.88); --solid: #ffffff; --line: rgba(30,55,85,.15); --line-strong: rgba(30,55,85,.34);
+  --chip: rgba(20,40,70,.035); --hover: rgba(20,40,70,.07); --field: rgba(20,40,70,.05);
+  --shadow: 0 14px 40px rgba(30,45,70,.16); --scrim: rgba(40,52,70,.45);
+  color-scheme: light;
+}
+:root[data-text="grand"] { --zoom: 1.14; }
+:root[data-text="amphi"] { --zoom: 1.32; }
+
+/* ---------- Fonds de la vue 3D ---------- */
+:root[data-stage="graphite"] { --stage: radial-gradient(ellipse at 50% 40%, #263341 0%, #121a24 45%, #070a0f 100%); --stage-base: #0a0e14; }
+:root[data-stage="nuit"] { --stage: radial-gradient(ellipse at 50% 40%, #1c3a5e 0%, #0d1d38 48%, #040914 100%); --stage-base: #071022; }
+:root[data-stage="noir"] { --stage: #000; --stage-base: #000; }
+:root[data-stage="ivoire"] { --stage: radial-gradient(ellipse at 50% 40%, #fbf6ea 0%, #f0e8d6 55%, #ddd2bb 100%); --stage-base: #efe7d5; --on-stage: #6d5f47; --leader: rgba(90,70,40,.55); }
+:root[data-stage="blanc"] { --stage: #fff; --stage-base: #fff; --on-stage: #5b6778; --leader: rgba(50,75,105,.55); }

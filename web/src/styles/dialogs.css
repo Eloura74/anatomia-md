@@ -1,0 +1,31 @@
+/* ---------- Boites de dialogue ---------- */
+dialog { color: var(--ink); background: var(--solid); border: 1px solid var(--line); border-radius: 18px; padding: 24px; width: min(520px, calc(100vw - 30px)); max-height: calc(100% - 30px); overflow: auto; box-shadow: var(--shadow); zoom: var(--zoom); }
+dialog::backdrop { background: var(--scrim); backdrop-filter: blur(3px); }
+dialog h3 { font: 400 20px var(--serif); margin: 0 0 10px; }
+dialog h3 + dl + h3 { margin-top: 18px; }
+dialog dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; }
+dialog dt { color: var(--muted); }
+dialog p { margin-bottom: 8px; color: var(--muted); }
+dialog form[method="dialog"] { display: flex; justify-content: flex-end; margin-top: 14px; }
+.doors { display: grid; gap: 8px; margin: 14px 0; }
+.doors button { text-align: left; padding: 13px 16px; border-radius: 13px; }
+.doors b { display: block; font: 400 18px var(--serif); }
+.doors small { color: var(--muted); }
+#qr { display: block; margin: 8px auto 14px; border-radius: 12px; background: #fff; }
+#share .row input { flex: 1; min-width: 0; width: auto; }
+#share .row button { flex: 0 0 auto; }
+textarea { resize: vertical; }
+
+/* Compte et offres (actifs seulement si le serveur les declare) */
+#account form.fields { display: grid; gap: 10px; }
+#account label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+#account label.check { grid-template-columns: auto 1fr; align-items: start; gap: 9px; }
+#account .links { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+#account .error { color: #d9665a; }
+#account .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 12px 0; }
+#account .plan { border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+#account .plan.current { border-color: var(--accent); }
+#account .plan b { font: 400 19px var(--serif); }
+#account .plan ul { list-style: none; display: grid; gap: 4px; font-size: 12px; color: var(--muted); flex: 1; }
+#account .price { font-size: 15px; font-weight: 600; }
+#account hr { border: 0; border-top: 1px solid var(--line); margin: 16px 0; width: 100%; }

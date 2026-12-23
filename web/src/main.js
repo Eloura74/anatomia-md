@@ -1,0 +1,148 @@
+// Point d'entree : charge les donnees, cree la vue 3D puis branche les fonctionnalites.
+import * as THREE from 'three';
+import { app, state, LAYERS, PRESETS } from './core/app.js';
+import { $ } from './core/dom.js';
+import { toast } from './core/toast.js';
+import { readJson, readBinary, VERSION } from './data/loader.js';
+import { Viewer } from './engine/viewer.js';
+import { buildConcepts, concepts } from './body/concepts.js';
+import { refresh } from './body/visibility.js';
+import { bindSystems, preset } from './body/systems.js';
+import { bindSheet, choose, isolate, reset } from './body/selection.js';
+import { bindSearch } from './body/search.js';
+import { bindTours, startTour } from './body/tours.js';
+import { bindExercises, startQuiz } from './body/exercise.js';
+import { bindModes, setMode, leaveModes } from './body/modes.js';
+import { bindOverlay, scheduleLabels, beforeMeasure } from './body/overlay.js';
+import { bindInput } from './body/input.js';
+import { createStudio } from './organs/studio.js';
+import { createPrefs } from './features/prefs.js';
+import { createAccount } from './features/account.js';
+import { quiz } from './features/quiz.js';
+import { readView } from './features/share.js';
+import { saveImage, capture } from './features/capture.js';
+import { restoreView, shareCurrentView } from './features/view-link.js';
+import { bindReport } from './features/report.js';
+import { welcome, setupInstall } from './features/startup.js';
+
+function createViewer(meta) {
+  try {
+    const viewer = new Viewer($('view'), meta);
+    viewer.loading = true;
+    viewer.margin = 1.36; // place pour l'en-tete et la barre d'outils
+    return viewer;
+  } catch (error) {
+    $('load-text').textContent = 'Ce navigateur ne peut pas afficher la 3D (WebGL 2 indisponible).';
+    throw error;
+  }
+}
+
+const viewers = () => [app.viewer, app.studio?.viewer].filter(Boolean);
+
+function setupPrefs() {
+  app.prefs = createPrefs({
+    onChange(prefs, changed) {
+      for (const v of viewers()) applyLook(v, prefs, changed);
+      if (changed === 'text') { scheduleLabels(); app.studio?.scheduleLabels(); }
+    },
+  });
+  app.prefs.apply();
+}
+function applyLook(viewer, prefs, changed) {
+  if (!changed || changed === 'stage') viewer.setStage(prefs.stage);
+  if (!changed || changed === 'quality') viewer.setQuality(prefs.quality);
+}
+
+function bindUi() {
+  bindSystems();
+  bindSheet();
+  bindSearch();
+  bindTours();
+  bindExercises();
+  bindModes();
+  beforeMeasure(leaveModes);
+  bindOverlay();
+  bindInput();
+  bindReport();
+  $('btn-capture').onclick = capture;
+  $('btn-help').onclick = () => $('help').showModal();
+  $('btn-share').onclick = shareCurrentView;
+  // Dans un artefact, le bouton Image n'apparait que si la page a le droit d'enregistrer des fichiers.
+  if (window.claude) {
+    Promise.resolve().then(() => window.claude.use('downloads')).then(
+      downloads => { $('btn-capture').hidden = !downloads; },
+      () => { $('btn-capture').hidden = true; });
+  }
+}
+
+// Le squelette d'abord, pour voir quelque chose au plus vite ; la suite arrive pendant qu'on explore.
+async function streamBody() {
+  const { meta, viewer } = app;
+  const order = [2, 6, 3, 4, 5, 7, 1, 0].filter(l => meta.files[l]);
+  const total = order.reduce((n, l) => n + meta.files[l].bytes, 0);
+  const front = new THREE.Vector3(0.16, 0.04, 1);
+  let done = 0, moved = false, first = true;
+  viewer.canvas.addEventListener('pointerdown', () => { moved = true; }, { once: true });
+  viewer.canvas.addEventListener('wheel', () => { moved = true; }, { once: true, passive: true });
+  for (const layer of order) {
+    const text = `Chargement : ${LAYERS[layer].name.toLowerCase()} · ${Math.round(done / total * 100)} %`;
+    $(first ? 'load-text' : 'streaming').textContent = text;
+    await viewer.addLayer(layer, await readBinary(`layer${layer}`));
+    done += meta.files[layer].bytes;
+    $('load-bar').style.width = `${done / total * 100}%`;
+    refresh();
+    if (first) {
+      first = false;
+      viewer.flyTo(viewer.visibleBox(), front, true);
+      $('loading').classList.add('done');
+      $('streaming').hidden = false;
+    }
+  }
+  $('streaming').hidden = true;
+  viewer.loading = false;
+  if (!moved) viewer.flyTo(viewer.visibleBox(), front);
+}
+
+async function loadStudio() {
+  app.catalog = await readJson('organs');
+  app.account = await createAccount({ toast, onPlan: () => app.studio?.renderList() });
+  app.studio = createStudio({
+    catalog: app.catalog, cards: app.meta.cards, toast, save: saveImage, quiz,
+    locked: id => app.account.locked(id),
+    onLocked: () => app.account.offers(),
+    onViewer: viewer => applyLook(viewer, app.prefs.get()),
+    loadOrgan: id => {
+      const organ = app.catalog.organs.find(o => o.id === id);
+      const url = organ.premium ? `api/organ?id=${id}&v=${VERSION.slice(3)}` : `data/organ_${id}.bin${VERSION}`;
+      return readBinary(`organ_${id}`, url);
+    },
+  });
+}
+
+async function main() {
+  app.meta = await readJson('atlas');
+  buildConcepts(app.meta);
+  app.viewer = createViewer(app.meta);
+  setupPrefs();
+  app.viewer.start();
+  bindUi();
+  setupInstall();
+  await streamBody();
+  await loadStudio();
+
+  // Acces pour les essais automatises.
+  window.atlas = {
+    state, viewer: app.viewer, concepts, choose, startTour, startQuiz, preset, PRESETS, refresh, isolate, reset,
+    studio: app.studio, setMode, quiz, account: app.account, prefs: app.prefs,
+  };
+
+  const view = readView(location.hash);
+  if (view) await restoreView(view);
+  else if (!location.hash) welcome();
+  window.addEventListener('hashchange', () => { const next = readView(location.hash); if (next) restoreView(next); });
+}
+
+main().catch(error => {
+  console.error(error);
+  $('load-text').textContent = 'Le chargement a échoué. Rechargez la page.';
+});

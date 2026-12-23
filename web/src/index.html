@@ -10,187 +10,18 @@
 <!-- head -->
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-capture" viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></symbol>
-  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.4"/><circle cx="17" cy="6" r="2.4"/><circle cx="17" cy="18" r="2.4"/><path d="M8.2 10.9 14.8 7.2M8.2 13.1l6.6 3.7"/></symbol>
-  <symbol id="i-look" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17" fill="currentColor"/></symbol>
-  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.8M12 16.8v.1"/></symbol>
-  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.9-3.8 3.6-5.6 7-5.6s6.1 1.8 7 5.6"/></symbol>
-  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 4 9 4.6-9 4.6-9-4.6zM4 12.8l8 4.2 8-4.2M4 16.6l8 4.2 8-4.2"/></symbol>
-  <symbol id="i-cut" viewBox="0 0 24 24"><path d="M4 17 17 4l3 3L7 20H4zM13 8l3 3"/></symbol>
-  <symbol id="i-explode" viewBox="0 0 24 24"><path d="M9 9 4 4m0 5V4h5M15 9l5-5m-5 0h5v5M9 15l-5 5m0-5v5h5M15 15l5 5m-5 0h5v-5"/></symbol>
-  <symbol id="i-ruler" viewBox="0 0 24 24"><path d="m3 16 13-13 5 5L8 21zM7 12l2 2M10 9l2 2M13 6l2 2"/></symbol>
-  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M4 4h8l8 8-8 8-8-8z"/><circle cx="8.6" cy="8.6" r="1.3"/></symbol>
-  <symbol id="i-spin" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/></symbol>
-  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 0 12h-2"/></symbol>
-  <symbol id="i-reset" viewBox="0 0 24 24"><path d="m4 11 8-7 8 7M6.5 9.5V20h11V9.5"/></symbol>
-  <symbol id="i-shell" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="8.5" ry="9" stroke-dasharray="3 2.4"/><ellipse cx="12" cy="12" rx="3.6" ry="4"/></symbol>
-  <symbol id="i-screen" viewBox="0 0 24 24"><path d="M3 5h18v11H3zM8 20h8M12 16v4"/></symbol>
-  <symbol id="i-quiz" viewBox="0 0 24 24"><path d="M9 4H5v16h14V4h-4M9 3h6v3H9zM8.5 13l2.4 2.4L15.8 10.5"/></symbol>
-</svg>
+<!-- include: partials/icons.html -->
 
 <canvas id="view" aria-label="Modèle anatomique en trois dimensions"></canvas>
 <svg id="lines" aria-hidden="true"></svg>
 <div id="labels" aria-hidden="true"></div>
 <div id="tip" hidden></div>
 
-<header id="top">
-  <div class="brand"><span class="mark"></span><div><h1>Anatomia <em>MD</em></h1><p>Atlas anatomique 3D</p></div></div>
-  <div class="modes" role="group" aria-label="Mode">
-    <button id="mode-body" class="on">Corps entier</button>
-    <button id="mode-studio">Organes en détail</button>
-  </div>
-  <div class="search">
-    <input id="q" type="search" placeholder="Rechercher : cœur, fémur, grand pectoral…" autocomplete="off" aria-label="Rechercher une structure">
-    <kbd>/</kbd>
-    <ul id="results" role="listbox" hidden></ul>
-  </div>
-  <nav class="actions">
-    <button id="btn-share" title="Partager cette vue (lien et QR code)"><svg><use href="#i-share"/></svg><span>Partager</span></button>
-    <button id="btn-capture" title="Enregistrer une image"><svg><use href="#i-capture"/></svg><span>Image</span></button>
-    <button id="btn-look" title="Apparence" aria-haspopup="true" aria-expanded="false"><svg><use href="#i-look"/></svg><span>Apparence</span></button>
-    <button id="btn-help" title="Aide et crédits"><svg><use href="#i-help"/></svg><span>Aide</span></button>
-    <button id="btn-account" title="Mon compte" hidden><svg><use href="#i-user"/></svg><span id="account-label">Compte</span></button>
-  </nav>
-</header>
+<!-- include: partials/header.html -->
 
-<div id="prefs" class="panel" hidden>
-  <h2>Interface</h2>
-  <div class="seg" data-pref="ui"><button data-value="sombre">Sombre</button><button data-value="clair">Clair</button><button data-value="auto">Automatique</button></div>
-  <h2>Fond de la vue 3D</h2>
-  <div class="swatches" data-pref="stage"></div>
-  <h2>Qualité du rendu</h2>
-  <div class="seg" data-pref="quality"><button data-value="auto">Automatique</button><button data-value="haute">Haute</button><button data-value="eco">Économe</button></div>
-  <h2>Taille du texte</h2>
-  <div class="seg" data-pref="text"><button data-value="normal">Normale</button><button data-value="grand">Grande</button><button data-value="amphi">Amphi</button></div>
-  <button id="btn-install" class="wide" hidden>Installer l'application</button>
-  <p class="hint">Ces réglages restent sur cet appareil.</p>
-</div>
+<!-- include: partials/body-mode.html -->
 
-<aside id="systems" class="panel">
-  <h2>Vues</h2>
-  <div id="presets" class="chips"></div>
-  <h2>Systèmes</h2>
-  <ul id="layers"></ul>
-  <p class="hint">Plein : visible · Verre : translucide · Vide : masqué</p>
-</aside>
-
-<aside id="info" class="panel">
-  <button id="info-close" class="close" aria-label="Fermer la fiche">×</button>
-  <div id="welcome">
-    <h2>Explorer</h2>
-    <p>Cliquez une structure, ou cherchez son nom. Double-cliquez pour l'isoler.</p>
-    <h2>Visites guidées</h2>
-    <div id="tour-list"></div>
-    <h2>S'exercer</h2>
-    <div class="stack">
-      <button id="btn-quiz-find" class="wide">Localiser une structure</button>
-      <button id="btn-quiz-name" class="wide">Nommer la structure montrée</button>
-    </div>
-  </div>
-  <div id="sheet" hidden>
-    <h3 id="name"></h3>
-    <p id="latin"></p>
-    <div class="row">
-      <button id="act-isolate">Isoler</button>
-      <button id="act-hide">Masquer</button>
-      <button id="act-context">Contexte</button>
-      <button id="act-focus">Centrer</button>
-    </div>
-    <button id="act-studio" class="primary wide" hidden>Voir l'organe en détail</button>
-    <div id="card"></div>
-    <div id="parents-block"><h2>Fait partie de</h2><div id="parents" class="chips"></div></div>
-    <div id="children-block"><h2>Contient</h2><div id="children" class="chips"></div></div>
-    <p class="meta" id="ids"></p>
-    <button class="link report">Signaler une erreur</button>
-  </div>
-</aside>
-
-<div id="views" class="panel" role="group" aria-label="Orientation">
-  <button data-view="front" title="Face (1)">Face</button>
-  <button data-view="back" title="Dos (2)">Dos</button>
-  <button data-view="right" title="Profil droit (3)">Droit</button>
-  <button data-view="left" title="Profil gauche (4)">Gauche</button>
-  <button data-view="top" title="Dessus (5)">Dessus</button>
-</div>
-
-<div id="pop-clip" class="panel pop" hidden>
-  <div class="row" id="axes">
-    <button data-axis="1">Axiale</button><button data-axis="2">Coronale</button><button data-axis="3">Sagittale</button>
-  </div>
-  <label>Position <input id="clip-pos" type="range" min="0" max="1" step="0.002" value="0.5"></label>
-  <label>Inclinaison <input id="clip-tilt" type="range" min="0" max="1" step="0.002" value="0.5"></label>
-  <div class="row"><button id="clip-flip">Inverser</button><button id="clip-off">Sans coupe</button></div>
-  <p class="hint">Coupe géométrique d'un modèle, pas une image radiologique.</p>
-</div>
-
-<div id="pop-explode" class="panel pop" hidden>
-  <label>Écartement des pièces <input id="explode" type="range" min="0" max="1" step="0.005" value="0"></label>
-</div>
-
-<div id="tour" class="panel" hidden>
-  <p class="eyebrow" id="tour-title"></p>
-  <p id="tour-text"></p>
-  <p class="meta" id="tour-source"></p>
-  <div class="progress"><span id="tour-bar"></span></div>
-  <div class="row"><button id="tour-prev">Précédent</button><button id="tour-play">Lecture auto</button><button id="tour-next" class="primary">Suivant</button><button id="tour-quit">Quitter</button></div>
-</div>
-
-<div id="quiz" class="panel" hidden>
-  <p class="eyebrow" id="quiz-kind"></p>
-  <p id="quiz-text" aria-live="polite"></p>
-  <div id="quiz-choices"></div>
-  <div id="quiz-recap"></div>
-  <div class="progress"><span id="quiz-bar"></span></div>
-  <p class="meta" id="quiz-score"></p>
-  <div class="row"><button id="quiz-next" class="primary">Question suivante</button><button id="quiz-quit">Arrêter</button></div>
-</div>
-
-<footer id="dock" class="panel">
-  <button id="btn-systems" class="small-only"><svg><use href="#i-layers"/></svg><span>Systèmes</span></button>
-  <button id="btn-clip"><svg><use href="#i-cut"/></svg><span>Coupe</span></button>
-  <button id="btn-explode"><svg><use href="#i-explode"/></svg><span>Éclaté</span></button>
-  <button id="btn-measure" title="Distance entre deux points (M)"><svg><use href="#i-ruler"/></svg><span>Mesurer</span></button>
-  <button id="btn-labels" title="Noms sur le modèle (T)"><svg><use href="#i-tag"/></svg><span>Étiquettes</span></button>
-  <button id="btn-spin"><svg><use href="#i-spin"/></svg><span>Rotation</span></button>
-  <button id="btn-undo" title="Ctrl + Z"><svg><use href="#i-undo"/></svg><span>Annuler</span></button>
-  <button id="btn-reset"><svg><use href="#i-reset"/></svg><span>Accueil</span></button>
-</footer>
-
-<main id="studio">
-  <canvas id="studio-view" aria-label="Organe en trois dimensions"></canvas>
-  <svg id="s-lines" aria-hidden="true"></svg>
-  <div id="s-labels" aria-hidden="true"></div>
-  <nav id="organ-list" class="panel" aria-label="Organes"></nav>
-  <aside id="studio-info" class="panel">
-    <h3 id="studio-title"></h3>
-    <p id="studio-sub"></p>
-    <button id="s-quiz" class="wide"><svg><use href="#i-quiz"/></svg> S'exercer sur cet organe</button>
-    <div id="picked" hidden>
-      <button id="picked-close" class="x" aria-label="Désélectionner">×</button>
-      <p id="picked-name"></p><p id="picked-latin"></p>
-      <button id="picked-only">Afficher seul</button>
-    </div>
-    <div id="studio-card"></div>
-    <h2>Structures</h2>
-    <input id="s-filter" type="search" placeholder="Filtrer…" aria-label="Filtrer les structures">
-    <ul id="part-list"></ul>
-    <p class="meta" id="studio-count"></p>
-    <p class="meta">Human Reference Atlas (HuBMAP / NIH), CC BY 4.0. Couleurs et grain illustratifs. Noms français non relus. Aucun usage diagnostique.</p>
-    <button class="link report">Signaler une erreur</button>
-  </aside>
-  <footer id="studio-dock" class="panel">
-    <button id="s-shell"><svg><use href="#i-shell"/></svg><span id="s-shell-label">Enveloppes transparentes</span></button>
-    <label>Éclaté <input id="s-explode" type="range" min="0" max="1" step="0.005" value="0"></label>
-    <span class="group" id="s-axes">Coupe <button data-axis="1">Axiale</button><button data-axis="2">Coronale</button><button data-axis="3">Sagittale</button></span>
-    <input id="s-clip" type="range" min="0" max="1" step="0.002" value="0.5" aria-label="Position de la coupe">
-    <button id="s-labels-btn"><svg><use href="#i-tag"/></svg><span>Étiquettes</span></button>
-    <button id="s-spin"><svg><use href="#i-spin"/></svg><span>Rotation</span></button>
-    <button id="s-present" title="Masquer les panneaux pour projeter ou montrer à quelqu'un"><svg><use href="#i-screen"/></svg><span>Présentation</span></button>
-    <button id="s-reset"><svg><use href="#i-reset"/></svg><span>Réinitialiser</span></button>
-  </footer>
-  <p id="studio-loading" class="pill" hidden>Chargement de l'organe…</p>
-</main>
+<!-- include: partials/studio-mode.html -->
 
 <p id="legal">BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japon · pédagogique, non validé médicalement</p>
 <p id="streaming" class="pill" hidden></p>
@@ -203,55 +34,7 @@
   <div class="progress"><span id="load-bar"></span></div>
 </div>
 
-<dialog id="intro" aria-labelledby="intro-title">
-  <h3 id="intro-title">Bienvenue dans Anatomia <em>MD</em></h3>
-  <p>Par où voulez-vous commencer ?</p>
-  <div class="doors">
-    <button data-door="body"><b>Explorer le corps</b><small>Faire tourner, isoler, couper, suivre une visite guidée</small></button>
-    <button data-door="organs"><b>Voir les organes</b><small>Onze ensembles détaillés, structure par structure</small></button>
-    <button data-door="quiz"><b>S'exercer</b><small>Localiser et nommer, avec correction immédiate</small></button>
-  </div>
-  <p class="meta">Outil pédagogique. Les noms et les fiches n'ont pas encore été relus par un professionnel de santé. Aucun usage diagnostique.</p>
-</dialog>
-
-<dialog id="share">
-  <h3>Partager cette vue</h3>
-  <p>Le lien rouvre exactement ce que vous voyez : structure, coupe, éclaté et angle de vue. À coller dans un cours, ou à faire scanner en classe.</p>
-  <canvas id="qr" width="232" height="232" aria-label="QR code du lien"></canvas>
-  <div class="row"><input id="share-url" readonly aria-label="Lien de la vue"><button id="share-copy" class="primary">Copier</button></div>
-  <p class="meta" id="share-note"></p>
-  <form method="dialog"><button>Fermer</button></form>
-</dialog>
-
-<dialog id="report-dialog">
-  <h3>Signaler une erreur</h3>
-  <p>Nom faux, fiche inexacte, structure mal placée : décrivez ce que vous voyez.</p>
-  <textarea id="report-text" rows="7" aria-label="Description de l'erreur"></textarea>
-  <p class="meta" id="report-note"></p>
-  <div class="row end"><button id="report-send" class="primary">Envoyer</button><button id="report-close">Fermer</button></div>
-</dialog>
-
-<dialog id="account" aria-labelledby="account-title"></dialog>
-
-<dialog id="help">
-  <h3>Commandes</h3>
-  <dl>
-    <dt>Glisser</dt><dd>tourner</dd><dt>Clic droit + glisser, ou deux doigts</dt><dd>déplacer</dd>
-    <dt>Molette ou pincement</dt><dd>zoomer vers le curseur</dd><dt>Clic · Ctrl + clic</dt><dd>sélectionner · ajouter</dd>
-    <dt>Double clic</dt><dd>isoler</dd><dt>/ </dt><dd>rechercher</dd><dt>I · H · F</dt><dd>isoler · masquer · centrer</dd>
-    <dt>T · M</dt><dd>étiquettes · mesurer</dd><dt>1 à 5</dt><dd>face, dos, profils, dessus</dd>
-    <dt>Espace · Échap</dt><dd>étape suivante · quitter</dd><dt>Ctrl + Z</dt><dd>annuler</dd>
-  </dl>
-  <h3>Sources et limites</h3>
-  <p>Modèles : <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">BodyParts3D</a> version 3.0, © The Database Center for Life Science, licence
-  <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC BY-SA 2.1 Japon</a>, copie obtenue via
-  <a href="https://github.com/Kevin-Mattheus-Moerman/BodyParts3D" target="_blank" rel="noopener">K. M. Moerman</a>. Surfaces simplifiées pour le web ; ces modèles dérivés sont partagés sous la même licence.</p>
-  <p>Organes en détail : <a href="https://humanatlas.io" target="_blank" rel="noopener">Human Reference Atlas</a> (HuBMAP, NIH), corps masculin version 2.0, licence
-  <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a>, construit à partir du Visible Human (NLM) et de l'atlas cérébral Allen.</p>
-  <p>Un seul sujet masculin ; certaines pièces manquent ou se chevauchent. Couleurs, stries et coupes sont illustratives. Noms français et fiches non relus par un professionnel de santé. Aucun usage diagnostique.</p>
-  <p id="privacy-line">Aucune mesure d'audience ajoutée par l'application. <a href="confidentialite.html" target="_blank" rel="noopener">Confidentialité</a> · <a href="mentions.html" target="_blank" rel="noopener">Mentions légales</a></p>
-  <form method="dialog"><button class="primary">Fermer</button></form>
-</dialog>
+<!-- include: partials/dialogs.html -->
 
 <!-- app -->
 </body>

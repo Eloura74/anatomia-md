@@ -1,0 +1,28 @@
+// Contexte partage de l'application : les modules du corps entier lisent et modifient ces objets.
+export const LAYERS = [
+  { id: 0, name: 'Peau', color: '#c99a83' }, { id: 1, name: 'Muscles', color: '#c2483d' },
+  { id: 2, name: 'Squelette', color: '#d9ccae' }, { id: 3, name: 'Artères', color: '#e0433b' },
+  { id: 4, name: 'Veines', color: '#5a7ddb' }, { id: 5, name: 'Nerfs et encéphale', color: '#e0bd4a' },
+  { id: 6, name: 'Organes', color: '#cf8a70' }, { id: 7, name: 'Non classé', color: '#8c7468' },
+];
+// Etats par couche : 0 visible, 1 translucide, 2 masque.
+export const PRESETS = [
+  { name: 'Écorché', layers: [2, 0, 0, 0, 0, 0, 0, 0] },
+  { name: 'Squelette', layers: [2, 2, 0, 2, 2, 2, 2, 2] },
+  { name: 'Organes', layers: [2, 2, 1, 2, 2, 2, 0, 2] },
+  { name: 'Vaisseaux', layers: [2, 2, 1, 0, 0, 2, 2, 2] },
+  { name: 'Nerveux', layers: [2, 2, 1, 2, 2, 0, 2, 2] },
+  { name: 'Radiographie', layers: [1, 2, 0, 1, 1, 2, 1, 2] },
+  { name: 'Silhouette', layers: [0, 0, 0, 0, 0, 0, 0, 0] },
+];
+export const VIEWS = { front: [0, 0, 1], back: [0, 0, -1], right: [-1, 0, 0], left: [1, 0, 0], top: [0, 1, 0.001] };
+
+export const initialState = () => ({
+  layers: PRESETS[0].layers.slice(), hidden: new Set(), isolated: null, selection: new Set(), concept: null,
+  context: false, reveal: false, isolatedQuiet: false, explode: 0, clip: { axis: 0, position: 0.5, tilt: 0.5, flip: false },
+  labels: false, measure: null, tour: null, history: [],
+});
+export const state = initialState();
+
+// Rempli au demarrage (main.js).
+export const app = { meta: null, viewer: null, studio: null, catalog: null, prefs: null, account: null };

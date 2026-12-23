@@ -1,156 +1,14 @@
 // Atelier d'organes : un organe a la fois, en pleine finesse (Human Reference Atlas, CC BY 4.0).
 import * as THREE from 'three';
-import { Viewer } from './viewer.js';
-import { spread } from './layout.js';
+import { $, isSmall } from '../core/dom.js';
+import { fold, label as nameOf } from '../core/text.js';
+import { spread } from '../engine/layout.js';
+import { drawLabels as placeLabels } from '../engine/labels.js';
+import { StudioViewer } from './viewer.js';
+import { BRAIN, tint } from './tints.js';
 
-const $ = id => document.getElementById(id);
-const fold = s => s.toLowerCase().replace(/œ/g, 'oe').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
-const nameOf = p => cap(p.fr || p.en);
-
-// Cerveau : une teinte par grande region, pour se reperer (l'ordre des regles compte).
-const BRAIN = [
-  [/ventricle|aqueduct|central_canal|_horn_/, '#7fb6d6', 'Ventricules'],
-  [/white_matter|corpus_callosum|commissure|_tract|radiation|chiasm|fornix/, '#e8e0cc', 'Substance blanche'],
-  [/cerebell|vermis/, '#b9735f', 'Cervelet'],
-  [/thalam|geniculate|habenul|pineal|zona_incerta|hth|pretectal|pulvinar|ventral_posterior|midline_nuclear/, '#d8b25a', 'Diencéphale'],
-  [/caudate|putamen|pallidus|accumbens|claustrum|basal_forebrain|subthalamic/, '#8fae72', 'Noyaux de la base'],
-  [/insula|limen/, '#c58fb0', 'Insula'],
-  [/cingulate|hippocamp|amygd|isthmus|septal|lateral_nucleus|medial_nucleus|central_nuclear|cortical_nucleus|stria_terminalis/, '#a877a8', 'Système limbique'],
-  [/frontal|precentral|orbital|gyrus_rectus|paracentral_lobule_rostral|rostral_gyrus|subcallosal/, '#d98c7a', 'Lobe frontal'],
-  [/parietal|postcentral|supramarginal|angular|precuneus|paracentral_lobule_caudal/, '#d9bd8b', 'Lobe pariétal'],
-  [/occipital_pole|_occipital_gyrus|cuneus|lingual/, '#8d9fc9', 'Lobe occipital'],
-  [/temporal|heschl|planum|fusiform|perirhinal|ambiens/, '#7faf9f', 'Lobe temporal'],
-  [/olfactory|piriform/, '#cdb46f', 'Régions olfactives'],
-  [/pons|pontine|medulla|midbrain|substantia|colliculus|peduncle|red_nucleus|olive/, '#c9a08a', 'Tronc cérébral'],
-];
 const DIRECTIONS = { cerveau: [1, 0.22, 0.62], genou: [0.45, 0.12, 1], rachis: [0.85, 0.1, 0.55], oeil: [0.45, 0.25, 1], reins: [0, 0.06, 1], pelvis: [0.6, 0.18, 1] };
 const directionOf = id => new THREE.Vector3(...(DIRECTIONS[id] || [0.22, 0.12, 1]));
-
-// Couleurs conventionnelles des planches d'anatomie ; a defaut, celle de la source.
-const TINTS = [
-  [/portal_vein/, '#5b63b0'],
-  [/(vein|vena|coronary_sinus)/, '#3d5fb4'],
-  [/(artery|aort|trunk|branch|descending_artery)/, '#b5332b'],
-  [/pulmonary_vein/, '#b5473d'],
-  [/nerve/, '#e3c25a'],
-  [/(bile|hepatic_duct|cystic_duct|gallbladder)/, '#6f8f4e'],
-  [/(duct)/, '#8fa968'],
-  [/(cartilage|trachea|bronch|carina)/, '#c9d3cf'],
-  [/(ligament|tendon|enthesis|fibromuscular)/, '#d9cfb8'],
-  [/(valve)/, '#e3cbb4'],
-  [/papillary|muscle|rectus|oblique_extraocular|cricoaryt|thyroaryt|vocalis|arytenoid$|cricothyroid|thyroepi/, '#93332c'],
-  [/(vertebra|femur|tibia|fibula|patella|sacrum|coccyx|ilium|ischium|pubis|condyle)/, '#ddd0b2'],
-  [/(atrium)/, '#a8453f'],
-  [/(ventricle$|heart_left|heart_right|interventricular)/, '#8f2b28'],
-  [/liver|hepatic|segment$|caudate_lobe|quadrate/, null],
-];
-function tint(part) {
-  const id = part.id.toLowerCase();
-  if (part.unverified) return new THREE.Color('#8b8d92');
-  // Segments pulmonaires : une teinte par segment, comme sur les planches.
-  if (part.group === 'VH_M_lungs') {
-    let n = 0;
-    for (const c of part.id.replace(/^VH_M_(left|right)_/, '')) n = (n * 31 + c.charCodeAt(0)) >>> 0;
-    return new THREE.Color().setHSL(((n % 11) / 11 + 0.02) % 1, 0.34, 0.62, THREE.SRGBColorSpace);
-  }
-  if (part.group === 'VH_M_spleen') return new THREE.Color('#7e3a4c');
-  if (part.group === 'VH_M_urinary_bladder') return new THREE.Color('#c4897c');
-  if (part.group === 'VH_M_prostate_gland' && !/duct/.test(id)) return new THREE.Color(/peripheral/.test(id) ? '#b9806a' : /central/.test(id) ? '#c99a62' : /transition/.test(id) ? '#8c9a74' : '#c2907c');
-  if (part.group === 'Allen_brain') {
-    const region = BRAIN.find(([re]) => re.test(id));
-    if (region) return new THREE.Color(region[1]);
-  } else {
-    for (const [re, color] of TINTS) if (re.test(id)) {
-      if (color) return new THREE.Color(color);
-      break;
-    }
-  }
-  const color = new THREE.Color().setRGB(...part.color, THREE.LinearSRGBColorSpace);
-  // Les teintes tres sombres de la source sont relevees pour garder le modele lisible.
-  const hsl = color.getHSL({}, THREE.SRGBColorSpace);
-  return color.setHSL(hsl.h, Math.min(0.62, hsl.s), Math.max(0.32, Math.min(0.72, hsl.l)), THREE.SRGBColorSpace);
-}
-
-// Grain de surface : perturbe la normale pour accrocher la lumiere (illustratif, pas histologique).
-function grain(shader) {
-  shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_maps>', /* glsl */`
-    #include <normal_fragment_maps>
-    {
-      float height = noise3(vObject * 520.0) * 0.65 + noise3(vObject * 1500.0) * 0.35;
-      vec3 dpx = dFdx(-vViewPosition), dpy = dFdy(-vViewPosition);
-      vec3 r1 = cross(dpy, normal), r2 = cross(normal, dpx);
-      float det = dot(dpx, r1);
-      vec3 gradient = sign(det) * (dFdx(height) * r1 + dFdy(height) * r2);
-      normal = normalize(abs(det) * normal - gradient * 0.00042);
-    }`);
-}
-
-class StudioViewer extends Viewer {
-  constructor(canvas) {
-    super(canvas, { parts: [] });
-    this.camera.near = 0.002;
-    this.camera.updateProjectionMatrix();
-    this.minFrame = 0.02;
-    this.controls.minDistance = 0.012;
-    this.scene.environmentIntensity = 0.62;
-    this.renderer.toneMappingExposure = 1.12;
-    this.minRatio = 1.5;
-    this.ratio = Math.min(2, Math.max(window.devicePixelRatio || 1, 1.5));
-    this.floor.visible = false;
-  }
-
-  load(parts) {
-    this.generation = (this.generation || 1) + 1;
-    for (const item of this.parts) {
-      if (!item) continue;
-      this.body.remove(item.mesh);
-      item.mesh.geometry.dispose();
-      item.solid.dispose();
-      item.glassMaterial?.dispose();
-    }
-    this.meta = { parts };
-    this.parts = parts.map(() => null);
-    this.hovered = null;
-    this.flight = null;
-  }
-
-  material(part, axis) {
-    const muscle = /ventricle$|heart_|atrium|papillary|muscle|rectus|oblique_extraocular|interventricular/.test(part.id.toLowerCase())
-      && part.group !== 'Allen_brain';
-    const color = tint(part);
-    const material = new THREE.MeshPhysicalMaterial({
-      color, roughness: 0.46, metalness: 0, side: THREE.DoubleSide, dithering: true, clippingPlanes: this.planes,
-      clearcoat: 0.42, clearcoatRoughness: 0.24, sheen: 0.3, sheenRoughness: 0.6,
-      sheenColor: color.clone().lerp(new THREE.Color('#ffd9cf'), 0.45),
-    });
-    return this.decorate(material, { fiber: muscle ? 0.55 : 0, grain: 0.4 }, axis, grain);
-  }
-
-  // Enveloppes : verre teinte brillant, qui laisse voir les structures internes.
-  glassFor(index) {
-    // Autour d'une selection : simples contours, qui ne s'accumulent pas en brouillard.
-    if (this.context) {
-      const glass = super.glassFor(index);
-      glass.uniforms.uColor.value.set(this.stage.light ? '#5d7590' : '#b9cde0');
-      return glass;
-    }
-    const item = this.parts[index];
-    if (!item.glassMaterial) {
-      item.glassMaterial = new THREE.MeshPhysicalMaterial({
-        color: item.solid.color, roughness: 0.12, metalness: 0, transparent: true, opacity: 0.16, depthWrite: false,
-        side: THREE.FrontSide, clearcoat: 1, clearcoatRoughness: 0.12, clippingPlanes: this.planes,
-      });
-    }
-    return item.glassMaterial;
-  }
-
-  render(sharp) {
-    // L'occlusion ambiante ne s'applique qu'aux vues sans transparence.
-    if (sharp && this.quality && !this.hasGhosts) this.composer.render();
-    else this.renderer.render(this.scene, this.camera);
-  }
-}
 
 export function createStudio({ catalog, cards, loadOrgan, toast, save, quiz, locked, onLocked, onViewer }) {
   let viewer = null, organ = null, token = 0;
@@ -380,7 +238,7 @@ export function createStudio({ catalog, cards, loadOrgan, toast, save, quiz, loc
     const candidates = viewer.parts.filter(p => p && p.mesh.visible && !p.ghost)
       .map(p => ({ p, size: p.box.getSize(new THREE.Vector3()).lengthSq() })).sort((a, b) => b.size - a.size);
     for (const { p } of candidates) {
-      if (items.length >= (window.innerWidth < 860 ? 8 : 22)) break;
+      if (items.length >= (isSmall() ? 8 : 22)) break;
       const name = nameOf(organ.parts[p.index]);
       if (seen.has(name)) continue;
       seen.add(name);
@@ -389,34 +247,13 @@ export function createStudio({ catalog, cards, loadOrgan, toast, save, quiz, loc
   }
   function drawLabels() {
     if (quiz.active) items = [];
-    const lines = $('s-lines'), box = $('s-labels');
-    lines.replaceChildren();
-    box.replaceChildren();
-    if (!items.length) return;
-    const placed = items.map(l => ({ ...l, at: viewer.project(l.point) })).filter(l => l.at.front);
-    const xs = placed.map(l => l.at.x), mean = xs.reduce((a, b) => a + b, 0) / xs.length;
-    const small = window.innerWidth < 860;
-    const low = small ? 6 : $('organ-list').getBoundingClientRect().right + 12;
-    const high = small || document.body.classList.contains('present') ? window.innerWidth - 6 : $('studio-info').getBoundingClientRect().left - 12;
-    for (const side of [0, 1]) {
-      const members = placed.filter(l => (l.at.x < mean) === (side === 0)).sort((a, b) => a.at.y - b.at.y);
-      let next = 84;
-      const rows = members.map(l => { const y = Math.max(l.at.y - 9, next); next = y + 23; return y; });
-      let limit = window.innerHeight - 96;
-      for (let k = rows.length - 1; k >= 0; k--) { rows[k] = Math.max(84, Math.min(rows[k], limit - 23)); limit = rows[k]; }
-      members.forEach((l, k) => {
-        const span = document.createElement('span');
-        span.textContent = l.name;
-        box.append(span);
-        const w = span.offsetWidth;
-        const x = Math.max(low, Math.min(side === 0 ? Math.min(...xs) - 60 - w : Math.max(...xs) + 60, high - w));
-        span.style.left = `${x}px`;
-        span.style.top = `${rows[k]}px`;
-        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-        for (const [key, value] of Object.entries({ x1: l.at.x, y1: l.at.y, x2: side === 0 ? x + w + 2 : x - 2, y2: rows[k] + 10 })) line.setAttribute(key, value);
-        lines.append(line);
-      });
-    }
+    const full = isSmall() || document.body.classList.contains('present');
+    placeLabels({
+      viewer, items, lines: $('s-lines'), box: $('s-labels'),
+      low: isSmall() ? 6 : $('organ-list').getBoundingClientRect().right + 12,
+      high: full ? window.innerWidth - 6 : $('studio-info').getBoundingClientRect().left - 12,
+      top: 84, bottom: window.innerHeight - 96, gap: 60,
+    });
   }
 
   // ---- Commandes

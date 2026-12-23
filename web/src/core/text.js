@@ -1,0 +1,11 @@
+// Comparaison sans casse ni accents, et noms affichables.
+export const fold = s => s.toLowerCase().replace(/œ/g, 'oe').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+export const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+export const label = item => cap(item.fr || item.en);
+
+// Note d'un nom (deja replie) face a une requete (deja repliee) : 0 si elle ne correspond pas.
+export function score(name, query) {
+  if (!name) return 0;
+  return name === query ? 5 : name.startsWith(query) ? 4 : (' ' + name).includes(' ' + query) ? 3 : name.includes(query) ? 2
+    : query.split(' ').every(w => name.includes(w)) ? 1 : 0;
+}

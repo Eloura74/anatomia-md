@@ -1,0 +1,32 @@
+<header id="top">
+  <div class="brand"><span class="mark"></span><div><h1>Anatomia <em>MD</em></h1><p>Atlas anatomique 3D</p></div></div>
+  <div class="modes" role="group" aria-label="Mode">
+    <button id="mode-body" class="on">Corps entier</button>
+    <button id="mode-studio">Organes en détail</button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Rechercher : cœur, fémur, grand pectoral…" autocomplete="off" aria-label="Rechercher une structure">
+    <kbd>/</kbd>
+    <ul id="results" role="listbox" hidden></ul>
+  </div>
+  <nav class="actions">
+    <button id="btn-share" title="Partager cette vue (lien et QR code)"><svg><use href="#i-share"/></svg><span>Partager</span></button>
+    <button id="btn-capture" title="Enregistrer une image"><svg><use href="#i-capture"/></svg><span>Image</span></button>
+    <button id="btn-look" title="Apparence" aria-haspopup="true" aria-expanded="false"><svg><use href="#i-look"/></svg><span>Apparence</span></button>
+    <button id="btn-help" title="Aide et crédits"><svg><use href="#i-help"/></svg><span>Aide</span></button>
+    <button id="btn-account" title="Mon compte" hidden><svg><use href="#i-user"/></svg><span id="account-label">Compte</span></button>
+  </nav>
+</header>
+
+<div id="prefs" class="panel" hidden>
+  <h2>Interface</h2>
+  <div class="seg" data-pref="ui"><button data-value="sombre">Sombre</button><button data-value="clair">Clair</button><button data-value="auto">Automatique</button></div>
+  <h2>Fond de la vue 3D</h2>
+  <div class="swatches" data-pref="stage"></div>
+  <h2>Qualité du rendu</h2>
+  <div class="seg" data-pref="quality"><button data-value="auto">Automatique</button><button data-value="haute">Haute</button><button data-value="eco">Économe</button></div>
+  <h2>Taille du texte</h2>
+  <div class="seg" data-pref="text"><button data-value="normal">Normale</button><button data-value="grand">Grande</button><button data-value="amphi">Amphi</button></div>
+  <button id="btn-install" class="wide" hidden>Installer l'application</button>
+  <p class="hint">Ces réglages restent sur cet appareil.</p>
+</div>

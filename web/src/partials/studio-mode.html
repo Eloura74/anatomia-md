@@ -1,0 +1,34 @@
+<main id="studio">
+  <canvas id="studio-view" aria-label="Organe en trois dimensions"></canvas>
+  <svg id="s-lines" aria-hidden="true"></svg>
+  <div id="s-labels" aria-hidden="true"></div>
+  <nav id="organ-list" class="panel" aria-label="Organes"></nav>
+  <aside id="studio-info" class="panel">
+    <h3 id="studio-title"></h3>
+    <p id="studio-sub"></p>
+    <button id="s-quiz" class="wide"><svg><use href="#i-quiz"/></svg> S'exercer sur cet organe</button>
+    <div id="picked" hidden>
+      <button id="picked-close" class="x" aria-label="Désélectionner">×</button>
+      <p id="picked-name"></p><p id="picked-latin"></p>
+      <button id="picked-only">Afficher seul</button>
+    </div>
+    <div id="studio-card"></div>
+    <h2>Structures</h2>
+    <input id="s-filter" type="search" placeholder="Filtrer…" aria-label="Filtrer les structures">
+    <ul id="part-list"></ul>
+    <p class="meta" id="studio-count"></p>
+    <p class="meta">Human Reference Atlas (HuBMAP / NIH), CC BY 4.0. Couleurs et grain illustratifs. Noms français non relus. Aucun usage diagnostique.</p>
+    <button class="link report">Signaler une erreur</button>
+  </aside>
+  <footer id="studio-dock" class="panel">
+    <button id="s-shell"><svg><use href="#i-shell"/></svg><span id="s-shell-label">Enveloppes transparentes</span></button>
+    <label>Éclaté <input id="s-explode" type="range" min="0" max="1" step="0.005" value="0"></label>
+    <span class="group" id="s-axes">Coupe <button data-axis="1">Axiale</button><button data-axis="2">Coronale</button><button data-axis="3">Sagittale</button></span>
+    <input id="s-clip" type="range" min="0" max="1" step="0.002" value="0.5" aria-label="Position de la coupe">
+    <button id="s-labels-btn"><svg><use href="#i-tag"/></svg><span>Étiquettes</span></button>
+    <button id="s-spin"><svg><use href="#i-spin"/></svg><span>Rotation</span></button>
+    <button id="s-present" title="Masquer les panneaux pour projeter ou montrer à quelqu'un"><svg><use href="#i-screen"/></svg><span>Présentation</span></button>
+    <button id="s-reset"><svg><use href="#i-reset"/></svg><span>Réinitialiser</span></button>
+  </footer>
+  <p id="studio-loading" class="pill" hidden>Chargement de l'organe…</p>
+</main>
