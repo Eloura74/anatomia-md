@@ -3,6 +3,8 @@
 #include "GameFramework/PlayerController.h"
 #include "Anatomy/Classify.h"
 #include "Anatomy/Explode.h"
+#include "Anatomy/French.h"
+#include "Anatomy/Motion.h"
 #include "Anatomy/Session.h"
 #include <map>
 #include "AnatomiaController.generated.h"
@@ -24,6 +26,14 @@ struct FAnatomyPart
 	FVector Center = FVector::ZeroVector;
 	FVector Half = FVector::ZeroVector;
 	bool bGhost = false;
+};
+
+// Piece animee : 0 oreillette, 1 ventricule et reste du coeur, 2 poumon, 3 diaphragme.
+struct FAnimatedPart
+{
+	int32 Index = 0;
+	uint8 Kind = 0;
+	FVector Pivot = FVector::ZeroVector;
 };
 
 enum class EAnatomiaClick : uint8 { Select, Measure, Marker };
@@ -73,7 +83,7 @@ private:
 
 	// Selection
 	void Pick(bool bAdd);
-	void Select(const std::set<std::string>& Elements, const FString& Title, const FString& ConceptId);
+	void Select(const std::set<std::string>& Elements, const std::string& Name, const FString& ConceptId);
 	void SelectConcept(int32 Index);
 	void SelectBroader();
 	void Isolate();
@@ -83,6 +93,24 @@ private:
 	void Filter(const FString& Query);
 	void ShowComponents();
 	std::vector<std::string> SelectedLoaded() const;
+	FString Display(const std::string& English) const;
+	void Explore(const std::vector<std::string>& Wanted, const FString& Label, const std::string& FactKey);
+	void ShowOnlyLayer(int32 Layer);
+
+	// Animations illustratives
+	void PrepareAnimations();
+	void Animate(float DeltaTime);
+	void RestPose();
+	void ToggleBeat();
+	void ToggleBreathing();
+	FVector PartOffset(int32 Index) const;
+
+	// Application
+	void LoadTexts();
+	void CaptureImage();
+	void OpenCaptureFolder();
+	void ToggleWindowMode();
+	void QuitApplication();
 
 	// Outils
 	void UpdateHover(float DeltaTime);
@@ -167,7 +195,18 @@ private:
 	FString SearchText;
 	FString Status;
 	FString Orientation;
-	FString Card;
+	FString TitleText;
+	FString SubtitleText;
+	FString FactText;
+	FString DetailText;
+	anatomia::Lexicon Translations;
+	std::map<std::string, std::string> Facts;
+	std::vector<FAnimatedPart> Animated;
+	float AnimTime = 0.f;
+	bool bBeat = false;
+	bool bBreathe = false;
+	bool bHelp = false;
+	int32 Tab = 0;
 
 	FVector OrbitTarget = FVector(0, 0, 90);
 	float OrbitYaw = -90.f;

@@ -198,4 +198,8 @@ def _on_tick(_delta):
         build_all()
 
 
-_handle = unreal.register_slate_post_tick_callback(_on_tick)
+try:
+    _handle = unreal.register_slate_post_tick_callback(_on_tick)
+except Exception as error:
+    # Pendant l'empaquetage (sans interface), les materiaux existent deja : rien a faire.
+    unreal.log_warning("ANATOMIA : creation des materiaux non planifiee : {}".format(error))

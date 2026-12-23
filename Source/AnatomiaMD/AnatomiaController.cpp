@@ -69,7 +69,7 @@ void AAnatomiaController::BeginPlay()
 		TEXT("/Game/Anatomy/M_AnatomieVerre_v3.M_AnatomieVerre_v3"));
 	SpawnCamera();
 	SpawnBackdrop();
-	BuildInterface();
+	LoadTexts();
 
 	FInputModeGameAndUI Mode;
 	Mode.SetHideCursorDuringCapture(false);
@@ -78,7 +78,24 @@ void AAnatomiaController::BeginPlay()
 	{
 		Viewport->SetMouseCaptureMode(EMouseCaptureMode::NoCapture);
 	}
+	// Apres le mode de saisie, pour que la surface 3D garde le clavier.
+	BuildInterface();
 	StartLoading();
+}
+
+void AAnatomiaController::LoadTexts()
+{
+	const FString Folder = FPaths::ProjectContentDir() / TEXT("Lexique");
+	Translations.Load(ReadText(Folder / TEXT("noms_fr.tsv")));
+	Facts = anatomia::ParseCards(ReadText(Folder / TEXT("fiches_fr.txt")));
+}
+
+FString AAnatomiaController::Display(const std::string& English) const
+{
+	const std::string Local = Translations.Translate(English);
+	FString Out = Wide(Local.empty() ? English : Local);
+	if (Out.Len() > 0) Out[0] = FChar::ToUpper(Out[0]);
+	return Out;
 }
 
 void AAnatomiaController::EndPlay(const EEndPlayReason::Type Reason)
@@ -262,7 +279,8 @@ void AAnatomiaController::FinishLoading()
 		Meshes.Num(), Failed, *Orientation,
 		OpaqueMaterial && GlassMaterial ? TEXT("") : TEXT("\nMatériaux avancés absents : voir le journal de l'éditeur."),
 		ClassNames.empty() ? TEXT("\nClassement approximatif : relancez Tools\\telecharger_donnees.bat.") : TEXT(""));
-	Filter(TEXT(""));
+	PrepareAnimations();
+	Filter(SearchText);
 	Apply();
 	Frame();
 }
@@ -355,11 +373,7 @@ void AAnatomiaController::UpdateLayout()
 			}
 		}
 	}
-	for (int32 i = 0; i < Meshes.Num(); ++i)
-	{
-		const bool bMoved = Explode > 0.f && i < static_cast<int32>(LayoutOffsets.size());
-		Meshes[i]->SetRelativeLocation(bMoved ? LayoutOffsets[i] * Explode : FVector::ZeroVector);
-	}
+	for (int32 i = 0; i < Meshes.Num(); ++i) Meshes[i]->SetRelativeLocation(PartOffset(i));
 }
 
 void AAnatomiaController::SetExplode(float Value)
@@ -404,13 +418,22 @@ std::vector<std::string> AAnatomiaController::SelectedLoaded() const
 	return Out;
 }
 
-void AAnatomiaController::Select(const std::set<std::string>& Elements, const FString& Title, const FString& ConceptId)
+void AAnatomiaController::Select(const std::set<std::string>& Elements, const std::string& Name, const FString& ConceptId)
 {
 	Selection = Elements;
 	bHighlight = true;
-	Card.Reset();
+	TitleText.Reset();
+	SubtitleText.Reset();
+	FactText.Reset();
+	DetailText.Reset();
 	if (!Elements.empty())
 	{
+		TitleText = Display(Name);
+		if (!Translations.Translate(Name).empty()) SubtitleText = Wide(Name);
+		auto Found = Facts.find(Name);
+		if (Found == Facts.end()) Found = Facts.find(anatomia::Lexicon::Key(Name));
+		if (Found != Facts.end()) FactText = Wide(Found->second);
+
 		// Niveaux superieurs et systemes, tels que definis par l'arbre PART-OF.
 		std::set<std::string> Level = Elements;
 		FString Parents;
@@ -418,7 +441,7 @@ void AAnatomiaController::Select(const std::set<std::string>& Elements, const FS
 		{
 			const int32 i = anatomia::Broader(Concepts, Level);
 			if (i < 0) break;
-			Parents += TEXT("\n  ") + Wide(Concepts[i].name);
+			Parents += TEXT("\n  ") + Display(Concepts[i].name);
 			Level = Concepts[i].elements;
 		}
 		FString Systems;
@@ -427,10 +450,10 @@ void AAnatomiaController::Select(const std::set<std::string>& Elements, const FS
 			if (anatomia::HasWord(C.name, "system") && C.elements.size() >= Elements.size()
 				&& std::includes(C.elements.begin(), C.elements.end(), Elements.begin(), Elements.end()))
 			{
-				Systems += TEXT("\n  ") + Wide(C.name);
+				Systems += TEXT("\n  ") + Display(C.name);
 			}
 		}
-		FString Layer = TEXT("plusieurs");
+		FString LayerText = TEXT("plusieurs");
 		int32 First = -1;
 		bool bMixed = false;
 		for (const std::string& E : Elements)
@@ -440,14 +463,13 @@ void AAnatomiaController::Select(const std::set<std::string>& Elements, const FS
 			bMixed |= First >= 0 && L != First;
 			First = L;
 		}
-		if (First >= 0 && !bMixed) Layer = LayerName(First);
-		Card = Title + TEXT("\n\nNom français officiel : non disponible")
-			+ TEXT("\nIdentifiant : ") + ConceptId
+		if (First >= 0 && !bMixed) LayerText = LayerName(First);
+		DetailText = TEXT("Identifiant : ") + ConceptId
 			+ FString::Printf(TEXT("\nMaillages : %d"), static_cast<int32>(Elements.size()))
-			+ TEXT("\nCouche (classement automatique) : ") + Layer
+			+ TEXT("\nCouche (classement automatique) : ") + LayerText
 			+ (Parents.IsEmpty() ? FString() : TEXT("\n\nFait partie de :") + Parents)
 			+ (Systems.IsEmpty() ? FString() : TEXT("\n\nSystèmes :") + Systems)
-			+ TEXT("\n\nSource : BodyParts3D 4.0\nLicence : CC BY 4.0\nRelecture anatomique : aucune");
+			+ TEXT("\n\nGéométrie : BodyParts3D 4.0, CC BY 4.0\nNoms français : traduction non validée\nRelecture anatomique : aucune");
 	}
 	Apply();
 }
@@ -455,7 +477,7 @@ void AAnatomiaController::Select(const std::set<std::string>& Elements, const FS
 void AAnatomiaController::SelectBroader()
 {
 	const int32 i = anatomia::Broader(Concepts, Selection);
-	if (i >= 0) Select(Concepts[i].elements, Wide(Concepts[i].name), Wide(Concepts[i].id));
+	if (i >= 0) Select(Concepts[i].elements, Concepts[i].name, Wide(Concepts[i].id));
 }
 
 void AAnatomiaController::Isolate()
@@ -494,7 +516,10 @@ void AAnatomiaController::ResetAll()
 	MeasurePoints.Reset();
 	ClickMode = EAnatomiaClick::Select;
 	bTurntable = false;
-	Select({}, FString(), FString());
+	bBeat = false;
+	bBreathe = false;
+	RestPose();
+	Select({}, std::string(), FString());
 	Frame();
 	SetView(-90.f, 0.f);
 }
@@ -543,7 +568,7 @@ void AAnatomiaController::Pick(bool bAdd)
 	}
 	if (!bHit)
 	{
-		if (ClickMode == EAnatomiaClick::Select && !bAdd) Select({}, FString(), FString());
+		if (ClickMode == EAnatomiaClick::Select && !bAdd) Select({}, std::string(), FString());
 		return;
 	}
 	if (ClickMode == EAnatomiaClick::Measure) { AddMeasurePoint(Point); return; }
@@ -555,18 +580,18 @@ void AAnatomiaController::Pick(bool bAdd)
 		// Ctrl + clic : ajoute ou retire de la selection.
 		std::set<std::string> Next = Selection;
 		if (!Next.erase(Id)) Next.insert(Id);
-		Select(Next, TEXT("Sélection multiple"), TEXT("-"));
+		Select(Next, std::string(TCHAR_TO_UTF8(TEXT("Sélection multiple"))), TEXT("-"));
 		return;
 	}
 	for (const anatomia::Concept& C : Concepts)
 	{
 		if (C.elements.count(Id))
 		{
-			Select({Id}, Wide(C.name), Wide(C.id) + TEXT(" / ") + Wide(Id));
+			Select({Id}, C.name, Wide(C.id) + TEXT(" / ") + Wide(Id));
 			return;
 		}
 	}
-	Select({Id}, Wide(Id), Wide(Id));
+	Select({Id}, Id, Wide(Id));
 }
 
 // Choix dans la liste : revele les couches masquees et cadre la structure.
@@ -586,7 +611,7 @@ void AAnatomiaController::SelectConcept(int32 Index)
 			if (MeshById.count(E)) LayerState[static_cast<int32>(anatomia::LayerOf(Parts[MeshById.at(E)].Category))] = 0;
 		}
 	}
-	Select(C.elements, Wide(C.name), Wide(C.id));
+	Select(C.elements, C.name, Wide(C.id));
 	Frame();
 	if (Explode > 0.f) FrameVisible();
 }
@@ -608,14 +633,139 @@ void AAnatomiaController::Filter(const FString& Query)
 {
 	SearchText = Query;
 	const std::string Q = TCHAR_TO_UTF8(*Query);
-	Results.Reset();
-	for (int32 i = static_cast<int32>(Concepts.size()) - 1; i >= 0 && Results.Num() < 300; --i)
+	std::vector<std::pair<int, int32>> Ranked;
+	for (int32 i = static_cast<int32>(Concepts.size()) - 1; i >= 0; --i)
 	{
 		bool bLoaded = false;
 		for (const std::string& E : Concepts[i].elements) if (MeshById.count(E)) { bLoaded = true; break; }
-		if (bLoaded && anatomia::MatchesQuery(Concepts[i].name, Q)) Results.Add(MakeShared<int32>(i));
+		if (!bLoaded) continue;
+		const int Score = anatomia::SearchScore(Concepts[i].name, Translations.Translate(Concepts[i].name), Q);
+		if (Score > 0) Ranked.push_back({Score, i});
 	}
+	std::stable_sort(Ranked.begin(), Ranked.end(),
+		[](const std::pair<int, int32>& X, const std::pair<int, int32>& Y) { return X.first > Y.first; });
+	Results.Reset();
+	for (size_t n = 0; n < Ranked.size() && n < 300; ++n) Results.Add(MakeShared<int32>(Ranked[n].second));
 	if (List.IsValid()) List->RequestListRefresh();
+}
+
+// Acces rapide : reinitialise puis isole un ensemble de structures.
+void AAnatomiaController::Explore(const std::vector<std::string>& Wanted, const FString& Label, const std::string& FactKey)
+{
+	if (NextFile < Pending.Num()) return;
+	std::set<std::string> Elements;
+	for (const anatomia::Concept& C : Concepts)
+	{
+		if (std::find(Wanted.begin(), Wanted.end(), C.name) != Wanted.end())
+		{
+			Elements.insert(C.elements.begin(), C.elements.end());
+		}
+	}
+	bool bAny = false;
+	for (const std::string& E : Elements) bAny |= MeshById.count(E) > 0;
+	if (!bAny) { Announce(TEXT("Structure absente des données chargées.")); return; }
+	ResetAll();
+	Select(Elements, FactKey, TEXT("groupe"));
+	TitleText = Label;
+	SubtitleText.Reset();
+	Isolate();
+	Tab = 0;
+}
+
+void AAnatomiaController::ShowOnlyLayer(int32 Layer)
+{
+	if (NextFile < Pending.Num()) return;
+	ResetAll();
+	for (int32 i = 0; i < LayerCount; ++i) LayerState[i] = i == Layer ? 0 : 2;
+	Apply();
+	Frame();
+}
+
+FVector AAnatomiaController::PartOffset(int32 Index) const
+{
+	const bool bMoved = Explode > 0.f && Index < static_cast<int32>(LayoutOffsets.size());
+	return bMoved ? LayoutOffsets[Index] * Explode : FVector::ZeroVector;
+}
+
+// Reperage des pieces animees : coeur, poumons, diaphragme.
+void AAnatomiaController::PrepareAnimations()
+{
+	Animated.clear();
+	auto ElementsOf = [this](const std::vector<std::string>& Wanted)
+	{
+		std::set<std::string> Out;
+		for (const anatomia::Concept& C : Concepts)
+		{
+			if (std::find(Wanted.begin(), Wanted.end(), C.name) != Wanted.end()) Out.insert(C.elements.begin(), C.elements.end());
+		}
+		return Out;
+	};
+	auto AddGroup = [this](const std::set<std::string>& Elements, const std::set<std::string>& Atria, uint8 Kind, bool bFromTop)
+	{
+		FBox Box(ForceInit);
+		for (const std::string& E : Elements)
+		{
+			if (!MeshById.count(E)) continue;
+			const FAnatomyPart& P = Parts[MeshById.at(E)];
+			Box += P.Center - P.Half;
+			Box += P.Center + P.Half;
+		}
+		if (!Box.IsValid) return;
+		FVector Pivot = Box.GetCenter();
+		if (bFromTop) Pivot.Z = Box.Max.Z;
+		for (const std::string& E : Elements)
+		{
+			if (!MeshById.count(E)) continue;
+			FAnimatedPart A;
+			A.Index = MeshById.at(E);
+			A.Kind = Atria.count(E) ? 0 : Kind;
+			A.Pivot = Pivot;
+			Animated.push_back(A);
+		}
+	};
+	AddGroup(ElementsOf({"heart"}), ElementsOf({"right atrium", "left atrium", "wall of right atrium", "wall of left atrium"}), 1, false);
+	AddGroup(ElementsOf({"right lung"}), {}, 2, true);
+	AddGroup(ElementsOf({"left lung"}), {}, 2, true);
+	AddGroup(ElementsOf({"diaphragm"}), {}, 3, false);
+}
+
+void AAnatomiaController::Animate(float DeltaTime)
+{
+	if (!bBeat && !bBreathe) return;
+	AnimTime += DeltaTime;
+	for (const FAnimatedPart& A : Animated)
+	{
+		const bool bCardiac = A.Kind < 2;
+		if (bCardiac ? !bBeat : !bBreathe) continue;
+		FVector Move = PartOffset(A.Index);
+		double Factor = 1.0;
+		if (bCardiac) Factor = anatomia::HeartScale(AnimTime, A.Kind == 0);
+		else if (A.Kind == 2) Factor = 1.0 + 0.06 * anatomia::Breath(AnimTime);
+		else Move.Z -= 1.5 * anatomia::Breath(AnimTime);
+		Meshes[A.Index]->SetRelativeLocation(Move + A.Pivot * (1.0 - Factor));
+		Meshes[A.Index]->SetRelativeScale3D(FVector(Factor));
+	}
+}
+
+void AAnatomiaController::RestPose()
+{
+	for (const FAnimatedPart& A : Animated)
+	{
+		Meshes[A.Index]->SetRelativeScale3D(FVector(1.0));
+		Meshes[A.Index]->SetRelativeLocation(PartOffset(A.Index));
+	}
+}
+
+void AAnatomiaController::ToggleBeat()
+{
+	bBeat = !bBeat;
+	RestPose();
+}
+
+void AAnatomiaController::ToggleBreathing()
+{
+	bBreathe = !bBreathe;
+	RestPose();
 }
 
 // Liste les structures contenues dans la selection.
@@ -643,6 +793,7 @@ void AAnatomiaController::PlayerTick(float DeltaTime)
 	MessageTime = FMath::Max(0.f, MessageTime - DeltaTime);
 	if (bTurntable && !bDragging) ViewYaw += 12.f * DeltaTime;
 
+	Animate(DeltaTime);
 	UpdateHover(DeltaTime);
 	UpdateCamera(DeltaTime);
 }
@@ -694,6 +845,12 @@ bool AAnatomiaController::Shortcut(const FKey& Key, bool bControl)
 	else if (Key == EKeys::I) Isolate();
 	else if (Key == EKeys::P) bPanels = !bPanels;
 	else if (Key == EKeys::M) SetClickMode(EAnatomiaClick::Measure);
+	else if (Key == EKeys::B) ToggleBeat();
+	else if (Key == EKeys::R) ToggleBreathing();
+	else if (Key == EKeys::C) CaptureImage();
+	else if (Key == EKeys::F1) bHelp = !bHelp;
+	else if (Key == EKeys::F11) ToggleWindowMode();
+	else if (Key == EKeys::Escape && bHelp) bHelp = false;
 	else if (Key == EKeys::Left) ViewYaw -= 10.f;
 	else if (Key == EKeys::Right) ViewYaw += 10.f;
 	else if (Key == EKeys::Up) ViewPitch = FMath::Min(89.f, ViewPitch + 10.f);

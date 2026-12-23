@@ -5,3 +5,4 @@ DerivedDataCache/
 atlas_test
 __pycache__/
 Data/
+Distribution/

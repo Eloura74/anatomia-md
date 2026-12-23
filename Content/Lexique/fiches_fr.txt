@@ -1,0 +1,70 @@
+; Fiches redigees a partir des sources citees. NON RELUES par un professionnel de sante.
+@heart
+• Organe musculaire creux situé dans le médiastin, entre les deux poumons ; sa pointe (apex) est tournée vers la gauche.
+• Taille proche de celle du poing : environ 12 cm de long sur 8 cm de large.
+• Quatre cavités : deux atriums et deux ventricules. Les ventricules assurent l'essentiel du pompage.
+• Les valves imposent au sang un sens unique.
+• Paroi en trois couches : épicarde, myocarde, endocarde. L'ensemble est entouré du péricarde.
+
+Source : OpenStax, Anatomy and Physiology 2e, §19.1
+https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy
+@* lung
+• Organe pair en forme de pyramide, relié à la trachée par une bronche ; sa base repose sur le diaphragme.
+• Poumon droit : trois lobes (supérieur, moyen, inférieur). Poumon gauche : deux lobes.
+• Le poumon gauche porte l'incisure cardiaque, qui laisse la place au cœur.
+• Fonction principale : échanges d'oxygène et de dioxyde de carbone avec l'air.
+• Chaque poumon est entouré d'une séreuse, la plèvre.
+
+Source : OpenStax, Anatomy and Physiology, §22.2
+https://openstax.org/books/anatomy-and-physiology/pages/22-2-the-lungs
+@diaphragm
+• Muscle en forme de dôme situé à la base des poumons et de la cavité thoracique.
+
+Source : OpenStax, Anatomy and Physiology, §22.2
+https://openstax.org/books/anatomy-and-physiology/pages/22-2-the-lungs
+@liver
+• Plus grosse glande du corps (environ 1,4 kg chez l'adulte).
+• Situé sous le diaphragme, dans le quadrant supérieur droit de l'abdomen.
+• Deux lobes principaux : un grand lobe droit et un lobe gauche bien plus petit.
+• Reçoit par la veine porte le sang chargé des nutriments absorbés dans l'intestin grêle.
+• Produit la bile (environ un litre par jour).
+
+Source : OpenStax, Anatomy and Physiology, §23.6
+https://openstax.org/books/anatomy-and-physiology/pages/23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder
+@pancreas
+• Glande allongée placée en travers, derrière l'estomac, en arrière du péritoine.
+• Double fonction : exocrine (enzymes digestives) et endocrine (hormones libérées dans le sang).
+
+Source : OpenStax, Anatomy and Physiology, §23.6
+https://openstax.org/books/anatomy-and-physiology/pages/23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder
+@gallbladder
+• Sac musculaire qui stocke, concentre et libère la bile.
+• Il la propulse vers le duodénum par le conduit cholédoque.
+
+Source : OpenStax, Anatomy and Physiology, §23.6
+https://openstax.org/books/anatomy-and-physiology/pages/23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder
+@* kidney
+• Organe pair situé de part et d'autre de la colonne, en arrière du péritoine.
+• Le rein gauche s'étend environ de T12 à L3 ; le droit est situé plus bas.
+• Environ 11 à 14 cm de long, 6 cm de large et 4 cm d'épaisseur.
+• Cortex en périphérie, médulla à l'intérieur ; vaisseaux, nerfs et uretère passent par le hile.
+• Unité fonctionnelle : le néphron, qui filtre le sang (environ 1,3 million par rein).
+
+Source : OpenStax, Anatomy and Physiology, §25.3
+https://openstax.org/books/anatomy-and-physiology/pages/25-3-gross-anatomy-of-the-kidney
+@brain
+• Quatre grandes régions : cerveau (télencéphale), diencéphale, tronc cérébral et cervelet.
+• Le cerveau comporte deux hémisphères ; son cortex se divise en lobes frontal, pariétal, temporal et occipital.
+• Il porte de nombreuses fonctions supérieures : mémoire, émotion, conscience.
+• Le cervelet compare les informations venues du cerveau avec les retours sensoriels.
+
+Source : OpenStax, Anatomy and Physiology 2e, §13.2
+https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system
+@stomach
+• Relie l'œsophage à la première partie de l'intestin grêle, le duodénum.
+• Quatre régions : cardia, fundus, corps et pylore.
+• Vide, il a à peu près la taille du poing ; il peut se distendre jusqu'à environ 4 litres.
+• La sécrétion du suc gastrique est contrôlée par des nerfs et des hormones.
+
+Source : Anatomy & Physiology 2e (adaptation d'OpenStax, Oregon State University), §23.4
+https://open.oregonstate.education/anatomy2e/chapter/stomach/

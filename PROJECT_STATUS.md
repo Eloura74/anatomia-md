@@ -1,12 +1,15 @@
 # État réel (23/12/2026)
 | Fonction | État | Critère de validation |
 |---|---|---|
-| Version 4.1 (coupes remplies, outils, matériaux v2) | Essayée sous UE 5.9 (23/12/2026) | Retour : rotation souris inopérante, vue éclatée insuffisante |
-| Souris et clavier (AnatomiaCanvas), vue éclatée, matériaux v3 | Codé, **jamais compilé ni essayé** | Essai sur la machine cible |
-| Séparation des pièces, soudure des sommets | Testé hors Unreal | Tests/explode_test.cpp |
+| Version 5.1 (souris, vue éclatée, matériaux v3) | Compilée et essayée sur la machine cible | Retour utilisateur positif |
+| Version 6 : interface, accès rapides, fiches, animations, capture | Codée, **jamais compilée ni essayée** | Essai sur la machine cible |
+| Table des noms français et recherche | Testée hors Unreal (Tests/french_test.cpp) ; 1005 intitulés PART-OF relevés tous traduits | Relecture par un professionnel |
+| Application autonome (Empaqueter.bat) | Écrite, **jamais exécutée** | Exécutable lancé sur la machine cible |
+| Fiches | 9 fiches courtes, sources citées, non relues | Relecture par un professionnel |
 | Photoréalisme | **Non atteint** : maillages BodyParts3D réduits à 99 %, sans textures | Autres ressources sous licence vérifiée |
-| Noms et fiches en français, animations, pathologies, DICOM, IA, installateur | À faire | À définir |
+| Pathologies, DICOM, assistant IA, installateur, multi-échelle | À faire | À définir |
 
+Les animations (battement, respiration) sont **illustratives** : amplitudes et rythmes choisis, non physiologiques.
 La vue éclatée est schématique : les positions et les rapports anatomiques n’y sont plus exacts.
 
 ## Architecture
@@ -18,4 +21,7 @@ La vue éclatée est schématique : les positions et les rapports anatomiques n�
     g++ -std=c++17 -ISource/AnatomyCore/Public Tests/bodyparts_test.cpp -o bodyparts_test && ./bodyparts_test
     g++ -std=c++17 -ISource/AnatomyCore/Public Tests/session_test.cpp -o session_test && ./session_test
     g++ -std=c++17 -ISource/AnatomyCore/Public Tests/explode_test.cpp -o explode_test && ./explode_test
+    g++ -std=c++17 -ISource/AnatomyCore/Public Tests/french_test.cpp -o french_test && ./french_test
     python Tests/test_assets.py
+    python Tools/check_printf.py
+    python Tools/check_shadowing.py

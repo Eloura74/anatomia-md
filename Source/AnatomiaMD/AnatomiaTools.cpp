@@ -3,8 +3,14 @@
 
 #include "Components/DirectionalLightComponent.h"
 #include "Engine/Engine.h"
+#include "GameFramework/GameUserSettings.h"
 #include "GameFramework/HUD.h"
+#include "HAL/IConsoleManager.h"
+#include "HAL/PlatformProcess.h"
+#include "Kismet/KismetSystemLibrary.h"
+#include "Misc/DateTime.h"
 #include "ProceduralMeshComponent.h"
+#include "UnrealClient.h"
 #include "Widgets/SWidget.h"
 
 using namespace AnatomiaUtil;
@@ -54,7 +60,7 @@ void AAnatomiaController::AddMarker(int32 Index, const FVector& Point)
 {
 	if (Explode > 0.f) { Announce(TEXT("Repère impossible en vue éclatée.")); return; }
 	const std::vector<std::string>& Names = PartNames[Parts[Index].Id];
-	std::string Text = Names.empty() ? Parts[Index].Id : Names.front();
+	std::string Text = TCHAR_TO_UTF8(*Display(Names.empty() ? Parts[Index].Id : Names.front()));
 	if (!NoteText.IsEmpty()) Text = std::string(TCHAR_TO_UTF8(*NoteText)) + " (" + Text + ")";
 	Markers.push_back({Point.X, Point.Y, Point.Z, Text});
 	if (!WriteText(SaveDir() / TEXT("reperes.txt"), anatomia::SerializeMarkers(Markers)))
@@ -133,10 +139,10 @@ void AAnatomiaController::StartQuiz()
 	bQuizWaiting = false;
 	bGhostOthers = false;
 	ClickMode = EAnatomiaClick::Select;
-	Select({}, FString(), FString());
+	Select({}, std::string(), FString());
 	QuizTarget = Candidates[FMath::RandRange(0, Candidates.Num() - 1)];
 	bQuizWaiting = true;
-	QuizMessage = TEXT("Cliquez sur : ") + Wide(Concepts[QuizTarget].name);
+	QuizMessage = TEXT("Cliquez sur : ") + Display(Concepts[QuizTarget].name);
 }
 
 void AAnatomiaController::AnswerQuiz(int32 Index)
@@ -148,8 +154,8 @@ void AAnatomiaController::AnswerQuiz(int32 Index)
 	if (bCorrect) ++QuizScore;
 	const anatomia::Concept& C = Concepts[QuizTarget];
 	QuizMessage = FString::Printf(TEXT("%s : %s\nScore : %d / %d"),
-		bCorrect ? TEXT("Exact") : TEXT("Raté, la réponse est en surbrillance"), *Wide(C.name), QuizScore, QuizTotal);
-	Select(C.elements, Wide(C.name), Wide(C.id));
+		bCorrect ? TEXT("Exact") : TEXT("Raté, la réponse est en surbrillance"), *Display(C.name), QuizScore, QuizTotal);
+	Select(C.elements, C.name, Wide(C.id));
 	if (!bCorrect) Frame();
 }
 
@@ -168,12 +174,48 @@ void AAnatomiaController::CycleQuality()
 	static const TCHAR* Groups[] = { TEXT("ViewDistance"), TEXT("AntiAliasing"), TEXT("Shadow"),
 		TEXT("GlobalIllumination"), TEXT("Reflection"), TEXT("PostProcess"), TEXT("Texture"),
 		TEXT("Effects"), TEXT("Shading") };
-	for (const TCHAR* Group : Groups)
+	auto SetVariable = [](const FString& Name, int32 Value)
 	{
-		ConsoleCommand(FString::Printf(TEXT("sg.%sQuality %d"), Group, Quality));
-	}
+		if (IConsoleVariable* Variable = IConsoleManager::Get().FindConsoleVariable(*Name))
+		{
+			Variable->Set(Value, ECVF_SetByGameSetting);
+		}
+	};
+	for (const TCHAR* Group : Groups) SetVariable(FString::Printf(TEXT("sg.%sQuality"), Group), Quality);
 	static const int32 Resolution[] = { 60, 75, 100, 100, 100 };
-	ConsoleCommand(FString::Printf(TEXT("sg.ResolutionQuality %d"), Resolution[Quality]));
+	SetVariable(TEXT("sg.ResolutionQuality"), Resolution[Quality]);
+}
+
+void AAnatomiaController::CaptureImage()
+{
+	const FString Folder = SaveDir() / TEXT("Captures");
+	IFileManager::Get().MakeDirectory(*Folder, true);
+	const FString File = Folder / FString::Printf(TEXT("anatomia_%s.png"), *FDateTime::Now().ToString(TEXT("%Y%m%d_%H%M%S")));
+	// Sans les panneaux : seule la vue 3D et ses annotations sont enregistrees.
+	FScreenshotRequest::RequestScreenshot(File, false, false);
+	Announce(TEXT("Image enregistrée (bouton Dossier pour l'ouvrir)."));
+}
+
+void AAnatomiaController::OpenCaptureFolder()
+{
+	const FString Folder = SaveDir() / TEXT("Captures");
+	IFileManager::Get().MakeDirectory(*Folder, true);
+	FPlatformProcess::ExploreFolder(*Folder);
+}
+
+void AAnatomiaController::ToggleWindowMode()
+{
+	UGameUserSettings* Settings = UGameUserSettings::GetGameUserSettings();
+	if (GIsEditor || !Settings) return;
+	const bool bWasFull = Settings->GetFullscreenMode() != EWindowMode::Windowed;
+	Settings->SetFullscreenMode(bWasFull ? EWindowMode::Windowed : EWindowMode::WindowedFullscreen);
+	Settings->SetScreenResolution(bWasFull ? FIntPoint(1600, 900) : Settings->GetDesktopResolution());
+	Settings->ApplyResolutionSettings(false);
+}
+
+void AAnatomiaController::QuitApplication()
+{
+	UKismetSystemLibrary::QuitGame(this, this, EQuitPreference::Quit, false);
 }
 
 void AAnatomiaController::ApplyLighting()
@@ -247,7 +289,7 @@ void AAnatomiaController::DrawOverlay(AHUD& Hud)
 		{
 			const float X = static_cast<float>(MousePixel.X), Y = static_cast<float>(MousePixel.Y);
 			const std::vector<std::string>& Names = PartNames[Parts[Hovered].Id];
-			Tag(Wide(Names.empty() ? Parts[Hovered].Id : Names.front()), X + 18.f, Y + 14.f);
+			Tag(Display(Names.empty() ? Parts[Hovered].Id : Names.front()), X + 18.f, Y + 14.f);
 		}
 	}
 
@@ -279,7 +321,7 @@ void AAnatomiaController::DrawOverlay(AHUD& Hud)
 				const std::vector<std::string>& Names = PartNames[Parts[i].Id];
 				if (!Names.empty() && ProjectWorldLocationToScreen(Meshes[i]->Bounds.Origin, P))
 				{
-					Tag(Wide(Names.front()), F(P.X), F(P.Y));
+					Tag(Display(Names.front()), F(P.X), F(P.Y));
 				}
 			}
 		}
@@ -313,13 +355,15 @@ void AAnatomiaController::DrawOverlay(AHUD& Hud)
 			if (Step * PerCm <= 180.f) Cm = Step;
 		}
 		const float Length = Cm * PerCm;
-		const float BX = CX - Length * 0.5f, BY = Height - 70.f;
+		const float BX = CX - Length * 0.5f, BY = Height - 150.f;
 		Hud.DrawLine(BX, BY, BX + Length, BY, Ink, 2.f);
 		Hud.DrawLine(BX, BY - 5.f, BX, BY + 5.f, Ink, 2.f);
 		Hud.DrawLine(BX + Length, BY - 5.f, BX + Length, BY + 5.f, Ink, 2.f);
 		Hud.DrawText(FString::Printf(TEXT("%.0f cm"), Cm), Ink, CX - 14.f, BY - 24.f, Font, 0.9f);
 	}
 
-	if (MessageTime > 0.f) Tag(Message, CX - 160.f, 130.f);
-	if (bQuizWaiting) Tag(QuizMessage, CX - 160.f, 160.f);
+	if (bBeat || bBreathe) Tag(TEXT("Animation illustrative, non physiologique"), CX - 140.f, 130.f);
+	// Le message n'apparait pas sur l'image capturee.
+	if (MessageTime > 0.f && !FScreenshotRequest::IsScreenshotRequested()) Tag(Message, CX - 160.f, 160.f);
+	if (bQuizWaiting) Tag(QuizMessage, CX - 160.f, 190.f);
 }
