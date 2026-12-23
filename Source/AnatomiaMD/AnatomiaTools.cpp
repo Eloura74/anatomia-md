@@ -90,7 +90,8 @@ void AAnatomiaController::SaveView(int32 Slot)
 	V.explode = Explode;
 	V.hidden = Atlas.Hidden();
 	const bool bSaved = WriteText(SaveDir() / FString::Printf(TEXT("vue_%d.txt"), Slot), anatomia::SerializeView(V));
-	Announce(FString::Printf(bSaved ? TEXT("Vue %d enregistrée.") : TEXT("Échec d'enregistrement de la vue %d."), Slot));
+	Announce(bSaved ? FString::Printf(TEXT("Vue %d enregistrée."), Slot)
+		: FString::Printf(TEXT("Échec d'enregistrement de la vue %d."), Slot));
 }
 
 void AAnatomiaController::LoadView(int32 Slot)
