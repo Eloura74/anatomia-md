@@ -3,6 +3,13 @@ import * as THREE from 'three';
 import { Viewer } from './viewer.js';
 import { spread } from './layout.js';
 import { createStudio } from './studio.js';
+import { createPrefs } from './prefs.js';
+import { createQuiz } from './quiz.js';
+import { decodeCamera, encodeCamera, readView, showShare } from './share.js';
+import { createAccount } from './account.js';
+
+/* global BUILD */
+const VERSION = typeof BUILD === 'undefined' ? '' : `?v=${BUILD}`;
 
 const $ = id => document.getElementById(id);
 const LAYERS = [
@@ -27,11 +34,12 @@ const fold = s => s.toLowerCase().replace(/œ/g, 'oe').normalize('NFD').replace(
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const label = c => cap(c.fr || c.en);
 
-let meta, viewer, studio = null, concepts = [], conceptByName = new Map();
+let meta, viewer, studio = null, concepts = [], conceptByName = new Map(), prefs, account, catalog = null;
+const quiz = createQuiz();
 const state = {
   layers: PRESETS[0].layers.slice(), hidden: new Set(), isolated: null, selection: new Set(), concept: null,
   context: false, reveal: false, explode: 0, clip: { axis: 0, position: 0.5, tilt: 0.5, flip: false },
-  labels: false, measure: null, tour: null, quiz: null, history: [],
+  labels: false, measure: null, tour: null, history: [],
 };
 
 // ---------------- Donnees
@@ -42,12 +50,20 @@ function decodeBase64(text) {
   return bytes;
 }
 // La version hors ligne embarque les donnees dans la page ; la version web les charge a cote.
+const embedded = name => document.getElementById('data-' + name);
+async function download(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw Object.assign(new Error(`${url} : ${response.status}`), { status: response.status });
+  return response;
+}
 async function readJson(name) {
-  const embedded = document.getElementById('data-' + name);
-  if (embedded) return JSON.parse(embedded.textContent);
-  const response = await fetch(`data/${name}.json`);
-  if (!response.ok) throw new Error(`${name} : ${response.status}`);
-  return response.json();
+  const inline = embedded(name);
+  return inline ? JSON.parse(inline.textContent) : (await download(`data/${name}.json${VERSION}`)).json();
+}
+async function readBinary(name, url = `data/${name}.bin${VERSION}`) {
+  const inline = embedded(name);
+  if (inline) return decodeBase64(JSON.parse(inline.textContent).b64);
+  return new Uint8Array(await (await download(url)).arrayBuffer());
 }
 
 function buildConcepts() {
@@ -344,47 +360,69 @@ function showStep(n) {
   }
 }
 
-// ---------------- Exercice
-function startQuiz() {
-  leaveModes();
-  state.quiz = { score: 0, total: 0, answered: true };
-  nextQuestion();
-}
-function nextQuestion() {
-  const pool = concepts.filter(c => c.fr && c.els.length <= 4 && c.els.some(isShown)
-    && state.layers[meta.parts[c.els[0]].layer] === 0);
-  if (!pool.length) { leaveModes(); return toast('Affichez au moins un système pour commencer.'); }
-  const target = pool[Math.floor(Math.random() * pool.length)];
-  Object.assign(state.quiz, { target, answered: false });
-  select([], null);
-  $('quiz').hidden = false;
-  $('quiz-text').textContent = `Cliquez sur : ${label(target)}`;
-  $('quiz-score').textContent = `Score ${state.quiz.score} sur ${state.quiz.total}`;
-  $('quiz-next').textContent = 'Passer';
-}
-function answer(index) {
-  const quiz = state.quiz;
-  const right = quiz.target.set.has(index);
-  quiz.answered = true;
-  quiz.total++;
-  if (right) quiz.score++;
-  $('quiz-text').textContent = right ? `Exact : ${label(quiz.target)}.`
-    : `Non, c'est « ${label(conceptOfPart(index))} ». La bonne réponse est en surbrillance.`;
-  $('quiz-score').textContent = `Score ${quiz.score} sur ${quiz.total}`;
-  $('quiz-next').textContent = 'Question suivante';
-  state.selection = new Set(quiz.target.els);
-  state.context = !right;
-  refresh();
-  if (!right) {
-    const box = viewer.visibleBox(i => quiz.target.set.has(i));
-    box.expandByScalar(Math.max(0.12, box.getSize(new THREE.Vector3()).length() * 0.4));
-    viewer.flyTo(box);
+// ---------------- Exercices
+function quizPool(kind) {
+  const size = new THREE.Vector3();
+  const big = c => c.els.some(i => viewer.parts[i] && viewer.parts[i].box.getSize(size).length() > 0.035);
+  const pool = concepts.filter(c => c.fr && c.els.length <= 4 && c.els.every(isShown)
+    && state.layers[meta.parts[c.els[0]].layer] === 0 && big(c));
+  const item = c => ({ name: label(c), ids: c.set, group: meta.parts[c.els[0]].layer, concept: c });
+  if (kind === 'name') return pool.map(item);
+  // Localiser : seulement des structures qu'un clic peut atteindre.
+  const out = [], names = new Set(), order = pool.map((c, i) => [Math.random(), i]).sort((a, b) => a[0] - b[0]);
+  const stop = performance.now() + 1500;
+  for (const [, i] of order) {
+    if (out.length >= 24 || performance.now() > stop) break;
+    const c = pool[i];
+    if (!names.has(label(c)) && c.els.some(e => viewer.exposed(e))) { names.add(label(c)); out.push(item(c)); }
   }
+  return out;
+}
+
+function highlight(ids, context) {
+  state.selection = new Set(ids);
+  state.context = context;
+  state.reveal = false;
+  refresh();
+}
+function flyAround(ids, margin = 0.12) {
+  const box = viewer.visibleBox(i => ids.has(i));
+  box.expandByScalar(Math.max(margin, box.getSize(new THREE.Vector3()).length() * 0.45));
+  viewer.flyTo(box);
+}
+
+const bodyQuiz = {
+  pool: quizPool,
+  ask(target, kind) {
+    if (kind === 'name') { highlight(target.ids, true); flyAround(target.ids, 0.16); }
+    else highlight([], false);
+  },
+  reveal(target, right) {
+    if (!quiz.finding) return;
+    highlight(target.ids, !right);
+    if (!right) flyAround(target.ids);
+  },
+  clear() { highlight([], false); },
+  review(target) { choose(target.concept); },
+};
+
+function startQuiz(kind = 'find') {
+  if (viewer.loading) return toast('Encore un instant : le modèle finit de charger.');
+  leaveModes();
+  state.explode = 0;
+  state.clip.axis = 0;
+  state.isolatedQuiet = false;
+  $('explode').value = 0;
+  syncClip();
+  showSheet(null);
+  refresh();
+  viewer.flyTo(viewer.visibleBox());
+  if (!quiz.start(bodyQuiz, kind)) toast('Affichez au moins un système (plein) pour commencer.');
 }
 
 function leaveModes() {
+  quiz.stop();
   if (state.tour) { state.tour = null; $('tour').hidden = true; state.selection = new Set(); refresh(); }
-  if (state.quiz) { state.quiz = null; $('quiz').hidden = true; state.context = false; state.selection = new Set(); refresh(); }
   if (state.measure) setMeasure(false);
 }
 
@@ -405,7 +443,7 @@ function scheduleLabels() {
 // Les plus grandes pieces dont le centre est le plus proche de la camera, une par nom.
 function computeLabels() {
   labelItems = [];
-  if (!state.labels || state.quiz) return;
+  if (!state.labels || quiz.active) return;
   const seen = new Set();
   const candidates = viewer.parts.filter(p => p && p.mesh.visible && !p.ghost)
     .map(p => ({ p, size: p.box.getSize(new THREE.Vector3()).lengthSq() / Math.max(0.2, viewer.camera.position.distanceTo(p.center)) }))
@@ -444,7 +482,8 @@ function drawOverlay() {
     const xs = placed.map(l => l.at.x);
     const mean = xs.reduce((a, b) => a + b, 0) / xs.length;
     const small = window.innerWidth < 860;
-    const low = small ? 6 : 256, high = window.innerWidth - (small ? 6 : 400);
+    const low = small ? 6 : $('systems').getBoundingClientRect().right + 12;
+    const high = small ? window.innerWidth - 6 : $('views').getBoundingClientRect().left - 12;
     for (const side of [0, 1]) {
       const members = placed.filter(l => (l.at.x < mean) === (side === 0));
       const rows = stack(members.map(l => l.at.y - 9), 22, 74, window.innerHeight - 100);
@@ -490,10 +529,16 @@ async function saveImage(canvas) {
   out.width = canvas.width;
   out.height = canvas.height;
   const g = out.getContext('2d');
+  // Le canevas 3D est transparent : le fond choisi est dessine dans l'image.
+  const stage = viewer.stage;
+  const fill = g.createRadialGradient(out.width / 2, out.height * 0.4, 0, out.width / 2, out.height * 0.4, Math.hypot(out.width, out.height) * 0.6);
+  stage.stops.forEach((color, i) => fill.addColorStop([0, 0.5, 1][i], color));
+  g.fillStyle = fill;
+  g.fillRect(0, 0, out.width, out.height);
   g.drawImage(canvas, 0, 0);
   const size = Math.max(11, Math.round(out.width / 110));
   g.font = `${size}px system-ui, sans-serif`;
-  g.fillStyle = 'rgba(220,232,242,0.72)';
+  g.fillStyle = stage.credit;
   g.textAlign = 'right';
   const credit = document.body.classList.contains('studio')
     ? 'ANATOMIA MD · Human Reference Atlas (HuBMAP), CC BY 4.0'
@@ -535,7 +580,7 @@ const studioOf = concept => concept && STUDIO_OF.find(([re]) => re.test(concept.
 async function setMode(mode, organ) {
   const toStudio = mode === 'studio';
   if (toStudio && !studio) return toast('Les organes détaillés se chargent encore.');
-  if (toStudio) leaveModes();
+  if (toStudio) leaveModes(); else quiz.stop();
   document.body.classList.toggle('studio', toStudio);
   document.body.classList.remove('present');
   $('s-present').classList.remove('on');
@@ -571,7 +616,7 @@ function click(event) {
     drawOverlay();
     return;
   }
-  if (state.quiz) { if (hit && !state.quiz.answered) answer(hit.index); return; }
+  if (quiz.active) { if (hit && quiz.finding) quiz.picked(hit.index, label(conceptOfPart(hit.index))); return; }
   if (state.tour) return;
   state.reveal = false;
   if (!hit) { if (!event.ctrlKey) select([], null); return; }
@@ -600,7 +645,7 @@ function bind() {
     down = null;
     const now = performance.now(), twice = now - last < 320;
     last = now;
-    if (twice && !state.measure && !state.quiz && !state.tour) { isolate(); return; }
+    if (twice && !state.measure && !quiz.active && !state.tour) { isolate(); return; }
     click(e);
   });
   canvas.addEventListener('pointermove', e => {
@@ -610,7 +655,7 @@ function bind() {
     hoverAt = performance.now();
     const hit = viewer.pick(e.clientX, e.clientY);
     viewer.setHover(hit ? hit.index : null);
-    tip.hidden = !hit || !!state.quiz;
+    tip.hidden = !hit || quiz.active;
     if (hit) {
       tip.textContent = label(meta.parts[hit.index]);
       tip.style.left = `${Math.min(e.clientX + 16, window.innerWidth - tip.offsetWidth - 8)}px`;
@@ -702,12 +747,12 @@ function bind() {
   $('btn-reset').onclick = reset;
   $('btn-systems').onclick = () => { $('info').classList.remove('open'); $('systems').classList.toggle('open'); };
   $('btn-capture').onclick = capture;
-  $('btn-quality').onclick = () => { viewer.quality = !viewer.quality; $('btn-quality').classList.toggle('on', viewer.quality); viewer.invalidate(); };
   $('btn-help').onclick = () => $('help').showModal();
+  $('btn-share').onclick = share;
+  for (const b of document.querySelectorAll('.report')) b.onclick = report;
 
-  $('btn-quiz').onclick = startQuiz;
-  $('quiz-next').onclick = nextQuestion;
-  $('quiz-quit').onclick = leaveModes;
+  $('btn-quiz-find').onclick = () => startQuiz('find');
+  $('btn-quiz-name').onclick = () => startQuiz('name');
   $('tour-prev').onclick = () => showStep(state.tour.step - 1);
   $('tour-next').onclick = () => showStep(state.tour.step + 1);
   $('tour-play').onclick = () => { state.tour.playing = !state.tour.playing; state.tour.clock = performance.now(); $('tour-play').classList.toggle('on', state.tour.playing); };
@@ -718,12 +763,18 @@ function bind() {
   $('mode-studio').onclick = () => setMode('studio');
   $('act-studio').onclick = () => setMode('studio', studioOf(state.concept));
   window.addEventListener('keydown', e => {
+    if (document.querySelector('dialog[open]')) return;
     if (document.body.classList.contains('studio')) {
-      if (e.key === 'Escape') { document.body.classList.remove('present'); $('s-present').classList.remove('on'); }
+      if (e.key === 'Escape') {
+        if (quiz.active) quiz.stop();
+        document.body.classList.remove('present');
+        $('s-present').classList.remove('on');
+      }
       return;
     }
     if (e.target instanceof HTMLInputElement && e.target.type !== 'range') return;
-    if ($('help').open) return;
+    if (e.target instanceof HTMLTextAreaElement) return;
+    if (quiz.active && e.key !== 'Escape') return;
     const key = e.key.toLowerCase();
     const views = ['front', 'back', 'right', 'left', 'top'];
     if (key === '/') { e.preventDefault(); $('q').focus(); }
@@ -738,9 +789,100 @@ function bind() {
     else if (key === ' ' && state.tour) { e.preventDefault(); showStep(state.tour.step + 1); }
     else if (key === 'backspace' && state.tour) showStep(state.tour.step - 1);
     else if (key === 'escape') {
-      if (state.tour || state.quiz || state.measure) leaveModes();
+      if (state.tour || quiz.active || state.measure) leaveModes();
       else if (state.selection.size) select([], null);
     }
+  });
+}
+
+// ---------------- Partage et signalement
+function share() {
+  if (document.body.classList.contains('studio')) {
+    const view = studio.snapshot();
+    return view && showShare({ ...view, cam: encodeCamera(studio.viewer) }, toast);
+  }
+  const concept = state.concept && conceptByName.get(state.concept.en) === state.concept ? state.concept : null;
+  const c = state.clip;
+  showShare({
+    m: 'c', l: state.layers.join(''), s: concept?.en || '', iso: state.isolated && concept ? 1 : '',
+    r: !state.isolated && (state.reveal || state.context) ? 1 : '', x: state.explode || '',
+    cl: c.axis ? [c.axis, c.position, c.tilt, c.flip ? 1 : 0].join(',') : '',
+    t: state.tour ? meta.tours.findIndex(t => t.title === state.tour.title) : '', e: state.tour ? state.tour.step : '',
+    cam: encodeCamera(viewer),
+  }, toast);
+}
+
+// Un lien peut venir de n'importe qui : chaque valeur est verifiee avant usage.
+async function restore(view) {
+  if (view.m === 'o') {
+    if (!studio) return;
+    await setMode('studio', view.o);
+    if (await studio.restore(view)) setTimeout(() => decodeCamera(studio.viewer, view.cam), 60);
+    return;
+  }
+  await setMode('body');
+  reset();
+  if (/^[012]{8}$/.test(view.l || '')) state.layers = [...view.l].map(Number);
+  const concept = conceptByName.get(view.s);
+  if (concept) {
+    for (const i of concept.els) if (state.layers[meta.parts[i].layer] === 2) state.layers[meta.parts[i].layer] = 0;
+    select(concept.els, concept);
+    state.reveal = view.r === '1';
+    if (view.iso === '1') isolate();
+  }
+  state.explode = Math.min(1, Math.max(0, Number(view.x) || 0));
+  $('explode').value = state.explode;
+  const [axis, position, tilt, flip] = (view.cl || '').split(',').map(Number);
+  if ([1, 2, 3].includes(axis)) Object.assign(state.clip, { axis, position: position || 0, tilt: Number.isFinite(tilt) ? tilt : 0.5, flip: flip === 1 });
+  syncClip();
+  refresh();
+  const tour = meta.tours[Number(view.t)];
+  if (view.t !== undefined && tour) { startTour(tour); showStep(Number(view.e) || 0); }
+  setTimeout(() => decodeCamera(viewer, view.cam), 60);
+}
+
+function report() {
+  const studioMode = document.body.classList.contains('studio');
+  const subject = studioMode ? studio.subject()
+    : state.concept ? `${label(state.concept)} (${state.concept.en}, ${state.concept.id}) — BodyParts3D 3.0` : 'Corps entier';
+  const contact = account?.config.contact;
+  $('report-text').value = `Structure : ${subject}\nRemarque : `;
+  $('report-note').textContent = contact ? `Le message s’ouvrira dans votre messagerie, à l’adresse ${contact}.`
+    : 'Aucune adresse de contact n’est encore configurée : le texte sera copié, à transmettre à la personne qui vous a fourni l’application.';
+  $('report-send').textContent = contact ? 'Envoyer' : 'Copier le texte';
+  $('report-send').onclick = async () => {
+    const text = $('report-text').value;
+    if (contact) location.href = `mailto:${contact}?subject=${encodeURIComponent('Anatomia MD : erreur à vérifier')}&body=${encodeURIComponent(text)}`;
+    else {
+      try { await navigator.clipboard.writeText(text); toast('Texte copié.'); } catch { return toast('Copie impossible : sélectionnez le texte à la main.'); }
+    }
+    $('report-dialog').close();
+  };
+  $('report-close').onclick = () => $('report-dialog').close();
+  $('report-dialog').showModal();
+}
+
+// ---------------- Demarrage
+function welcome() {
+  const seen = () => { try { return localStorage.getItem('anatomia.intro'); } catch { return '1'; } };
+  if (seen()) return;
+  const dialog = $('intro');
+  dialog.addEventListener('close', () => { try { localStorage.setItem('anatomia.intro', '1'); } catch { /* sans memoire */ } });
+  for (const door of dialog.querySelectorAll('[data-door]')) door.onclick = () => {
+    dialog.close();
+    if (door.dataset.door === 'organs') setMode('studio');
+    else if (door.dataset.door === 'quiz') startQuiz('find');
+  };
+  dialog.showModal();
+}
+
+function setupInstall() {
+  if (!('serviceWorker' in navigator) || !location.protocol.startsWith('http') || embedded('atlas')) return;
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    $('btn-install').hidden = false;
+    $('btn-install').onclick = async () => { await event.prompt(); $('btn-install').hidden = true; };
   });
 }
 
@@ -753,37 +895,73 @@ async function main() {
     $('load-text').textContent = 'Ce navigateur ne peut pas afficher la 3D (WebGL 2 indisponible).';
     throw error;
   }
+  viewer.loading = true;
+  viewer.margin = 1.36; // place pour l'en-tete et la barre d'outils
+  prefs = createPrefs({
+    onChange(p, changed) {
+      for (const v of [viewer, studio?.viewer]) {
+        if (!v) continue;
+        if (changed === null || changed === 'stage') v.setStage(p.stage);
+        if (changed === null || changed === 'quality') v.setQuality(p.quality);
+      }
+      if (changed === 'text') { scheduleLabels(); studio?.scheduleLabels(); }
+    },
+  });
+  prefs.apply();
   viewer.start();
   bind();
-  // En ligne, le bouton Capture n'apparait que si la page a le droit d'enregistrer des fichiers.
+  setupInstall();
+  // En ligne (artefact), le bouton Image n'apparait que si la page a le droit d'enregistrer des fichiers.
   if (window.claude) {
     Promise.resolve().then(() => window.claude.use('downloads')).then(
       downloads => { $('btn-capture').hidden = !downloads; },
       () => { $('btn-capture').hidden = true; });
   }
-  // Le squelette d'abord, pour voir quelque chose au plus vite.
+  // Le squelette d'abord, pour voir quelque chose au plus vite ; la suite arrive pendant qu'on explore.
   const order = [2, 6, 3, 4, 5, 7, 1, 0].filter(l => meta.files[l]);
   const total = order.reduce((n, l) => n + meta.files[l].bytes, 0);
-  let done = 0, first = true;
+  const front = new THREE.Vector3(0.16, 0.04, 1);
+  let done = 0, moved = false, first = true;
+  viewer.canvas.addEventListener('pointerdown', () => { moved = true; }, { once: true });
+  viewer.canvas.addEventListener('wheel', () => { moved = true; }, { once: true, passive: true });
   for (const layer of order) {
-    $('load-text').textContent = `Chargement : ${LAYERS[layer].name.toLowerCase()}…`;
-    const data = await readJson(`layer${layer}`);
-    await new Promise(next => setTimeout(next, 20));
-    viewer.addLayer(layer, decodeBase64(data.b64));
+    const text = `Chargement : ${LAYERS[layer].name.toLowerCase()} · ${Math.round(done / total * 100)} %`;
+    $(first ? 'load-text' : 'streaming').textContent = text;
+    await viewer.addLayer(layer, await readBinary(`layer${layer}`));
     done += meta.files[layer].bytes;
     $('load-bar').style.width = `${done / total * 100}%`;
     refresh();
-    if (first) { viewer.flyTo(viewer.visibleBox(), new THREE.Vector3(0.16, 0.04, 1), true); first = false; }
+    if (first) {
+      first = false;
+      viewer.flyTo(viewer.visibleBox(), front, true);
+      $('loading').classList.add('done');
+      $('streaming').hidden = false;
+    }
   }
-  viewer.flyTo(viewer.visibleBox(), new THREE.Vector3(0.16, 0.04, 1), true);
-  $('loading').classList.add('done');
-  const catalog = await readJson('organs');
+  $('streaming').hidden = true;
+  viewer.loading = false;
+  if (!moved) viewer.flyTo(viewer.visibleBox(), front);
+
+  catalog = await readJson('organs');
+  account = await createAccount({ toast, onPlan: () => studio?.renderList() });
   studio = createStudio({
-    catalog, cards: meta.cards, toast, save: saveImage,
-    loadOrgan: async id => decodeBase64((await readJson(`organ_${id}`)).b64),
+    catalog, cards: meta.cards, toast, save: saveImage, quiz,
+    locked: id => account.locked(id),
+    onLocked: () => account.offers(),
+    onViewer: v => { v.setStage(prefs.get().stage); v.setQuality(prefs.get().quality); },
+    loadOrgan: id => {
+      const organ = catalog.organs.find(o => o.id === id);
+      const url = organ.premium ? `api/organ?id=${id}&v=${VERSION.slice(3)}` : `data/organ_${id}.bin${VERSION}`;
+      return readBinary(`organ_${id}`, url);
+    },
   });
   // Acces pour les essais automatises.
-  window.atlas = { state, viewer, concepts, choose, startTour, startQuiz, preset, PRESETS, refresh, isolate, reset, studio, setMode };
+  window.atlas = { state, viewer, concepts, choose, startTour, startQuiz, preset, PRESETS, refresh, isolate, reset, studio, setMode, quiz, account, prefs };
+
+  const view = readView(location.hash);
+  if (view) await restore(view);
+  else if (!location.hash) welcome();
+  window.addEventListener('hashchange', () => { const next = readView(location.hash); if (next) restore(next); });
 }
 
 main().catch(error => {

@@ -17,3 +17,19 @@ Aucune relecture anatomique ni validation spécialisée. Usage clinique exclu.
 | Géométrie Human Reference Atlas telle qu'affichée | non (la source a ses propres relectures, non vérifiées ici) | non |
 | Classement par système, couleurs, régions cérébrales colorées | non | non |
 | Noms français (organes_fr.tsv, ajouts à noms_fr.tsv) | non | non |
+
+## Erreurs trouvées dans les modèles sources (23/12/2026)
+Contrôle automatique : pour chaque paire gauche/droite, comparaison de la position des deux pièces.
+Contrôle visuel : position de chacune des 45 structures corticales, vue de profil. Ce contrôle par le développeur
+**n'est pas une validation anatomique**.
+
+| Constat | Traitement |
+|---|---|
+| Cerveau (HRA) : les 140 paires portaient le côté opposé | Côtés inversés à la construction |
+| Artères rénales et conduits déférents (HRA) : côtés échangés | Idem |
+| Bras des colliculus supérieurs (BodyParts3D) : côtés échangés | Idem |
+| « frontal pole », « frontomarginal gyrus », « perirhinal gyrus » mal placés | Affichés « aire corticale à vérifier A, B, C », exclus des exercices |
+
+Détail et motifs : `Content/Lexique/corrections_source.json`. Ces erreurs montrent que les noms des sources ne sont
+pas fiables sans relecture : d'autres peuvent subsister, en particulier parmi les structures profondes.
+Avant tout usage d'enseignement officiel, faire relire `Docs/relecture_noms.csv` par un anatomiste.

@@ -22,6 +22,12 @@ Contrairement à l'application Unreal, la version web **redistribue** des modèl
   https://github.com/hubmapconsortium/ccf-releases (v2.0/models/3d-vh-m-united.glb.zip). Visible Human (NLM) et atlas
   cérébral Allen. Modifications : quantification, retrait de triangles redondants, gros vaisseaux recoupés près du
   cœur, couleurs et grain illustratifs, noms français.
-- Bibliothèques : three.js 0.170.0, three-mesh-bvh 0.8.3, meshoptimizer 1.3.0 (MIT).
+- Bibliothèques : three.js 0.170.0, three-mesh-bvh 0.8.3, meshoptimizer 1.3.0, qrcode-generator 2.0.4 (MIT).
 - Content/Lexique/organes_fr.tsv : traductions rédigées pour ce projet, non validées.
 - Web/installer/anatomia.ico : dessin original.
+- Modification signalée : des noms erronés des deux sources sont corrigés (`Content/Lexique/corrections_source.json`).
+- Icônes de l'application et de l'interface (Web/src/site, index.html) : dessins originaux.
+
+Conséquence commerciale : les modèles sont sous licences libres. BodyParts3D impose le partage à l'identique.
+L'offre payante ne peut pas revendiquer d'exclusivité sur les modèles ; elle vend le service (logiciel, exercices,
+accompagnement). À faire confirmer par un juriste.

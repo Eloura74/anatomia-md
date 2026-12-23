@@ -1,4 +1,5 @@
 // Scene 3D : chargement, materiaux, camera, rendu a la demande, selection au clic.
+// Le fond est dessine par la page (CSS) : le canevas est transparent, ce qui permet de changer de theme.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -11,6 +12,10 @@ import { MeshoptDecoder } from 'meshoptimizer/decoder';
 
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
 THREE.Mesh.prototype.raycast = acceleratedRaycast;
+
+// Cede la main au navigateur pour que l'interface reste reactive pendant un long travail.
+const breathe = () => new Promise(done => setTimeout(done, 0));
+const idle = window.requestIdleCallback || (hook => setTimeout(() => hook({ timeRemaining: () => 8 }), 30));
 
 // Categories dans l'ordre de l'enum anatomia::Category. Couleurs illustratives.
 const LOOKS = [
@@ -70,7 +75,7 @@ const SURFACE_LIGHT = /* glsl */`
 #include <emissivemap_fragment>
 {
   float facing = abs(dot(normalize(normal), normalize(vViewPosition)));
-  float rim = pow(1.0 - facing, 3.0);
+  float rim = pow(max(0.0, 1.0 - facing), 3.0);
   totalEmissiveRadiance += diffuseColor.rgb * rim * 0.28;
   totalEmissiveRadiance += vec3(0.02, 0.50, 0.43) * uSelected * (0.16 + rim * 1.5);
   totalEmissiveRadiance += vec3(0.35, 0.55, 0.60) * uHover * (0.07 + rim * 0.45);
@@ -83,20 +88,32 @@ if (!gl_FrontFacing) gl_FragColor = linearToOutputTexel(vec4(uCapColor, 1.0));
 #include <dithering_fragment>
 `;
 
+// Fonds de la vue 3D. light : les contours translucides sont assombris pour rester lisibles.
+export const STAGES = {
+  graphite: { label: 'Graphite', stops: ['#263341', '#121a24', '#070a0f'], light: false, floor: '150,185,210', shadow: 0.62, credit: 'rgba(220,232,242,0.72)' },
+  nuit: { label: 'Nuit bleue', stops: ['#1c3a5e', '#0d1d38', '#040914'], light: false, floor: '130,180,240', shadow: 0.55, credit: 'rgba(214,230,250,0.75)' },
+  noir: { label: 'Noir (projection)', stops: ['#000000', '#000000', '#000000'], light: false, floor: '120,140,160', shadow: 0, credit: 'rgba(210,220,230,0.7)' },
+  ivoire: { label: 'Planche ivoire', stops: ['#fbf6ea', '#f0e8d6', '#ddd2bb'], light: true, floor: '110,90,60', shadow: 0.22, credit: 'rgba(60,48,30,0.72)' },
+  blanc: { label: 'Blanc (impression)', stops: ['#ffffff', '#ffffff', '#ffffff'], light: true, floor: '90,110,130', shadow: 0.16, credit: 'rgba(40,52,66,0.72)' },
+};
+
 export { SURFACE_PARS };
 export class Viewer {
   constructor(canvas, meta) {
     this.canvas = canvas;
     this.meta = meta;
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+    this.renderer.setClearColor(0x000000, 0);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.AgXToneMapping;
     this.renderer.toneMappingExposure = 1.22;
     this.renderer.localClippingEnabled = true;
     this.ratio = Math.min(window.devicePixelRatio || 1, 2);
+    this.lift = { value: 0 };
+    this.slow = 0;
+    this.auto = true;
 
     this.scene = new THREE.Scene();
-    this.scene.background = backdrop();
     const pmrem = new THREE.PMREMGenerator(this.renderer);
     this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.03).texture;
     this.scene.environmentIntensity = 0.42;
@@ -121,7 +138,8 @@ export class Viewer {
 
     this.body = new THREE.Group();
     this.scene.add(this.body);
-    this.floor = turntable();
+    this.floor = turntable(STAGES.graphite);
+    this.stage = STAGES.graphite;
     this.scene.add(this.floor);
 
     this.plane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 100);
@@ -148,19 +166,20 @@ export class Viewer {
     this.composer.addPass(new RenderPass(this.scene, this.camera));
     this.ao = new GTAOPass(this.scene, this.camera, 4, 4);
     this.ao.blendIntensity = 1.0;
+    // Aux ruptures de profondeur l'occlusion peut tomber a zero sur un pixel isole : elle est bornee.
+    this.ao.blendMaterial.fragmentShader = this.ao.blendMaterial.fragmentShader
+      .replace('texel.rgb, intensity', 'max(texel.rgb, vec3(0.55)), intensity');
     this.ao.updateGtaoMaterial({ radius: 0.022, distanceExponent: 1.4, thickness: 0.02, scale: 1.3, samples: 16 });
     this.ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 5, rings: 2, samples: 16 });
     this.ao.normalMaterial.clippingPlanes = this.planes;
     this.ao.normalMaterial.side = THREE.DoubleSide;
-    // Le fond et le socle sont exclus de la passe des normales, sinon ils y apparaissent comme des parois.
+    // Le socle est exclu de la passe des normales, sinon il y apparait comme une paroi.
     const override = this.ao.renderOverride.bind(this.ao);
     this.ao.renderOverride = (...args) => {
-      const background = this.scene.background;
-      this.scene.background = null;
+      const floor = this.floor.visible;
       this.floor.visible = false;
       override(...args);
-      this.floor.visible = true;
-      this.scene.background = background;
+      this.floor.visible = floor;
     };
     this.composer.addPass(this.ao);
     this.composer.addPass(new OutputPass());
@@ -181,10 +200,48 @@ export class Viewer {
     this.invalidate();
   }
 
-  // ---- Chargement d'une couche (tampon meshoptimizer decode sans WebAssembly).
-  addLayer(layer, bytes) {
-    this.meta.parts.forEach((part, index) => {
-      if (part.layer !== layer) return;
+  // ---- Fond et qualite
+  setStage(name) {
+    const stage = STAGES[name] || STAGES.graphite;
+    this.stage = stage;
+    this.lift.value = stage.light ? 1 : 0;
+    const floor = turntable(stage);
+    floor.position.copy(this.floor.position);
+    floor.visible = this.floor.visible;
+    this.scene.remove(this.floor);
+    this.floor.material.map.dispose();
+    this.floor.material.dispose();
+    this.floor.geometry.dispose();
+    this.floor = floor;
+    this.scene.add(floor);
+    this.tintShells?.();
+    this.invalidate();
+  }
+
+  // 'auto' : nettete maximale, abaissee d'elle-meme si l'appareil peine ; 'haute' ; 'eco'.
+  setQuality(mode) {
+    const device = window.devicePixelRatio || 1;
+    this.auto = mode === 'auto';
+    this.quality = mode !== 'eco';
+    this.ratio = mode === 'eco' ? 1 : Math.min(2, Math.max(device, this.minRatio || 1));
+    this.slow = 0;
+    this.resize();
+  }
+
+  // ---- Chargement d'une couche (tampons meshoptimizer). Rend la main regulierement a la page.
+  async addLayer(layer, bytes) {
+    await MeshoptDecoder.ready;
+    const generation = this.generation = this.generation || 1;
+    let since = performance.now();
+    for (let index = 0; index < this.meta.parts.length; index++) {
+      const part = this.meta.parts[index];
+      if (part.layer !== layer) continue;
+      // La main est rendue sans redessiner : un rendu par tranche ralentirait les petites machines.
+      if (performance.now() - since > 40) {
+        await breathe();
+        since = performance.now();
+        if (generation !== this.generation) return;
+      }
       const m = part.mesh;
       const packed = new Uint8Array(m.v * 8);
       MeshoptDecoder.decodeVertexBuffer(packed, m.v, 8, bytes.subarray(m.vo, m.vo + m.vl));
@@ -203,14 +260,32 @@ export class Viewer {
       geometry.computeBoundingSphere();
       const mesh = new THREE.Mesh(geometry, this.material(part, principalAxis(positions)));
       mesh.userData.index = index;
+      mesh.visible = false; // affiche par apply() : rien ne clignote pendant le chargement
       const item = {
         index, mesh, solid: mesh.material, offset: new THREE.Vector3(), goal: new THREE.Vector3(),
         center: geometry.boundingBox.getCenter(new THREE.Vector3()), box: geometry.boundingBox.clone(),
       };
       this.parts[index] = item;
       this.body.add(mesh);
-    });
+    }
     this.invalidate();
+    this.prepareIndex();
+  }
+
+  // Index de selection construit pendant les temps morts, pour que le premier clic soit immediat.
+  prepareIndex() {
+    if (this.indexing) return;
+    this.indexing = true;
+    let next = 0;
+    const step = deadline => {
+      while (next < this.parts.length && deadline.timeRemaining() > 2) {
+        const geometry = this.parts[next++]?.mesh.geometry;
+        if (geometry && !geometry.boundsTree) geometry.computeBoundsTree();
+      }
+      if (next < this.parts.length) idle(step);
+      else this.indexing = false;
+    };
+    idle(step);
   }
 
   material(part, axis) {
@@ -253,7 +328,7 @@ export class Viewer {
       const tints = ['#d9b7a4', '#c4766c', '#cfd9e6', '#d9605a', '#6d8fe0', '#e0c566', '#c99b93', '#b9a69c'];
       this.glass[layer] = new THREE.ShaderMaterial({
         transparent: true, depthWrite: false, side: THREE.FrontSide, clipping: true, clippingPlanes: this.planes,
-        uniforms: { uColor: { value: new THREE.Color(tints[layer]) }, uStrength: { value: layer === 1 || layer === 0 ? 0.55 : 0.85 }, uFade: this.fade },
+        uniforms: { uColor: { value: new THREE.Color(tints[layer]) }, uStrength: { value: layer === 1 || layer === 0 ? 0.55 : 0.85 }, uFade: this.fade, uLift: this.lift },
         vertexShader: /* glsl */`
           #include <clipping_planes_pars_vertex>
           varying vec3 vNormalView; varying vec3 vView;
@@ -265,11 +340,11 @@ export class Viewer {
           }`,
         fragmentShader: /* glsl */`
           #include <clipping_planes_pars_fragment>
-          uniform vec3 uColor; uniform float uStrength; uniform float uFade; varying vec3 vNormalView; varying vec3 vView;
+          uniform vec3 uColor; uniform float uStrength; uniform float uFade; uniform float uLift; varying vec3 vNormalView; varying vec3 vView;
           void main() {
             #include <clipping_planes_fragment>
             float f = 1.0 - abs(dot(normalize(vNormalView), normalize(vView)));
-            gl_FragColor = vec4(uColor, (0.012 + 0.30 * f * f * f) * uStrength * uFade);
+            gl_FragColor = vec4(uColor * (1.0 - 0.62 * uLift), (0.012 + 0.30 * f * f * f) * uStrength * uFade * (1.0 + 0.9 * uLift));
             #include <colorspace_fragment>
           }`,
       });
@@ -324,7 +399,7 @@ export class Viewer {
     const half = THREE.MathUtils.degToRad(this.camera.fov / 2);
     const across = Math.abs(dir.x) > 0.7 ? size.z : size.x;
     const distance = Math.max(this.minFrame || 0.12, Math.max(size.y / 2 / Math.tan(half), across / 2 / (Math.tan(half) * this.camera.aspect))
-      * 1.22 + Math.max(size.x, size.z) / 2);
+      * (this.margin || 1.22) + Math.max(size.x, size.z) / 2);
     const goal = center.clone().addScaledVector(dir, distance);
     if (instant) { this.camera.position.copy(goal); this.controls.target.copy(center); this.invalidate(); return; }
     this.flight = {
@@ -370,6 +445,29 @@ export class Viewer {
     const rect = this.canvas.getBoundingClientRect();
     const pointer = new THREE.Vector2((x - rect.left) / rect.width * 2 - 1, -((y - rect.top) / rect.height) * 2 + 1);
     this.raycaster.setFromCamera(pointer, this.camera);
+    return this.firstHit();
+  }
+
+  // Une piece est "apparente" si, de face, de dos ou de profil, un rayon l'atteint en premier.
+  exposed(index, samples = 14) {
+    const item = this.parts[index];
+    if (!item || !item.mesh.visible || item.ghost) return false;
+    const position = item.mesh.geometry.attributes.position, point = new THREE.Vector3();
+    const step = Math.max(1, Math.floor(position.count / samples));
+    for (const axis of [[0, 0, 1], [0, 0, -1], [1, 0, 0], [-1, 0, 0]]) {
+      const from = new THREE.Vector3(...axis);
+      let seen = 0;
+      for (let v = 0; v < position.count; v += step) {
+        point.fromBufferAttribute(position, v).add(item.offset);
+        this.raycaster.ray.origin.copy(point).addScaledVector(from, 3);
+        this.raycaster.ray.direction.copy(from).negate();
+        if (this.firstHit()?.index === index && ++seen >= 2) return true;
+      }
+    }
+    return false;
+  }
+
+  firstHit() {
     let best = null;
     const sphere = new THREE.Sphere(), hits = [];
     for (const item of this.parts) {
@@ -400,6 +498,19 @@ export class Viewer {
     else this.renderer.render(this.scene, this.camera);
   }
 
+  // Deux images consecutives espacees de plus de 45 ms, de facon repetee : l'appareil peine.
+  watch(now) {
+    const gap = now - (this.previous || 0);
+    this.previous = now;
+    if (!this.auto || this.ratio <= 1 || gap > 250 || this.loading) return;
+    this.slow = gap > 45 ? this.slow + 1 : Math.max(0, this.slow - 1);
+    if (this.slow > 24) {
+      this.slow = 0;
+      this.ratio = Math.max(1, this.ratio - 0.5);
+      this.resize();
+    }
+  }
+
   start() {
     const loop = now => {
       requestAnimationFrame(loop);
@@ -417,6 +528,7 @@ export class Viewer {
       for (const hook of this.onFrame) hook(now);
       if (this.dirty) {
         this.dirty = false;
+        this.watch(now);
         this.render(false);
         this.sharpPending = this.quality;
       } else if (this.sharpPending && now - this.lastChange > 260) {
@@ -447,34 +559,18 @@ function principalAxis(p) {
   return v;
 }
 
-// Fond degrade graphite.
-function backdrop() {
-  const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = 512;
-  const g = canvas.getContext('2d');
-  const fill = g.createRadialGradient(256, 210, 20, 256, 256, 380);
-  fill.addColorStop(0, '#263341');
-  fill.addColorStop(0.55, '#121a24');
-  fill.addColorStop(1, '#070a0f');
-  g.fillStyle = fill;
-  g.fillRect(0, 0, 512, 512);
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  return texture;
-}
-
 // Socle : ombre douce et graduations.
-function turntable() {
+function turntable(stage) {
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 1024;
   const g = canvas.getContext('2d');
   const shadow = g.createRadialGradient(512, 512, 10, 512, 512, 500);
-  shadow.addColorStop(0, 'rgba(0,0,0,0.62)');
-  shadow.addColorStop(0.45, 'rgba(0,0,0,0.25)');
+  shadow.addColorStop(0, `rgba(0,0,0,${stage.shadow})`);
+  shadow.addColorStop(0.45, `rgba(0,0,0,${stage.shadow * 0.4})`);
   shadow.addColorStop(1, 'rgba(0,0,0,0)');
   g.fillStyle = shadow;
   g.fillRect(0, 0, 1024, 1024);
-  g.strokeStyle = 'rgba(150,185,210,0.20)';
+  g.strokeStyle = `rgba(${stage.floor},0.22)`;
   for (const [radius, width] of [[330, 2], [430, 1]]) {
     g.lineWidth = width;
     g.beginPath(); g.arc(512, 512, radius, 0, Math.PI * 2); g.stroke();

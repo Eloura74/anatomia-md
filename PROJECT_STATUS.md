@@ -31,22 +31,33 @@ La vue éclatée est schématique : les positions et les rapports anatomiques n�
     python Tools/check_printf.py
     python Tools/check_shadowing.py
 
-## Version web et installateur (23/12/2026)
+## Version web (23/12/2026)
 | Fonction | État |
 |---|---|
-| Corps entier (934 pièces) : couches, recherche, fiches, visites, exercice, coupe, éclaté, mesure, étiquettes | Essayé dans Chromium sans carte graphique ; pas encore sur la machine cible |
-| Organes en détail : 11 ensembles, noms français, filtre, enveloppes, coupe, éclaté, étiquettes, présentation | Idem |
-| Page en ligne (artefact privé) | Mise à jour. Bouton Capture masqué : droit de téléchargement non déclaré |
-| Installateur Windows (NSIS) de la page autonome | Compilé, contenu vérifié ; **jamais exécuté** (Wine plante dans l'environnement de construction). Non signé |
-| Fluidité | Non mesurée sur carte graphique |
+| Corps entier (934 pièces) : couches, recherche, fiches, visites, coupe, éclaté, mesure, étiquettes | Essayé dans Chromium sans carte graphique |
+| Organes en détail : 11 ensembles, filtre, enveloppes, coupe, éclaté, étiquettes, présentation | Idem |
+| Exercices (localiser, nommer) : séries de 10, bilan | Idem, ordinateur et écran de téléphone |
+| Apparence : fenêtre sombre ou claire, 5 fonds de rendu, texte normal / grand / amphi, qualité auto | Idem |
+| Partage de vue (lien et QR code), image, signalement d'erreur | Idem |
+| Installation comme application et usage hors ligne (service worker) | Enregistrement vérifié ; usage hors ligne du site non essayé |
+| Fichier autonome hors ligne | Essayé sans réseau dans Chromium |
+| Comptes, abonnement, codes établissement | Codés, **désactivés**. Testés contre un simulateur, **jamais avec Supabase ni Stripe réels** |
+| Mentions légales, confidentialité | Modèles avec champs « à compléter », **non relus par un juriste** |
+| Déploiement Vercel | Préparé ; à constater après mise en ligne |
+| Installateur Windows (NSIS) | Compilé ; **jamais exécuté**. Non signé |
+| Fluidité | **Non mesurée** sur carte graphique |
 
 Limites : un seul sujet masculin ; les deux sources sont des personnes différentes et ne sont pas superposées ;
 les ensembles « atrium », « ventricule » et « myocarde » du corps entier, incomplets dans la source, sont retirés.
 
-Construction :
+Construction (les fichiers `public/` et `private/` sont versionnés : Vercel ne construit rien) :
 
     node Web/tools/build_meshes.mjs <stl BodyParts3D 3.0> <meta.json> <data>      (meta.json : Web/tools/export_names.cpp)
     node Web/tools/build_organs.mjs <3d-vh-m-united.glb> Content/Lexique/organes_fr.tsv <organes>
-    python3 -I Web/tools/build.py <data> <organes> <node_modules> <dist>
-    python3 -I Web/tools/thumbs.py <dist>/offline/AnatomiaMD.html <organes>/thumbs   (puis relancer build.py)
-    makensis -DSOURCE=<dist>/offline -DOUT=AnatomiaMD_Installateur.exe -DVERSION=1.1 Web/installer/AnatomiaMD.nsi
+    python3 -I Web/tools/build.py <data> <organes> <node_modules>
+    python3 -I Web/tools/thumbs.py dist/offline/AnatomiaMD.html <organes>/thumbs   (puis relancer build.py)
+    makensis -DSOURCE=$PWD/dist/offline -DOUT=$PWD/dist/AnatomiaMD_Installateur.exe -DVERSION=1.2 Web/installer/AnatomiaMD.nsi
+    npm test            (serveur : 12 essais contre un simulateur)
+    npm run dev         (http://localhost:8765)
+
+Mise en ligne, comptes et paiement : `Docs/MISE_EN_LIGNE.md`.

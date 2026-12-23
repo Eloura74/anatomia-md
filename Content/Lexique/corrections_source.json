@@ -1,0 +1,21 @@
+{
+  "_lisez_moi": "Erreurs constatées dans les noms des modèles sources. La géométrie n'est jamais modifiée. Chaque entrée doit être justifiée et relue par un anatomiste.",
+  "inverser_cotes": [
+    { "organe": "cerveau", "ids": "^Allen_.*_[LR](_[a-z0-9]+)?$",
+      "motif": "Les 140 paires du cerveau portent le côté opposé à celui que donne leur position, à rebours de tous les autres organes du même fichier." },
+    { "organe": "reins", "ids": "^VH_M_(left|right)_renal_artery$",
+      "motif": "L'artère nommée gauche rejoint le rein droit, et inversement." },
+    { "organe": "pelvis", "ids": "^VH_M_vas_deferens_[LR]$",
+      "motif": "Le conduit nommé gauche est du côté droit du corps, et inversement." },
+    { "organe": "corps", "noms": "^brachium of (left|right) superior colliculus$",
+      "motif": "La pièce nommée gauche est à droite de la pièce nommée droite." }
+  ],
+  "noms_a_verifier": [
+    { "organe": "cerveau", "ids": "^Allen_frontal_pole_[LR]", "repere": "A",
+      "motif": "Nommée « pôle frontal » mais située en arrière et en bas de l'hémisphère." },
+    { "organe": "cerveau", "ids": "^Allen_frontomarginal_gyrus_[LR]", "repere": "B",
+      "motif": "Nommée « gyrus frontomarginal » mais située sous le lobe temporal." },
+    { "organe": "cerveau", "ids": "^Allen_perirhinal_gyrus[a-zA-Z_]*_[LR]", "repere": "C",
+      "motif": "Nommée « gyrus périrhinal » mais située dans la moitié postérieure de l'hémisphère." }
+  ]
+}

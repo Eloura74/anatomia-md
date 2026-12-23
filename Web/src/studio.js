@@ -47,6 +47,7 @@ const TINTS = [
 ];
 function tint(part) {
   const id = part.id.toLowerCase();
+  if (part.unverified) return new THREE.Color('#8b8d92');
   // Segments pulmonaires : une teinte par segment, comme sur les planches.
   if (part.group === 'VH_M_lungs') {
     let n = 0;
@@ -94,11 +95,13 @@ class StudioViewer extends Viewer {
     this.controls.minDistance = 0.012;
     this.scene.environmentIntensity = 0.62;
     this.renderer.toneMappingExposure = 1.12;
+    this.minRatio = 1.5;
     this.ratio = Math.min(2, Math.max(window.devicePixelRatio || 1, 1.5));
     this.floor.visible = false;
   }
 
   load(parts) {
+    this.generation = (this.generation || 1) + 1;
     for (const item of this.parts) {
       if (!item) continue;
       this.body.remove(item.mesh);
@@ -129,7 +132,7 @@ class StudioViewer extends Viewer {
     // Autour d'une selection : simples contours, qui ne s'accumulent pas en brouillard.
     if (this.context) {
       const glass = super.glassFor(index);
-      glass.uniforms.uColor.value.set('#b9cde0');
+      glass.uniforms.uColor.value.set(this.stage.light ? '#5d7590' : '#b9cde0');
       return glass;
     }
     const item = this.parts[index];
@@ -149,7 +152,7 @@ class StudioViewer extends Viewer {
   }
 }
 
-export function createStudio({ catalog, cards, loadOrgan, toast, save }) {
+export function createStudio({ catalog, cards, loadOrgan, toast, save, quiz, locked, onLocked, onViewer }) {
   let viewer = null, organ = null, token = 0;
   const state = { shell: 1, explode: 0, clip: { axis: 0, position: 0.5 }, labels: false, selection: new Set(), hidden: new Set() };
   const SHELL_NAMES = ['opaques', 'transparentes', 'retirées'];
@@ -157,6 +160,7 @@ export function createStudio({ catalog, cards, loadOrgan, toast, save }) {
   function ensureViewer() {
     if (viewer) return;
     viewer = new StudioViewer($('studio-view'));
+    onViewer(viewer);
     viewer.start();
     bindViewer();
   }
@@ -165,6 +169,11 @@ export function createStudio({ catalog, cards, loadOrgan, toast, save }) {
   async function open(id) {
     ensureViewer();
     const next = catalog.organs.find(o => o.id === id) || catalog.organs[0];
+    if (locked(next.id)) {
+      onLocked();
+      return organ ? undefined : open(catalog.organs.find(o => !locked(o.id)).id);
+    }
+    quiz.stop();
     const mine = ++token;
     for (const b of $('organ-list').children) b.classList.toggle('on', b.dataset.id === next.id);
     $('studio-loading').hidden = false;
@@ -185,7 +194,8 @@ export function createStudio({ catalog, cards, loadOrgan, toast, save }) {
       ...p, mesh: { ...p.mesh, min: p.mesh.min.map((v, a) => v - center[a]), max: p.mesh.max.map((v, a) => v - center[a]) },
     }));
     viewer.load(parts);
-    viewer.addLayer(0, data);
+    await viewer.addLayer(0, data);
+    if (mine !== token) return;
     const size = all.getSize(new THREE.Vector3()).length();
     viewer.ao.updateGtaoMaterial({ radius: size * 0.045, thickness: size * 0.04, distanceExponent: 1.4, scale: 1.25, samples: 16 });
 
@@ -193,7 +203,7 @@ export function createStudio({ catalog, cards, loadOrgan, toast, save }) {
     $('studio-sub').textContent = organ.sub;
     const card = cardFor(organ.id);
     $('studio-card').replaceChildren(...card, ...(organ.id === 'cerveau' ? [legend()] : []));
-    $('studio-count').textContent = `${organ.parts.length} structures · ${Math.round(organ.triangles / 1000)} 000 triangles`;
+    $('studio-count').textContent = `${organ.parts.length} structures · ${Math.round(organ.triangles / 1000).toLocaleString('fr-FR')} 000 triangles`;
     $('s-shell').hidden = !organ.parts.some(p => p.shell);
     $('s-filter').value = '';
     renderParts();
@@ -219,7 +229,7 @@ export function createStudio({ catalog, cards, loadOrgan, toast, save }) {
   function legend() {
     const box = document.createElement('div');
     box.className = 'legend';
-    for (const [, color, label] of BRAIN) {
+    for (const [, color, label] of [...BRAIN, [null, '#8b8d92', 'Nom à vérifier']]) {
       const item = document.createElement('span'), dot = document.createElement('i');
       dot.style.background = color;
       item.append(dot, label);
@@ -248,7 +258,8 @@ export function createStudio({ catalog, cards, loadOrgan, toast, save }) {
       return { shown, ghost, selected: picked };
     });
     // Plus l'organe compte de pieces, plus chaque contour doit etre discret.
-    viewer.fade.value = chosen.size ? Math.min(0.8, Math.max(0.2, 16 / organ.parts.length)) : 1;
+    // Pendant un exercice, l'organe doit rester lisible autour de la structure demandee.
+    viewer.fade.value = chosen.size ? Math.min(0.8, Math.max(0.2, 16 / organ.parts.length) * (quiz.active ? 2.4 : 1)) : 1;
     const solids = [];
     viewer.parts.forEach(item => { if (item) { item.goal.set(0, 0, 0); if (item.mesh.visible && !item.ghost) solids.push(item); } });
     if (state.explode && organ.id === 'rachis' && !chosen.size) {
@@ -259,7 +270,7 @@ export function createStudio({ catalog, cards, loadOrgan, toast, save }) {
       }
     } else if (state.explode) spread(chosen.size > 1 || !chosen.size ? solids : [], state.explode);
     viewer.setClip(state.clip.axis, state.clip.position, false, 0.5);
-    $('s-shell').textContent = `Enveloppes ${SHELL_NAMES[state.shell]}`;
+    $('s-shell-label').textContent = `Enveloppes ${SHELL_NAMES[state.shell]}`;
     for (const b of $('s-axes').children) b.classList.toggle('on', Number(b.dataset.axis) === state.clip.axis);
     for (const row of $('part-list').children) {
       const i = Number(row.dataset.i);
@@ -300,25 +311,60 @@ export function createStudio({ catalog, cards, loadOrgan, toast, save }) {
     if (first === undefined) return;
     const part = organ.parts[first];
     $('picked-name').textContent = state.selection.size > 1 ? `${state.selection.size} structures` : nameOf(part);
-    $('picked-latin').textContent = state.selection.size > 1 ? '' : part.en;
+    $('picked-latin').textContent = state.selection.size > 1 ? '' : part.unverified
+      ? `Le modèle source la nomme « ${part.origin} », ce que sa position contredit. Nom à faire valider.` : part.en;
   }
 
-  function choose(i, add, frame) {
+  function choose(i, add, recentre) {
     if (i === null) state.selection.clear();
     else if (add) { if (!state.selection.delete(i)) state.selection.add(i); }
     else state.selection = state.selection.size === 1 && state.selection.has(i) ? new Set() : new Set([i]);
     for (const k of state.selection) state.hidden.delete(k);
     refresh();
     showPicked();
-    if (frame) {
-      if (!state.selection.size) return viewer.flyTo(viewer.visibleBox());
-      // La camera reste hors de l'organe : on recadre sur la selection sans plonger dedans.
-      const box = viewer.visibleBox(k => state.selection.has(k));
-      const longest = v => Math.max(v.x, v.y, v.z);
-      const organSize = longest(viewer.visibleBox().getSize(new THREE.Vector3()));
-      const edge = Math.max(longest(box.getSize(new THREE.Vector3())) * 1.7, organSize * 0.62);
-      viewer.flyTo(new THREE.Box3().setFromCenterAndSize(box.getCenter(new THREE.Vector3()), new THREE.Vector3(edge, edge, edge)));
-    }
+    if (recentre) frame();
+  }
+
+  // ---- Exercice : nommer la structure mise en evidence.
+  function exercise() {
+    const byName = new Map();
+    organ.parts.forEach((part, i) => {
+      if (part.shell || part.unverified) return;
+      // Les lettres qui distinguent deux segments d'une meme structure ("veine cave a / b") sont ignorees.
+      const name = nameOf(part).replace(/ [a-d]$/, '');
+      if (!byName.has(name)) byName.set(name, { name, ids: new Set(), group: part.group });
+      byName.get(name).ids.add(i);
+    });
+    const show = ids => {
+      state.selection = new Set(ids);
+      for (const i of ids) state.hidden.delete(i);
+      refresh();
+    };
+    const hooks = {
+      pool: () => [...byName.values()],
+      ask: target => {
+        state.hidden = new Set();
+        state.explode = 0;
+        state.clip.axis = 0;
+        $('s-explode').value = 0;
+        show(target.ids);
+        viewer.flyTo(viewer.visibleBox(), directionOf(organ.id));
+      },
+      reveal: () => {},
+      clear: () => { state.selection = new Set(); refresh(); showPicked(); },
+      review: target => { show(target.ids); showPicked(); frame(); },
+    };
+    if (!quiz.start(hooks, 'name')) toast('Cet organe compte trop peu de structures pour un exercice.');
+  }
+
+  // Cadre la selection sans plonger la camera dans l'organe.
+  function frame(whole) {
+    if (!state.selection.size) return viewer.flyTo(viewer.visibleBox());
+    const box = viewer.visibleBox(k => state.selection.has(k));
+    const longest = v => Math.max(v.x, v.y, v.z);
+    const organSize = longest(viewer.visibleBox().getSize(new THREE.Vector3()));
+    const edge = Math.max(longest(box.getSize(new THREE.Vector3())) * 1.7, organSize * (whole ? 0.85 : 0.62));
+    viewer.flyTo(new THREE.Box3().setFromCenterAndSize(box.getCenter(new THREE.Vector3()), new THREE.Vector3(edge, edge, edge)));
   }
 
   // ---- Etiquettes
@@ -342,6 +388,7 @@ export function createStudio({ catalog, cards, loadOrgan, toast, save }) {
     }
   }
   function drawLabels() {
+    if (quiz.active) items = [];
     const lines = $('s-lines'), box = $('s-labels');
     lines.replaceChildren();
     box.replaceChildren();
@@ -349,7 +396,8 @@ export function createStudio({ catalog, cards, loadOrgan, toast, save }) {
     const placed = items.map(l => ({ ...l, at: viewer.project(l.point) })).filter(l => l.at.front);
     const xs = placed.map(l => l.at.x), mean = xs.reduce((a, b) => a + b, 0) / xs.length;
     const small = window.innerWidth < 860;
-    const low = small ? 6 : 262, high = window.innerWidth - (small ? 6 : 346);
+    const low = small ? 6 : $('organ-list').getBoundingClientRect().right + 12;
+    const high = small || document.body.classList.contains('present') ? window.innerWidth - 6 : $('studio-info').getBoundingClientRect().left - 12;
     for (const side of [0, 1]) {
       const members = placed.filter(l => (l.at.x < mean) === (side === 0)).sort((a, b) => a.at.y - b.at.y);
       let next = 84;
@@ -428,6 +476,7 @@ export function createStudio({ catalog, cards, loadOrgan, toast, save }) {
     viewer.controls.autoRotateSpeed = 1.6;
     $('s-spin').classList.toggle('on', viewer.controls.autoRotate);
   };
+  $('s-quiz').onclick = exercise;
   $('s-present').onclick = () => {
     const on = document.body.classList.toggle('present');
     $('s-present').classList.toggle('on', on);
@@ -452,18 +501,55 @@ export function createStudio({ catalog, cards, loadOrgan, toast, save }) {
     viewer.flyTo(viewer.visibleBox());
   };
 
-  $('organ-list').replaceChildren(...catalog.organs.map(o => {
-    const button = document.createElement('button');
-    button.dataset.id = o.id;
-    if (o.thumb) button.append(Object.assign(document.createElement('img'), { src: o.thumb, alt: '' }));
-    const text = document.createElement('span');
-    text.append(Object.assign(document.createElement('b'), { textContent: o.fr }), Object.assign(document.createElement('small'), { textContent: o.sub }));
-    button.append(text);
-    button.onclick = () => open(o.id);
-    return button;
-  }));
+  function renderList() {
+    $('organ-list').replaceChildren(...catalog.organs.map(o => {
+      const button = document.createElement('button');
+      button.dataset.id = o.id;
+      button.classList.toggle('on', o.id === organ?.id);
+      if (o.thumb) button.append(Object.assign(document.createElement('img'), { src: o.thumb, alt: '' }));
+      const text = document.createElement('span');
+      const title = Object.assign(document.createElement('b'), { textContent: o.fr });
+      if (locked(o.id)) title.append(Object.assign(document.createElement('span'), { className: 'lock', textContent: 'Pro' }));
+      text.append(title, Object.assign(document.createElement('small'), { textContent: o.sub }));
+      button.append(text);
+      button.onclick = () => open(o.id);
+      return button;
+    }));
+  }
+  renderList();
+
+  // ---- Liens de vue
+  function snapshot() {
+    if (!organ) return null;
+    return {
+      m: 'o', o: organ.id, s: [...state.selection].map(i => organ.parts[i].id).join('|'), sh: state.shell === 1 ? '' : state.shell,
+      x: state.explode || '', cl: state.clip.axis ? `${state.clip.axis},${state.clip.position}` : '',
+    };
+  }
+  async function restore(view) {
+    await open(view.o);
+    if (!organ || organ.id !== view.o) return false;
+    const wanted = new Set((view.s || '').split('|'));
+    state.selection = new Set(organ.parts.map((_, i) => i).filter(i => wanted.has(organ.parts[i].id)));
+    state.shell = view.sh ? Number(view.sh) % 3 : 1;
+    state.explode = Math.min(1, Number(view.x) || 0);
+    const [axis, position] = (view.cl || '0,0.5').split(',').map(Number);
+    Object.assign(state.clip, { axis: [1, 2, 3].includes(axis) ? axis : 0, position: Number.isFinite(position) ? position : 0.5 });
+    $('s-explode').value = state.explode;
+    $('s-clip').value = state.clip.position;
+    refresh();
+    showPicked();
+    return true;
+  }
+  const subject = () => {
+    if (!organ) return 'Organes en détail';
+    const [first] = state.selection;
+    const part = first === undefined ? null : organ.parts[first];
+    return `${organ.fr}${part ? ` › ${nameOf(part)} (${part.en}, ${part.id})` : ''} — Human Reference Atlas`;
+  };
 
   return {
+    snapshot, restore, subject, renderList, scheduleLabels,
     show() {
       ensureViewer();
       viewer.resize();
@@ -472,6 +558,7 @@ export function createStudio({ catalog, cards, loadOrgan, toast, save }) {
     },
     capture() { viewer.render(true); return save(viewer.canvas); },
     open, state,
+    get organ() { return organ; },
     get viewer() { return viewer; },
   };
 }

@@ -1,0 +1,12 @@
+# Seuls le site, la fonction et les organes reserves sont envoyes a Vercel.
+/Web
+/Content
+/Source
+/Config
+/tests
+/supabase
+/dist
+/docs
+/Docs
+/Tools
+/Build
