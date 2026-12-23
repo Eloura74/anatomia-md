@@ -88,19 +88,27 @@ public:
             for (const auto& x : Subtree(id)) { next.erase(x); found = true; }
         if (found) Apply(next);
     }
+    const std::set<std::string>& Hidden() const { return hidden_; }
+    // Restaure un ensemble masque (vue enregistree), annulable en une etape.
+    void SetHidden(const std::set<std::string>& ids) {
+        std::set<std::string> next;
+        for (const auto& id : ids)
+            if (items_.count(id)) next.insert(id);
+        Apply(next);
+    }
     void ShowAll() { Apply({}); }
     bool Undo() { return Step(undo_, redo_); }
     bool Redo() { return Step(redo_, undo_); }
 
 private:
-    using Hidden = std::set<std::string>;
-    void Apply(const Hidden& next) {
+    using Set = std::set<std::string>;
+    void Apply(const Set& next) {
         if (next == hidden_) return;
         undo_.push_back(hidden_);
         redo_.clear();
         hidden_ = next;
     }
-    bool Step(std::vector<Hidden>& from, std::vector<Hidden>& to) {
+    bool Step(std::vector<Set>& from, std::vector<Set>& to) {
         if (from.empty()) return false;
         to.push_back(hidden_);
         hidden_ = from.back();
@@ -108,8 +116,8 @@ private:
         return true;
     }
     std::map<std::string, Structure> items_;
-    Hidden hidden_;
-    std::vector<Hidden> undo_, redo_;
+    Set hidden_;
+    std::vector<Set> undo_, redo_;
 };
 
 } // namespace anatomia

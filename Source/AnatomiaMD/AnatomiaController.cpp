@@ -1,43 +1,25 @@
 ﻿#include "AnatomiaController.h"
+#include "AnatomiaShared.h"
 
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "Components/DirectionalLightComponent.h"
 #include "Components/SceneComponent.h"
+#include "Components/StaticMeshComponent.h"
 #include "Engine/GameViewportClient.h"
+#include "Engine/StaticMesh.h"
 #include "Engine/World.h"
-#include "HAL/FileManager.h"
 #include "InputCoreTypes.h"
 #include "Materials/MaterialInstanceDynamic.h"
-#include "Misc/FileHelper.h"
-#include "Misc/Paths.h"
 #include "ProceduralMeshComponent.h"
-#include "Styling/CoreStyle.h"
 #include "UObject/ConstructorHelpers.h"
-#include "Widgets/Input/SButton.h"
-#include "Widgets/Input/SEditableTextBox.h"
-#include "Widgets/Layout/SBorder.h"
-#include "Widgets/Layout/SBox.h"
-#include "Widgets/Layout/SScrollBox.h"
-#include "Widgets/Input/SSlider.h"
-#include "Widgets/SBoxPanel.h"
-#include "Widgets/SOverlay.h"
-#include "Widgets/Text/STextBlock.h"
+#include "Widgets/SWidget.h"
 #include "Widgets/Views/SListView.h"
-#include "Widgets/Views/STableRow.h"
+
+using namespace AnatomiaUtil;
 
 namespace
 {
-	FString DataDir() { return FPaths::ConvertRelativePathToFull(FPaths::ProjectDir() / TEXT("Data/BodyParts3D")); }
-	FString Wide(const std::string& S) { return FString(UTF8_TO_TCHAR(S.c_str())); }
-
-	std::string ReadText(const FString& Path)
-	{
-		TArray<uint8> Bytes;
-		if (!FFileHelper::LoadFileToArray(Bytes, *Path) || Bytes.Num() == 0) return std::string();
-		return std::string(reinterpret_cast<const char*>(Bytes.GetData()), Bytes.Num());
-	}
-
 	struct FLook { FLinearColor Natural; FLinearColor Teaching; float Roughness; float Specular; };
 
 	// Couleurs approximatives et illustratives, non mesurees sur des tissus reels.
@@ -47,37 +29,33 @@ namespace
 		switch (C)
 		{
 		case E::Skin:      return { {0.50f, 0.27f, 0.18f}, {0.70f, 0.45f, 0.30f}, 0.55f, 0.35f };
-		case E::Muscle:    return { {0.23f, 0.025f, 0.02f}, {0.55f, 0.06f, 0.04f}, 0.42f, 0.45f };
+		case E::Muscle:    return { {0.19f, 0.022f, 0.016f}, {0.55f, 0.06f, 0.04f}, 0.55f, 0.32f };
 		case E::Bone:      return { {0.62f, 0.52f, 0.34f}, {0.80f, 0.74f, 0.55f}, 0.62f, 0.30f };
 		case E::Cartilage: return { {0.48f, 0.55f, 0.55f}, {0.30f, 0.65f, 0.70f}, 0.30f, 0.50f };
 		case E::Ligament:  return { {0.62f, 0.56f, 0.46f}, {0.75f, 0.75f, 0.70f}, 0.38f, 0.50f };
-		case E::Artery:    return { {0.34f, 0.015f, 0.012f}, {0.80f, 0.02f, 0.02f}, 0.30f, 0.50f };
-		case E::Vein:      return { {0.045f, 0.040f, 0.16f}, {0.03f, 0.12f, 0.75f}, 0.32f, 0.50f };
+		case E::Artery:    return { {0.28f, 0.012f, 0.010f}, {0.80f, 0.02f, 0.02f}, 0.46f, 0.32f };
+		case E::Vein:      return { {0.045f, 0.040f, 0.16f}, {0.03f, 0.12f, 0.75f}, 0.48f, 0.32f };
 		case E::Nerve:     return { {0.66f, 0.50f, 0.17f}, {0.95f, 0.72f, 0.02f}, 0.48f, 0.40f };
-		case E::Brain:     return { {0.46f, 0.25f, 0.22f}, {0.75f, 0.40f, 0.55f}, 0.38f, 0.50f };
-		case E::Heart:     return { {0.27f, 0.035f, 0.025f}, {0.60f, 0.05f, 0.12f}, 0.30f, 0.55f };
-		case E::Liver:     return { {0.13f, 0.022f, 0.012f}, {0.40f, 0.12f, 0.03f}, 0.28f, 0.55f };
+		case E::Brain:     return { {0.46f, 0.25f, 0.22f}, {0.75f, 0.40f, 0.55f}, 0.52f, 0.33f };
+		case E::Heart:     return { {0.19f, 0.024f, 0.018f}, {0.60f, 0.05f, 0.12f}, 0.50f, 0.34f };
+		case E::Liver:     return { {0.13f, 0.022f, 0.012f}, {0.40f, 0.12f, 0.03f}, 0.45f, 0.36f };
 		case E::Lung:      return { {0.40f, 0.17f, 0.16f}, {0.80f, 0.35f, 0.40f}, 0.52f, 0.40f };
-		case E::Kidney:    return { {0.17f, 0.030f, 0.018f}, {0.55f, 0.18f, 0.05f}, 0.30f, 0.55f };
+		case E::Kidney:    return { {0.17f, 0.030f, 0.018f}, {0.55f, 0.18f, 0.05f}, 0.48f, 0.34f };
 		case E::Spleen:    return { {0.12f, 0.015f, 0.045f}, {0.35f, 0.05f, 0.35f}, 0.32f, 0.50f };
-		case E::Digestive: return { {0.45f, 0.19f, 0.13f}, {0.85f, 0.42f, 0.20f}, 0.34f, 0.55f };
+		case E::Digestive: return { {0.45f, 0.19f, 0.13f}, {0.85f, 0.42f, 0.20f}, 0.50f, 0.34f };
 		default:           return { {0.36f, 0.18f, 0.14f}, {0.45f, 0.45f, 0.45f}, 0.45f, 0.45f };
 		}
 	}
 
-	const TCHAR* LayerName(int32 Layer)
-	{
-		static const TCHAR* Names[] = { TEXT("Peau"), TEXT("Muscles"), TEXT("Os, cartilages, ligaments"),
-			TEXT("Artères"), TEXT("Veines"), TEXT("Nerfs et encéphale"), TEXT("Organes"), TEXT("Non classé") };
-		return Names[Layer];
-	}
 }
 
 AAnatomiaController::AAnatomiaController()
 {
 	static ConstructorHelpers::FObjectFinder<UMaterialInterface> Basic(
 		TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
+	static ConstructorHelpers::FObjectFinder<UStaticMesh> Sphere(TEXT("/Engine/BasicShapes/Sphere.Sphere"));
 	BaseMaterial = Basic.Object;
+	SphereMesh = Sphere.Object;
 	bShowMouseCursor = true;
 	bAutoManageActiveCameraTarget = false;
 }
@@ -85,7 +63,12 @@ AAnatomiaController::AAnatomiaController()
 void AAnatomiaController::BeginPlay()
 {
 	Super::BeginPlay();
+	OpaqueMaterial = LoadObject<UMaterialInterface>(nullptr,
+		TEXT("/Game/Anatomy/M_AnatomieOpaque_v2.M_AnatomieOpaque_v2"));
+	GlassMaterial = LoadObject<UMaterialInterface>(nullptr,
+		TEXT("/Game/Anatomy/M_AnatomieVerre_v2.M_AnatomieVerre_v2"));
 	SpawnCamera();
+	SpawnBackdrop();
 	BuildInterface();
 
 	FInputModeGameAndUI Mode;
@@ -116,23 +99,48 @@ void AAnatomiaController::SpawnCamera()
 	UCameraComponent* Lens = AtlasCamera->GetCameraComponent();
 	Lens->SetFieldOfView(35.f);
 	Lens->bConstrainAspectRatio = false;
+	// Occlusion ambiante courte pour detacher les reliefs, leger vignettage, sans halo.
+	FPostProcessSettings& Post = Lens->PostProcessSettings;
+	Post.bOverride_AmbientOcclusionIntensity = true;
+	Post.AmbientOcclusionIntensity = 0.75f;
+	Post.bOverride_AmbientOcclusionRadius = true;
+	Post.AmbientOcclusionRadius = 9.f;
+	Post.bOverride_VignetteIntensity = true;
+	Post.VignetteIntensity = 0.28f;
+	Post.bOverride_BloomIntensity = true;
+	Post.BloomIntensity = 0.f;
 
-	// Eclairage neutre solidaire de la camera.
-	const FRotator Angles[] = { FRotator(-25, -30, 0), FRotator(-5, 45, 0), FRotator(30, 160, 0) };
-	const float Power[] = { 2.6f, 1.1f, 1.0f };
+	// Lumieres solidaires de la camera.
 	for (int32 i = 0; i < 3; ++i)
 	{
 		UDirectionalLightComponent* Light = NewObject<UDirectionalLightComponent>(AtlasCamera);
 		Light->SetMobility(EComponentMobility::Movable);
 		Light->SetupAttachment(AtlasCamera->GetRootComponent());
-		Light->SetRelativeRotation(Angles[i]);
-		Light->SetIntensity(Power[i]);
-		Light->SetCastShadows(i == 0);
 		Light->ForwardShadingPriority = 3 - i;
 		Light->RegisterComponent();
+		Lights.Add(Light);
 	}
+	ApplyLighting();
 	SetViewTarget(AtlasCamera);
 	UpdateCamera(0.f);
+}
+
+// Fond graphite degrade, si le materiau a ete cree.
+void AAnatomiaController::SpawnBackdrop()
+{
+	UMaterialInterface* Material = LoadObject<UMaterialInterface>(nullptr,
+		TEXT("/Game/Anatomy/M_AnatomieFond_v2.M_AnatomieFond_v2"));
+	if (!Material || !SphereMesh) return;
+	AActor* Backdrop = GetWorld()->SpawnActor<AActor>();
+	UStaticMeshComponent* Dome = NewObject<UStaticMeshComponent>(Backdrop);
+	Backdrop->SetRootComponent(Dome);
+	Dome->SetMobility(EComponentMobility::Movable);
+	Dome->SetStaticMesh(SphereMesh);
+	Dome->SetMaterial(0, Material);
+	Dome->SetCastShadow(false);
+	Dome->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	Dome->SetWorldScale3D(FVector(200.f));
+	Dome->RegisterComponent();
 }
 
 void AAnatomiaController::UpdateCamera(float DeltaTime)
@@ -162,10 +170,6 @@ void AAnatomiaController::StartLoading()
 	{
 		for (const std::string& E : C.elements) ClassNames[E].push_back(C.name);
 	}
-	OpaqueMaterial = LoadObject<UMaterialInterface>(nullptr,
-		TEXT("/Game/Anatomy/M_AnatomieOpaque_v1.M_AnatomieOpaque_v1"));
-	GlassMaterial = LoadObject<UMaterialInterface>(nullptr,
-		TEXT("/Game/Anatomy/M_AnatomieVerre_v1.M_AnatomieVerre_v1"));
 	LayerState[static_cast<int32>(anatomia::Layer::Skin)] = 2;
 	IFileManager::Get().FindFilesRecursive(Pending, *DataDir(), TEXT("*.obj"), true, false);
 	Pending.Sort();
@@ -252,6 +256,7 @@ void AAnatomiaController::FinishLoading()
 		: (Liver.X / LiverCount < BodyCenter.X ? TEXT("Contrôle gauche/droite (foie à droite du sujet) : conforme")
 			: TEXT("ATTENTION : contrôle gauche/droite NON CONFORME"));
 
+	Markers = anatomia::ParseMarkers(ReadText(SaveDir() / TEXT("reperes.txt")));
 	Status = FString::Printf(TEXT("%d maillages chargés, %d en échec. %s. Atlas partiel, non validé médicalement.%s%s"),
 		Meshes.Num(), Failed, *Orientation,
 		OpaqueMaterial && GlassMaterial ? TEXT("") : TEXT("\nMatériaux avancés absents : voir le journal de l'éditeur."),
@@ -296,7 +301,8 @@ void AAnatomiaController::ApplyMaterial(int32 Index)
 	float Offset = 0.f;
 	ClipPlane(Normal, Offset);
 	Material->SetVectorParameterValue(TEXT("Color"), Color);
-	Material->SetScalarParameterValue(TEXT("Highlight"), bSelected ? 0.45f : 0.f);
+	Material->SetScalarParameterValue(TEXT("Highlight"), bSelected ? 0.4f : (Index == Hovered ? 0.18f : 0.f));
+	Material->SetScalarParameterValue(TEXT("SectionOn"), ClipAxis != 0 && bSectionFill ? 1.f : 0.f);
 	Material->SetScalarParameterValue(TEXT("Roughness"), Look.Roughness);
 	Material->SetScalarParameterValue(TEXT("Specular"), Look.Specular);
 	Material->SetVectorParameterValue(TEXT("ClipNormal"), FLinearColor(
@@ -418,6 +424,10 @@ void AAnatomiaController::ResetAll()
 	ClipTilt = 0.5f;
 	bClipFlip = false;
 	Explode = 0.f;
+	StopQuiz();
+	MeasurePoints.Reset();
+	ClickMode = EAnatomiaClick::Select;
+	bTurntable = false;
 	Select({}, FString(), FString());
 	Frame();
 	SetView(-90.f, 0.f);
@@ -429,17 +439,17 @@ void AAnatomiaController::CycleLayer(int32 Layer)
 	Apply();
 }
 
-void AAnatomiaController::Pick()
+// Structure sous le curseur, en ignorant la partie retiree par la coupe.
+bool AAnatomiaController::TraceMesh(int32& Index, FVector& Point) const
 {
 	FVector Origin, Direction;
-	if (!DeprojectMousePositionToWorld(Origin, Direction)) return;
+	if (!DeprojectMousePositionToWorld(Origin, Direction)) return false;
 	const FVector End = Origin + Direction * 100000.f;
 	anatomia::Vec3 A{Origin.X, Origin.Y, Origin.Z}, B{End.X, End.Y, End.Z};
 	FVector Normal;
 	float Offset = 0.f;
 	ClipPlane(Normal, Offset);
-	// Ignore la partie retiree par la coupe.
-	if (ClipAxis != 0 && !anatomia::ClipSegment(A, B, {Normal.X, Normal.Y, Normal.Z}, Offset)) return;
+	if (ClipAxis != 0 && !anatomia::ClipSegment(A, B, {Normal.X, Normal.Y, Normal.Z}, Offset)) return false;
 
 	FHitResult Hit;
 	FCollisionQueryParams Params;
@@ -447,12 +457,41 @@ void AAnatomiaController::Pick()
 	if (!GetWorld()->LineTraceSingleByChannel(Hit, FVector(A.x, A.y, A.z), FVector(B.x, B.y, B.z),
 		ECC_Visibility, Params))
 	{
-		Select({}, FString(), FString());
+		return false;
+	}
+	Index = Meshes.IndexOfByKey(Hit.GetComponent());
+	Point = Hit.ImpactPoint;
+	return Index != INDEX_NONE;
+}
+
+void AAnatomiaController::Pick()
+{
+	int32 Index = INDEX_NONE;
+	FVector Point;
+	const bool bHit = TraceMesh(Index, Point);
+	if (bQuizWaiting)
+	{
+		if (bHit) AnswerQuiz(Index);
 		return;
 	}
-	const int32 Index = Meshes.IndexOfByKey(Hit.GetComponent());
-	if (Index == INDEX_NONE) return;
+	const bool bAdd = IsInputKeyDown(EKeys::LeftControl) || IsInputKeyDown(EKeys::RightControl);
+	if (!bHit)
+	{
+		if (ClickMode == EAnatomiaClick::Select && !bAdd) Select({}, FString(), FString());
+		return;
+	}
+	if (ClickMode == EAnatomiaClick::Measure) { AddMeasurePoint(Point); return; }
+	if (ClickMode == EAnatomiaClick::Marker) { AddMarker(Index, Point); return; }
+
 	const std::string Id = Parts[Index].Id;
+	if (bAdd)
+	{
+		// Ctrl + clic : ajoute ou retire de la selection.
+		std::set<std::string> Next = Selection;
+		if (!Next.erase(Id)) Next.insert(Id);
+		Select(Next, TEXT("Sélection multiple"), TEXT("-"));
+		return;
+	}
 	for (const anatomia::Concept& C : Concepts)
 	{
 		if (C.elements.count(Id))
@@ -462,6 +501,27 @@ void AAnatomiaController::Pick()
 		}
 	}
 	Select({Id}, Wide(Id), Wide(Id));
+}
+
+// Choix dans la liste : revele les couches masquees et cadre la structure.
+void AAnatomiaController::SelectConcept(int32 Index)
+{
+	if (bQuizWaiting) return;
+	const anatomia::Concept& C = Concepts[Index];
+	bool bShownAlready = false;
+	for (const std::string& E : C.elements)
+	{
+		if (MeshById.count(E) && IsShown(MeshById.at(E))) { bShownAlready = true; break; }
+	}
+	if (!bShownAlready)
+	{
+		for (const std::string& E : C.elements)
+		{
+			if (MeshById.count(E)) LayerState[static_cast<int32>(anatomia::LayerOf(Parts[MeshById.at(E)].Category))] = 0;
+		}
+	}
+	Select(C.elements, Wide(C.name), Wide(C.id));
+	Frame();
 }
 
 void AAnatomiaController::Frame()
@@ -479,6 +539,7 @@ void AAnatomiaController::Frame()
 
 void AAnatomiaController::Filter(const FString& Query)
 {
+	SearchText = Query;
 	const std::string Q = TCHAR_TO_UTF8(*Query);
 	Results.Reset();
 	for (int32 i = static_cast<int32>(Concepts.size()) - 1; i >= 0 && Results.Num() < 300; --i)
@@ -490,10 +551,30 @@ void AAnatomiaController::Filter(const FString& Query)
 	if (List.IsValid()) List->RequestListRefresh();
 }
 
+// Liste les structures contenues dans la selection.
+void AAnatomiaController::ShowComponents()
+{
+	if (Selection.empty()) return;
+	Results.Reset();
+	for (int32 i = static_cast<int32>(Concepts.size()) - 1; i >= 0 && Results.Num() < 300; --i)
+	{
+		const std::set<std::string>& E = Concepts[i].elements;
+		if (E.size() < Selection.size() && std::includes(Selection.begin(), Selection.end(), E.begin(), E.end()))
+		{
+			Results.Add(MakeShared<int32>(i));
+		}
+	}
+	if (List.IsValid()) List->RequestListRefresh();
+	Announce(FString::Printf(TEXT("%d structures contenues dans la sélection"), Results.Num()));
+}
+
 void AAnatomiaController::PlayerTick(float DeltaTime)
 {
 	Super::PlayerTick(DeltaTime);
 	if (NextFile < Pending.Num()) LoadSome();
+	Fps = FMath::Lerp(Fps, 1.f / FMath::Max(DeltaTime, 0.0001f), 0.05f);
+	MessageTime = FMath::Max(0.f, MessageTime - DeltaTime);
+	if (bTurntable && !bDragging) ViewYaw += 12.f * DeltaTime;
 
 	float X = 0.f, Y = 0.f;
 	const bool bOnView = GetMousePosition(X, Y);
@@ -532,149 +613,8 @@ void AAnatomiaController::PlayerTick(float DeltaTime)
 	if (WasInputKeyJustPressed(EKeys::F)) Frame();
 	if (WasInputKeyJustPressed(EKeys::H)) HideSelection();
 	if (WasInputKeyJustPressed(EKeys::I)) Isolate();
+	if (WasInputKeyJustPressed(EKeys::P)) bPanels = !bPanels;
+	if (WasInputKeyJustPressed(EKeys::M)) SetClickMode(EAnatomiaClick::Measure);
+	UpdateHover(DeltaTime);
 	UpdateCamera(DeltaTime);
-}
-
-void AAnatomiaController::BuildInterface()
-{
-	UGameViewportClient* Viewport = GetWorld()->GetGameViewport();
-	if (!Viewport) return;
-
-	const FSlateBrush* White = FCoreStyle::Get().GetBrush("WhiteBrush");
-	const FLinearColor Panel(0.012f, 0.014f, 0.017f, 0.96f);
-	const FSlateFontInfo Small = FCoreStyle::GetDefaultFontStyle("Regular", 10);
-	const FSlateFontInfo Heading = FCoreStyle::GetDefaultFontStyle("Bold", 11);
-	const FSlateFontInfo Title = FCoreStyle::GetDefaultFontStyle("Bold", 15);
-	const FLinearColor Accent(0.05f, 0.65f, 0.80f);
-
-	auto Button = [Small](TFunction<FString()> Label, TFunction<void()> Action)
-	{
-		return SNew(SButton)
-			.IsFocusable(false)
-			.OnClicked_Lambda([Action]() { Action(); return FReply::Handled(); })
-			[ SNew(STextBlock).Font(Small).Text_Lambda([Label]() { return FText::FromString(Label()); }) ];
-	};
-	auto Fixed = [&Button](const TCHAR* Label, TFunction<void()> Action)
-	{
-		const FString Text(Label);
-		return Button([Text]() { return Text; }, Action);
-	};
-	auto Head = [Heading, Accent](const TCHAR* Label)
-	{
-		return SNew(STextBlock).Font(Heading).ColorAndOpacity(FSlateColor(Accent)).Text(FText::FromString(Label));
-	};
-	auto Pair = [](TSharedRef<SWidget> A, TSharedRef<SWidget> B)
-	{
-		return SNew(SHorizontalBox)
-			+ SHorizontalBox::Slot().FillWidth(1.f).Padding(0, 1, 1, 1)[ A ]
-			+ SHorizontalBox::Slot().FillWidth(1.f).Padding(1, 1, 0, 1)[ B ];
-	};
-
-	TSharedRef<SWidget> Left = SNew(SBorder).BorderImage(White).BorderBackgroundColor(Panel).Padding(10)
-	[
-		SNew(SVerticalBox)
-		+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 8)
-		[ SNew(STextBlock).Font(Title).Text(FText::FromString(TEXT("ANATOMIA MD"))) ]
-		+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 8)
-		[
-			SNew(SEditableTextBox)
-			.HintText(FText::FromString(TEXT("Rechercher : cœur, foie, heart...")))
-			.OnTextChanged_Lambda([this](const FText& Text) { Filter(Text.ToString()); })
-		]
-		+ SVerticalBox::Slot().FillHeight(1.f)
-		[
-			SAssignNew(List, SListView<TSharedPtr<int32>>)
-			.ListItemsSource(&Results)
-			.SelectionMode(ESelectionMode::Single)
-			.OnGenerateRow_Lambda([this, Small](TSharedPtr<int32> Item, const TSharedRef<STableViewBase>& Table) -> TSharedRef<ITableRow>
-			{
-				return SNew(STableRow<TSharedPtr<int32>>, Table)
-					[ SNew(STextBlock).Font(Small).Text(FText::FromString(Wide(Concepts[*Item].name))) ];
-			})
-			.OnSelectionChanged_Lambda([this](TSharedPtr<int32> Item, ESelectInfo::Type Info)
-			{
-				if (!Item.IsValid() || Info == ESelectInfo::Direct) return;
-				const anatomia::Concept& C = Concepts[*Item];
-				Select(C.elements, Wide(C.name), Wide(C.id));
-			})
-		]
-	];
-
-	TSharedRef<SScrollBox> Tools = SNew(SScrollBox);
-	auto Add = [&Tools](TSharedRef<SWidget> Widget, float Top = 0.f)
-	{
-		Tools->AddSlot().Padding(0, Top, 4, 0)[ Widget ];
-	};
-
-	Add(SNew(STextBlock).Font(Small).AutoWrapText(true).Text_Lambda([this]()
-		{ return FText::FromString(Card.IsEmpty() ? FString(TEXT("Cliquez sur une structure.")) : Card); }));
-
-	Add(Head(TEXT("SÉLECTION")), 12);
-	Add(Pair(Fixed(TEXT("Isoler (I)"), [this]() { Isolate(); }), Fixed(TEXT("Masquer (H)"), [this]() { HideSelection(); })));
-	Add(Pair(Fixed(TEXT("Niveau supérieur"), [this]() { SelectBroader(); }), Fixed(TEXT("Recadrer (F)"), [this]() { Frame(); })));
-	Add(Button([this]() { return FString(bGhostOthers ? TEXT("Contexte translucide : OUI") : TEXT("Contexte translucide : non")); },
-		[this]() { bGhostOthers = !bGhostOthers; Apply(); }));
-	Add(Pair(Fixed(TEXT("Annuler"), [this]() { Atlas.Undo(); Apply(); }), Fixed(TEXT("Rétablir"), [this]() { Atlas.Redo(); Apply(); })));
-	Add(Fixed(TEXT("Tout réinitialiser"), [this]() { ResetAll(); }));
-
-	Add(Head(TEXT("COUCHES (cliquer pour changer)")), 12);
-	for (int32 i = 0; i < LayerCount; ++i)
-	{
-		Add(Button([this, i]()
-			{
-				static const TCHAR* States[] = { TEXT("visible"), TEXT("translucide"), TEXT("masqué") };
-				return FString::Printf(TEXT("%s (%d) : %s"), LayerName(i), LayerSize[i], States[LayerState[i]]);
-			},
-			[this, i]() { CycleLayer(i); }));
-	}
-
-	Add(Head(TEXT("COUPE (géométrique, non radiologique)")), 12);
-	auto Plane = [this](int32 Axis) { ClipAxis = ClipAxis == Axis ? 0 : Axis; Apply(); };
-	Add(Pair(Fixed(TEXT("Axiale"), [Plane]() { Plane(1); }), Fixed(TEXT("Coronale"), [Plane]() { Plane(2); })));
-	Add(Pair(Fixed(TEXT("Sagittale"), [Plane]() { Plane(3); }), Fixed(TEXT("Inverser"), [this]() { bClipFlip = !bClipFlip; Apply(); })));
-	Add(Button([this]()
-		{
-			static const TCHAR* Names[] = { TEXT("aucune"), TEXT("axiale"), TEXT("coronale"), TEXT("sagittale") };
-			return FString::Printf(TEXT("Coupe active : %s (retirer)"), Names[ClipAxis]);
-		},
-		[this]() { ClipAxis = 0; Apply(); }));
-	auto Slider = [this](float AAnatomiaController::* Member)
-	{
-		return SNew(SSlider)
-			.IsFocusable(false)
-			.Value_Lambda([this, Member]() { return this->*Member; })
-			.OnValueChanged_Lambda([this, Member](float Value) { this->*Member = Value; Apply(); });
-	};
-	Add(SNew(STextBlock).Font(Small).Text(FText::FromString(TEXT("Position du plan"))), 4);
-	Add(Slider(&AAnatomiaController::ClipPosition));
-	Add(SNew(STextBlock).Font(Small).Text(FText::FromString(TEXT("Inclinaison (coupe oblique)"))), 4);
-	Add(Slider(&AAnatomiaController::ClipTilt));
-
-	Add(Head(TEXT("VUE ÉCLATÉE (schématique)")), 12);
-	Add(Slider(&AAnatomiaController::Explode));
-
-	Add(Head(TEXT("CAMÉRA")), 12);
-	Add(Pair(Fixed(TEXT("Face"), [this]() { SetView(-90.f, 0.f); }), Fixed(TEXT("Dos"), [this]() { SetView(90.f, 0.f); })));
-	Add(Pair(Fixed(TEXT("Profil droit"), [this]() { SetView(0.f, 0.f); }), Fixed(TEXT("Profil gauche"), [this]() { SetView(180.f, 0.f); })));
-	Add(Pair(Fixed(TEXT("Dessus"), [this]() { SetView(-90.f, -89.f); }),
-		Fixed(TEXT("Capture PNG"), [this]() { ConsoleCommand(TEXT("HighResShot 2")); })));
-
-	Add(Head(TEXT("AFFICHAGE")), 12);
-	Add(Button([this]() { return FString(bNaturalColors ? TEXT("Couleurs : approximatives naturelles") : TEXT("Couleurs : pédagogiques")); },
-		[this]() { bNaturalColors = !bNaturalColors; Apply(); }));
-	Add(SNew(STextBlock).Font(Small).AutoWrapText(true)
-		.Text(FText::FromString(TEXT("BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International. Couleurs et grain illustratifs."))), 12);
-
-	TSharedRef<SWidget> Right = SNew(SBorder).BorderImage(White).BorderBackgroundColor(Panel).Padding(10)
-	[ Tools ];
-
-	Interface = SNew(SOverlay)
-		+ SOverlay::Slot().HAlign(HAlign_Left)[ SNew(SBox).WidthOverride(300.f)[ Left ] ]
-		+ SOverlay::Slot().HAlign(HAlign_Right)[ SNew(SBox).WidthOverride(330.f)[ Right ] ]
-		+ SOverlay::Slot().HAlign(HAlign_Fill).VAlign(VAlign_Bottom).Padding(310, 0, 340, 10)
-		[
-			SNew(STextBlock).Font(Small).AutoWrapText(true).Justification(ETextJustify::Center)
-			.Text_Lambda([this]() { return FText::FromString(Status); })
-		];
-	Viewport->AddViewportWidgetContent(Interface.ToSharedRef(), 10);
 }

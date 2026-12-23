@@ -2,13 +2,17 @@
 #include "CoreMinimal.h"
 #include "GameFramework/PlayerController.h"
 #include "Anatomy/Classify.h"
+#include "Anatomy/Session.h"
 #include <map>
 #include "AnatomiaController.generated.h"
 
 class ACameraActor;
+class AHUD;
+class UDirectionalLightComponent;
 class UMaterialInterface;
 class UMaterialInstanceDynamic;
 class UProceduralMeshComponent;
+class UStaticMesh;
 class SWidget;
 template <typename T> class SListView;
 
@@ -20,7 +24,9 @@ struct FAnatomyPart
 	bool bGhost = false;
 };
 
-// Scene, camera, selection et interface du visualiseur.
+enum class EAnatomiaClick : uint8 { Select, Measure, Marker };
+
+// Visualiseur : scene (Controller.cpp), outils (Tools.cpp), interface (Interface.cpp).
 UCLASS()
 class AAnatomiaController : public APlayerController
 {
@@ -30,37 +36,65 @@ public:
 	virtual void BeginPlay() override;
 	virtual void EndPlay(const EEndPlayReason::Type Reason) override;
 	virtual void PlayerTick(float DeltaTime) override;
+	void DrawOverlay(AHUD& Hud);
 
 private:
 	static constexpr int32 LayerCount = static_cast<int32>(anatomia::Layer::Count);
 
+	// Scene
 	void StartLoading();
 	void LoadSome();
 	void FinishLoading();
-	void BuildInterface();
 	void SpawnCamera();
+	void SpawnBackdrop();
 	void UpdateCamera(float DeltaTime);
 	void Frame();
 	void SetView(float Yaw, float Pitch);
+	void Apply();
+	void ApplyMaterial(int32 Index);
+	bool IsShown(int32 Index) const;
+	void ClipPlane(FVector& Normal, float& Offset) const;
+	bool TraceMesh(int32& Index, FVector& Point) const;
+
+	// Selection
 	void Pick();
 	void Select(const std::set<std::string>& Elements, const FString& Title, const FString& ConceptId);
+	void SelectConcept(int32 Index);
 	void SelectBroader();
 	void Isolate();
 	void HideSelection();
 	void ResetAll();
 	void CycleLayer(int32 Layer);
-	void Apply();
-	void ApplyMaterial(int32 Index);
 	void Filter(const FString& Query);
-	bool IsShown(int32 Index) const;
-	void ClipPlane(FVector& Normal, float& Offset) const;
+	void ShowComponents();
 	std::vector<std::string> SelectedLoaded() const;
+
+	// Outils
+	void UpdateHover(float DeltaTime);
+	void SetHovered(int32 Index);
+	void SetClickMode(EAnatomiaClick Mode);
+	void AddMeasurePoint(const FVector& Point);
+	void AddMarker(int32 Index, const FVector& Point);
+	void ClearMarkers();
+	void SaveView(int32 Slot);
+	void LoadView(int32 Slot);
+	void StartQuiz();
+	void AnswerQuiz(int32 Index);
+	void StopQuiz();
+	void CycleQuality();
+	void CycleLighting();
+	void ApplyLighting();
+	void Announce(const FString& Message);
+
+	void BuildInterface();
 
 	UPROPERTY() TObjectPtr<UMaterialInterface> BaseMaterial;
 	UPROPERTY() TObjectPtr<UMaterialInterface> OpaqueMaterial;
 	UPROPERTY() TObjectPtr<UMaterialInterface> GlassMaterial;
+	UPROPERTY() TObjectPtr<UStaticMesh> SphereMesh;
 	UPROPERTY() TObjectPtr<ACameraActor> AtlasCamera;
 	UPROPERTY() TObjectPtr<AActor> Body;
+	UPROPERTY() TArray<TObjectPtr<UDirectionalLightComponent>> Lights;
 	UPROPERTY() TArray<TObjectPtr<UProceduralMeshComponent>> Meshes;
 	UPROPERTY() TArray<TObjectPtr<UMaterialInstanceDynamic>> Solid;
 	UPROPERTY() TArray<TObjectPtr<UMaterialInstanceDynamic>> Glass;
@@ -88,13 +122,34 @@ private:
 	float ClipPosition = 0.5f;
 	float ClipTilt = 0.5f;
 	bool bClipFlip = false;
+	bool bSectionFill = true;
 	float Explode = 0.f;
 	FBox VisibleBox = FBox(ForceInit);
 	FVector BodyCenter = FVector::ZeroVector;
 
+	EAnatomiaClick ClickMode = EAnatomiaClick::Select;
+	int32 Hovered = INDEX_NONE;
+	float HoverDelay = 0.f;
+	TArray<FVector> MeasurePoints;
+	std::vector<anatomia::Marker> Markers;
+	FString NoteText;
+	bool bQuizWaiting = false;
+	int32 QuizTarget = INDEX_NONE;
+	int32 QuizScore = 0;
+	int32 QuizTotal = 0;
+	FString QuizMessage;
+	int32 Quality = -1;
+	int32 Lighting = 1;
+	bool bPanels = true;
+	bool bTurntable = false;
+	float Fps = 0.f;
+	FString Message;
+	float MessageTime = 0.f;
+
 	TSharedPtr<SWidget> Interface;
 	TSharedPtr<SListView<TSharedPtr<int32>>> List;
 	TArray<TSharedPtr<int32>> Results;
+	FString SearchText;
 	FString Status;
 	FString Orientation;
 	FString Card;
