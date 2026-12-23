@@ -27,8 +27,7 @@ void AAnatomiaController::SetHovered(int32 Index)
 void AAnatomiaController::UpdateHover(float DeltaTime)
 {
 	HoverDelay -= DeltaTime;
-	const bool bOverPanel = Interface.IsValid() && Interface->IsHovered();
-	if (bDragging || bOverPanel || NextFile < Pending.Num()) { SetHovered(INDEX_NONE); return; }
+	if (bDragging || !bMouseOnView || NextFile < Pending.Num()) { SetHovered(INDEX_NONE); return; }
 	if (HoverDelay > 0.f) return;
 	HoverDelay = 0.05f;
 	int32 Index = INDEX_NONE;
@@ -113,6 +112,7 @@ void AAnatomiaController::LoadView(int32 Slot)
 	ClipPosition = static_cast<float>(V.clipPosition);
 	ClipTilt = static_cast<float>(V.clipTilt);
 	Explode = static_cast<float>(V.explode);
+	LayoutParts.clear();
 	Atlas.SetHidden(V.hidden);
 	Apply();
 }
@@ -182,7 +182,7 @@ void AAnatomiaController::ApplyLighting()
 	static const FRig Rigs[3][3] = {
 		// Neutre, studio, rasant.
 		{ { FRotator(-20, -25, 0), 2.2f }, { FRotator(-5, 40, 0), 1.6f }, { FRotator(25, 160, 0), 0.9f } },
-		{ { FRotator(-35, -40, 0), 3.0f }, { FRotator(-5, 55, 0), 0.8f }, { FRotator(20, 165, 0), 2.2f } },
+		{ { FRotator(-35, -40, 0), 2.8f }, { FRotator(-5, 55, 0), 1.1f }, { FRotator(20, 165, 0), 1.1f } },
 		{ { FRotator(-25, -75, 0), 3.6f }, { FRotator(0, 50, 0), 0.3f }, { FRotator(35, 140, 0), 0.9f } } };
 	for (int32 i = 0; i < Lights.Num() && i < 3; ++i)
 	{
@@ -243,11 +243,45 @@ void AAnatomiaController::DrawOverlay(AHUD& Hud)
 
 	if (Parts.size() > 0 && Meshes.IsValidIndex(Hovered) && !bQuizWaiting && QuizTarget == INDEX_NONE)
 	{
-		float X = 0.f, Y = 0.f;
-		if (GetMousePosition(X, Y))
+		if (bMouseOnView)
 		{
+			const float X = static_cast<float>(MousePixel.X), Y = static_cast<float>(MousePixel.Y);
 			const std::vector<std::string>& Names = PartNames[Parts[Hovered].Id];
 			Tag(Wide(Names.empty() ? Parts[Hovered].Id : Names.front()), X + 18.f, Y + 14.f);
+		}
+	}
+
+	// Vue eclatee : noms des pieces, ou des colonnes pour le corps entier.
+	if (Explode > 0.3f && QuizTarget == INDEX_NONE)
+	{
+		if (bColumns)
+		{
+			TMap<int32, FBox> Columns;
+			for (const int32 i : LayoutParts)
+			{
+				const int32 Layer = static_cast<int32>(anatomia::LayerOf(Parts[i].Category));
+				if (!Columns.Contains(Layer)) Columns.Add(Layer, FBox(ForceInit));
+				Columns[Layer] += Meshes[i]->Bounds.GetBox();
+			}
+			for (const TPair<int32, FBox>& Column : Columns)
+			{
+				FVector Top = Column.Value.GetCenter();
+				Top.Z = Column.Value.Max.Z + 6.f;
+				FVector2D P;
+				if (ProjectWorldLocationToScreen(Top, P)) Tag(LayerName(Column.Key), F(P.X) - 30.f, F(P.Y));
+			}
+		}
+		else if (LayoutParts.size() <= 60)
+		{
+			for (const int32 i : LayoutParts)
+			{
+				FVector2D P;
+				const std::vector<std::string>& Names = PartNames[Parts[i].Id];
+				if (!Names.empty() && ProjectWorldLocationToScreen(Meshes[i]->Bounds.Origin, P))
+				{
+					Tag(Wide(Names.front()), F(P.X), F(P.Y));
+				}
+			}
 		}
 	}
 

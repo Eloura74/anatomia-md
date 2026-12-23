@@ -64,9 +64,9 @@ void AAnatomiaController::BeginPlay()
 {
 	Super::BeginPlay();
 	OpaqueMaterial = LoadObject<UMaterialInterface>(nullptr,
-		TEXT("/Game/Anatomy/M_AnatomieOpaque_v2.M_AnatomieOpaque_v2"));
+		TEXT("/Game/Anatomy/M_AnatomieOpaque_v3.M_AnatomieOpaque_v3"));
 	GlassMaterial = LoadObject<UMaterialInterface>(nullptr,
-		TEXT("/Game/Anatomy/M_AnatomieVerre_v2.M_AnatomieVerre_v2"));
+		TEXT("/Game/Anatomy/M_AnatomieVerre_v3.M_AnatomieVerre_v3"));
 	SpawnCamera();
 	SpawnBackdrop();
 	BuildInterface();
@@ -129,7 +129,7 @@ void AAnatomiaController::SpawnCamera()
 void AAnatomiaController::SpawnBackdrop()
 {
 	UMaterialInterface* Material = LoadObject<UMaterialInterface>(nullptr,
-		TEXT("/Game/Anatomy/M_AnatomieFond_v2.M_AnatomieFond_v2"));
+		TEXT("/Game/Anatomy/M_AnatomieFond_v3.M_AnatomieFond_v3"));
 	if (!Material || !SphereMesh) return;
 	AActor* Backdrop = GetWorld()->SpawnActor<AActor>();
 	UStaticMeshComponent* Dome = NewObject<UStaticMeshComponent>(Backdrop);
@@ -145,10 +145,10 @@ void AAnatomiaController::SpawnBackdrop()
 
 void AAnatomiaController::UpdateCamera(float DeltaTime)
 {
-	OrbitTarget = FMath::VInterpTo(OrbitTarget, ViewTargetPoint, DeltaTime, 10.f);
-	OrbitYaw = FMath::FInterpTo(OrbitYaw, ViewYaw, DeltaTime, 10.f);
-	OrbitPitch = FMath::FInterpTo(OrbitPitch, ViewPitch, DeltaTime, 10.f);
-	OrbitDistance = FMath::FInterpTo(OrbitDistance, ViewDistance, DeltaTime, 10.f);
+	OrbitTarget = FMath::VInterpTo(OrbitTarget, ViewTargetPoint, DeltaTime, 16.f);
+	OrbitYaw = FMath::FInterpTo(OrbitYaw, ViewYaw, DeltaTime, 18.f);
+	OrbitPitch = FMath::FInterpTo(OrbitPitch, ViewPitch, DeltaTime, 18.f);
+	OrbitDistance = FMath::FInterpTo(OrbitDistance, ViewDistance, DeltaTime, 14.f);
 	const FRotator Rotation(OrbitPitch, OrbitYaw, 0.f);
 	AtlasCamera->SetActorLocationAndRotation(OrbitTarget - Rotation.Vector() * OrbitDistance, Rotation);
 }
@@ -223,6 +223,7 @@ void AAnatomiaController::LoadSome()
 		FBox Box(ForceInit);
 		for (const FVector& V : Vertices) Box += V;
 		Part.Center = Box.GetCenter();
+		Part.Half = Box.GetExtent();
 
 		UMaterialInterface* SolidBase = OpaqueMaterial ? OpaqueMaterial.Get() : BaseMaterial.Get();
 		UMaterialInterface* GlassBase = GlassMaterial ? GlassMaterial.Get() : SolidBase;
@@ -311,8 +312,74 @@ void AAnatomiaController::ApplyMaterial(int32 Index)
 	Meshes[Index]->SetMaterial(0, Material);
 }
 
+// Positions de la vue eclatee, recalculees seulement quand les pieces affichees changent.
+void AAnatomiaController::UpdateLayout()
+{
+	std::vector<int32> Shown;
+	if (Explode > 0.f)
+	{
+		for (int32 i = 0; i < Meshes.Num(); ++i) if (IsShown(i)) Shown.push_back(i);
+	}
+	if (Shown != LayoutParts)
+	{
+		LayoutParts = Shown;
+		LayoutOffsets.assign(Meshes.Num(), FVector::ZeroVector);
+		bColumns = Shown.size() > 150;
+		if (bColumns)
+		{
+			// Beaucoup de pieces : une colonne par couche.
+			FBox All(ForceInit);
+			std::vector<int> Layers;
+			for (const int32 i : Shown)
+			{
+				All += Parts[i].Center - Parts[i].Half;
+				All += Parts[i].Center + Parts[i].Half;
+				Layers.push_back(static_cast<int>(anatomia::LayerOf(Parts[i].Category)));
+			}
+			const std::vector<double> X = anatomia::ColumnOffsets(Layers, All.GetSize().X * 1.05);
+			for (size_t n = 0; n < Shown.size(); ++n) LayoutOffsets[Shown[n]] = FVector(X[n], 0, 0);
+		}
+		else
+		{
+			std::vector<anatomia::Box3> Boxes;
+			for (const int32 i : Shown)
+			{
+				const FVector& C = Parts[i].Center;
+				const FVector& H = Parts[i].Half;
+				Boxes.push_back({{C.X, C.Y, C.Z}, {H.X, H.Y, H.Z}});
+			}
+			const std::vector<anatomia::Vec3> Moves = anatomia::SeparationOffsets(Boxes);
+			for (size_t n = 0; n < Shown.size(); ++n)
+			{
+				LayoutOffsets[Shown[n]] = FVector(Moves[n].x, Moves[n].y, Moves[n].z);
+			}
+		}
+	}
+	for (int32 i = 0; i < Meshes.Num(); ++i)
+	{
+		const bool bMoved = Explode > 0.f && i < static_cast<int32>(LayoutOffsets.size());
+		Meshes[i]->SetRelativeLocation(bMoved ? LayoutOffsets[i] * Explode : FVector::ZeroVector);
+	}
+}
+
+void AAnatomiaController::SetExplode(float Value)
+{
+	Explode = Value;
+	MeasurePoints.Reset();
+	Apply();
+	FrameVisible();
+}
+
+void AAnatomiaController::FrameVisible()
+{
+	if (!VisibleBox.IsValid) return;
+	ViewTargetPoint = VisibleBox.GetCenter();
+	ViewDistance = FMath::Max(10.f, static_cast<float>(VisibleBox.GetExtent().Size()) * 2.8f);
+}
+
 void AAnatomiaController::Apply()
 {
+	UpdateLayout();
 	VisibleBox = FBox(ForceInit);
 	for (int32 i = 0; i < Meshes.Num(); ++i)
 	{
@@ -321,7 +388,6 @@ void AAnatomiaController::Apply()
 		const int32 Layer = static_cast<int32>(anatomia::LayerOf(Part.Category));
 		Part.bGhost = GlassMaterial && (LayerState[Layer] == 1
 			|| (bGhostOthers && !Selection.empty() && !Selection.count(Part.Id)));
-		Meshes[i]->SetRelativeLocation((Part.Center - BodyCenter) * (Explode * 1.5f));
 		Meshes[i]->SetVisibility(bShown);
 		// Le clic traverse les structures translucides.
 		Meshes[i]->SetCollisionEnabled(bShown && !Part.bGhost
@@ -443,7 +509,8 @@ void AAnatomiaController::CycleLayer(int32 Layer)
 bool AAnatomiaController::TraceMesh(int32& Index, FVector& Point) const
 {
 	FVector Origin, Direction;
-	if (!DeprojectMousePositionToWorld(Origin, Direction)) return false;
+	if (!DeprojectScreenPositionToWorld(static_cast<float>(MousePixel.X), static_cast<float>(MousePixel.Y),
+		Origin, Direction)) return false;
 	const FVector End = Origin + Direction * 100000.f;
 	anatomia::Vec3 A{Origin.X, Origin.Y, Origin.Z}, B{End.X, End.Y, End.Z};
 	FVector Normal;
@@ -464,7 +531,7 @@ bool AAnatomiaController::TraceMesh(int32& Index, FVector& Point) const
 	return Index != INDEX_NONE;
 }
 
-void AAnatomiaController::Pick()
+void AAnatomiaController::Pick(bool bAdd)
 {
 	int32 Index = INDEX_NONE;
 	FVector Point;
@@ -474,7 +541,6 @@ void AAnatomiaController::Pick()
 		if (bHit) AnswerQuiz(Index);
 		return;
 	}
-	const bool bAdd = IsInputKeyDown(EKeys::LeftControl) || IsInputKeyDown(EKeys::RightControl);
 	if (!bHit)
 	{
 		if (ClickMode == EAnatomiaClick::Select && !bAdd) Select({}, FString(), FString());
@@ -522,6 +588,7 @@ void AAnatomiaController::SelectConcept(int32 Index)
 	}
 	Select(C.elements, Wide(C.name), Wide(C.id));
 	Frame();
+	if (Explode > 0.f) FrameVisible();
 }
 
 void AAnatomiaController::Frame()
@@ -576,45 +643,61 @@ void AAnatomiaController::PlayerTick(float DeltaTime)
 	MessageTime = FMath::Max(0.f, MessageTime - DeltaTime);
 	if (bTurntable && !bDragging) ViewYaw += 12.f * DeltaTime;
 
-	float X = 0.f, Y = 0.f;
-	const bool bOnView = GetMousePosition(X, Y);
-	const FVector2D Mouse(X, Y);
-	const bool bLeft = IsInputKeyDown(EKeys::LeftMouseButton);
-	const bool bRight = IsInputKeyDown(EKeys::RightMouseButton);
-
-	if (bOnView && (WasInputKeyJustPressed(EKeys::LeftMouseButton) || WasInputKeyJustPressed(EKeys::RightMouseButton)))
-	{
-		bDragging = true;
-		DragLength = 0.f;
-		LastMouse = Mouse;
-	}
-	if (bDragging && bOnView)
-	{
-		const FVector2D Delta = Mouse - LastMouse;
-		DragLength += static_cast<float>(Delta.Size());
-		if (bLeft)
-		{
-			ViewYaw += static_cast<float>(Delta.X) * 0.35f;
-			ViewPitch = FMath::Clamp(ViewPitch - static_cast<float>(Delta.Y) * 0.35f, -89.f, 89.f);
-		}
-		else if (bRight)
-		{
-			const FRotationMatrix Axes(FRotator(OrbitPitch, OrbitYaw, 0.f));
-			const float Scale = OrbitDistance * 0.0008f;
-			ViewTargetPoint += (-Axes.GetUnitAxis(EAxis::Y) * Delta.X + Axes.GetUnitAxis(EAxis::Z) * Delta.Y) * Scale;
-		}
-		LastMouse = Mouse;
-	}
-	if (WasInputKeyJustReleased(EKeys::LeftMouseButton) && bDragging && DragLength < 5.f) Pick();
-	if (!bLeft && !bRight) bDragging = false;
-
-	if (WasInputKeyJustPressed(EKeys::MouseScrollUp)) ViewDistance = FMath::Max(5.f, ViewDistance * 0.85f);
-	if (WasInputKeyJustPressed(EKeys::MouseScrollDown)) ViewDistance = FMath::Min(2000.f, ViewDistance * 1.18f);
-	if (WasInputKeyJustPressed(EKeys::F)) Frame();
-	if (WasInputKeyJustPressed(EKeys::H)) HideSelection();
-	if (WasInputKeyJustPressed(EKeys::I)) Isolate();
-	if (WasInputKeyJustPressed(EKeys::P)) bPanels = !bPanels;
-	if (WasInputKeyJustPressed(EKeys::M)) SetClickMode(EAnatomiaClick::Measure);
 	UpdateHover(DeltaTime);
 	UpdateCamera(DeltaTime);
+}
+
+void AAnatomiaController::Orbit(const FVector2D& Delta)
+{
+	ViewYaw += static_cast<float>(Delta.X) * 0.4f;
+	ViewPitch = FMath::Clamp(ViewPitch - static_cast<float>(Delta.Y) * 0.4f, -89.f, 89.f);
+}
+
+void AAnatomiaController::Pan(const FVector2D& Delta)
+{
+	const FRotationMatrix Axes(FRotator(OrbitPitch, OrbitYaw, 0.f));
+	const float Scale = OrbitDistance * 0.0008f;
+	ViewTargetPoint += (-Axes.GetUnitAxis(EAxis::Y) * Delta.X + Axes.GetUnitAxis(EAxis::Z) * Delta.Y) * Scale;
+}
+
+void AAnatomiaController::Zoom(float Steps)
+{
+	ViewDistance = FMath::Clamp(ViewDistance * FMath::Pow(0.85f, Steps), 5.f, 6000.f);
+}
+
+void AAnatomiaController::HoverAt(const FVector2D& Pixel)
+{
+	MousePixel = Pixel;
+	bMouseOnView = true;
+}
+
+void AAnatomiaController::HoverEnd()
+{
+	bMouseOnView = false;
+}
+
+void AAnatomiaController::ClickAt(const FVector2D& Pixel, bool bAdd, bool bDouble)
+{
+	MousePixel = Pixel;
+	const bool bWasAnswering = bQuizWaiting;
+	Pick(bAdd);
+	// Double clic : isole la structure visee.
+	if (bDouble && !bWasAnswering && ClickMode == EAnatomiaClick::Select) Isolate();
+}
+
+bool AAnatomiaController::Shortcut(const FKey& Key, bool bControl)
+{
+	if (bControl && Key == EKeys::Z) { Atlas.Undo(); Apply(); }
+	else if (bControl && Key == EKeys::Y) { Atlas.Redo(); Apply(); }
+	else if (Key == EKeys::F) Frame();
+	else if (Key == EKeys::H) HideSelection();
+	else if (Key == EKeys::I) Isolate();
+	else if (Key == EKeys::P) bPanels = !bPanels;
+	else if (Key == EKeys::M) SetClickMode(EAnatomiaClick::Measure);
+	else if (Key == EKeys::Left) ViewYaw -= 10.f;
+	else if (Key == EKeys::Right) ViewYaw += 10.f;
+	else if (Key == EKeys::Up) ViewPitch = FMath::Min(89.f, ViewPitch + 10.f);
+	else if (Key == EKeys::Down) ViewPitch = FMath::Max(-89.f, ViewPitch - 10.f);
+	else return false;
+	return true;
 }

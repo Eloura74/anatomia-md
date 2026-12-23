@@ -7,6 +7,7 @@
 #include <set>
 #include <sstream>
 #include <string>
+#include <tuple>
 #include <vector>
 #include "Anatomy/Atlas.h"
 
@@ -21,21 +22,28 @@ inline Mesh ParseObj(const std::string& text) {
     Mesh m;
     std::istringstream in(text);
     std::string line, tag, token;
+    // Les sommets confondus sont soudes pour obtenir un lissage continu.
+    std::map<std::tuple<double, double, double>, int> welded;
+    std::vector<int> remap;
     while (std::getline(in, line)) {
         std::istringstream ls(line);
         if (!(ls >> tag)) continue;
         if (tag == "v") {
             Vec3 p{0, 0, 0};
-            if (ls >> p.x >> p.y >> p.z) m.positions.push_back({p.x * 0.1, -p.y * 0.1, p.z * 0.1});
+            if (!(ls >> p.x >> p.y >> p.z)) continue;
+            const auto found = welded.emplace(std::make_tuple(p.x, p.y, p.z), static_cast<int>(m.positions.size()));
+            if (found.second) m.positions.push_back({p.x * 0.1, -p.y * 0.1, p.z * 0.1});
+            remap.push_back(found.first->second);
         } else if (tag == "f") {
             std::vector<int> face;
-            const int count = static_cast<int>(m.positions.size());
+            const int count = static_cast<int>(remap.size());
             while (ls >> token) {
                 int i = std::atoi(token.c_str());
                 i = i < 0 ? count + i : i - 1;
-                if (i >= 0 && i < count) face.push_back(i);
+                if (i >= 0 && i < count) face.push_back(remap[i]);
             }
             for (size_t k = 2; k < face.size(); ++k) {
+                if (face[0] == face[k - 1] || face[0] == face[k] || face[k - 1] == face[k]) continue;
                 m.indices.push_back(face[0]);
                 m.indices.push_back(face[k - 1]);
                 m.indices.push_back(face[k]);

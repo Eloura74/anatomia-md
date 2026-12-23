@@ -93,7 +93,6 @@ def build_opaque(name):
     g = Graph(name)
     g.mat.set_editor_property("two_sided", True)
     g.mat.set_editor_property("blend_mode", unreal.BlendMode.BLEND_MASKED)
-    g.mat.set_editor_property("shading_model", unreal.MaterialShadingModel.MSM_SUBSURFACE)
 
     color = g.vector("Color", 0.3, 0.1, 0.08)
     tint = g.vector("HighlightColor", 0.02, 0.6, 0.75)
@@ -101,7 +100,7 @@ def build_opaque(name):
     position = g.node(unreal.MaterialExpressionWorldPosition)
 
     # Variation de teinte a deux echelles.
-    mottle = g.mul(g.noise(0.22, 0.86, 1.12), g.noise(3.2, 0.92, 1.08, 3))
+    mottle = g.mul(g.noise(0.18, 0.93, 1.06), g.noise(1.6, 0.975, 1.025))
     surface = g.lerp(g.mul(color, mottle), tint, highlight)
 
     # Face arriere visible pendant une coupe = interieur d'un volume ferme :
@@ -110,32 +109,27 @@ def build_opaque(name):
     cut = g.mul(g.saturate(g.mul(sign, g.value(-1.0))), g.scalar("SectionOn", 0.0))
     black = g.value(0.0)
 
-    glow = g.add(g.mul(color, g.value(0.03)), g.mul(g.mul(tint, highlight), g.value(0.12)))
-    section = g.mul(g.mul(color, g.noise(1.6, 0.75, 1.05, 2)), g.value(0.85))
+    glow = g.add(g.mul(color, g.value(0.045)), g.mul(g.mul(tint, highlight), g.value(0.12)))
+    section = g.mul(g.mul(color, g.noise(1.2, 0.92, 1.04)), g.value(0.8))
     g.out(g.lerp(surface, black, cut), unreal.MaterialProperty.MP_BASE_COLOR)
     g.out(g.lerp(glow, section, cut), unreal.MaterialProperty.MP_EMISSIVE_COLOR)
 
-    rough = g.mul(g.scalar("Roughness", 0.6), g.noise(0.9, 0.85, 1.2))
+    rough = g.mul(g.scalar("Roughness", 0.6), g.noise(0.6, 0.95, 1.08))
     g.out(g.lerp(rough, g.value(1.0), cut), unreal.MaterialProperty.MP_ROUGHNESS)
-    g.out(g.lerp(g.scalar("Specular", 0.3), black, cut), unreal.MaterialProperty.MP_SPECULAR)
+    g.out(g.lerp(g.scalar("Specular", 0.22), black, cut), unreal.MaterialProperty.MP_SPECULAR)
     g.out(clip_mask(g, position), unreal.MaterialProperty.MP_OPACITY_MASK)
-
-    def subsurface():
-        g.out(g.lerp(g.mul(color, g.value(0.3)), black, cut), unreal.MaterialProperty.MP_SUBSURFACE_COLOR)
-        g.out(g.value(0.75), unreal.MaterialProperty.MP_OPACITY)
 
     def relief():
         # Microrelief procedural en espace tangent.
-        strength = g.scalar("Relief", 0.22)
+        strength = g.scalar("Relief", 0.05)
         shifted = g.add(position, g.node(unreal.MaterialExpressionConstant3Vector,
                                          constant=unreal.LinearColor(17.3, 5.1, 9.7, 1.0)))
-        nx = g.mul(g.noise(2.4, -1.0, 1.0, 3), strength)
-        ny = g.mul(g.noise(2.4, -1.0, 1.0, 3, shifted), strength)
+        nx = g.mul(g.noise(1.4, -1.0, 1.0, 2), strength)
+        ny = g.mul(g.noise(1.4, -1.0, 1.0, 2, shifted), strength)
         xy = g.two(unreal.MaterialExpressionAppendVector, nx, ny)
         normal = g.two(unreal.MaterialExpressionAppendVector, xy, g.value(1.0))
         g.out(normal, unreal.MaterialProperty.MP_NORMAL)
 
-    optional("diffusion sous-surfacique", subsurface)
     optional("microrelief", relief)
     g.finish()
 
@@ -182,8 +176,8 @@ def build_backdrop(name):
 
 
 def build_all():
-    for name, builder in (("M_AnatomieOpaque_v2", build_opaque), ("M_AnatomieVerre_v2", build_glass),
-                          ("M_AnatomieFond_v2", build_backdrop)):
+    for name, builder in (("M_AnatomieOpaque_v3", build_opaque), ("M_AnatomieVerre_v3", build_glass),
+                          ("M_AnatomieFond_v3", build_backdrop)):
         path = FOLDER + "/" + name
         if unreal.EditorAssetLibrary.does_asset_exist(path):
             continue

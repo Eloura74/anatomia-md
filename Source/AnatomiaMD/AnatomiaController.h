@@ -2,6 +2,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/PlayerController.h"
 #include "Anatomy/Classify.h"
+#include "Anatomy/Explode.h"
 #include "Anatomy/Session.h"
 #include <map>
 #include "AnatomiaController.generated.h"
@@ -21,6 +22,7 @@ struct FAnatomyPart
 	std::string Id;
 	anatomia::Category Category = anatomia::Category::Other;
 	FVector Center = FVector::ZeroVector;
+	FVector Half = FVector::ZeroVector;
 	bool bGhost = false;
 };
 
@@ -38,6 +40,16 @@ public:
 	virtual void PlayerTick(float DeltaTime) override;
 	void DrawOverlay(AHUD& Hud);
 
+	// Entrees, appelees par SAnatomiaCanvas.
+	void Orbit(const FVector2D& Delta);
+	void Pan(const FVector2D& Delta);
+	void Zoom(float Steps);
+	void HoverAt(const FVector2D& Pixel);
+	void HoverEnd();
+	void ClickAt(const FVector2D& Pixel, bool bAdd, bool bDouble);
+	bool Shortcut(const FKey& Key, bool bControl);
+	void SetDragging(bool bValue) { bDragging = bValue; }
+
 private:
 	static constexpr int32 LayerCount = static_cast<int32>(anatomia::Layer::Count);
 
@@ -49,6 +61,9 @@ private:
 	void SpawnBackdrop();
 	void UpdateCamera(float DeltaTime);
 	void Frame();
+	void FrameVisible();
+	void UpdateLayout();
+	void SetExplode(float Value);
 	void SetView(float Yaw, float Pitch);
 	void Apply();
 	void ApplyMaterial(int32 Index);
@@ -57,7 +72,7 @@ private:
 	bool TraceMesh(int32& Index, FVector& Point) const;
 
 	// Selection
-	void Pick();
+	void Pick(bool bAdd);
 	void Select(const std::set<std::string>& Elements, const FString& Title, const FString& ConceptId);
 	void SelectConcept(int32 Index);
 	void SelectBroader();
@@ -162,7 +177,10 @@ private:
 	float ViewYaw = -90.f;
 	float ViewPitch = 0.f;
 	float ViewDistance = 350.f;
-	FVector2D LastMouse = FVector2D::ZeroVector;
-	float DragLength = 0.f;
+	FVector2D MousePixel = FVector2D::ZeroVector;
+	bool bMouseOnView = false;
+	std::vector<int32> LayoutParts;
+	std::vector<FVector> LayoutOffsets;
+	bool bColumns = false;
 	bool bDragging = false;
 };

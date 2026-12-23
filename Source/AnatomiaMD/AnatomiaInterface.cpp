@@ -1,8 +1,10 @@
 ﻿#include "AnatomiaController.h"
+#include "AnatomiaCanvas.h"
 #include "AnatomiaShared.h"
 
 #include "Engine/GameViewportClient.h"
 #include "Engine/World.h"
+#include "Framework/Application/SlateApplication.h"
 #include "Styling/CoreStyle.h"
 #include "Widgets/Input/SButton.h"
 #include "Widgets/Input/SEditableTextBox.h"
@@ -135,7 +137,11 @@ void AAnatomiaController::BuildInterface()
 	Add(Note(TEXT("Inclinaison (coupe oblique)")), 4);
 	Add(Slider(&AAnatomiaController::ClipTilt));
 	Add(Head(TEXT("VUE ÉCLATÉE (schématique)")), 12);
-	Add(Slider(&AAnatomiaController::Explode));
+	Add(SNew(SSlider)
+		.IsFocusable(false)
+		.Value_Lambda([this]() { return Explode; })
+		.OnValueChanged_Lambda([this](float Value) { SetExplode(Value); }));
+	Add(Note(TEXT("Isolez un organe pour séparer ses pièces ; corps entier : une colonne par couche.")), 2);
 
 	Add(Head(TEXT("MESURE ET REPÈRES")), 12);
 	Add(Pair(
@@ -202,7 +208,7 @@ void AAnatomiaController::BuildInterface()
 					SNew(STextBlock).Font(Small).AutoWrapText(true).Text_Lambda([this]()
 					{
 						return FText::FromString(Card.IsEmpty() || bQuizWaiting
-							? FString(TEXT("Cliquez sur une structure.\nCtrl + clic : sélection multiple.")) : Card);
+							? FString(TEXT("Glisser : tourner. Clic droit ou Maj : déplacer. Molette : zoom.\nClic : sélectionner. Double clic : isoler. Ctrl + clic : ajouter.")) : Card);
 					})
 				]
 			]
@@ -211,7 +217,9 @@ void AAnatomiaController::BuildInterface()
 	];
 
 	auto Shown = [this]() { return bPanels ? EVisibility::Visible : EVisibility::Collapsed; };
+	const TSharedRef<SAnatomiaCanvas> Canvas = SNew(SAnatomiaCanvas, this);
 	Interface = SNew(SOverlay)
+		+ SOverlay::Slot()[ Canvas ]
 		+ SOverlay::Slot().HAlign(HAlign_Left)
 		[ SNew(SBox).WidthOverride(290.f).Visibility_Lambda(Shown)[ Left ] ]
 		+ SOverlay::Slot().HAlign(HAlign_Right)
@@ -227,4 +235,5 @@ void AAnatomiaController::BuildInterface()
 			})
 		];
 	Viewport->AddViewportWidgetContent(Interface.ToSharedRef(), 10);
+	FSlateApplication::Get().SetKeyboardFocus(Canvas);
 }
