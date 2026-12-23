@@ -1,0 +1,6 @@
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+atlas_test
+__pycache__/

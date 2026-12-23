@@ -1,0 +1,3 @@
+{"FileVersion":3,"EngineAssociation":"","Modules":[
+{"Name":"AnatomyCore","Type":"Runtime","LoadingPhase":"Default"},
+{"Name":"AnatomiaMD","Type":"Runtime","LoadingPhase":"Default"}]}
