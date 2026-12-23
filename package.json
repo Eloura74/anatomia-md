@@ -21,6 +21,7 @@
     "three-mesh-bvh": "0.8.3"
   },
   "devDependencies": {
+    "@fontsource/chakra-petch": "^5.3.1",
     "esbuild": "0.28.2"
   }
 }

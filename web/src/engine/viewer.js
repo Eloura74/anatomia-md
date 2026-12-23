@@ -11,6 +11,17 @@ import { acceleratedRaycast, computeBoundsTree } from 'three-mesh-bvh';
 import { decodePart, principalAxis, ready } from './geometry.js';
 import { surfaceMaterial, glassMaterial } from './materials.js';
 import { STAGES, turntable } from './stages.js';
+import { createShared } from './holo/shared.js';
+import { holoMaterial } from './holo/materials.js';
+import { createProjector, holoBackdrop } from './holo/projector.js';
+import { createPyramid, createAnaglyph } from './projection.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+// Rayons X : opacite relative de chaque systeme (peau, muscles, os, arteres, veines, nerfs, organes, autre).
+const XRAY_WEIGHT = [0.8, 0.9, 5.5, 3, 3, 2, 1.8, 1];
+// Couleurs de l'image exportee quand le rendu n'est pas classique.
+const NIGHT = { stops: ['#071f36', '#031020', '#01060e'], credit: 'rgba(190,232,255,0.75)', light: false };
 
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
 THREE.Mesh.prototype.raycast = acceleratedRaycast;
@@ -77,6 +88,12 @@ export class Viewer {
     this.lastChange = 0;
     this.flight = null;
     this.onFrame = [];
+    this.style = 'classic';       // 'classic' | 'holo' | 'xray'
+    this.projection = null;       // null | 'pyramid' | 'anaglyph'
+    this.shared = createShared();
+    this.strength = { value: 0.8 };
+    this.scan = null;
+    this.exposure = 1.22;
     this.setupComposer();
     this.resize();
   }
@@ -118,6 +135,8 @@ export class Viewer {
     this.renderer.setSize(w, h, false);
     this.composer.setPixelRatio(this.ratio);
     this.composer.setSize(w, h);
+    this.glow?.setPixelRatio(this.ratio);
+    this.glow?.setSize(w, h);
     this.invalidate();
   }
 
@@ -135,6 +154,7 @@ export class Viewer {
     this.floor.geometry.dispose();
     this.floor = floor;
     this.scene.add(floor);
+    floor.visible = this.style === 'classic' && !this.noFloor;
     this.tintShells?.();
     this.invalidate();
   }
@@ -204,6 +224,108 @@ export class Viewer {
     return this.glass[layer] ||= glassMaterial(layer, { planes: this.planes, fade: this.fade, lift: this.lift });
   }
 
+  // Materiau d'une piece selon le rendu choisi.
+  materialFor(index, ghost) {
+    const item = this.parts[index];
+    if (this.style === 'classic') return ghost ? this.glassFor(index) : item.solid;
+    const chosen = item.solid.userData.uniforms.uSelected.value > 0;
+    const kind = ghost ? 'glass' : this.style === 'xray' && !chosen ? 'xray' : 'surface';
+    item.holo ||= {};
+    return item.holo[kind] ||= holoMaterial(item, {
+      kind, shared: this.shared, planes: this.planes, strength: this.strength, fade: this.fade,
+      weight: kind === 'xray' ? XRAY_WEIGHT[this.meta.parts[index].layer] ?? 2 : 1,
+    });
+  }
+
+  // ---- Rendus holographique et rayons X
+  setStyle(name) {
+    if (!['classic', 'holo', 'xray'].includes(name) || name === this.style) return;
+    this.style = name;
+    const night = name !== 'classic';
+    if (night && !this.projector) {
+      this.projector = createProjector(this.shared);
+      this.backdropTexture = holoBackdrop();
+      this.scene.add(this.projector);
+    }
+    this.scene.background = night ? this.backdropTexture : null;
+    this.renderer.toneMapping = night ? THREE.NoToneMapping : THREE.AgXToneMapping;
+    if (this.projector) this.projector.visible = night;
+    this.floor.visible = !night && !this.noFloor;
+    this.parts.forEach((item, i) => { if (item) item.mesh.material = this.materialFor(i, item.ghost); });
+    this.refit();
+    if (night) this.materialize();
+    else this.shared.uReveal.value = 100;
+    this.invalidate();
+  }
+
+  // Le projecteur et la finesse des lignes suivent la taille de ce qui est affiche.
+  refit() {
+    const box = this.visibleBox();
+    if (box.isEmpty()) return;
+    this.extent = { min: box.min.y, max: box.max.y };
+    const height = Math.max(0.02, box.max.y - box.min.y);
+    this.shared.uFreq.value = 1500 / height;
+    this.shared.uBand.value = 1500 / height;
+    // Plus il y a de pieces superposees, plus chaque contour additif doit etre discret.
+    const count = this.parts.filter(p => p && p.mesh.visible).length;
+    this.strength.value = Math.max(0.16, Math.min(0.9, 9 / Math.sqrt(count + 1) * 0.55));
+    this.projector?.fit(box);
+  }
+
+  // Le modele apparait de bas en haut, derriere une ligne de lumiere.
+  materialize() {
+    if (this.style === 'classic' || calm.matches || !this.extent) { this.shared.uReveal.value = 100; return; }
+    this.scan = { start: performance.now(), length: 1500 };
+    this.shared.uReveal.value = this.extent.min;
+    this.invalidate();
+  }
+
+  get animated() { return this.style !== 'classic' && this.quality && !calm.matches; }
+
+  animate(now) {
+    const { uTime, uSweep, uReveal } = this.shared;
+    uTime.value = now / 1000;
+    if (this.extent) {
+      const { min, max } = this.extent, height = max - min;
+      uSweep.value = min - height * 0.3 + (now / 5200 % 1) * height * 1.6;
+      if (this.scan) {
+        const t = Math.min(1, (now - this.scan.start) / this.scan.length);
+        uReveal.value = min + (height * 1.05) * t * t * (3 - 2 * t);
+        if (t >= 1) { this.scan = null; uReveal.value = 100; }
+      }
+    }
+    this.invalidate();
+  }
+
+  // ---- Projection en relief
+  setProjection(name) {
+    this.flat?.dispose();
+    this.flat = null;
+    this.projection = name || null;
+    const make = { pyramid: createPyramid, anaglyph: createAnaglyph }[name];
+    if (make) this.flat = make(this.renderer, this.scene, this.camera, this.controls.target);
+    this.invalidate();
+  }
+
+  backdrop() { return this.style === 'classic' ? this.stage : NIGHT; }
+
+  holoRender(sharp) {
+    if (!this.bloom) {
+      const size = new THREE.Vector2();
+      this.renderer.getSize(size);
+      this.glow = new EffectComposer(this.renderer, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 }));
+      this.glow.addPass(new RenderPass(this.scene, this.camera));
+      this.bloom = new UnrealBloomPass(size, 0.42, 0.45, 0.42);
+      this.glow.addPass(this.bloom);
+      this.glow.addPass(new OutputPass());
+      this.glow.setPixelRatio(this.ratio);
+      this.glow.setSize(size.x, size.y);
+    }
+    // Le halo coute cher : il est coupe en qualite economique.
+    if (this.quality) this.glow.render();
+    else this.renderer.render(this.scene, this.camera);
+  }
+
   // states : par piece, { shown, ghost, selected }.
   apply(states) {
     let ghosts = false, chosen = false;
@@ -212,15 +334,16 @@ export class Viewer {
       const s = states(i);
       item.mesh.visible = s.shown;
       item.ghost = s.ghost;
-      item.mesh.material = s.ghost ? this.glassFor(i) : item.solid;
-      item.mesh.renderOrder = s.ghost ? 2 : 0;
       item.solid.userData.uniforms.uSelected.value = s.selected ? 1 : 0;
+      item.mesh.material = this.materialFor(i, s.ghost);
+      item.mesh.renderOrder = s.ghost ? 2 : 0;
       ghosts ||= s.shown && s.ghost;
       chosen ||= s.shown && s.selected;
     });
     // Autour d'une structure mise en evidence, le verre s'efface davantage.
     this.fade.value = chosen ? 0.5 : 1;
     this.hasGhosts = ghosts;
+    if (this.style !== 'classic') this.refit();
     this.invalidate();
   }
 
@@ -259,6 +382,23 @@ export class Viewer {
       from: this.camera.position.clone().sub(this.controls.target), to: goal.clone().sub(center),
       fromTarget: this.controls.target.clone(), toTarget: center,
     };
+    this.invalidate();
+  }
+
+  // Rejoint une position de camera donnee (position et point vise), d'un coup si length vaut 0.
+  flyToPose(position, target, length = 650) {
+    const goal = new THREE.Vector3(...position), center = new THREE.Vector3(...target);
+    if (!length || calm.matches) {
+      this.flight = null;
+      this.camera.position.copy(goal);
+      this.controls.target.copy(center);
+    } else {
+      this.flight = {
+        start: performance.now(), length,
+        from: this.camera.position.clone().sub(this.controls.target), to: goal.sub(center),
+        fromTarget: this.controls.target.clone(), toTarget: center,
+      };
+    }
     this.invalidate();
   }
 
@@ -346,6 +486,9 @@ export class Viewer {
   }
 
   render(sharp) {
+    if (this.flat) return this.flat.render(this.projection === 'pyramid' ? [this.floor, this.projector].filter(o => o?.visible) : []);
+    if (this.style !== 'classic') return this.holoRender(sharp);
+    // L'occlusion ambiante ne s'applique qu'aux vues sans transparence.
     if (sharp && this.quality && !this.hasGhosts) this.composer.render();
     else this.renderer.render(this.scene, this.camera);
   }
@@ -378,11 +521,13 @@ export class Viewer {
       }
       if (moving) this.invalidate();
       for (const hook of this.onFrame) hook(now);
+      // Animations holographiques a 30 images par seconde au plus, pour menager la batterie.
+      if (this.animated && now - (this.animatedAt || 0) > 32) { this.animatedAt = now; this.animate(now); }
       if (this.dirty) {
         this.dirty = false;
         this.watch(now);
         this.render(false);
-        this.sharpPending = this.quality;
+        this.sharpPending = this.quality && this.style === 'classic' && !this.flat;
       } else if (this.sharpPending && now - this.lastChange > 260) {
         // Image au repos : occlusion ambiante pour detacher les reliefs.
         this.sharpPending = false;

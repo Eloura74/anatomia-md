@@ -13,14 +13,16 @@
     <p>Cliquez une structure, ou cherchez son nom. Double-cliquez pour l'isoler.</p>
     <h2>Visites guidées</h2>
     <div id="tour-list"></div>
+    <div id="favorites-block" hidden><h2>Mes favoris et notes</h2><div id="favorites" class="chips"></div></div>
     <h2>S'exercer</h2>
     <div class="stack">
+      <button id="btn-revision" class="wide primary" hidden></button>
       <button id="btn-quiz-find" class="wide">Localiser une structure</button>
       <button id="btn-quiz-name" class="wide">Nommer la structure montrée</button>
     </div>
   </div>
   <div id="sheet" hidden>
-    <h3 id="name"></h3>
+    <div class="title-row"><h3 id="name"></h3><button id="say-name" class="icon" title="Écouter le nom" aria-label="Écouter le nom" hidden><svg><use href="#i-sound"/></svg></button></div>
     <p id="latin"></p>
     <div class="row">
       <button id="act-isolate">Isoler</button>
@@ -30,6 +32,11 @@
     </div>
     <button id="act-studio" class="primary wide" hidden>Voir l'organe en détail</button>
     <div id="card"></div>
+    <div id="notes">
+      <h2>Ma note</h2>
+      <textarea id="note-text" rows="2" maxlength="2000" placeholder="Visible par vous seul, sur cet appareil" aria-label="Ma note sur cette structure"></textarea>
+      <button id="note-favorite" aria-pressed="false">★ Favori</button>
+    </div>
     <div id="parents-block"><h2>Fait partie de</h2><div id="parents" class="chips"></div></div>
     <div id="children-block"><h2>Contient</h2><div id="children" class="chips"></div></div>
     <p class="meta" id="ids"></p>
@@ -59,6 +66,11 @@
   <label>Écartement des pièces <input id="explode" type="range" min="0" max="1" step="0.005" value="0"></label>
 </div>
 
+<div id="pop-dissect" class="panel pop" hidden>
+  <label><span id="dissect-name">Corps entier</span><input id="dissect" type="range" min="0" max="8" step="1" value="0"></label>
+  <div class="row"><button id="dissect-play">Dérouler automatiquement</button></div>
+</div>
+
 <div id="tour" class="panel" hidden>
   <p class="eyebrow" id="tour-title"></p>
   <p id="tour-text"></p>
@@ -81,9 +93,11 @@
   <button id="btn-systems" class="small-only"><svg><use href="#i-layers"/></svg><span>Systèmes</span></button>
   <button id="btn-clip"><svg><use href="#i-cut"/></svg><span>Coupe</span></button>
   <button id="btn-explode"><svg><use href="#i-explode"/></svg><span>Éclaté</span></button>
+  <button id="btn-dissect" title="Retirer les systèmes un à un"><svg><use href="#i-dissect"/></svg><span>Dissection</span></button>
   <button id="btn-measure" title="Distance entre deux points (M)"><svg><use href="#i-ruler"/></svg><span>Mesurer</span></button>
   <button id="btn-labels" title="Noms sur le modèle (T)"><svg><use href="#i-tag"/></svg><span>Étiquettes</span></button>
   <button id="btn-spin"><svg><use href="#i-spin"/></svg><span>Rotation</span></button>
+  <button data-annotate title="Dessiner ou pointer sur l'écran"><svg><use href="#i-pen"/></svg><span>Dessiner</span></button>
   <button id="btn-undo" title="Ctrl + Z"><svg><use href="#i-undo"/></svg><span>Annuler</span></button>
   <button id="btn-reset"><svg><use href="#i-reset"/></svg><span>Accueil</span></button>
 </footer>

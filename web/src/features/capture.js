@@ -10,7 +10,7 @@ export async function saveImage(canvas) {
   out.height = canvas.height;
   const g = out.getContext('2d');
   // Le canevas 3D est transparent : le fond choisi est dessine dans l'image.
-  const stage = app.viewer.stage;
+  const stage = (inStudio() ? app.studio.viewer : app.viewer).backdrop();
   const fill = g.createRadialGradient(out.width / 2, out.height * 0.4, 0, out.width / 2, out.height * 0.4, Math.hypot(out.width, out.height) * 0.6);
   stage.stops.forEach((color, i) => fill.addColorStop([0, 0.5, 1][i], color));
   g.fillStyle = fill;

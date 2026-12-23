@@ -2,7 +2,7 @@
 import { STAGES } from '../engine/stages.js';
 
 const KEY = 'anatomia.prefs';
-const DEFAULTS = { ui: 'sombre', stage: 'graphite', quality: 'auto', text: 'normal' };
+const DEFAULTS = { ui: 'sombre', stage: 'graphite', quality: 'auto', text: 'normal', render: 'classic' };
 const system = window.matchMedia('(prefers-color-scheme: light)');
 
 export function createPrefs({ onChange }) {
@@ -14,10 +14,12 @@ export function createPrefs({ onChange }) {
 
   function apply(changed) {
     const root = document.documentElement;
-    const theme = prefs.ui === 'auto' ? (system.matches ? 'clair' : 'sombre') : prefs.ui;
+    // Les rendus lumineux imposent une interface sombre.
+    const theme = prefs.render !== 'classic' ? 'sombre' : prefs.ui === 'auto' ? (system.matches ? 'clair' : 'sombre') : prefs.ui;
     root.dataset.theme = theme;
     root.dataset.stage = prefs.stage;
     root.dataset.text = prefs.text;
+    root.dataset.render = prefs.render;
     // Couleur de la barre de titre de la fenetre installee.
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'clair' ? '#eef1f4' : '#0a0e14');
     for (const group of panel.querySelectorAll('[data-pref]')) {

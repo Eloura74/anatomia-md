@@ -1,0 +1,64 @@
+# Reprendre le projet
+
+## Essayer
+
+    npm ci
+    npm run dev                         # http://localhost:8765
+    npm test                            # serveur et contenu, sans navigateur
+    npm run build && npm run test:e2e   # parcours complets dans Chromium
+
+Les essais de navigateur demandent Playwright, volontairement absent de `package.json` pour ne pas alourdir la
+construction en ligne :
+
+    npm install --no-save playwright && npx playwright install chromium
+
+Ils sont lents sans carte graphique (plusieurs minutes par fichier).
+
+## Publier
+
+- `main` : le site public. Chaque envoi le redéploie.
+- Toute autre branche : un aperçu Vercel à part, à essayer avant de fusionner dans `main`.
+
+## Recettes
+
+**Une commande dans la palette (Ctrl + K)**
+
+    import { addCommands } from './commands.js';
+    addCommands(() => [{ group: 'Outil', title: 'Ma fonction', keywords: 'synonymes', run: () => {} }]);
+
+**Une fonction** : un fichier dans `web/src/features/` qui exporte `bindX()`, appelé dans `bindUi()` (`main.js`).
+Son HTML va dans `partials/`, son style dans `styles/features.css`, son essai dans `tests/e2e/`.
+
+**Un rendu 3D** : son nom dans `RENDERS` (`features/render-mode.js`), ses matériaux dans `engine/holo/`, le choix
+du matériau dans `materialFor()` (`engine/viewer.js`), un bouton dans les réglages (`partials/dialogs.html`).
+Dans un shader, ne jamais normaliser un vecteur qui peut être nul : un seul pixel invalide noircit toute l'image
+à cause du halo (voir `unit()` dans `engine/holo/materials.js`).
+
+**Un thème** : `styles/themes.css`. **Un fond de scène** : `engine/stages.js`.
+
+**Un texte, un nom ou une visite** : modifier `content/lexique/`, puis `npm run sync:unreal` et `npm test`.
+Citer la source ; ne rien présenter comme relu tant qu'un professionnel ne l'a pas fait.
+
+**Une route serveur** : `server/app.mjs`, la logique dans `server/lib/`, un essai dans `tests/unit/`.
+
+**Les modèles 3D** (rarement) :
+
+    node scripts/data/build_meshes.mjs <stl BodyParts3D 3.0> <meta.json> assets/anatomy/body
+    node scripts/data/build_organs.mjs <3d-vh-m-united.glb> content/lexique/organes_fr.tsv assets/anatomy/organs
+
+`meta.json` vient de `scripts/data/export_names.cpp` ; les vignettes de `scripts/data/thumbs.py`.
+
+**L'installateur Windows** (NSIS), après `npm run build` :
+
+    makensis -DSOURCE=$PWD/dist/offline -DOUT=$PWD/dist/AnatomiaMD_Installateur.exe -DVERSION=2.0 web/installer/AnatomiaMD.nsi
+
+## Règles à ne pas perdre
+
+- Ne jamais présenter une fonction simulée comme fonctionnelle, ni annoncer une fluidité non mesurée.
+- Ne jamais inventer une donnée médicale, une référence ou une structure anatomique.
+- Aucun modèle sans provenance et licence connues (`docs/ASSET_LICENSES.md`).
+- Aucune validation par un professionnel ne doit être simulée ; aucun usage clinique n'est revendiqué.
+- Pas de télémétrie sans consentement ; aucune donnée médicale envoyée à un service externe.
+- Dire si une animation est illustrative.
+- Projet indépendant : ne toucher à aucun autre projet, compte, base ou secret.
+- Priorités : exactitude, fiabilité, qualité visuelle, fluidité, ergonomie, stabilité, maintenabilité, évolutivité.

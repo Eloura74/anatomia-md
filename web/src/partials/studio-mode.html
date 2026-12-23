@@ -2,6 +2,7 @@
   <canvas id="studio-view" aria-label="Organe en trois dimensions"></canvas>
   <svg id="s-lines" aria-hidden="true"></svg>
   <div id="s-labels" aria-hidden="true"></div>
+  <div id="s-compass" class="compass"></div>
   <nav id="organ-list" class="panel" aria-label="Organes"></nav>
   <aside id="studio-info" class="panel">
     <h3 id="studio-title"></h3>
@@ -9,7 +10,8 @@
     <button id="s-quiz" class="wide"><svg><use href="#i-quiz"/></svg> S'exercer sur cet organe</button>
     <div id="picked" hidden>
       <button id="picked-close" class="x" aria-label="Désélectionner">×</button>
-      <p id="picked-name"></p><p id="picked-latin"></p>
+      <div class="title-row"><p id="picked-name"></p><button id="say-picked" class="icon" title="Écouter le nom" aria-label="Écouter le nom" hidden><svg><use href="#i-sound"/></svg></button></div>
+      <p id="picked-latin"></p>
       <button id="picked-only">Afficher seul</button>
     </div>
     <div id="studio-card"></div>
@@ -27,6 +29,7 @@
     <input id="s-clip" type="range" min="0" max="1" step="0.002" value="0.5" aria-label="Position de la coupe">
     <button id="s-labels-btn"><svg><use href="#i-tag"/></svg><span>Étiquettes</span></button>
     <button id="s-spin"><svg><use href="#i-spin"/></svg><span>Rotation</span></button>
+    <button data-annotate title="Dessiner ou pointer sur l'écran"><svg><use href="#i-pen"/></svg><span>Dessiner</span></button>
     <button id="s-present" title="Masquer les panneaux pour projeter ou montrer à quelqu'un"><svg><use href="#i-screen"/></svg><span>Présentation</span></button>
     <button id="s-reset"><svg><use href="#i-reset"/></svg><span>Réinitialiser</span></button>
   </footer>

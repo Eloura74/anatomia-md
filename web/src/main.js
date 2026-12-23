@@ -24,6 +24,15 @@ import { saveImage, capture } from './features/capture.js';
 import { restoreView, shareCurrentView } from './features/view-link.js';
 import { bindReport } from './features/report.js';
 import { welcome, setupInstall } from './features/startup.js';
+import { applyRender, bindRenderMode, bindCompass, viewers } from './features/render-mode.js';
+import { addBaseCommands } from './features/commands.js';
+import { bindPalette } from './features/palette.js';
+import { bindDissection } from './features/dissection.js';
+import { bindAnnotate } from './features/annotate.js';
+import { bindLessons, receiveLink } from './features/lessons.js';
+import { bindNotes } from './features/notes.js';
+import { bindRevision } from './features/revision.js';
+import { bindSpeech } from './features/speech.js';
 
 function createViewer(meta) {
   try {
@@ -37,8 +46,6 @@ function createViewer(meta) {
   }
 }
 
-const viewers = () => [app.viewer, app.studio?.viewer].filter(Boolean);
-
 function setupPrefs() {
   app.prefs = createPrefs({
     onChange(prefs, changed) {
@@ -51,6 +58,7 @@ function setupPrefs() {
 function applyLook(viewer, prefs, changed) {
   if (!changed || changed === 'stage') viewer.setStage(prefs.stage);
   if (!changed || changed === 'quality') viewer.setQuality(prefs.quality);
+  if (!changed || changed === 'render') applyRender(prefs.render, [viewer]);
 }
 
 function bindUi() {
@@ -64,6 +72,16 @@ function bindUi() {
   bindOverlay();
   bindInput();
   bindReport();
+  bindRenderMode();
+  bindCompass(app.viewer, 'compass');
+  addBaseCommands();
+  bindPalette();
+  bindDissection();
+  bindAnnotate();
+  bindLessons();
+  bindNotes();
+  bindRevision();
+  bindSpeech();
   $('btn-capture').onclick = capture;
   $('btn-help').onclick = () => $('help').showModal();
   $('btn-share').onclick = shareCurrentView;
@@ -94,6 +112,7 @@ async function streamBody() {
     if (first) {
       first = false;
       viewer.flyTo(viewer.visibleBox(), front, true);
+      viewer.materialize();
       $('loading').classList.add('done');
       $('streaming').hidden = false;
     }
@@ -110,7 +129,7 @@ async function loadStudio() {
     catalog: app.catalog, cards: app.meta.cards, toast, save: saveImage, quiz,
     locked: id => app.account.locked(id),
     onLocked: () => app.account.offers(),
-    onViewer: viewer => applyLook(viewer, app.prefs.get()),
+    onViewer: viewer => { applyLook(viewer, app.prefs.get()); bindCompass(viewer, 's-compass'); },
     loadOrgan: id => {
       const organ = app.catalog.organs.find(o => o.id === id);
       const url = organ.premium ? `api/organ?id=${id}&v=${VERSION.slice(3)}` : `data/organ_${id}.bin${VERSION}`;
@@ -136,10 +155,11 @@ async function main() {
     studio: app.studio, setMode, quiz, account: app.account, prefs: app.prefs,
   };
 
+  const open = view => (view.m === 's' ? receiveLink(view.d) : restoreView(view));
   const view = readView(location.hash);
-  if (view) await restoreView(view);
+  if (view) await open(view);
   else if (!location.hash) welcome();
-  window.addEventListener('hashchange', () => { const next = readView(location.hash); if (next) restoreView(next); });
+  window.addEventListener('hashchange', () => { const next = readView(location.hash); if (next) open(next); });
 }
 
 main().catch(error => {

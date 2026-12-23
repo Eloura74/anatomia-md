@@ -1,8 +1,8 @@
 <header id="top">
   <div class="brand"><span class="mark"></span><div><h1>Anatomia <em>MD</em></h1><p>Atlas anatomique 3D</p></div></div>
   <div class="modes" role="group" aria-label="Mode">
-    <button id="mode-body" class="on">Corps entier</button>
-    <button id="mode-studio">Organes en détail</button>
+    <button id="mode-body" class="on">Corps<span class="long"> entier</span></button>
+    <button id="mode-studio">Organes<span class="long"> en détail</span></button>
   </div>
   <div class="search">
     <input id="q" type="search" placeholder="Rechercher : cœur, fémur, grand pectoral…" autocomplete="off" aria-label="Rechercher une structure">
@@ -10,6 +10,9 @@
     <ul id="results" role="listbox" hidden></ul>
   </div>
   <nav class="actions">
+    <button id="btn-holo" title="Rendu holographique (O)" aria-pressed="false"><svg><use href="#i-holo"/></svg><span>Hologramme</span></button>
+    <button id="btn-commands" title="Toutes les commandes (Ctrl + K)"><svg><use href="#i-command"/></svg><span>Commandes</span></button>
+    <button id="btn-lessons" title="Mes cours : composer et présenter"><svg><use href="#i-lesson"/></svg><span>Cours</span></button>
     <button id="btn-share" title="Partager cette vue (lien et QR code)"><svg><use href="#i-share"/></svg><span>Partager</span></button>
     <button id="btn-capture" title="Enregistrer une image"><svg><use href="#i-capture"/></svg><span>Image</span></button>
     <button id="btn-look" title="Apparence" aria-haspopup="true" aria-expanded="false"><svg><use href="#i-look"/></svg><span>Apparence</span></button>
@@ -19,6 +22,9 @@
 </header>
 
 <div id="prefs" class="panel" hidden>
+  <h2>Rendu 3D</h2>
+  <div class="seg" data-pref="render"><button data-value="classic">Classique</button><button data-value="holo">Hologramme</button><button data-value="xray">Rayons X</button></div>
+  <div class="row projections"><button data-projection="pyramid">Pyramide holographique</button><button data-projection="anaglyph">Lunettes 3D</button></div>
   <h2>Interface</h2>
   <div class="seg" data-pref="ui"><button data-value="sombre">Sombre</button><button data-value="clair">Clair</button><button data-value="auto">Automatique</button></div>
   <h2>Fond de la vue 3D</h2>

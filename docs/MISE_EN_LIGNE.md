@@ -1,9 +1,10 @@
 # Mise en ligne et activation des offres
 
 ## 1. Site gratuit (maintenant)
-Vercel → Add New → Project → importer `anatomia-md`. Preset « Other », racine `./`, aucune commande de
-construction, **aucune variable d'environnement** → Deploy. Tous les organes sont alors libres et aucun bouton de
-compte n'apparaît. Chaque envoi sur la branche `main` redéploie ce seul projet.
+Vercel → Add New → Project → importer `anatomia-md`. Preset « Other », racine `./` (les commandes viennent de
+`vercel.json`), **aucune variable d'environnement** → Deploy. Tous les organes sont alors libres et aucun bouton de
+compte n'apparaît. Chaque envoi sur la branche `main` redéploie ce seul projet ; les autres branches donnent un
+aperçu.
 
 L'offre gratuite de Vercel (Hobby) est réservée à un usage **non commercial** (vercel.com/legal/terms).
 Passer en Pro avant de vendre ou de faire payer un établissement.
@@ -11,7 +12,7 @@ Passer en Pro avant de vendre ou de faire payer un établissement.
 ## 2. Avant de proposer l'application à un établissement
 1. Faire relire les noms (`relecture_noms.csv`) et les fiches par un anatomiste.
 2. Essayer sur les machines réelles de l'établissement.
-3. Compléter les champs « à compléter » de `Web/src/site/mentions.html` et `confidentialite.html`, reconstruire,
+3. Compléter les champs « à compléter » de `web/src/static/mentions.html` et `confidentialite.html`, reconstruire,
    et faire relire ces pages (un établissement demandera aussi un contrat de sous-traitance RGPD s'il y a des comptes).
 4. Définir `CONTACT_EMAIL` dans Vercel pour recevoir les signalements d'erreur.
 

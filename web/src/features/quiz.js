@@ -30,11 +30,13 @@ function createQuiz() {
     window.dispatchEvent(new Event('resize'));
   }
 
+  const listeners = [];
   function start(hooks, kind) {
     bind();
     stop();
     const pool = hooks.pool(kind);
-    if (pool.length < 4) return false;
+    // Une revision peut porter sur une seule structure : les autres propositions viennent d'ailleurs.
+    if (pool.length < (hooks.others ? 1 : 4)) return false;
     const questions = shuffle(pool.slice()).filter((q, i, all) => all.findIndex(o => o.name === q.name) === i).slice(0, length);
     session = { hooks, kind, pool, questions, index: -1, score: 0, missed: [], answered: true };
     document.body.classList.add('quizzing');
@@ -54,7 +56,7 @@ function createQuiz() {
     $('quiz-recap').replaceChildren();
     $('quiz-kind').textContent = `${session.kind === 'find' ? 'Localiser' : 'Nommer'} · question ${session.index + 1} sur ${session.questions.length}`;
     $('quiz-text').textContent = session.kind === 'find' ? `Cliquez sur : ${target.name}` : 'Quelle est la structure en surbrillance ?';
-    const choices = session.kind === 'name' ? shuffle([target, ...distractors(target, session.pool)]) : [];
+    const choices = session.kind === 'name' ? shuffle([target, ...distractors(target, session.hooks.others?.() || session.pool)]) : [];
     $('quiz-choices').replaceChildren(...choices.map(c => node('button', c.name, { onclick: e => choose(c, e.currentTarget) })));
     $('quiz-next').textContent = 'Passer';
     $('quiz-next').hidden = false;
@@ -72,6 +74,7 @@ function createQuiz() {
     const target = session.questions[session.index];
     session.answered = true;
     if (right) session.score++; else session.missed.push(target);
+    for (const listener of listeners) listener(target, right);
     $('quiz-text').textContent = message;
     $('quiz-next').textContent = session.index === session.questions.length - 1 ? 'Voir le bilan' : 'Question suivante';
     progress();
@@ -138,6 +141,7 @@ function createQuiz() {
   }
   return {
     start, stop, picked,
+    onResult: listener => listeners.push(listener),
     get active() { return !!session; },
     get finding() { return !!session && session.kind === 'find'; },
     get answered() { return session?.answered; },

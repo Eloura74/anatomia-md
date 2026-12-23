@@ -27,11 +27,13 @@ export function currentView() {
 }
 
 // Un lien peut venir de n'importe qui : chaque valeur est verifiee avant usage.
-export async function restoreView(view) {
+export async function restoreView(view, { smooth = false } = {}) {
+  // La camera arrive en douceur pendant une presentation, d'un coup a l'ouverture d'un lien.
+  const aim = viewer => setTimeout(() => decodeCamera(viewer, view.cam, smooth), 60);
   if (view.m === 'o') {
     if (!app.studio) return;
-    await setMode('studio', view.o);
-    if (await app.studio.restore(view)) setTimeout(() => decodeCamera(app.studio.viewer, view.cam), 60);
+    if (!inStudio()) await setMode('studio', view.o);
+    if (await app.studio.restore(view)) aim(app.studio.viewer);
     return;
   }
   await setMode('body');
@@ -51,8 +53,8 @@ export async function restoreView(view) {
   syncClip();
   refresh();
   const tour = app.meta.tours[Number(view.t)];
-  if (view.t !== undefined && tour) { startTour(tour); showStep(Number(view.e) || 0); }
-  setTimeout(() => decodeCamera(app.viewer, view.cam), 60);
+  if (view.t !== undefined && view.t !== '' && tour) { startTour(tour); showStep(Number(view.e) || 0); }
+  aim(app.viewer);
 }
 
 export function shareCurrentView() {

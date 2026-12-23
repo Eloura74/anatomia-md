@@ -20,7 +20,7 @@ const MODELS = [
   'couleurs et grain de surface illustratifs, noms francais ajoutes, noms errones de la source corriges',
   '(cotes gauche/droite inverses, trois aires corticales marquees a verifier).',
 ];
-const LIBRARIES = [['three', 'LICENSE'], ['three-mesh-bvh', 'LICENSE'], ['meshoptimizer', 'LICENSE.md'], ['qrcode-generator', 'LICENSE']];
+const LIBRARIES = [['three', 'LICENSE'], ['three-mesh-bvh', 'LICENSE'], ['meshoptimizer', 'LICENSE.md'], ['qrcode-generator', 'LICENSE'], ['@fontsource/chakra-petch', 'LICENSE']];
 
 export async function licences() {
   const parts = [...MODELS];

@@ -1,11 +1,38 @@
 # Anatomia MD
-Atlas anatomique 3D en français : corps entier et 11 ensembles d'organes, coupes, vue éclatée, exercices.
+
+Atlas anatomique 3D en français : corps entier (934 pièces) et 11 ensembles d'organes, coupes, dissection,
+exercices, cours, rendu classique, holographique ou rayons X.
+
 Outil d'enseignement en préparation : **contenu non validé par un anatomiste, aucun usage clinique.**
 
-- `Web/` : sources du site et de la version hors ligne ; `public/`, `private/` : site construit
-- `api/`, `server/`, `supabase/` : comptes et abonnements (désactivés par défaut)
-- `Source/`, `Content/`, `Config/` : application Unreal
-- [Mise en ligne](Docs/MISE_EN_LIGNE.md) · [État réel](PROJECT_STATUS.md) · [Validation](MEDICAL_VALIDATION.md) ·
-  [Licences](ASSET_LICENSES.md) · [Performances](PERFORMANCE_BENCHMARKS.md)
+## Démarrer
+
+    npm ci
+    npm run dev        # construit le site puis le sert sur http://localhost:8765
+    npm test           # serveur et contenu
+
+Node 22 ou plus. Aucune variable d'environnement n'est nécessaire (comptes et paiement désactivés par défaut).
+
+## Le dépôt
+
+    web/        sources du site (web/src) et installateur Windows (web/installer)
+    server/     fonction serveur (comptes, organes de l'offre payante) ; api/ est son point d'entrée Vercel
+    content/    textes et noms français : la référence
+    assets/     modèles 3D prêts à l'emploi
+    scripts/    construction du site, serveur d'essai, préparation des modèles
+    tests/      essais unitaires et essais dans un navigateur
+    docs/       documentation
+    unreal/     application Unreal (première version, évolue à part)
+    supabase/   schéma de la base de données des comptes
+
+`public/` (site) et `dist/` (version hors ligne) sont construits : ils ne sont pas versionnés.
+
+## Documentation
+
+- [Reprendre le projet](docs/REPRENDRE.md) : essayer, publier, ajouter une fonction
+- [Architecture](docs/ARCHITECTURE.md)
+- [Mise en ligne et offres](docs/MISE_EN_LIGNE.md)
+- [État réel](docs/PROJECT_STATUS.md) · [Validation médicale](docs/MEDICAL_VALIDATION.md) ·
+  [Licences](docs/ASSET_LICENSES.md) · [Performances](docs/PERFORMANCE_BENCHMARKS.md)
 
 Modèles : BodyParts3D (CC BY-SA 2.1 JP) et Human Reference Atlas (CC BY 4.0).

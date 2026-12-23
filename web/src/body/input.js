@@ -10,6 +10,7 @@ import { select, isolate, hideSelection, reset } from './selection.js';
 import { leaveModes, popover, syncClip, inStudio } from './modes.js';
 import { addMeasurePoint, setMeasure } from './overlay.js';
 import { showStep } from './tours.js';
+import { toggleHolo } from '../features/render-mode.js';
 
 const lookFrom = name => app.viewer.flyTo(app.viewer.visibleBox(), new THREE.Vector3(...VIEWS[name]));
 
@@ -36,7 +37,7 @@ function bindPointer(canvas) {
   canvas.addEventListener('pointerdown', e => {
     down = { x: e.clientX, y: e.clientY, button: e.button };
     viewer.flight = null;
-    for (const id of ['pop-clip', 'pop-explode']) $(id).hidden = true;
+    for (const id of ['pop-clip', 'pop-explode', 'pop-dissect']) $(id).hidden = true;
     $('systems').classList.remove('open');
     $('results').hidden = true;
   });
@@ -100,6 +101,8 @@ function bindDock() {
 function bindKeyboard() {
   window.addEventListener('keydown', e => {
     if (e.defaultPrevented || document.querySelector('dialog[open]')) return;
+    const typing = e.target instanceof HTMLTextAreaElement || (e.target instanceof HTMLInputElement && e.target.type !== 'range');
+    if (!typing && !e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === 'o') return toggleHolo();
     if (inStudio()) {
       if (e.key === 'Escape') {
         if (quiz.active) quiz.stop();
@@ -108,8 +111,7 @@ function bindKeyboard() {
       }
       return;
     }
-    if (e.target instanceof HTMLInputElement && e.target.type !== 'range') return;
-    if (e.target instanceof HTMLTextAreaElement) return;
+    if (typing) return;
     if (quiz.active && e.key !== 'Escape') return;
     const key = e.key.toLowerCase();
     const view = Object.keys(VIEWS)[Number(key) - 1];

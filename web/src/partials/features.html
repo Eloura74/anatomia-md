@@ -1,0 +1,32 @@
+<aside id="lesson" class="panel" hidden aria-label="Mes cours">
+  <button id="lesson-close" class="x" aria-label="Fermer">×</button>
+  <h2>Mes cours</h2>
+  <div class="row lesson-head"><select id="lesson-pick" aria-label="Choisir un cours"></select><button id="lesson-new">Nouveau</button><button id="lesson-delete">Supprimer</button></div>
+  <input id="lesson-title" maxlength="120" aria-label="Titre du cours">
+  <button id="lesson-add" class="primary wide">Ajouter la vue actuelle</button>
+  <p id="lesson-empty" class="hint">Réglez la vue (structure, coupe, éclaté, angle, organe), puis ajoutez-la. Chaque étape la retrouvera.</p>
+  <ol id="lesson-steps"></ol>
+  <div class="row"><button id="lesson-present" class="primary">Présenter</button><button id="lesson-share">Partager</button><button id="lesson-export">Exporter</button><button id="lesson-import">Importer</button></div>
+  <input id="lesson-file" type="file" accept="application/json,.json" hidden>
+</aside>
+
+<div id="lecture" class="panel" hidden>
+  <p class="eyebrow" id="lecture-count"></p>
+  <h3 id="lecture-title"></h3>
+  <p id="lecture-text"></p>
+  <div class="progress"><span id="lecture-bar"></span></div>
+  <div class="row"><button id="lecture-prev">Précédent</button><button id="lecture-next" class="primary">Suivant</button><button id="lecture-quit">Quitter</button></div>
+</div>
+
+<canvas id="annotate" hidden aria-label="Zone de dessin"></canvas>
+<div id="annotate-bar" class="panel" hidden>
+  <div id="annotate-colors">
+    <button class="on" data-color="#ffa23f" style="--c:#ffa23f" aria-label="Orange"></button>
+    <button data-color="#45d4ff" style="--c:#45d4ff" aria-label="Bleu"></button>
+    <button data-color="#7dff9b" style="--c:#7dff9b" aria-label="Vert"></button>
+    <button data-color="#ffffff" style="--c:#ffffff" aria-label="Blanc"></button>
+  </div>
+  <button id="annotate-laser" title="La trace s’efface toute seule">Pointeur laser</button>
+  <button id="annotate-clear">Effacer</button>
+  <button id="annotate-quit" class="primary">Terminer</button>
+</div>

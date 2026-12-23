@@ -29,6 +29,7 @@ export class StudioViewer extends Viewer {
     this.renderer.toneMappingExposure = 1.12;
     this.minRatio = 1.5;
     this.ratio = Math.min(2, Math.max(window.devicePixelRatio || 1, 1.5));
+    this.noFloor = true;
     this.floor.visible = false;
   }
 
@@ -40,6 +41,7 @@ export class StudioViewer extends Viewer {
       item.mesh.geometry.dispose();
       item.solid.dispose();
       item.glassMaterial?.dispose();
+      for (const material of Object.values(item.holo || {})) material.dispose();
     }
     this.meta = { parts };
     this.parts = parts.map(() => null);
@@ -75,11 +77,5 @@ export class StudioViewer extends Viewer {
       });
     }
     return item.glassMaterial;
-  }
-
-  render(sharp) {
-    // L'occlusion ambiante ne s'applique qu'aux vues sans transparence.
-    if (sharp && this.quality && !this.hasGhosts) this.composer.render();
-    else this.renderer.render(this.scene, this.camera);
   }
 }

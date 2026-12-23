@@ -16,12 +16,20 @@
 <svg id="lines" aria-hidden="true"></svg>
 <div id="labels" aria-hidden="true"></div>
 <div id="tip" hidden></div>
+<div id="compass" class="compass"></div>
 
 <!-- include: partials/header.html -->
 
 <!-- include: partials/body-mode.html -->
 
 <!-- include: partials/studio-mode.html -->
+
+<div id="projection-bar" class="pill" hidden>
+  <span id="projection-hint"></span>
+  <button id="projection-flip">Retourner les images</button>
+  <button id="projection-quit" class="primary">Quitter</button>
+  <small>BodyParts3D © DBCLS, CC BY-SA 2.1 JP · Human Reference Atlas, CC BY 4.0</small>
+</div>
 
 <p id="legal">BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japon · pédagogique, non validé médicalement</p>
 <p id="streaming" class="pill" hidden></p>
@@ -33,6 +41,8 @@
   <p id="load-text">Préparation du modèle…</p>
   <div class="progress"><span id="load-bar"></span></div>
 </div>
+
+<!-- include: partials/features.html -->
 
 <!-- include: partials/dialogs.html -->
 

@@ -1,5 +1,8 @@
 /* ---------- Ecrans moyens et petits ---------- */
-@media (max-width: 1360px) {
+@media (max-width: 1680px) {
+  .actions button:not(#btn-holo) span { display: none; }
+}
+@media (max-width: 1280px) {
   .actions button span { display: none; }
 }
 @media (max-width: 1180px) {
@@ -15,6 +18,7 @@
   #top { gap: 8px; padding: 8px; flex-wrap: wrap; }
   .search { order: 3; flex-basis: 100%; max-width: none; }
   .modes button { padding: 6px 9px; font-size: 12px; }
+  .modes .long { display: none; }
   .actions button { padding: 6px 8px; }
   #toast { top: 108px; }
   #dock .small-only { display: flex; }
@@ -41,4 +45,10 @@
   body.quizzing #quiz, body.studio.quizzing #quiz { bottom: 10px; }
   #tour-text, #quiz-text { font-size: 15px; }
 }
+@media (max-width: 860px) {
+  .compass { top: calc(108px * var(--zoom)); left: auto; right: 6px; width: 84px; height: 84px; }
+  body:not(.studio) .compass { top: calc(110px * var(--zoom)); }
+  #s-compass { left: auto; top: 116px; }
+}
+@media (max-width: 389px) { .actions button { padding: 6px 5px; } #top { gap: 6px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

@@ -7,7 +7,7 @@ import { refresh } from './visibility.js';
 import { setMeasure, scheduleLabels } from './overlay.js';
 
 export function closePopovers() {
-  for (const id of ['pop-clip', 'pop-explode']) $(id).hidden = true;
+  for (const id of ['pop-clip', 'pop-explode', 'pop-dissect']) $(id).hidden = true;
   $('btn-explode').classList.toggle('on', state.explode > 0);
   $('btn-clip').classList.toggle('on', !!state.clip.axis);
 }
@@ -29,7 +29,7 @@ export function syncClip() {
 
 export function popover(id) {
   const open = $(id).hidden;
-  for (const other of ['pop-clip', 'pop-explode']) $(other).hidden = true;
+  for (const other of ['pop-clip', 'pop-explode', 'pop-dissect']) $(other).hidden = true;
   $(id).hidden = !open;
   $('systems').classList.remove('open');
   syncClip();

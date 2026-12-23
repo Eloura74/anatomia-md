@@ -11,7 +11,7 @@
 
 <dialog id="share">
   <h3>Partager cette vue</h3>
-  <p>Le lien rouvre exactement ce que vous voyez : structure, coupe, éclaté et angle de vue. À coller dans un cours, ou à faire scanner en classe.</p>
+  <p id="share-about">Le lien rouvre exactement ce que vous voyez : structure, coupe, éclaté et angle de vue. À coller dans un cours, ou à faire scanner en classe.</p>
   <canvas id="qr" width="232" height="232" aria-label="QR code du lien"></canvas>
   <div class="row"><input id="share-url" readonly aria-label="Lien de la vue"><button id="share-copy" class="primary">Copier</button></div>
   <p class="meta" id="share-note"></p>
@@ -35,6 +35,7 @@
     <dt>Molette ou pincement</dt><dd>zoomer vers le curseur</dd><dt>Clic · Ctrl + clic</dt><dd>sélectionner · ajouter</dd>
     <dt>Double clic</dt><dd>isoler</dd><dt>/ </dt><dd>rechercher</dd><dt>I · H · F</dt><dd>isoler · masquer · centrer</dd>
     <dt>T · M</dt><dd>étiquettes · mesurer</dd><dt>1 à 5</dt><dd>face, dos, profils, dessus</dd>
+    <dt>O</dt><dd>hologramme</dd><dt>Ctrl + K</dt><dd>toutes les commandes</dd>
     <dt>Espace · Échap</dt><dd>étape suivante · quitter</dd><dt>Ctrl + Z</dt><dd>annuler</dd>
   </dl>
   <h3>Sources et limites</h3>
@@ -46,4 +47,9 @@
   <p>Un seul sujet masculin ; certaines pièces manquent ou se chevauchent. Couleurs, stries et coupes sont illustratives. Noms français et fiches non relus par un professionnel de santé. Aucun usage diagnostique.</p>
   <p id="privacy-line">Aucune mesure d'audience ajoutée par l'application. <a href="confidentialite.html" target="_blank" rel="noopener">Confidentialité</a> · <a href="mentions.html" target="_blank" rel="noopener">Mentions légales</a></p>
   <form method="dialog"><button class="primary">Fermer</button></form>
+</dialog>
+
+<dialog id="palette" aria-label="Commandes">
+  <input id="palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" autocomplete="off" placeholder="Que voulez-vous faire ou trouver ?">
+  <ul id="palette-list" role="listbox"></ul>
 </dialog>

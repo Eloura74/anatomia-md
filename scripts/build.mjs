@@ -13,6 +13,8 @@ import { cards, correct, INCOMPLETE, tours } from './lib/content.mjs';
 import { licences } from './lib/licences.mjs';
 
 const ENTRY = { script: 'main.js', style: 'styles/index.css' };
+const FONTS = Object.fromEntries([500, 600].map(weight => [`chakra-${weight}.woff2`,
+  path.join(PATHS.modules, '@fontsource', 'chakra-petch', 'files', `chakra-petch-latin-${weight}-normal.woff2`)]));
 const source = name => path.join(PATHS.src, name);
 const text = file => readFile(file, 'utf8');
 const json = async file => JSON.parse(await text(file));
@@ -72,7 +74,7 @@ export async function build({ offline = true } = {}) {
   const version = digest.digest('hex').slice(0, 10);
 
   const script = await bundle(ENTRY.script, { format: 'iife', target: 'es2022', define: { BUILD: JSON.stringify(version) } });
-  const style = await bundle(ENTRY.style, {});
+  const style = await bundle(ENTRY.style, { external: ['fonts/*'] });
   const html = await expand(await text(source('index.html')));
   const boot = await text(source('pwa/boot.js'));
   const notices = await licences();
@@ -101,6 +103,8 @@ export async function build({ offline = true } = {}) {
   await writeFile(out('sw.js'), (await text(source('pwa/sw.js'))).replaceAll('__BUILD__', version));
   await cp(source('static'), PATHS.public, { recursive: true });
   await writeFile(out('licences.txt'), notices);
+  await mkdir(out('fonts'), { recursive: true });
+  for (const [name, file] of Object.entries(FONTS)) await cp(file, out('fonts', name));
 
   // ---- version hors ligne : tout dans un seul fichier
   if (offline) {
@@ -117,8 +121,10 @@ export async function build({ offline = true } = {}) {
     const embedded = Object.entries(blobs)
       .map(([name, data]) => `<script type="application/json" id="data-${name}">${data.replaceAll('</', '<\\/')}</script>\n`).join('');
     const inline = code => code.replaceAll('</script', '<\\/script');
+    let offlineStyle = style;
+    for (const [name, file] of Object.entries(FONTS)) offlineStyle = offlineStyle.replaceAll(`fonts/${name}`, `data:font/woff2;base64,${await base64(file)}`);
     const single = html
-      .replace('<!-- head -->', () => `<script>${inline(boot)}</script>\n<style>\n${style}</style>`)
+      .replace('<!-- head -->', () => `<script>${inline(boot)}</script>\n<style>\n${offlineStyle}</style>`)
       .replace('<a href="confidentialite.html" target="_blank" rel="noopener">Confidentialité</a> · <a href="mentions.html" target="_blank" rel="noopener">Mentions légales</a>', '')
       .replace('<!-- app -->', () => `${embedded}<script>\n${inline(script)}</script>`);
     await mkdir(PATHS.offline, { recursive: true });

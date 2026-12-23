@@ -67,6 +67,7 @@ export function createStudio({ catalog, cards, loadOrgan, toast, save, quiz, loc
     renderParts();
     refresh();
     viewer.flyTo(viewer.visibleBox(), directionOf(organ.id), true);
+    viewer.materialize();
     $('studio-loading').hidden = true;
   }
 
@@ -364,7 +365,9 @@ export function createStudio({ catalog, cards, loadOrgan, toast, save, quiz, loc
     };
   }
   async function restore(view) {
-    await open(view.o);
+    // Le meme organe n'est pas recharge : les etapes d'un cours s'enchainent sans coupure.
+    if (organ?.id !== view.o) await open(view.o);
+    else { quiz.stop(); state.hidden = new Set(); }
     if (!organ || organ.id !== view.o) return false;
     const wanted = new Set((view.s || '').split('|'));
     state.selection = new Set(organ.parts.map((_, i) => i).filter(i => wanted.has(organ.parts[i].id)));

@@ -1,0 +1,74 @@
+/* ---------- Repere d'orientation ---------- */
+.compass { position: fixed; top: 74px; left: 262px; width: 108px; height: 108px; z-index: 2; pointer-events: none; }
+.compass svg { width: 100%; height: 100%; overflow: visible; }
+.compass .axis { pointer-events: auto; cursor: pointer; outline: none; }
+.compass line { stroke: var(--leader); stroke-width: .8; }
+.compass circle { fill: var(--solid); stroke: var(--line-strong); stroke-width: .8; transition: fill .15s; }
+.compass text { fill: var(--ink); font: 600 7.6px var(--sans); }
+.compass .axis:hover circle, .compass .axis:focus-visible circle { fill: var(--tint); stroke: var(--accent); }
+#s-compass { left: 266px; }
+body.studio #compass { display: none; }
+
+/* ---------- Projections en relief ---------- */
+.row.projections { margin-top: 6px; }
+body.projecting { background: #000 !important; }
+body.projecting :is(#top, #prefs, #compass, #s-compass, #labels, #lines, #s-labels, #s-lines, #legal, #quiz, #tour, #tip, #streaming, .pop, #systems, #info, #views, #dock, #organ-list, #studio-info, #studio-dock) { display: none !important; }
+body.projecting :is(#view, #studio-view) { top: 0 !important; height: 100% !important; }
+#projection-bar { top: auto; bottom: 10px; left: 10px; transform: none; display: flex; align-items: center; gap: 10px; z-index: 8; opacity: .55; white-space: normal; text-align: left; border-radius: 12px; max-width: min(460px, calc(100vw - 20px)); flex-wrap: wrap; font-size: 11.5px; }
+#projection-bar:hover, #projection-bar:focus-within { opacity: 1; }
+#projection-bar small { color: var(--faint); flex-basis: 100%; }
+
+@media (max-width: 1180px) { .compass { left: auto; right: 306px; } #s-compass { left: auto; right: 296px; } }
+@media (max-width: 860px) {
+  #lesson { left: 8px; right: 8px; width: auto; top: auto; bottom: 74px; max-height: 55vh; }
+  #lecture { bottom: 8px; max-height: 34vh; }
+  #lecture h3 { font-size: 18px; }
+  body.lecturing #studio-view { top: 0; height: 100%; }
+  .compass, #s-compass { top: 108px; right: 6px; left: auto; width: 84px; height: 84px; }
+  body.quizzing .compass { top: 60px; }
+}
+
+/* ---------- Palette de commandes ---------- */
+#palette { padding: 0; width: min(560px, calc(100vw - 24px)); margin-top: 12vh; overflow: hidden; }
+#palette-input { border: 0 !important; border-bottom: 1px solid var(--line) !important; border-radius: 0 !important; padding: 16px 18px !important; font-size: 15px; background: transparent !important; }
+#palette-list { list-style: none; max-height: min(52vh, 420px); overflow: auto; padding: 6px; margin: 0; }
+#palette-list li { display: flex; justify-content: space-between; gap: 14px; padding: 9px 12px; border-radius: 6px; cursor: pointer; }
+#palette-list li small { color: var(--faint); white-space: nowrap; }
+#palette-list li[aria-selected="true"] { background: var(--tint); color: var(--accent); }
+
+/* ---------- Fiche : prononciation, note ---------- */
+.title-row { display: flex; align-items: flex-start; gap: 8px; }
+.title-row > :first-child { flex: 1; }
+button.icon { padding: 4px 6px; flex: none; }
+.title-row #name { padding-right: 0; }
+#sheet .title-row { padding-right: 24px; }
+#notes textarea { display: block; margin-bottom: 6px; }
+#dissect-name { color: var(--ink); }
+
+/* ---------- Cours ---------- */
+#lesson { top: 70px; right: 14px; width: 340px; max-height: calc((100% - 130px) / var(--zoom)); overflow: auto; padding: 16px; z-index: 7; display: grid; gap: 8px; align-content: start; }
+#lesson h2 { margin: 0; padding-right: 30px; }
+#lesson select { flex: 3 1 120px; min-width: 0; padding: 6px 8px; border: 1px solid var(--line); border-radius: 9px; background: var(--solid); color: var(--ink); font: inherit; }
+.lesson-head button { flex: 0 0 auto !important; }
+#lesson-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+#lesson-steps li { display: grid; grid-template-columns: 22px 1fr; gap: 5px 6px; border-top: 1px solid var(--line); padding-top: 8px; }
+#lesson-steps li b { color: var(--accent); align-self: center; font-variant-numeric: tabular-nums; }
+#lesson-steps li input { padding: 5px 8px !important; }
+#lesson-steps li textarea, #lesson-steps li .row { grid-column: 2; }
+#lesson-steps li .row button { padding: 3px 8px; font-size: 12px; }
+body.composing :is(#info, #studio-info, #views) { display: none !important; }
+body.composing #quiz { display: none !important; }
+
+#lecture { left: 50%; bottom: 20px; transform: translateX(-50%); width: min(720px, calc((100vw - 20px) / var(--zoom))); max-height: 36vh; overflow: auto; padding: 16px 20px; z-index: 7; }
+#lecture h3 { font: 400 24px/1.25 var(--serif); margin: 4px 0 2px; }
+#lecture-text { font-size: 16px; white-space: pre-line; }
+body.lecturing :is(#tour, #top, #systems, #info, #views, #dock, #organ-list, #studio-info, #studio-dock, #legal, .compass, .pop) { display: none !important; }
+body.lecturing #legal { display: block !important; bottom: 2px; }
+
+/* ---------- Dessin par-dessus la vue ---------- */
+#annotate { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 7; cursor: crosshair; touch-action: none; }
+#annotate-bar { top: 70px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 7px 10px; z-index: 8; white-space: nowrap; max-width: calc(100vw - 16px); overflow-x: auto; }
+#annotate-colors { display: flex; gap: 6px; }
+#annotate-colors button { width: 26px; height: 26px; padding: 0; border-radius: 50% !important; background: var(--c); border: 2px solid var(--line-strong); }
+#annotate-colors button.on { box-shadow: 0 0 0 2px var(--accent); }
+body.annotating #tip { display: none !important; }
