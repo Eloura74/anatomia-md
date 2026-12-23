@@ -162,11 +162,11 @@ void AAnatomiaController::LoadSome()
 
 		TArray<FVector> Vertices, Normals;
 		TArray<int32> Triangles;
-		Vertices.Reserve(Source.positions.size());
-		Normals.Reserve(Source.normals.size());
+		Vertices.Reserve(static_cast<int32>(Source.positions.size()));
+		Normals.Reserve(static_cast<int32>(Source.normals.size()));
 		for (const anatomia::Vec3& P : Source.positions) Vertices.Add(FVector(P.x, P.y, P.z));
 		for (const anatomia::Vec3& N : Source.normals) Normals.Add(FVector(N.x, N.y, N.z));
-		Triangles.Append(Source.indices.data(), Source.indices.size());
+		Triangles.Append(Source.indices.data(), static_cast<int32>(Source.indices.size()));
 
 		UProceduralMeshComponent* Mesh = NewObject<UProceduralMeshComponent>(Body);
 		Mesh->bUseAsyncCooking = true;
@@ -320,10 +320,10 @@ void AAnatomiaController::PlayerTick(float DeltaTime)
 	if (bDragging && bOnView)
 	{
 		const FVector2D Delta = Mouse - LastMouse;
-		DragLength += Delta.Size();
+		DragLength += static_cast<float>(Delta.Size());
 		if (bLeft)
 		{
-			OrbitYaw += Delta.X * 0.35f;
+			OrbitYaw += static_cast<float>(Delta.X) * 0.35f;
 			OrbitPitch = FMath::Clamp(OrbitPitch - static_cast<float>(Delta.Y) * 0.35f, -85.f, 85.f);
 		}
 		else if (bRight)
