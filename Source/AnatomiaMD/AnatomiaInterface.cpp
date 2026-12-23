@@ -60,7 +60,7 @@ namespace
 		return Instance;
 	}
 
-	FSlateFontInfo TextFont(int32 Size, bool bBold = false)
+	FSlateFontInfo TextFont(float Size, bool bBold = false)
 	{
 		return bBold ? FCoreStyle::GetDefaultFontStyle("Bold", Size) : FCoreStyle::GetDefaultFontStyle("Regular", Size);
 	}
@@ -96,7 +96,7 @@ namespace
 			];
 	}
 
-	TSharedRef<SWidget> MakeText(TFunction<FString()> Value, int32 Size, const FLinearColor& Color, bool bBold = false)
+	TSharedRef<SWidget> MakeText(TFunction<FString()> Value, float Size, const FLinearColor& Color, bool bBold = false)
 	{
 		return SNew(STextBlock)
 			.Font(TextFont(Size, bBold))
@@ -424,7 +424,7 @@ void AAnatomiaController::BuildInterface()
 			[
 				SNew(SProgressBar).Percent_Lambda([this]()
 				{
-					return TOptional<float>(Pending.Num() > 0 ? static_cast<float>(NextFile) / Pending.Num() : 0.f);
+					return TOptional<float>(Pending.Num() > 0 ? static_cast<float>(NextFile) / static_cast<float>(Pending.Num()) : 0.f);
 				})
 			], 22.f)
 	];
