@@ -4,9 +4,10 @@
 | Version 5.1 (souris, vue éclatée, matériaux v3) | Compilée et essayée sur la machine cible | Retour utilisateur positif |
 | Version 6 : interface, accès rapides, fiches, animations, capture | Livrée ; compilation non confirmée | Essai sur la machine cible |
 | Version 7 : lissage d’affichage, 3 visites guidées, étiquettes | Codée, **jamais compilée ni essayée** ; calculs testés (Tests/refine_test.cpp) | Essai sur la machine cible |
+| Version 8 : correctifs (liste, visites, mesure), 9 fiches de plus, raccourcis | Codée, **jamais compilée dans Unreal** ; code C++ contrôlé avec une imitation du moteur | Essai sur la machine cible |
 | Table des noms français et recherche | Testée hors Unreal (Tests/french_test.cpp) ; 1005 intitulés PART-OF relevés tous traduits | Relecture par un professionnel |
 | Application autonome (Empaqueter.bat) | Écrite, **jamais exécutée** | Exécutable lancé sur la machine cible |
-| Fiches | 9 fiches courtes, sources citées, non relues | Relecture par un professionnel |
+| Fiches | 18 fiches courtes, sources citées, non relues | Relecture par un professionnel |
 | Photoréalisme | **Non atteint** : maillages BodyParts3D réduits à 99 %, sans textures | Autres ressources sous licence vérifiée |
 | Pathologies, DICOM, assistant IA, installateur, multi-échelle | À faire | À définir |
 

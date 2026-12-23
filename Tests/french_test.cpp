@@ -38,7 +38,7 @@ int main() {
         if (l.Translate(key).empty()) { std::cerr << "modele invalide : " << line << "\n"; return 1; }
     }
     const auto cards = ParseCards(Read("Content/Lexique/fiches_fr.txt"));
-    assert(cards.size() == 9);
+    assert(cards.size() == 18);
     for (const auto& kv : cards) assert(kv.second.find("Source : ") != std::string::npos && !l.Translate(
         kv.first[0] == '*' ? "right" + kv.first.substr(1) : kv.first).empty());
     assert(cards.count(Lexicon::Key("left kidney")));

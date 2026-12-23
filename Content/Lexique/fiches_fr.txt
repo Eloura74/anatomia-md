@@ -68,3 +68,72 @@ https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nerv
 
 Source : Anatomy & Physiology 2e (adaptation d'OpenStax, Oregon State University), §23.4
 https://open.oregonstate.education/anatomy2e/chapter/stomach/
+@trachea
+• Conduit qui va du larynx vers les poumons ; l'œsophage le borde en arrière.
+• Soutenu par 16 à 20 anneaux de cartilage en forme de C, qui l'empêchent de s'affaisser.
+• Sa face postérieure est fermée par une membrane contenant le muscle trachéal.
+• Il se divise au niveau de la carène en deux bronches principales, droite et gauche.
+
+Source : OpenStax, Anatomy and Physiology 2e, §22.1
+https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system
+@esophagus
+• Conduit musculaire d'environ 25 cm, situé en arrière de la trachée.
+• Il traverse le thorax puis le diaphragme (hiatus œsophagien) avant de rejoindre l'estomac.
+• Un sphincter à chaque extrémité : supérieur et inférieur.
+• Le péristaltisme fait progresser le bol alimentaire.
+
+Source : OpenStax, Anatomy and Physiology, §23.3
+https://openstax.org/books/anatomy-and-physiology/pages/23-3-the-mouth-pharynx-and-esophagus
+@tongue
+• Organe musculaire du plancher de la bouche, rattaché notamment à la mandibule et à l'os hyoïde.
+• Des muscles intrinsèques changent sa forme ; des muscles extrinsèques, venus de l'extérieur, s'y insèrent.
+• Intervient dans la mastication, la déglutition, les sensations et la parole.
+
+Source : OpenStax, Anatomy and Physiology, §23.3
+https://openstax.org/books/anatomy-and-physiology/pages/23-3-the-mouth-pharynx-and-esophagus
+@small intestine
+• Principal organe de la digestion ; presque toute l'absorption y a lieu.
+• Environ 3 m de long chez la personne vivante, pour 2,5 cm de diamètre.
+• Trois parties successives : duodénum, jéjunum et iléon.
+
+Source : OpenStax, Anatomy and Physiology, §23.5
+https://openstax.org/books/anatomy-and-physiology/pages/23-5-the-small-and-large-intestines
+@large intestine
+• Termine l'absorption de l'eau et des nutriments, synthétise certaines vitamines, forme et élimine les selles.
+• Diamètre d'environ 7,5 cm.
+• Quatre régions : cæcum, côlon (ascendant, transverse, descendant, sigmoïde), rectum et canal anal.
+
+Source : OpenStax, Anatomy and Physiology, §23.5
+https://openstax.org/books/anatomy-and-physiology/pages/23-5-the-small-and-large-intestines
+@urinary bladder
+• Réservoir musculaire situé en arrière du pubis ; il reçoit l'urine des deux uretères.
+• Sa paroi est formée par le muscle détrusor.
+• Le trigone est la zone triangulaire comprise entre les orifices des uretères et celui de l'urètre.
+• Chez l'adulte, son volume peut aller de presque zéro à 500 à 600 ml.
+
+Source : OpenStax, Anatomy and Physiology 2e, §25.2
+https://openstax.org/books/anatomy-and-physiology-2e/pages/25-2-gross-anatomy-of-urine-transport
+@thymus
+• Organe à deux lobes situé entre le sternum et l'aorte.
+• Les lymphocytes T y achèvent leur maturation.
+• Il régresse progressivement à partir de la puberté (involution).
+
+Source : OpenStax, Anatomy and Physiology 2e, §21.1
+https://openstax.org/books/anatomy-and-physiology-2e/pages/21-1-anatomy-of-the-lymphatic-and-immune-systems
+@* femur
+• Os de la cuisse : le plus long et le plus solide du corps, environ un quart de la taille.
+• En haut, sa tête s'articule avec l'os coxal (hanche).
+• Le col du fémur est une zone fréquente de fracture.
+• Le grand et le petit trochanter donnent attache à des muscles.
+• En bas, ses deux condyles s'articulent avec le tibia (genou) ; la patella glisse sur sa face antérieure.
+
+Source : OpenStax, Anatomy and Physiology, §8.4
+https://openstax.org/books/anatomy-and-physiology/pages/8-4-bones-of-the-lower-limb
+@aorta
+• La plus grosse artère du corps ; elle naît du ventricule gauche.
+• Quatre segments : aorte ascendante, arc aortique, aorte thoracique et aorte abdominale.
+• L'arc donne le tronc brachiocéphalique, la carotide commune gauche et la subclavière gauche.
+• Elle se termine vers la quatrième vertèbre lombaire en deux artères iliaques communes.
+
+Source : OpenStax, Anatomy and Physiology 2e, §20.5
+https://openstax.org/books/anatomy-and-physiology-2e/pages/20-5-circulatory-pathways

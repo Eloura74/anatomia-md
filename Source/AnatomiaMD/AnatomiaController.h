@@ -130,6 +130,7 @@ private:
 	void OpenCaptureFolder();
 	void ToggleWindowMode();
 	void QuitApplication();
+	void FocusViewSoon() { bFocusView = true; }
 
 	// Outils
 	void UpdateHover(float DeltaTime);
@@ -209,6 +210,9 @@ private:
 	float MessageTime = 0.f;
 
 	TSharedPtr<SWidget> Interface;
+	// Surface 3D : recoit le clavier apres un choix dans la liste ou la recherche.
+	TSharedPtr<SWidget> ViewSurface;
+	bool bFocusView = false;
 	TSharedPtr<SListView<TSharedPtr<int32>>> List;
 	TArray<TSharedPtr<int32>> Results;
 	FString SearchText;

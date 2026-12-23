@@ -9,6 +9,7 @@
 #include "Engine/GameViewportClient.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
+#include "Framework/Application/SlateApplication.h"
 #include "InputCoreTypes.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "ProceduralMeshComponent.h"
@@ -48,7 +49,7 @@ namespace
 	}
 
 
-	void BuildSection(UProceduralMeshComponent* Mesh, int32 Section, const anatomia::Mesh& Data, bool bCollision)
+	void BuildSection(UProceduralMeshComponent* Mesh, int32 SectionIndex, const anatomia::Mesh& Data, bool bCollision)
 	{
 		TArray<FVector> Vertices, Normals;
 		TArray<int32> Triangles;
@@ -57,7 +58,7 @@ namespace
 		for (const anatomia::Vec3& P : Data.positions) Vertices.Add(FVector(P.x, P.y, P.z));
 		for (const anatomia::Vec3& N : Data.normals) Normals.Add(FVector(N.x, N.y, N.z));
 		Triangles.Append(Data.indices.data(), static_cast<int32>(Data.indices.size()));
-		Mesh->CreateMeshSection_LinearColor(Section, Vertices, Triangles, Normals,
+		Mesh->CreateMeshSection_LinearColor(SectionIndex, Vertices, Triangles, Normals,
 			TArray<FVector2D>(), TArray<FLinearColor>(), TArray<FProcMeshTangent>(), bCollision);
 	}
 }
@@ -121,6 +122,7 @@ void AAnatomiaController::EndPlay(const EEndPlayReason::Type Reason)
 	}
 	List.Reset();
 	Interface.Reset();
+	ViewSurface.Reset();
 	Super::EndPlay(Reason);
 }
 
@@ -619,7 +621,8 @@ void AAnatomiaController::Pick(bool bAdd)
 	}
 	if (!bHit)
 	{
-		if (ClickMode == EAnatomiaClick::Select && !bAdd) Select({}, std::string(), FString());
+		// Pendant une visite, un clic dans le vide garde l'etape en surbrillance.
+		if (ClickMode == EAnatomiaClick::Select && !bAdd && TourIndex == INDEX_NONE) Select({}, std::string(), FString());
 		return;
 	}
 	if (ClickMode == EAnatomiaClick::Measure) { AddMeasurePoint(Point); return; }
@@ -649,7 +652,11 @@ void AAnatomiaController::Pick(bool bAdd)
 void AAnatomiaController::SelectConcept(int32 Index)
 {
 	if (bQuizWaiting) return;
+	StopTour();
 	const anatomia::Concept& C = Concepts[Index];
+	std::set<std::string> StillHidden = Atlas.Hidden();
+	for (const std::string& E : C.elements) StillHidden.erase(E);
+	Atlas.SetHidden(StillHidden);
 	bool bShownAlready = false;
 	for (const std::string& E : C.elements)
 	{
@@ -716,18 +723,6 @@ void AAnatomiaController::StartTour(int32 Index)
 	if (NextFile < Pending.Num() || Index < 0 || Index >= static_cast<int32>(Tours.size())
 		|| Tours[Index].steps.empty()) return;
 	ResetAll();
-	std::vector<std::string> Loaded;
-	for (const anatomia::TourStep& Step : Tours[Index].steps)
-	{
-		for (const std::string& E : ElementsOf(Step.names))
-		{
-			if (!MeshById.count(E)) continue;
-			Loaded.push_back(E);
-			LayerState[static_cast<int32>(anatomia::LayerOf(Parts[MeshById.at(E)].Category))] = 0;
-		}
-	}
-	if (Loaded.empty()) { Announce(TEXT("Structures de la visite absentes des données.")); return; }
-	Atlas.IsolateMany(Loaded);
 	TourIndex = Index;
 	StepIndex = 0;
 	ShowTourStep();
@@ -736,6 +731,18 @@ void AAnatomiaController::StartTour(int32 Index)
 void AAnatomiaController::ShowTourStep()
 {
 	if (TourIndex == INDEX_NONE) return;
+	std::vector<std::string> Path;
+	for (const anatomia::TourStep& Each : Tours[TourIndex].steps)
+	{
+		for (const std::string& E : ElementsOf(Each.names))
+		{
+			if (!MeshById.count(E)) continue;
+			Path.push_back(E);
+			LayerState[static_cast<int32>(anatomia::LayerOf(Parts[MeshById.at(E)].Category))] = 0;
+		}
+	}
+	if (Path.empty()) { Announce(TEXT("Structures de la visite absentes des données.")); return; }
+	Atlas.IsolateMany(Path);
 	const anatomia::TourStep& Step = Tours[TourIndex].steps[StepIndex];
 	bGhostOthers = true;
 	Select(ElementsOf(Step.names), Step.names.front(), TEXT("visite"));
@@ -896,6 +903,11 @@ void AAnatomiaController::PlayerTick(float DeltaTime)
 	}
 	UpdateHover(DeltaTime);
 	UpdateCamera(DeltaTime);
+	if (bFocusView && ViewSurface.IsValid())
+	{
+		bFocusView = false;
+		FSlateApplication::Get().SetKeyboardFocus(ViewSurface);
+	}
 }
 
 void AAnatomiaController::Orbit(const FVector2D& Delta)
@@ -954,7 +966,14 @@ bool AAnatomiaController::Shortcut(const FKey& Key, bool bControl)
 	else if (Key == EKeys::Escape && TourIndex != INDEX_NONE) StopTour();
 	else if (Key == EKeys::SpaceBar && TourIndex != INDEX_NONE) MoveTour(1);
 	else if (Key == EKeys::BackSpace && TourIndex != INDEX_NONE) MoveTour(-1);
+	else if (Key == EKeys::Escape && ClickMode != EAnatomiaClick::Select) SetClickMode(ClickMode);
+	else if (Key == EKeys::Escape && !Selection.empty() && !bQuizWaiting) Select({}, std::string(), FString());
 	else if (Key == EKeys::T) bLabels = !bLabels;
+	else if (Key == EKeys::Home) ResetAll();
+	else if (Key == EKeys::One) SetView(-90.f, 0.f);
+	else if (Key == EKeys::Two) SetView(90.f, 0.f);
+	else if (Key == EKeys::Three) SetView(0.f, 0.f);
+	else if (Key == EKeys::Four) SetView(-90.f, -89.f);
 	else if (Key == EKeys::Left) ViewYaw -= 10.f;
 	else if (Key == EKeys::Right) ViewYaw += 10.f;
 	else if (Key == EKeys::Up) ViewPitch = FMath::Min(89.f, ViewPitch + 10.f);

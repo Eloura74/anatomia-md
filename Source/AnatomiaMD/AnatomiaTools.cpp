@@ -52,6 +52,7 @@ void AAnatomiaController::SetClickMode(EAnatomiaClick Mode)
 void AAnatomiaController::AddMeasurePoint(const FVector& Point)
 {
 	if (Explode > 0.f) { Announce(TEXT("Mesure impossible en vue éclatée.")); return; }
+	if (bBeat || bBreathe) { Announce(TEXT("Arrêtez l'animation pour mesurer.")); return; }
 	if (MeasurePoints.Num() >= 2) MeasurePoints.Reset();
 	MeasurePoints.Add(Point);
 }
@@ -59,6 +60,7 @@ void AAnatomiaController::AddMeasurePoint(const FVector& Point)
 void AAnatomiaController::AddMarker(int32 Index, const FVector& Point)
 {
 	if (Explode > 0.f) { Announce(TEXT("Repère impossible en vue éclatée.")); return; }
+	if (bBeat || bBreathe) { Announce(TEXT("Arrêtez l'animation pour poser un repère.")); return; }
 	const std::vector<std::string>& Names = PartNames[Parts[Index].Id];
 	std::string Text = TCHAR_TO_UTF8(*Display(Names.empty() ? Parts[Index].Id : Names.front()));
 	if (!NoteText.IsEmpty()) Text = std::string(TCHAR_TO_UTF8(*NoteText)) + " (" + Text + ")";
