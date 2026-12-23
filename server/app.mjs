@@ -1,129 +1,21 @@
-// Serveur d'Anatomia MD : une seule fonction, sans dependance.
+// Serveur d'Anatomia MD : une seule fonction, sans dependance. Ce fichier ne contient que les routes.
 // Comptes (Supabase) et abonnements (Stripe) sont DESACTIVES tant que les variables
 // ACCOUNTS=1 / PAID_MODE=1 et leurs cles ne sont pas renseignees.
-import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import plans from './plans.json' with { type: 'json' };
+import { settings } from './lib/settings.mjs';
+import { json, fail, bearer } from './lib/http.mjs';
+import { DAY, makeAccess, readAccess, cookieOf, setCookie, hashCode } from './lib/access.mjs';
+import { supabase, planOf } from './lib/supabase.mjs';
+import { stripe, applySubscription, verifyStripe } from './lib/stripe.mjs';
+
+export { settings, makeAccess, readAccess, hashCode, verifyStripe };
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
-const COOKIE = 'am_access';
-const DAY = 86400;
 const ORGAN_ID = /^[a-z]{2,20}$/;
 
-export function settings(env) {
-  const missing = names => names.filter(n => !env[n]);
-  const accountKeys = ['SUPABASE_URL', 'SUPABASE_ANON_KEY', 'SUPABASE_SERVICE_ROLE_KEY', 'SESSION_SECRET'];
-  const paidKeys = ['STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET', 'STRIPE_PRICE_MONTHLY', 'APP_URL'];
-  const secretOk = (env.SESSION_SECRET || '').length >= 32;
-  const accounts = env.ACCOUNTS === '1' && !missing(accountKeys).length && secretOk;
-  const paid = accounts && env.PAID_MODE === '1' && !missing(paidKeys).length;
-  const problems = [];
-  if (env.ACCOUNTS === '1' && !accounts) problems.push(`comptes inactifs, variables manquantes ou trop courtes : ${missing(accountKeys).join(', ') || 'SESSION_SECRET (32 caracteres minimum)'}`);
-  if (env.PAID_MODE === '1' && !paid) problems.push(`offre payante inactive : ${accounts ? missing(paidKeys).join(', ') : 'les comptes doivent d\'abord fonctionner'}`);
-  return { accounts, paid, problems };
-}
-
-const json = (data, status = 200, headers = {}) => new Response(JSON.stringify(data), {
-  status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers },
-});
-const fail = (status, error) => json({ error }, status);
-
-// ---------------- Cookie d'acces signe (aucune donnee sensible : offre et echeance)
-const sign = (text, secret) => createHmac('sha256', secret).update(text).digest('base64url');
-function same(a, b) {
-  const x = Buffer.from(a), y = Buffer.from(b);
-  return x.length === y.length && timingSafeEqual(x, y);
-}
-export function makeAccess(data, secret) {
-  const body = Buffer.from(JSON.stringify(data)).toString('base64url');
-  return `${body}.${sign(body, secret)}`;
-}
-export function readAccess(token, secret, now = Date.now()) {
-  const [body, signature] = String(token || '').split('.');
-  if (!body || !signature || !secret || !same(signature, sign(body, secret))) return null;
-  try {
-    const data = JSON.parse(Buffer.from(body, 'base64url').toString());
-    return data.exp > now / 1000 ? data : null;
-  } catch { return null; }
-}
-const cookieOf = request => request.headers.get('cookie')?.split(/;\s*/).find(c => c.startsWith(COOKIE + '='))?.slice(COOKIE.length + 1);
-const setCookie = (value, maxAge) => `${COOKIE}=${value}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${Math.max(0, Math.floor(maxAge))}`;
-
-// ---------------- Supabase
-function supabase(env) {
-  const base = env.SUPABASE_URL?.replace(/\/$/, '');
-  const service = { apikey: env.SUPABASE_SERVICE_ROLE_KEY, authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}` };
-  async function call(url, options) {
-    const response = await fetch(base + url, options);
-    if (!response.ok) throw new Error(`supabase ${response.status} ${url.split('?')[0]}`);
-    return response.status === 204 ? null : response.json().catch(() => null);
-  }
-  return {
-    async user(token) {
-      if (!token) return null;
-      const response = await fetch(`${base}/auth/v1/user`, { headers: { apikey: env.SUPABASE_ANON_KEY, authorization: `Bearer ${token}` } });
-      return response.ok ? response.json() : null;
-    },
-    async profile(column, value) {
-      const rows = await call(`/rest/v1/profiles?${column}=eq.${encodeURIComponent(value)}&select=id,plan,plan_until,stripe_customer_id&limit=1`, { headers: service });
-      return rows?.[0] || null;
-    },
-    update: (id, fields) => call(`/rest/v1/profiles?id=eq.${encodeURIComponent(id)}`, {
-      method: 'PATCH', headers: { ...service, 'content-type': 'application/json', prefer: 'return=minimal' }, body: JSON.stringify(fields),
-    }),
-    async code(hash) {
-      const rows = await call(`/rest/v1/access_codes?code_hash=eq.${hash}&active=is.true&select=label,expires_at&limit=1`, { headers: service });
-      return rows?.[0] || null;
-    },
-    removeUser: id => call(`/auth/v1/admin/users/${encodeURIComponent(id)}`, { method: 'DELETE', headers: service }),
-  };
-}
-
-// Une offre reste ouverte trois jours apres l'echeance, le temps que Stripe confirme le renouvellement.
-function planOf(profile, now = Date.now()) {
-  if (profile?.plan !== 'pro') return 'free';
-  return !profile.plan_until || Date.parse(profile.plan_until) + 3 * DAY * 1000 > now ? 'pro' : 'free';
-}
-
-// ---------------- Stripe
-async function stripe(env, method, url, form) {
-  const response = await fetch((env.STRIPE_API_BASE || 'https://api.stripe.com') + url, {
-    method,
-    headers: { authorization: `Bearer ${env.STRIPE_SECRET_KEY}`, ...(form && { 'content-type': 'application/x-www-form-urlencoded' }) },
-    body: form ? new URLSearchParams(form).toString() : undefined,
-  });
-  const data = await response.json().catch(() => null);
-  if (!response.ok) throw new Error(`stripe ${response.status} ${url} ${data?.error?.code || ''}`);
-  return data;
-}
-
-export function verifyStripe(payload, header, secret, now = Date.now()) {
-  const fields = String(header || '').split(',').map(p => p.split('='));
-  const time = Number(fields.find(f => f[0] === 't')?.[1]);
-  if (!time || Math.abs(now / 1000 - time) > 300) return false;
-  const expected = createHmac('sha256', secret).update(`${time}.${payload}`).digest('hex');
-  return fields.some(([k, v]) => k === 'v1' && v && same(v, expected));
-}
-
-const ACTIVE = new Set(['active', 'trialing', 'past_due']);
-async function applySubscription(env, db, id) {
-  // L'etat courant est relu chez Stripe : l'ordre d'arrivee des evenements est sans effet.
-  const sub = await stripe(env, 'GET', `/v1/subscriptions/${encodeURIComponent(id)}`);
-  const profile = sub.metadata?.user_id ? { id: sub.metadata.user_id } : await db.profile('stripe_customer_id', sub.customer);
-  if (!profile) return;
-  const end = sub.current_period_end ?? sub.items?.data?.[0]?.current_period_end;
-  await db.update(profile.id, {
-    plan: ACTIVE.has(sub.status) ? 'pro' : 'free',
-    plan_until: end ? new Date(end * 1000).toISOString() : null,
-    stripe_customer_id: sub.customer,
-  });
-}
-
-// ---------------- Routes
-const bearer = request => request.headers.get('authorization')?.match(/^Bearer (.+)$/)?.[1];
-export const hashCode = code => createHash('sha256').update(String(code).toUpperCase().replace(/[^A-Z0-9]/g, '')).digest('hex');
 
 async function organ(url, request, env, config) {
   const id = url.searchParams.get('id') || '';
