@@ -217,9 +217,9 @@ void AAnatomiaController::BuildInterface()
 	];
 
 	auto Shown = [this]() { return bPanels ? EVisibility::Visible : EVisibility::Collapsed; };
-	const TSharedRef<SAnatomiaCanvas> Canvas = SNew(SAnatomiaCanvas, this);
+	const TSharedRef<SAnatomiaCanvas> MouseSurface = SNew(SAnatomiaCanvas, this);
 	Interface = SNew(SOverlay)
-		+ SOverlay::Slot()[ Canvas ]
+		+ SOverlay::Slot()[ MouseSurface ]
 		+ SOverlay::Slot().HAlign(HAlign_Left)
 		[ SNew(SBox).WidthOverride(290.f).Visibility_Lambda(Shown)[ Left ] ]
 		+ SOverlay::Slot().HAlign(HAlign_Right)
@@ -235,5 +235,5 @@ void AAnatomiaController::BuildInterface()
 			})
 		];
 	Viewport->AddViewportWidgetContent(Interface.ToSharedRef(), 10);
-	FSlateApplication::Get().SetKeyboardFocus(Canvas);
+	FSlateApplication::Get().SetKeyboardFocus(MouseSurface);
 }
