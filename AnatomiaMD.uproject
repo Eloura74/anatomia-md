@@ -1,3 +1,12 @@
-{"FileVersion":3,"EngineAssociation":"","Modules":[
-{"Name":"AnatomyCore","Type":"Runtime","LoadingPhase":"Default"},
-{"Name":"AnatomiaMD","Type":"Runtime","LoadingPhase":"Default"}]}
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.9",
+  "Modules": [
+    { "Name": "AnatomyCore", "Type": "Runtime", "LoadingPhase": "Default" },
+    { "Name": "AnatomiaMD", "Type": "Runtime", "LoadingPhase": "Default" }
+  ],
+  "Plugins": [
+    { "Name": "Fab", "Enabled": false },
+    { "Name": "ProceduralMeshComponent", "Enabled": true }
+  ]
+}

@@ -3,6 +3,7 @@
 #include <cctype>
 #include <map>
 #include <set>
+#include <algorithm>
 #include <string>
 #include <vector>
 
@@ -68,6 +69,21 @@ public:
         for (const auto& kv : items_) next.insert(kv.first);
         for (const auto& x : keep) next.erase(x);
         Apply(next);
+    }
+    // Plusieurs structures en une seule etape d'annulation.
+    void HideMany(const std::vector<std::string>& ids) {
+        auto next = hidden_;
+        for (const auto& id : ids)
+            for (const auto& x : Subtree(id)) next.insert(x);
+        Apply(next);
+    }
+    void IsolateMany(const std::vector<std::string>& ids) {
+        std::set<std::string> next;
+        for (const auto& kv : items_) next.insert(kv.first);
+        bool found = false;
+        for (const auto& id : ids)
+            for (const auto& x : Subtree(id)) { next.erase(x); found = true; }
+        if (found) Apply(next);
     }
     void ShowAll() { Apply({}); }
     bool Undo() { return Step(undo_, redo_); }
