@@ -4,9 +4,9 @@ import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { handle } from '../../server/app.mjs';
+import { handle } from '../server/app.mjs';
 
-const ROOT = fileURLToPath(new URL('../../', import.meta.url));
+const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const PUBLIC = path.join(ROOT, 'public');
 const config = JSON.parse(await readFile(path.join(ROOT, 'vercel.json'), 'utf8'));
 const HEADERS = Object.fromEntries(config.headers[0].headers.map(h => [h.key, h.value]));

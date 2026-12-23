@@ -1,0 +1,137 @@
+// Construit le site et la version hors ligne a partir de web/, content/ et assets/.
+//   public/        site statique deploye (donnees, script regroupe, service worker)
+//   dist/offline/  un seul fichier HTML autonome, utilise par l'installateur Windows
+// Les organes de l'offre payante ne sont pas copies dans public/ : la fonction api/ les lit dans assets/.
+// usage : npm run build
+import { createHash } from 'node:crypto';
+import { cp, mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import * as esbuild from 'esbuild';
+import { PATHS } from './lib/paths.mjs';
+import { cards, correct, INCOMPLETE, tours } from './lib/content.mjs';
+import { licences } from './lib/licences.mjs';
+
+const ENTRY = { script: 'app.js', style: 'style.css' };
+const source = name => path.join(PATHS.src, name);
+const text = file => readFile(file, 'utf8');
+const json = async file => JSON.parse(await text(file));
+const exists = file => stat(file).then(() => true, () => false);
+
+async function walk(folder) {
+  const out = [];
+  for (const entry of await readdir(folder, { withFileTypes: true })) {
+    const file = path.join(folder, entry.name);
+    out.push(...entry.isDirectory() ? await walk(file) : [file]);
+  }
+  return out.sort();
+}
+
+async function bundle(entry, options) {
+  const result = await esbuild.build({
+    entryPoints: [source(entry)], bundle: true, minify: true, write: false, legalComments: 'inline', ...options,
+  });
+  return result.outputFiles[0].text;
+}
+
+// <!-- include: fichier.html --> est remplace par le contenu de ce fichier.
+async function expand(html) {
+  const tags = [...html.matchAll(/<!-- include: ([\w./-]+) -->\n?/g)];
+  for (const [tag, name] of tags) {
+    const part = await expand(await text(source(name)));
+    html = html.replace(tag, () => part);
+  }
+  return html;
+}
+
+async function load() {
+  const plans = await json(PATHS.plans);
+  const meta = await json(path.join(PATHS.body, 'atlas.json'));
+  meta.groups = meta.groups.filter(g => !INCOMPLETE.has(g.en));
+  const names = new Set([...meta.parts.map(p => p.en), ...meta.groups.map(g => g.en)]);
+  meta.cards = await cards();
+  meta.tours = await tours(names);
+  const catalog = await json(path.join(PATHS.organs, 'organs.json'));
+  for (const organ of catalog.organs) organ.premium = !plans.free_organs.includes(organ.id);
+  await correct(meta, catalog);
+  const unknown = plans.free_organs.filter(id => !catalog.organs.some(o => o.id === id));
+  if (unknown.length) throw new Error(`server/plans.json : organes inconnus ${unknown}`);
+  return { meta, catalog };
+}
+
+export async function build({ offline = true } = {}) {
+  const { meta, catalog } = await load();
+  const layers = Object.entries(meta.files).map(([layer, info]) => [layer, path.join(PATHS.body, info.name)]);
+  const organFile = organ => path.join(PATHS.organs, `organ_${organ.id}.bin`);
+  const thumb = organ => path.join(PATHS.organs, 'thumbs', `${organ.id}.jpg`);
+
+  // L'empreinte des sources et des donnees sert de numero de version au cache.
+  const digest = createHash('sha256');
+  for (const file of [...await walk(PATHS.src), ...layers.map(l => l[1]), ...catalog.organs.map(organFile)]) digest.update(await readFile(file));
+  digest.update(JSON.stringify(meta) + JSON.stringify(catalog));
+  const version = digest.digest('hex').slice(0, 10);
+
+  const script = await bundle(ENTRY.script, { format: 'iife', target: 'es2022', define: { BUILD: JSON.stringify(version) } });
+  const style = await bundle(ENTRY.style, {});
+  const html = await expand(await text(source('index.html')));
+  const boot = await text(source('boot.js'));
+  const notices = await licences();
+
+  // ---- site
+  const out = (...parts) => path.join(PATHS.public, ...parts);
+  await rm(PATHS.public, { recursive: true, force: true });
+  await mkdir(out('data', 'thumbs'), { recursive: true });
+  await writeFile(out('data', 'atlas.json'), JSON.stringify(meta));
+  for (const [layer, file] of layers) await cp(file, out('data', `layer${layer}.bin`));
+  const web = structuredClone(catalog);
+  for (const organ of web.organs) {
+    if (!organ.premium) await cp(organFile(organ), out('data', `organ_${organ.id}.bin`));
+    if (await exists(thumb(organ))) {
+      await cp(thumb(organ), out('data', 'thumbs', `${organ.id}.jpg`));
+      organ.thumb = `data/thumbs/${organ.id}.jpg?v=${version}`;
+    }
+  }
+  await writeFile(out('data', 'organs.json'), JSON.stringify(web));
+  const head = `<link rel="manifest" href="manifest.webmanifest">\n<link rel="icon" href="icons/icon-192.png">\n`
+    + `<script src="boot.js?v=${version}"></script>\n<link rel="stylesheet" href="style.css?v=${version}">`;
+  await writeFile(out('index.html'), html.replace('<!-- head -->', () => head).replace('<!-- app -->', () => `<script src="app.js?v=${version}"></script>`));
+  await writeFile(out('app.js'), script);
+  await writeFile(out('style.css'), style);
+  await writeFile(out('boot.js'), boot);
+  await writeFile(out('sw.js'), (await text(source('sw.js'))).replaceAll('__BUILD__', version));
+  await cp(source('site'), PATHS.public, { recursive: true });
+  await writeFile(out('licences.txt'), notices);
+
+  // ---- version hors ligne : tout dans un seul fichier
+  if (offline) {
+    const base64 = async file => (await readFile(file)).toString('base64');
+    const blobs = { atlas: JSON.stringify(meta) };
+    for (const [layer, file] of layers) blobs[`layer${layer}`] = JSON.stringify({ b64: await base64(file) });
+    const full = structuredClone(catalog);
+    for (const organ of full.organs) {
+      organ.premium = false;
+      blobs[`organ_${organ.id}`] = JSON.stringify({ b64: await base64(organFile(organ)) });
+      if (await exists(thumb(organ))) organ.thumb = `data:image/jpeg;base64,${await base64(thumb(organ))}`;
+    }
+    blobs.organs = JSON.stringify(full);
+    const embedded = Object.entries(blobs)
+      .map(([name, data]) => `<script type="application/json" id="data-${name}">${data.replaceAll('</', '<\\/')}</script>\n`).join('');
+    const inline = code => code.replaceAll('</script', '<\\/script');
+    const single = html
+      .replace('<!-- head -->', () => `<script>${inline(boot)}</script>\n<style>\n${style}</style>`)
+      .replace('<a href="confidentialite.html" target="_blank" rel="noopener">Confidentialité</a> · <a href="mentions.html" target="_blank" rel="noopener">Mentions légales</a>', '')
+      .replace('<!-- app -->', () => `${embedded}<script>\n${inline(script)}</script>`);
+    await mkdir(PATHS.offline, { recursive: true });
+    await writeFile(path.join(PATHS.offline, 'AnatomiaMD.html'), single);
+    await writeFile(path.join(PATHS.offline, 'LICENCES.txt'), '\ufeff' + notices.replaceAll('\n', '\r\n'));
+  }
+  return version;
+}
+
+const size = async folder => Math.round((await Promise.all((await walk(folder)).map(f => stat(f)))).reduce((n, s) => n + s.size, 0) / 1024);
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const offline = !process.argv.includes('--web');
+  const version = await build({ offline });
+  console.log(`version ${version} · public : ${await size(PATHS.public)} Ko${offline ? ` · hors ligne : ${await size(PATHS.offline)} Ko` : ''}`);
+}

@@ -1,0 +1,38 @@
+; Visites guidees redigees a partir des sources citees. NON RELUES par un professionnel de sante.
+@Trajet du sang
+=Source : OpenStax, Anatomy and Physiology 2e, §19.1
+superior vena cava;inferior vena cava | Le sang pauvre en oxygène revient du corps par les veines caves supérieure et inférieure.
+right atrium | Il arrive dans l'atrium droit.
+tricuspid valve | Il franchit la valve tricuspide, entre l'atrium et le ventricule droits.
+right ventricle | Le ventricule droit le propulse vers les poumons.
+pulmonary valve | Il passe la valve pulmonaire.
+pulmonary trunk;right pulmonary artery;left pulmonary artery | Le tronc pulmonaire et les artères pulmonaires le conduisent aux poumons.
+right lung;left lung | Dans les poumons, le sang se charge en oxygène et cède du dioxyde de carbone.
+right superior pulmonary vein;right inferior pulmonary vein;left superior pulmonary vein;left inferior pulmonary vein | Les veines pulmonaires ramènent le sang oxygéné au cœur.
+left atrium | Il entre dans l'atrium gauche.
+mitral valve | Il franchit la valve mitrale.
+left ventricle | Le ventricule gauche l'éjecte vers tout le corps.
+aortic valve | Il passe la valve aortique.
+aorta | L'aorte le distribue à la circulation générale.
+@Trajet des aliments
+=Source : OpenStax, Anatomy and Physiology, §23.5 et §23.6 ; Anatomy and Physiology 2e, §23.1
+mouth | La digestion commence dans la bouche : les dents et la langue broient, les glandes salivaires amorcent la digestion chimique.
+esophagus | L'œsophage conduit les aliments vers l'estomac.
+stomach | L'estomac les brasse.
+duodenum | Dans le duodénum arrivent la bile et le suc pancréatique.
+liver;gallbladder;pancreas | Le foie produit la bile, la vésicule la stocke ; le pancréas fournit des enzymes digestives.
+jejunum | Le jéjunum fait suite au duodénum ; l'intestin grêle assure l'essentiel de la digestion et de l'absorption.
+ileum | L'iléon est le dernier segment de l'intestin grêle.
+cecum | Le cæcum reçoit le contenu de l'iléon et poursuit l'absorption de l'eau et des sels.
+ascending colon | Le côlon monte du côté droit : côlon ascendant.
+transverse colon | Il traverse l'abdomen : côlon transverse.
+descending colon | Puis il redescend du côté gauche : côlon descendant.
+rectum | Le rectum précède le canal anal.
+@Trajet de l'air
+=Source : OpenStax, Anatomy and Physiology 2e, §22.1 ; Anatomy and Physiology, §22.2
+nose | L'air entre par le nez, qui le réchauffe, l'humidifie et le filtre.
+trachea | Après le pharynx et le larynx, il descend par la trachée.
+right main bronchus;left main bronchus | La trachée se divise en deux bronches principales, une par poumon.
+right bronchial tree;left bronchial tree | Les bronches se ramifient jusqu'aux bronchioles.
+right lung;left lung | Au bout, dans les alvéoles, l'oxygène passe dans le sang et le dioxyde de carbone en sort.
+diaphragm | Le diaphragme, muscle en dôme, est situé à la base des poumons.

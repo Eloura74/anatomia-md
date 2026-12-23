@@ -1,0 +1,90 @@
+// Contenu pedagogique : fiches, visites et corrections documentees des noms de la source.
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { PATHS } from './paths.mjs';
+
+const lines = async name => (await readFile(path.join(PATHS.lexique, name), 'utf8')).split(/\r?\n/).filter(l => !l.startsWith(';'));
+
+export async function cards() {
+  const out = new Map();
+  let key = null;
+  for (const line of await lines('fiches_fr.txt')) {
+    if (line.startsWith('@')) out.set(key = line.slice(1).trim(), []);
+    else if (key && line.trim()) out.get(key).push(line);
+  }
+  return Object.fromEntries([...out].map(([k, v]) => [k, v.join('\n')]));
+}
+
+// Ensembles de la source dont la geometrie est incomplete ou incoherente (par exemple "right atrium"
+// ne contient que la valve tricuspide) : ils ne sont pas proposes.
+export const INCOMPLETE = new Set(['right atrium', 'left atrium', 'right ventricle', 'left ventricle', 'myocardium']);
+const NO_CHAMBER = 'Les parois des cavités ne sont pas séparées dans ce modèle : la paroi du cœur est montrée';
+// Intitules des visites absents de la version 3.0 du jeu : equivalent disponible et avertissement.
+const FALLBACK = {
+  'right atrium': ['wall of heart', NO_CHAMBER],
+  'left atrium': ['wall of heart', NO_CHAMBER],
+  'right ventricle': ['wall of heart', NO_CHAMBER],
+  'left ventricle': ['wall of heart', NO_CHAMBER],
+  'pulmonary trunk': ['pulmonary artery', 'Le modèle regroupe les artères pulmonaires'],
+  'right superior pulmonary vein': ['pulmonary vein', 'Le modèle regroupe les veines pulmonaires'],
+  cecum: ['colon', "Le modèle présente le côlon d'un seul bloc"],
+  'ascending colon': ['colon', "Le modèle présente le côlon d'un seul bloc"],
+  'transverse colon': ['colon', "Le modèle présente le côlon d'un seul bloc"],
+  'descending colon': ['colon', "Le modèle présente le côlon d'un seul bloc"],
+  'right main bronchus': ['bronchus', "Le modèle présente les bronches d'un seul bloc"],
+  'right bronchial tree': ['bronchus', "Le modèle présente les bronches d'un seul bloc"],
+};
+
+export async function tours(names) {
+  const out = [];
+  for (const line of await lines('visites_fr.txt')) {
+    if (line.startsWith('@')) out.push({ title: line.slice(1).trim(), source: '', steps: [] });
+    else if (line.startsWith('=')) out.at(-1).source = line.slice(1).trim();
+    else if (line.includes('|')) {
+      let [wanted, ...rest] = line.split('|').map(p => p.trim());
+      // La bouche de la source est un ensemble de muscles de la face : montrer les dents et gencives.
+      if (wanted === 'mouth') wanted = [...[...names].filter(n => n.endsWith(' tooth')).sort(), 'gingiva'].join(';');
+      let found = wanted.split(';').filter(n => names.has(n)), note = '';
+      if (!found.length) {
+        const [other, why] = FALLBACK[wanted.split(';')[0]] || ['', 'Structure absente de ce modèle'];
+        note = why;
+        found = names.has(other) ? [other] : [];
+      }
+      out.at(-1).steps.push({ names: found, text: rest.join('|'), note });
+    }
+  }
+  return out;
+}
+
+// Applique content/lexique/corrections_source.json aux noms du corps et des organes.
+export async function correct(meta, catalog) {
+  const rules = JSON.parse(await readFile(path.join(PATHS.lexique, 'corrections_source.json'), 'utf8'));
+  const sets = Object.fromEntries(catalog.organs.map(o => [o.id, o.parts]));
+  sets.corps = meta.parts;
+  const opposite = { left: 'right', right: 'left', L: 'R', R: 'L' };
+  for (const rule of rules.inverser_cotes) {
+    const [key, field] = rule.noms ? ['noms', 'en'] : ['ids', 'id'];
+    const pattern = new RegExp(rule[key]);
+    const matched = new Map(sets[rule.organe].filter(p => pattern.test(p[field])).map(p => [p[field], p]));
+    assert.ok(matched.size, `correction sans objet : ${rule[key]}`);
+    const names = new Map([...matched].map(([k, p]) => [k, [p.fr, p.en]]));
+    for (const [k, p] of matched) {
+      const twin = k.replace(/(?<![a-zA-Z])(left|right|L|R)(?![a-zA-Z])/g, side => opposite[side]);
+      assert.ok(twin !== k && names.has(twin), `pas de symetrique pour ${k}`);
+      [p.fr, p.en] = names.get(twin);
+    }
+  }
+  for (const rule of rules.noms_a_verifier) {
+    const pattern = new RegExp(rule.ids);
+    const matched = sets[rule.organe].filter(p => pattern.test(p.id));
+    assert.ok(matched.length, `correction sans objet : ${rule.ids}`);
+    for (const p of matched) {
+      const right = p.en.includes('(right)');
+      p.origin = p.en.replace(/ \([^(]*$/, '');
+      p.fr = `aire corticale à vérifier ${rule.repere} (${right ? 'côté droit' : 'côté gauche'})`;
+      p.en = `unverified cortical area ${rule.repere} (${right ? 'right' : 'left'})`;
+      p.unverified = true;
+    }
+  }
+}

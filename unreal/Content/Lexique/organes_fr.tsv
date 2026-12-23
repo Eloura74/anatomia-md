@@ -1,0 +1,501 @@
+; Noms francais des structures du Human Reference Atlas. Traductions NON RELUES par un professionnel de sante.
+; nom technique (sans prefixe ni cote)<tabulation>nom francais
+mitral_valve	Valve mitrale
+tricuspid_valve	Valve tricuspide
+aortic_valve	Valve aortique
+pulmonary_valve	Valve pulmonaire
+papillary_muscle_of_heart_anterior	Muscle papillaire antérieur
+papillary_muscle_of_heart_anterolateral	Muscle papillaire antérolatéral
+papillary_muscle_of_heart_medial	Muscle papillaire médial
+papillary_muscle_of_heart_posterior	Muscle papillaire postérieur
+papillary_muscle_of_heart_posteromedial	Muscle papillaire postéromédial
+left_cardiac_atrium	Atrium gauche
+right_cardiac_atrium	Atrium droit
+heart_right_ventricle	Ventricule droit
+interventricular_septum	Septum interventriculaire
+heart_left_ventricle	Ventricule gauche
+aortic_arch	Arc de l'aorte
+ascending_aorta	Aorte ascendante
+brachiocephalic_artery	Tronc artériel brachio-céphalique
+left_common_carotid_artery	Artère carotide commune gauche
+left_subclavian_artery	Artère subclavière gauche
+descending_aorta	Aorte descendante
+left_anterior_descending_artery	Artère interventriculaire antérieure
+right_marginal_artery	Artère marginale droite
+right_posterior_descending_artery	Artère interventriculaire postérieure
+diagonal_branch_of_anterior_descending_branch_of_left_coronary_artery	Branche diagonale de l'artère interventriculaire antérieure
+left_coronary_artery	Artère coronaire gauche
+right_coronary_artery	Artère coronaire droite
+diagonal_branch_of_left_anterior_descending_artery	Branche diagonale de l'artère interventriculaire antérieure
+left_marginal_branch	Branche marginale gauche
+pulmonary_artery	Artère pulmonaire
+pulmonary_trunk	Tronc pulmonaire
+great_cardiac_vein	Grande veine du cœur
+middle_cardiac_vein	Veine moyenne du cœur
+oblique_vein_of_left_atrium	Veine oblique de l'atrium gauche
+anterior_cardiac_vein	Veine antérieure du cœur
+coronary_sinus	Sinus coronaire
+posterior_vein_of_left_ventricle	Veine postérieure du ventricule gauche
+small_cardiac_vein	Petite veine du cœur
+pulmonary_vein_R_inf	Veine pulmonaire inférieure droite
+pulmonary_vein_R_sup	Veine pulmonaire supérieure droite
+pulmonary_vein_L_inf	Veine pulmonaire inférieure gauche
+pulmonary_vein_L_sup	Veine pulmonaire supérieure gauche
+brachiocephalic_vein	Veine brachio-céphalique
+superior_vena_cava	Veine cave supérieure
+inferior_vena_cava	Veine cave inférieure
+olfactory_bulb	Bulbe olfactif
+anterior_olfactory_nucleus	Noyau olfactif antérieur
+piriform_region	Région piriforme
+frontal_agranular_insular_cortex_area_Fl	Cortex insulaire agranulaire frontal (aire FI)
+temporal_agranular_insular_cortex_area_Tl	Cortex insulaire agranulaire temporal (aire TI)
+head_of_caudate	Tête du noyau caudé
+body_of_caudate	Corps du noyau caudé
+tail_of_caudate	Queue du noyau caudé
+putamen	Putamen
+nucleus_accumbens	Noyau accumbens
+external_segment_of_globus_pallidus	Globus pallidus, segment externe
+internal_segment_of_globus_pallidus	Globus pallidus, segment interne
+claustrum	Claustrum
+basal_forebrain	Prosencéphale basal
+septal_nuclei	Noyaux du septum
+amygdaloid_complex	Complexe amygdalien
+anterior_amygdaloid_area	Aire amygdalienne antérieure
+central_nuclear_group	Groupe nucléaire central de l'amygdale
+lateral_nucleus	Noyau latéral de l'amygdale
+basolateral_nucleus_basal_nucleus	Noyau basolatéral de l'amygdale
+basomedial_nucleus_accessory_basal_nucleus	Noyau basomédial de l'amygdale
+anterior_cortical_nucleus	Noyau cortical antérieur de l'amygdale
+posterior_cortical_nucleus	Noyau cortical postérieur de l'amygdale
+medial_nucleus	Noyau médial de l'amygdale
+amygdalohippocampal_area	Aire amygdalo-hippocampique
+bed_nucleus_of_stria_terminalis	Noyau du lit de la strie terminale
+thalamus	Thalamus
+anterior_nuclear_complex_of_thalamus	Noyaux antérieurs du thalamus
+lateral_dorsal_nucleus_of_thalamus	Noyau latéral dorsal du thalamus
+mediodorsal_nucleus_of_thalamus	Noyau médiodorsal du thalamus
+reuniens_nucleus_medioventral_nucleus_of_thalamus	Noyau reuniens du thalamus
+lateral_posterior_nucleus_of_thalamus	Noyau latéral postérieur du thalamus
+pulvinar_of_thalamus	Pulvinar
+ventral_anterior_nucleus_of_thalamus	Noyau ventral antérieur du thalamus
+ventral_lateral_nucleus_of_thalamus	Noyau ventral latéral du thalamus
+ventral_posterior_lateral_nucleus	Noyau ventral postérolatéral
+ventral_posterior_medial_nucleus	Noyau ventral postéromédial
+dorsal_lateral_geniculate_nucleus	Corps géniculé latéral
+medial_geniculate_nuclei	Corps géniculé médial
+centromedian_nucleus_of_thalamus	Noyau centromédian du thalamus
+parafascicular_nucleus_of_thalamus	Noyau parafasciculaire du thalamus
+habenular_nuclei	Noyaux habénulaires
+pineal_body	Glande pinéale
+zona_incerta	Zona incerta
+supraoptic_region_of_HTH	Hypothalamus, région supraoptique
+preoptic_region_of_HTH	Hypothalamus, région préoptique
+tuberal_region_of_HTH	Hypothalamus, région tubérale
+white_matter_of_forebrain	Substance blanche du prosencéphale
+anterior_commissure	Commissure antérieure
+corpus_callosum	Corps calleux
+fornix	Fornix
+mammillothalamic_tract	Faisceau mamillo-thalamique
+optic_tract	Tractus optique
+anterior_horn_of_lateral_ventricle	Corne antérieure du ventricule latéral
+body_of_lateral_ventricle	Corps du ventricule latéral
+posterior_horn_of_lateral_ventricle	Corne postérieure du ventricule latéral
+inferior_horn_of_lateral_ventricle	Corne inférieure du ventricule latéral
+third_ventricle	Troisième ventricule
+cerebellar_vermis	Vermis du cervelet
+cerebellar_deep_nuclei	Noyaux profonds du cervelet
+white_matter_of_hindbrain	Substance blanche du rhombencéphale
+olfactory_tract	Tractus olfactif
+precentral_gyrus	Gyrus précentral
+superior_frontal_gyrus	Gyrus frontal supérieur
+middle_frontal_gyrus	Gyrus frontal moyen
+inferior_frontal_gyrus_triangular_part	Gyrus frontal inférieur, partie triangulaire
+inferior_frontal_gyrus_opercular_part	Gyrus frontal inférieur, partie operculaire
+gyrus_rectus_straight_gyrus	Gyrus droit
+medial_orbital_gyrus	Gyrus orbitaire médial
+anterior_intermediate_orbital_gyrus	Gyrus orbitaire antérieur
+posterior_intermediate_orbital_gyrus	Gyrus orbitaire postérieur
+lateral_orbital_gyrus	Gyrus orbitaire latéral
+paracentral_lobule_rostral_part	Lobule paracentral, partie antérieure
+frontal_operculum	Opercule frontal
+postcentral_gyrus	Gyrus postcentral
+supraparietal_lobule	Lobule pariétal supérieur
+supramarginal_gyrus	Gyrus supramarginal
+angular_gyrus	Gyrus angulaire
+precuneus	Précunéus
+paracentral_lobule_caudal_part	Lobule paracentral, partie postérieure
+superior_temporal_gyrus	Gyrus temporal supérieur
+middle_temporal_gyrus	Gyrus temporal moyen
+inferior_temporal_gyrus	Gyrus temporal inférieur
+occipitotemporal_fusiform_gyrus_temporal_part	Gyrus fusiforme, partie temporale
+transverse_temporal_gyrus_Heschls_gyrus	Gyrus temporal transverse (Heschl)
+planum_temporale	Planum temporale
+temporal_pole	Pôle temporal
+planum_polare	Planum polare
+occipital_pole	Pôle occipital
+cuneus	Cunéus
+lingual_gyrus_medial_occipitotemporal_gyrus	Gyrus lingual
+lateral_occipitotemporal_fusiform_gyrus_occipital_part	Gyrus fusiforme, partie occipitale
+inferior_occipital_gyrus	Gyrus occipital inférieur
+superior_occipital_gyrus	Gyrus occipital supérieur
+cingulate_gyrus_rostral_anterior_part	Gyrus cingulaire, partie antérieure
+cingulate_gyrus_caudal_posterior_part	Gyrus cingulaire, partie postérieure
+ingulo_parahippocampal_isthmus	Isthme cingulo-parahippocampique
+subcallosal_gyrus_parolfactory_gyrus	Gyrus subcalleux
+anterior_parahippocampal_gyrus	Gyrus parahippocampique antérieur
+posterior_parahippocampal_gyrus	Gyrus parahippocampique postérieur
+gyrus_ambiens	Gyrus ambiens
+head_of_hippocampus	Tête de l'hippocampe
+body_of_hippocampus	Corps de l'hippocampe
+tail_of_hippocampus	Queue de l'hippocampe
+long_insular_gyri	Gyrus longs de l'insula
+short_insular_gyri	Gyrus courts de l'insula
+limen_insula	Limen de l'insula
+pretectal_region	Région prétectale
+substantia_nigra	Substance noire
+superior_colliculus	Colliculus supérieur
+cerebral_peduncle_crus_cerebri	Pédoncule cérébral
+superior_cerebellar_peduncle_brachium_conjunctivum	Pédoncule cérébelleux supérieur
+cerebral_aqueduct	Aqueduc du mésencéphale
+paravermis_of_cerebellum	Paravermis du cervelet
+lateral_hemisphere_of_cerebellum	Hémisphère latéral du cervelet
+basilar_part_of_pons	Pont, partie basilaire
+pontine_tegmentum	Tegmentum du pont
+pyramidal_part_of_medulla_oblongata	Bulbe rachidien, pyramide
+tegmentum_of_medulla_oblongata	Tegmentum du bulbe rachidien
+inferior_olive	Olive inférieure
+middle_cerebellar_peduncle	Pédoncule cérébelleux moyen
+fourth_ventricle	Quatrième ventricule
+central_canal_of_medulla_oblongata	Canal central du bulbe rachidien
+midline_nuclear_complex	Noyaux de la ligne médiane du thalamus
+lateral_olfactory_gyrus	Gyrus olfactif latéral
+parietal_operculum	Opercule pariétal
+optic_radiation	Radiation optique
+posteroventral_putamen	Putamen postéroventral
+atrium_of_lateral_ventricle	Carrefour du ventricule latéral
+paracingulate_gyrus	Gyrus paracingulaire
+rostral_gyrus	Gyrus rostral
+frontomarginal_gyrus	Gyrus frontomarginal
+frontal_pole	Pôle frontal
+inferior_cerebellar_peduncle	Pédoncule cérébelleux inférieur
+perirhinal_gyrus_rostral_part_of_FuGt	Gyrus périrhinal
+red_nucleus	Noyau rouge
+inferior_colliculus	Colliculus inférieur
+hypothalamus	Hypothalamus
+subthalamic_nucleus	Noyau subthalamique
+mammillary_region_of_HTH	Hypothalamus, région mamillaire
+midbrain_tegmentum	Tegmentum du mésencéphale
+optic_chiasm	Chiasma optique
+major_calyx	Grand calice
+minor_calyx	Petit calice
+renal_pelvis	Pelvis rénal (bassinet)
+ureter	Uretère
+kidney_capsule	Capsule rénale
+hilum_of_kidney	Hile du rein
+renal_column	Colonnes rénales
+outer_cortex_of_kidney	Cortex rénal
+renal_papilla	Papille rénale
+renal_pyramid	Pyramide rénale
+renal_vein	Veine rénale
+left_renal_artery	Artère rénale gauche
+right_renal_artery	Artère rénale droite
+bare_area_of_liver	Aire nue du foie
+liver_capsule	Capsule du foie
+diaphragmatic_surface	Face diaphragmatique
+suprarenal_impression_of_liver	Empreinte surrénale
+renal_impression_of_liver	Empreinte rénale
+gastric_impression_of_liver	Empreinte gastrique
+colic_impression_of_liver	Empreinte colique
+esophageal_impression_of_liver	Empreinte œsophagienne
+duodenal_impression_of_liver	Empreinte duodénale
+porta_hepatis	Hile du foie
+caudate_lobe_of_liver	Lobe caudé
+right_posteroinferior_segment	Segment postéro-inférieur droit
+right_posterosuperior_segment	Segment postéro-supérieur droit
+right_anterosuperior_segment	Segment antéro-supérieur droit
+right_anteroinferior_segment	Segment antéro-inférieur droit
+left_anterolateral_segment	Segment antéro-latéral gauche
+left_posterolateral_segment	Segment postéro-latéral gauche
+left_superiomedial_segment	Segment supéro-médial gauche
+left_inferomedial_segment	Segment inféro-médial gauche
+quadrate_lobe_of_liver	Lobe carré
+hepataduodenal_ligament	Ligament hépato-duodénal
+ligamentum_venosum	Ligament veineux
+round_ligament_of_liver	Ligament rond du foie
+triangular_ligament_of_liver	Ligament triangulaire
+falciform_ligament	Ligament falciforme
+coronary_ligament_of_liver	Ligament coronaire
+dorsal_pancreatic_duct	Conduit pancréatique accessoire
+common_bile_duct	Conduit cholédoque
+ventral_pancreatic_duct	Conduit pancréatique principal
+hepatopancreatic_ampulla	Ampoule hépato-pancréatique
+right_hepatic_duct	Conduit hépatique droit
+left_hepatic_duct	Conduit hépatique gauche
+common_hepatic_duct	Conduit hépatique commun
+cystic_duct	Conduit cystique
+gallbladder	Vésicule biliaire
+cystic_vein	Veine cystique
+cystic_artery	Artère cystique
+celiac_trunk	Tronc cœliaque
+left_hepatic_artery	Artère hépatique gauche
+proper_hepatic_artery	Artère hépatique propre
+posterior_segmental_right_hepatic_artery	Artère hépatique droite, branche segmentaire postérieure
+right_hepatic_artery	Artère hépatique droite
+anterior_segmental_right_hepatic_artery	Artère hépatique droite, branche segmentaire antérieure
+common_hepatic_artery	Artère hépatique commune
+middle_hepatic_artery_branch_of_left_hepatic_artery	Artère hépatique moyenne
+right_hepatic_vein	Veine hépatique droite
+left_hepatic_vein	Veine hépatique gauche
+middle_hepatic_vein	Veine hépatique moyenne
+left_branch_of_portal_vein	Branche gauche de la veine porte
+right_branch_of_portal_vein	Branche droite de la veine porte
+portal_vein	Veine porte
+hepatic_portal_vein	Veine porte hépatique
+thyroepiglottideus	Muscle thyro-épiglottique
+vocalis	Muscle vocal
+posterior_cricoarytenoid	Muscle crico-aryténoïdien postérieur
+lateral_cricoarytenoid	Muscle crico-aryténoïdien latéral
+cricothyroid	Muscle crico-thyroïdien
+thyroarytenoid	Muscle thyro-aryténoïdien
+arytenoid	Muscle aryténoïdien
+hilum	Hile du poumon
+hilum_upper	Hile du poumon, partie supérieure
+hilum_lower	Hile du poumon, partie inférieure
+hilum_middle	Hile du poumon, partie moyenne
+left_lingula_superior_bronchopulmonary_segment	Segment lingulaire supérieur gauche
+left_posterior_bronchopulmonary_segment	Segment postérieur gauche
+left_anterior_bronchopulmonary_segment	Segment antérieur gauche
+left_apical_bronchopulmonary_segment	Segment apical gauche
+left_lingula_inferior_bronchopulmonary_segment	Segment lingulaire inférieur gauche
+left_anterior_basal_bronchopulmonary_segment	Segment basal antérieur gauche
+left_lateral_basal_bronchopulmonary_segment	Segment basal latéral gauche
+left_medial_basal_bronchopulmonary_segment	Segment basal médial gauche
+left_posetrior_basal_bronchopulmonary_segment	Segment basal postérieur gauche
+left_superior_bronchopulmonary_segment	Segment supérieur gauche
+right_lateral_bronchopulmonary_segment	Segment latéral droit
+right_medial_bronchopulmonary_segment	Segment médial droit
+right_anterior_basal_bronchopulmonary_segment	Segment basal antérieur droit
+right_lateral_basal_bronchopulmonary_segment	Segment basal latéral droit
+right_medial_basal_bronchopulmonary_segment	Segment basal médial droit
+right_posterior_basal_bronchopulmonary_segment	Segment basal postérieur droit
+right_superior_bronchopulmonary_segment	Segment supérieur droit
+right_apical_bronchopulmonary_segment	Segment apical droit
+right_posterior_bronchopulmonary_segment	Segment postérieur droit
+right_anterior_bronchopulmonary_segment	Segment antérieur droit
+arytenoid_cartilage	Cartilage aryténoïde
+epiglottic_cartilage	Cartilage épiglottique
+cricoid_cartilage	Cartilage cricoïde
+thyroid_cartilage	Cartilage thyroïde
+corniculate_cartilage	Cartilage corniculé
+trachea	Trachée
+tracheal_cartilage	Cartilages de la trachée
+carina	Carène trachéale
+left_main_bronchus	Bronche principale gauche
+cartilage_of_the_main_bronchus	Cartilage de la bronche principale
+right_main_bronchus	Bronche principale droite
+cartilage_of_the_lobar_bronchus	Cartilage de la bronche lobaire
+cartilage_of_the_tertiary_bronchus	Cartilage de la bronche segmentaire
+left_superior_lobar_bronchus	Bronche lobaire supérieure gauche
+left_inferior_lobar_bronchus	Bronche lobaire inférieure gauche
+left_superior_bronchus	Bronche segmentaire supérieure gauche
+left_posterior_basal_bronchus	Bronche basale postérieure gauche
+left_medial_basal_bronchus	Bronche basale médiale gauche
+left_apical_bronchus	Bronche apicale gauche
+left_anterior_bronchus	Bronche segmentaire antérieure gauche
+left_lingular_bronchus	Bronche lingulaire
+left_lingula_superior_bronchus	Bronche lingulaire supérieure
+left_lingula_inferior_bronchus	Bronche lingulaire inférieure
+left_lateral_basal_bronchus	Bronche basale latérale gauche
+left_anterior_basal_bronchus	Bronche basale antérieure gauche
+right_intermediate_bronchus	Bronche intermédiaire droite
+right_middle_lobar_bronchus	Bronche lobaire moyenne droite
+right_superior_lobar_bronchus	Bronche lobaire supérieure droite
+right_anterior_bronchus	Bronche segmentaire antérieure droite
+right_lateral_basal_bronchus	Bronche basale latérale droite
+right_lateral_bronchus	Bronche segmentaire latérale droite
+right_lower_lobar_bronchus	Bronche lobaire inférieure droite
+right_medial_basal_bronchus	Bronche basale médiale droite
+right_medial_bronchus	Bronche segmentaire médiale droite
+right_posterior_basal	Bronche basale postérieure droite
+right_posterior_bronchus	Bronche segmentaire postérieure droite
+right_superior_bronchus	Bronche segmentaire supérieure droite
+right_apical_bronchus	Bronche apicale droite
+right_anterior_basal_bronchus	Bronche basale antérieure droite
+bronchus	Bronche
+dura_mater_left	Dure-mère du nerf optique gauche
+left_optic_nerve	Nerf optique gauche
+dura_mater_right	Dure-mère du nerf optique droit
+right_optic_nerve	Nerf optique droit
+retina	Rétine
+fovea	Fovéa
+macula_lutea	Macula
+optic_disc	Disque optique
+palpebral_conjunctiva_of_upper_eyelid	Conjonctive de la paupière supérieure
+palpebral_conjunctiva_of_lower_eyelid	Conjonctive de la paupière inférieure
+sclera	Sclère
+optic_choroid	Choroïde
+pupil	Pupille
+ciliary_processes	Procès ciliaires
+suspensory_ligament_of_lens	Ligament suspenseur du cristallin
+ora_serrata_of_retina	Ora serrata
+corneo_scleral_junction	Limbe scléro-cornéen
+lens	Cristallin
+schlemms_canal	Canal de Schlemm
+aqueous_humor	Humeur aqueuse
+ciliary_body	Corps ciliaire
+ciliary_muscle	Muscle ciliaire
+trabecular_meshwork	Trabéculum
+iris	Iris
+bulbar_conjunctiva	Conjonctive bulbaire
+cornea	Cornée
+vitreous_humor	Corps vitré
+medial_rectus_extraocular_muscle	Muscle droit médial de l'œil
+inferior_rectus_extraocular_muscle	Muscle droit inférieur de l'œil
+superior_rectus_extraocular_muscle	Muscle droit supérieur de l'œil
+inferior_oblique_extraocular_muscle	Muscle oblique inférieur de l'œil
+lateral_rectus_extraocular_muscle	Muscle droit latéral de l'œil
+superior_oblique_extraocular_muscle	Muscle oblique supérieur de l'œil
+ophthalmic_vein	Veine ophtalmique
+superior_ophthalmic_vein	Veine ophtalmique supérieure
+inferior_ophthalmic_vein	Veine ophtalmique inférieure
+central_retinal_vein	Veine centrale de la rétine
+central_retinal_artery	Artère centrale de la rétine
+opthalmic_artery	Artère ophtalmique
+long_posterior_ciliary_artery	Artère ciliaire postérieure longue
+body_of_pancreas	Corps du pancréas
+tail_of_pancreas	Queue du pancréas
+head_of_pancreas	Tête du pancréas
+neck_of_pancreas	Col du pancréas
+uncinate_process_of_the_pancreas	Processus unciné du pancréas
+ileum	Iléon
+ileum_terminal	Iléon terminal
+jejunum	Jéjunum
+duodenum_ascending	Duodénum ascendant
+duodenum_descending	Duodénum descendant
+duodenum_horizonal	Duodénum horizontal
+duodenum_superior	Duodénum supérieur
+duodenal_ampulla	Ampoule du duodénum
+sphincter_of_hepatopancreatic_ampulla	Sphincter de l'ampoule hépato-pancréatique
+papilla_of_santorini	Papille duodénale mineure
+ascending_colon	Côlon ascendant
+descending_colon	Côlon descendant
+hepatic_flexure_of_colon	Angle colique droit
+rectum	Rectum
+sigmoid_colon	Côlon sigmoïde
+splenic_flexure_of_colon	Angle colique gauche
+transverse_colon	Côlon transverse
+ileocecal_valve	Valve iléo-cæcale
+caecum	Cæcum
+vermiform_appendix	Appendice vermiforme
+inferior_mesenteric_vein	Veine mésentérique inférieure
+sigmoid_vein	Veine sigmoïdienne
+superior_mesenteric_vein	Veine mésentérique supérieure
+superior_rectal_vein	Veine rectale supérieure
+inferior_rectal_vein	Veine rectale inférieure
+left_colic_vein	Veine colique gauche
+ileocolic_vein	Veine iléo-colique
+right_colic_vein	Veine colique droite
+middle_colic_vein	Veine colique moyenne
+middle_rectal_vein	Veine rectale moyenne
+right_colic_artery	Artère colique droite
+middle_colic_artery	Artère colique moyenne
+left_colic_artery	Artère colique gauche
+ileocolic_artery	Artère iléo-colique
+sigmoid_artery	Artère sigmoïdienne
+inferior_mesenteric_artery	Artère mésentérique inférieure
+superior_mesenteric_artery	Artère mésentérique supérieure
+marginal_artery_of_Drummond	Artère marginale du côlon
+splenic_vein	Veine splénique
+splenic_artery	Artère splénique
+vas_deferens	Conduit déférent
+seminal_vesicle	Vésicule séminale
+ejaculatory_duct	Conduit éjaculateur
+prostatic_utricle	Utricule prostatique
+seminal_colliculus	Colliculus séminal
+prostate_duct	Conduits prostatiques
+apex_of_prostate	Apex de la prostate
+base_of_prostate	Base de la prostate
+peripheral_zone_of_prostate	Zone périphérique de la prostate
+transition_zone__of_prostate	Zone de transition de la prostate
+transition_zone_of_prostate	Zone de transition de la prostate
+central_zone_of_prostate	Zone centrale de la prostate
+anterior_fibromuscular_stroma	Stroma fibromusculaire antérieur
+urinary_bladder_neck_smooth_muscle	Muscle lisse du col de la vessie
+fundus_of_urinary_bladder_dome	Dôme de la vessie
+ureteral_orifice	Méat urétéral
+fundus_of_urinary_bladder_base1	Fond de la vessie
+trigone_of_urinary_bladder	Trigone vésical
+other_urethra	Urètre
+prostatic_urethra	Urètre prostatique
+rectus_femoris	Muscle droit fémoral
+tendon_of_quadriceps_femoris	Tendon du quadriceps
+anterior_cruciate_ligament_of_knee_joint	Ligament croisé antérieur
+fibular_collateral_ligament	Ligament collatéral fibulaire
+right_tibial_collaterial_ligament	Ligament collatéral tibial droit
+posterior_cruciate_ligament_of_knee_joint	Ligament croisé postérieur
+anterolateral_ligament_of_knee	Ligament antérolatéral
+patellar_ligament	Ligament patellaire
+tibia	Tibia
+fibula	Fibula (péroné)
+patella	Patella (rotule)
+femur	Fémur
+articular_cartilage_of_knee	Cartilage articulaire du genou
+intercondylar_fossa	Fosse intercondylaire
+anterior_cruciate_enthesis	Insertion du ligament croisé antérieur
+posterior_cruciate_enthesis	Insertion du ligament croisé postérieur
+lateral_condyle_of_femur_frontal	Condyle latéral du fémur, face antérieure
+lateral_condyle_of_femur_inf	Condyle latéral du fémur, face inférieure
+lateral_condyle_of_femur_sup	Condyle latéral du fémur, partie supérieure
+lateral_epicondylar_enthesis	Insertion sur l'épicondyle latéral
+lateral_perichondular_surface	Surface périchondrale latérale
+distal_most_point_of_medial_condyle_of_femur	Point le plus distal du condyle médial
+medial_condyle_of_right_femur_inf	Condyle médial du fémur droit, face inférieure
+medial_condyle_of_right_femur_sup	Condyle médial du fémur droit, partie supérieure
+medial_epicondylar_enthesis	Insertion sur l'épicondyle médial
+medial_perichondular_surface	Surface périchondrale médiale
+patellar_surface	Surface patellaire
+meniscus	Ménisque
+left_tibial_collateral_ligament	Ligament collatéral tibial gauche
+medial_condyle_of_left_femur_inf	Condyle médial du fémur gauche, face inférieure
+medial_condyle_of_left_femur_sup	Condyle médial du fémur gauche, partie supérieure
+cervical_vertebra	Vertèbre cervicale
+thoracic_vertebra	Vertèbre thoracique
+thoracic_vertebra_10	Vertèbre thoracique T10
+thoracic_vertebra_11	Vertèbre thoracique T11
+thoracic_vertebra_12	Vertèbre thoracique T12
+lumbar_vertebra	Vertèbre lombaire
+colic_surface_of_spleen	Face colique
+diaphragmatic_surface_of_spleen	Face diaphragmatique
+gastric_surface_of_spleen	Face gastrique
+hilum_of_spleen	Hile de la rate
+renal_surface_of_spleen	Face rénale
+C1_segment_of_cervical_spinal_cord	Moelle cervicale, segment C1
+C2_segment_of_cervical_spinal_cord	Moelle cervicale, segment C2
+C3_segment_of_cervical_spinal_cord	Moelle cervicale, segment C3
+C4_segment_of_cervical_spinal_cord	Moelle cervicale, segment C4
+C5_segment_of_cervical_spinal_cord	Moelle cervicale, segment C5
+C6_segment_of_cervical_spinal_cord	Moelle cervicale, segment C6
+C7_segment_of_cervical_spinal_cord	Moelle cervicale, segment C7
+C8_segment_of_cervical_spinal_cord	Moelle cervicale, segment C8
+first_thoracic_spinal_cord_segment	Moelle thoracique, segment T1
+second_thoracic_spinal_cord_segment	Moelle thoracique, segment T2
+third_thoracic_spinal_cord_segment	Moelle thoracique, segment T3
+fourth_thoracic_spinal_cord_segment	Moelle thoracique, segment T4
+fifth_thoracic_spinal_cord_segment	Moelle thoracique, segment T5
+sixth_thoracic_spinal_cord_segment	Moelle thoracique, segment T6
+seventh_thoracic_spinal_cord_segment	Moelle thoracique, segment T7
+eighth_thoracic_spinal_cord_segment	Moelle thoracique, segment T8
+ninth_thoracic_spinal_cord_segment	Moelle thoracique, segment T9
+tenth_thoracic_spinal_cord_segment	Moelle thoracique, segment T10
+eleventh_thoracic_spinal_cord_segment	Moelle thoracique, segment T11
+twelfth_thoracic_spinal_cord_segment	Moelle thoracique, segment T12
+first_lumbar_spinal_cord_segment	Moelle lombaire, segment L1
+second_lumbar_spinal_cord_segment	Moelle lombaire, segment L2
+third_lumbar_spinal_cord_segment	Moelle lombaire, segment L3
+fourth_lumbar_spinal_cord_segment	Moelle lombaire, segment L4
+fifth_lumbar_spinal_cord_segment	Moelle lombaire, segment L5
+first_sacral_spinal_cord_segment	Moelle sacrée, segment S1
+second_sacral_spinal_cord_segment	Moelle sacrée, segment S2
+third_sacral_spinal_cord_segment	Moelle sacrée, segment S3
+fourth_sacral_spinal_cord_segment	Moelle sacrée, segment S4
+fifth_sacral_spinal_cord_segment	Moelle sacrée, segment S5

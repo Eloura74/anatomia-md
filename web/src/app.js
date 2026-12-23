@@ -420,8 +420,15 @@ function startQuiz(kind = 'find') {
   if (!quiz.start(bodyQuiz, kind)) toast('Affichez au moins un système (plein) pour commencer.');
 }
 
+function closePopovers() {
+  for (const id of ['pop-clip', 'pop-explode']) $(id).hidden = true;
+  $('btn-explode').classList.toggle('on', state.explode > 0);
+  $('btn-clip').classList.toggle('on', !!state.clip.axis);
+}
+
 function leaveModes() {
   quiz.stop();
+  closePopovers();
   if (state.tour) { state.tour = null; $('tour').hidden = true; state.selection = new Set(); refresh(); }
   if (state.measure) setMeasure(false);
 }

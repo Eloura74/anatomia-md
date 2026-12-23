@@ -1,7 +1,7 @@
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHmac } from 'node:crypto';
-import { handle, readAccess, makeAccess } from '../server/app.mjs';
+import { handle, readAccess, makeAccess } from '../../server/app.mjs';
 import { createMock, testEnv } from './mock.mjs';
 
 let mock, env, url;

@@ -141,7 +141,7 @@ async function organ(url, request, env, config) {
   }
   let bytes;
   try {
-    bytes = await readFile(path.join(env.PRIVATE_DIR || path.join(ROOT, 'private'), 'organs', `organ_${id}.bin`));
+    bytes = await readFile(path.join(env.ORGANS_DIR || path.join(ROOT, 'assets', 'anatomy', 'organs'), `organ_${id}.bin`));
   } catch { return fail(404, 'organe inconnu'); }
   return new Response(bytes, { headers: {
     'content-type': 'application/octet-stream',

@@ -1,12 +1,17 @@
-Binaries/
-Intermediate/
-Saved/
-DerivedDataCache/
-atlas_test
-__pycache__/
-Data/
-Distribution/
 node_modules/
-Web/dist/
-*.exe
+public/
 dist/
+*.exe
+.vercel/
+.env*
+!.env.example
+
+# Unreal
+unreal/Binaries/
+unreal/Intermediate/
+unreal/Saved/
+unreal/DerivedDataCache/
+unreal/Data/
+unreal/Distribution/
+__pycache__/
+atlas_test

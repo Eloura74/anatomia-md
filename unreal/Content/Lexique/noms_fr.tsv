@@ -1,0 +1,1447 @@
+;Noms francais usuels des structures BodyParts3D. NON VALIDES par un professionnel.
+;Cle : '*' = right/left, '#' = first..twelfth. Valeur : {m} {f} = cote, {#m} {#f} = rang.
+heart	cœur
+* side of heart	cœur {m}
+wall of * side of heart	paroi du cœur {m}
+wall of heart	paroi du cœur
+* atrium	atrium {m}
+* ventricle	ventricule {m}
+wall of * atrium	paroi de l'atrium {m}
+wall of * ventricle	paroi du ventricule {m}
+cavity of * atrium	cavité de l'atrium {m}
+cavity of * ventricle	cavité du ventricule {m}
+myocardium of * ventricle	myocarde du ventricule {m}
+myocardium of * ventricle proper	myocarde du ventricule {m} proprement dit
+myocardium of free wall of * ventricle	myocarde de la paroi libre du ventricule {m}
+subendocardial layer of myocardium of * ventricle	couche sous-endocardique du ventricule {m}
+free wall of * ventricle	paroi libre du ventricule {m}
+anterior wall of * ventricle	paroi antérieure du ventricule {m}
+inferior wall of * ventricle	paroi inférieure du ventricule {m}
+lateral wall of * ventricle	paroi latérale du ventricule {m}
+myocardium of lateral wall of * ventricle	myocarde de la paroi latérale du ventricule {m}
+myocardium of inferior wall of * ventricle	myocarde de la paroi inférieure du ventricule {m}
+inflow part of * ventricle	chambre de remplissage du ventricule {m}
+outflow part of * ventricle	chambre de chasse du ventricule {m}
+wall of inflow part of * ventricle	paroi de la chambre de remplissage du ventricule {m}
+outflow part of * atrium	partie efférente de l'atrium {m}
+subaortic curtain of * ventricle	rideau sous-aortique du ventricule {m}
+fibrous skeleton of heart	squelette fibreux du cœur
+fibrous ring of mitral valve	anneau fibreux de la valve mitrale
+tricuspid valve	valve tricuspide
+mitral valve	valve mitrale
+aortic valve	valve aortique
+pulmonary valve	valve pulmonaire
+anterior leaflet of tricuspid valve	feuillet antérieur de la valve tricuspide
+posterior leaflet of tricuspid valve	feuillet postérieur de la valve tricuspide
+septal leaflet of tricuspid valve	feuillet septal de la valve tricuspide
+anterior leaflet of mitral valve	feuillet antérieur de la valve mitrale
+posterior leaflet of mitral valve	feuillet postérieur de la valve mitrale
+* anterior cusp of pulmonary valve	valvule antérieure {f} de la valve pulmonaire
+posterior cusp of pulmonary valve	valvule postérieure de la valve pulmonaire
+* posterior cusp of aortic valve	valvule postérieure {f} de la valve aortique
+anterior cusp of aortic valve	valvule antérieure de la valve aortique
+papillary muscle of * ventricle	muscle papillaire du ventricule {m}
+anterior papillary muscle of * ventricle	muscle papillaire antérieur du ventricule {m}
+posterior papillary muscle of * ventricle	muscle papillaire postérieur du ventricule {m}
+septal papillary muscle of * ventricle	muscle papillaire septal du ventricule {m}
+lateral papillary muscle of * ventricle	muscle papillaire latéral du ventricule {m}
+anterolateral head of lateral papillary muscle of * ventricle	chef antéro-latéral du muscle papillaire latéral du ventricule {m}
+myocardial zone 4	zone myocardique 4
+myocardial zone 11	zone myocardique 11
+myocardial zone 12	zone myocardique 12
+aorta	aorte
+ascending aorta	aorte ascendante
+arch of aorta	arc aortique
+descending aorta	aorte descendante
+abdominal aorta	aorte abdominale
+descending thoracic aorta	aorte thoracique descendante
+pulmonary trunk	tronc pulmonaire
+trunk of * coronary artery	tronc de l'artère coronaire {f}
+* coronary artery	artère coronaire {f}
+* conus artery	artère du cône artériel {f}
+# anterior ventricular branch of * coronary artery	{#m} rameau ventriculaire antérieur de l'artère coronaire {f}
+# posterior ventricular branch of * coronary artery	{#m} rameau ventriculaire postérieur de l'artère coronaire {f}
+marginal branch of * coronary artery	rameau marginal de l'artère coronaire {f}
+posterior interventricular branch of * coronary artery	rameau interventriculaire postérieur de l'artère coronaire {f}
+diagonal branch of anterior descending branch of * coronary artery	rameau diagonal de l'interventriculaire antérieure {f}
+anterior interventricular branch of * coronary artery	rameau interventriculaire antérieur de l'artère coronaire {f}
+conus branch of anterior interventricular branch of * coronary artery	branche du cône de l'interventriculaire antérieure {f}
+first right anterior branch of anterior interventricular branch of left coronary artery	première branche antérieure droite de l'interventriculaire antérieure
+second right anterior branch of anterior interventricular branch of left coronary artery	deuxième branche antérieure droite de l'interventriculaire antérieure
+third right anterior branch of anterior interventricular branch of left coronary artery	troisième branche antérieure droite de l'interventriculaire antérieure
+circumflex branch of * coronary artery	rameau circonflexe de l'artère coronaire {f}
+coronary sinus	sinus coronaire
+coronary sinus tree	arbre du sinus coronaire
+great cardiac vein	grande veine du cœur
+middle cardiac vein	veine moyenne du cœur
+small cardiac vein	petite veine du cœur
+* marginal vein	veine marginale {f}
+posterior vein of * ventricle	veine postérieure du ventricule {m}
+anterior cardiac venous tree	arbre des veines antérieures du cœur
+brachiocephalic artery	tronc brachio-céphalique
+* common carotid artery	artère carotide commune {f}
+* internal carotid artery	artère carotide interne {f}
+* subclavian artery	artère subclavière {f}
+* vertebral artery	artère vertébrale {f}
+* internal thoracic artery	artère thoracique interne {f}
+* superior epigastric artery	artère épigastrique supérieure {f}
+* inferior epigastric artery	artère épigastrique inférieure {f}
+* superficial epigastric artery	artère épigastrique superficielle {f}
+* thyrocervical trunk	tronc thyro-cervical {m}
+* costocervical trunk	tronc costo-cervical {m}
+* dorsal scapular artery	artère scapulaire dorsale {f}
+* musculophrenic artery	artère musculo-phrénique {f}
+* superior intercostal artery	artère intercostale suprême {f}
+* deep cervical artery	artère cervicale profonde {f}
+esophageal artery	artère œsophagienne
+* subcostal artery	artère subcostale {f}
+* inferior thyroid artery	artère thyroïdienne inférieure {f}
+* suprascapular artery	artère suprascapulaire {f}
+* transverse cervical artery	artère cervicale transverse {f}
+* superficial cervical artery	artère cervicale superficielle {f}
+superior vena cava	veine cave supérieure
+inferior vena cava	veine cave inférieure
+* brachiocephalic vein	veine brachio-céphalique {f}
+* internal jugular vein	veine jugulaire interne {f}
+* subclavian vein	veine subclavière {f}
+* internal thoracic vein	veine thoracique interne {f}
+* superior intercostal vein	veine intercostale supérieure {f}
+azygos vein	veine azygos
+hemiazygos vein	veine hémi-azygos
+esophagus	œsophage
+stomach	estomac
+alimentary system	appareil digestif
+head	tête
+neck	cou
+nervous system	système nerveux
+respiratory system	appareil respiratoire
+urinary system	appareil urinaire
+genital system	appareil génital
+cardiovascular system	appareil cardiovasculaire
+skin	peau
+trunk	tronc
+lower limb	membre inférieur
+* upper limb	membre supérieur {m}
+* lower limb	membre inférieur {m}
+* free upper limb	partie libre du membre supérieur {m}
+* free lower limb	partie libre du membre inférieur {m}
+liver	foie
+pancreas	pancréas
+small intestine	intestin grêle
+large intestine	gros intestin
+gallbladder	vésicule biliaire
+* kidney	rein {m}
+duodenum	duodénum
+jejunum	jéjunum
+ileum	iléon
+cecum	cæcum
+appendix	appendice vermiforme
+rectum	rectum
+ascending colon	côlon ascendant
+transverse colon	côlon transverse
+descending colon	côlon descendant
+* lung	poumon {m}
+upper lobe of * lung	lobe supérieur du poumon {m}
+lower lobe of * lung	lobe inférieur du poumon {m}
+middle lobe of lung	lobe moyen du poumon
+* apical bronchopulmonary segment	segment broncho-pulmonaire apical {m}
+* posterior bronchopulmonary segment	segment broncho-pulmonaire postérieur {m}
+* anterior bronchopulmonary segment	segment broncho-pulmonaire antérieur {m}
+* superior bronchopulmonary segment	segment broncho-pulmonaire supérieur {m}
+medial bronchopulmonary segment	segment broncho-pulmonaire médial
+lateral bronchopulmonary segment	segment broncho-pulmonaire latéral
+apicoposterior bronchopulmonary segment	segment broncho-pulmonaire apico-postérieur
+superior lingular bronchopulmonary segment	segment lingulaire supérieur
+inferior lingular bronchopulmonary segment	segment lingulaire inférieur
+* posterior basal bronchopulmonary segment	segment basal postérieur {m}
+* lateral basal bronchopulmonary segment	segment basal latéral {m}
+* anterior basal bronchopulmonary segment	segment basal antérieur {m}
+* medial basal bronchopulmonary segment	segment basal médial {m}
+tracheobronchial tree	arbre trachéo-bronchique
+thoracic part of tracheobronchial tree	partie thoracique de l'arbre trachéo-bronchique
+trachea	trachée
+* main bronchus	bronche principale {f}
+* bronchial tree	arbre bronchique {m}
+middle lobe part of * bronchial tree	arbre bronchique du lobe moyen {m}
+upper lobe part of * bronchial tree	arbre bronchique du lobe supérieur {m}
+lower lobe part of * bronchial tree	arbre bronchique du lobe inférieur {m}
+lower respiratory tract	voies respiratoires inférieures
+respiratory tract	voies respiratoires
+* apical segmental artery	artère segmentaire apicale {f}
+* posterior segmental artery	artère segmentaire postérieure {f}
+* anterior segmental artery	artère segmentaire antérieure {f}
+* superior segmental artery	artère segmentaire supérieure {f}
+* anterior basal segmental artery	artère segmentaire basale antérieure {f}
+* lateral basal segmental artery	artère segmentaire basale latérale {f}
+* posterior basal segmental artery	artère segmentaire basale postérieure {f}
+* medial basal segmental artery	artère segmentaire basale médiale {f}
+superior lingular artery	artère lingulaire supérieure
+inferior lingular artery	artère lingulaire inférieure
+* upper lobar vein	veine lobaire supérieure {f}
+middle lobar vein	veine lobaire moyenne
+lingular vein	veine lingulaire
+* apical segmental vein	veine segmentaire apicale {f}
+* anterior segmental vein	veine segmentaire antérieure {f}
+* posterior segmental vein	veine segmentaire postérieure {f}
+* superior segmental vein	veine segmentaire supérieure {f}
+lateral segmental vein	veine segmentaire latérale
+medial segmental vein	veine segmentaire médiale
+apicoposterior segmental vein	veine segmentaire apico-postérieure
+superior lingular vein	veine lingulaire supérieure
+inferior lingular vein	veine lingulaire inférieure
+* common basal vein	veine basale commune {f}
+* superior basal vein	veine basale supérieure {f}
+* inferior basal vein	veine basale inférieure {f}
+* anterior basal segmental vein	veine segmentaire basale antérieure {f}
+* medial basal segmental vein	veine segmentaire basale médiale {f}
+* lateral basal segmental vein	veine segmentaire basale latérale {f}
+* posterior basal segmental vein	veine segmentaire basale postérieure {f}
+apical part of * apical segmental vein	partie apicale de la veine segmentaire apicale {f}
+* inferior pulmonary vein	veine pulmonaire inférieure {f}
+* superior pulmonary vein	veine pulmonaire supérieure {f}
+* pulmonary artery	artère pulmonaire {f}
+pulmonary vascular system	vascularisation pulmonaire
+pulmonary arterial tree	arbre artériel pulmonaire
+rib cage	cage thoracique
+* side of rib cage	cage thoracique, côté {m}
+skeletal system of thorax	squelette du thorax
+skeletal system of trunk	squelette du tronc
+skeletal system	système squelettique
+skeleton (in vivo)	squelette
+axial skeletal system	squelette axial
+musculoskeletal system	appareil locomoteur
+sternum	sternum
+manubrium	manubrium sternal
+body of sternum	corps du sternum
+xiphoid process	processus xiphoïde
+body compartment	compartiment corporel
+spinal cord	moelle épinière
+* # rib	{#f} côte {f}
+* # costal cartilage	{#m} cartilage costal {m}
+atlas	atlas (C1)
+axis	axis (C2)
+# cervical vertebra	{#f} vertèbre cervicale
+# thoracic vertebra	{#f} vertèbre thoracique
+# lumbar vertebra	{#f} vertèbre lombaire
+sacrum	sacrum
+vertebral column	colonne vertébrale
+cervical vertebral column	colonne cervicale
+thoracic vertebral column	colonne thoracique
+lumbar vertebral column	colonne lombaire
+intervertebral disk	disque intervertébral
+intervertebral disk of axis	disque intervertébral de l'axis
+intervertebral disk of # cervical vertebra	disque intervertébral de la {#f} vertèbre cervicale
+intervertebral disk of # thoracic vertebra	disque intervertébral de la {#f} vertèbre thoracique
+intervertebral disk of # lumbar vertebra	disque intervertébral de la {#f} vertèbre lombaire
+intervertebral symphysis	symphyse intervertébrale
+intervertebral symphysis of axis	symphyse intervertébrale de l'axis
+# cervical intervertebral symphysis	{#f} symphyse intervertébrale cervicale
+# thoracic intervertebral symphysis	{#f} symphyse intervertébrale thoracique
+# lumbar intervertebral symphysis	{#f} symphyse intervertébrale lombaire
+thorax	thorax
+abdomen	abdomen
+pelvis	bassin
+perineum	périnée
+anal part of perineum	partie anale du périnée
+peritoneum	péritoine
+visceral peritoneum	péritoine viscéral
+peritoneal sac	sac péritonéal
+prostate	prostate
+thymus	thymus
+endocrine system	système endocrinien
+pituitary gland	hypophyse
+vomer	vomer
+* hand	main {f}
+* foot	pied {m}
+* forearm	avant-bras {m}
+* arm	bras {m}
+* wrist	poignet {m}
+* hip	hanche {f}
+* thigh	cuisse {f}
+* knee	genou {m}
+* leg	jambe {f}
+* shoulder	épaule {f}
+mediastinum	médiastin
+superior mediastinum	médiastin supérieur
+inferior mediastinum	médiastin inférieur
+anterior mediastinum	médiastin antérieur
+middle mediastinum	médiastin moyen
+posterior mediastinum	médiastin postérieur
+content of mediastinum	contenu du médiastin
+content of superior mediastinum	contenu du médiastin supérieur
+content of inferior mediastinum	contenu du médiastin inférieur
+content of anterior mediastinum	contenu du médiastin antérieur
+content of middle mediastinum	contenu du médiastin moyen
+content of posterior mediastinum	contenu du médiastin postérieur
+content of thorax	contenu du thorax
+content of abdomen	contenu de l'abdomen
+body cavity content	contenu des cavités du corps
+compartment of thorax	compartiment thoracique
+compartment of abdomen	compartiment abdominal
+* pulmopleural compartment	compartiment pleuro-pulmonaire {m}
+pancreatic duct	conduit pancréatique
+cystic duct	conduit cystique
+common hepatic duct	conduit hépatique commun
+* hepatic duct	conduit hépatique {m}
+biliary tree	arbre biliaire
+pancreaticobiliary system	système bilio-pancréatique
+body wall	paroi du corps
+thoracic wall	paroi thoracique
+anterior thoracic wall	paroi thoracique antérieure
+wall of abdomen proper	paroi de l'abdomen proprement dit
+wall of abdomen	paroi abdominale
+anterior abdominal wall	paroi abdominale antérieure
+posterior abdominal wall	paroi abdominale postérieure
+pelvic wall	paroi pelvienne
+chest wall	paroi de la poitrine
+superficial chest wall	paroi superficielle de la poitrine
+anterior superficial chest wall	paroi superficielle antérieure de la poitrine
+* lateral superficial chest wall	paroi superficielle latérale {f} de la poitrine
+* lateral chest wall	paroi latérale {f} de la poitrine
+anterior chest wall	paroi antérieure de la poitrine
+posterior chest	région postérieure de la poitrine
+anterior chest	région antérieure de la poitrine
+chest	poitrine
+sternal part of chest	région sternale
+ileocecal junction	jonction iléo-cæcale
+* eyeball	bulbe de l'œil {m}
+* clavicle	clavicule {f}
+* scapula	scapula {f}
+* cephalic vein	veine céphalique {f}
+* basilic vein	veine basilique {f}
+* medial brachial vein	veine brachiale médiale {f}
+* external oblique	muscle oblique externe {m} de l'abdomen
+* lobe of liver	lobe {m} du foie
+caudate lobe of liver	lobe caudé du foie
+* pectoralis major	muscle grand pectoral {m}
+* pectoralis minor	muscle petit pectoral {m}
+abdominal part of * pectoralis major	partie abdominale du muscle grand pectoral {m}
+sternocostal part of * pectoralis major	partie sterno-costale du muscle grand pectoral {m}
+* rhomboid major	muscle grand rhomboïde {m}
+* rhomboid minor	muscle petit rhomboïde {m}
+* serratus anterior	muscle dentelé antérieur {m}
+* subclavius	muscle subclavier {m}
+* transversus thoracis	muscle transverse du thorax {m}
+diaphragm	diaphragme
+* hepatic vein	veine hépatique {f}
+* testicular vein	veine testiculaire {f}
+* suprarenal vein	veine surrénale {f}
+wall of small intestine	paroi de l'intestin grêle
+wall of ileum	paroi de l'iléon
+wall of distal part of ileum	paroi de la partie distale de l'iléon
+wall of large intestine	paroi du gros intestin
+muscle layer of large intestine	musculeuse du gros intestin
+mesentery of small intestine	mésentère
+transverse mesocolon	mésocôlon transverse
+mesoappendix	méso-appendice
+proximal part of ileum	partie proximale de l'iléon
+middle part of ileum	partie moyenne de l'iléon
+distal part of ileum	partie distale de l'iléon
+proximal part of jejunum	partie proximale du jéjunum
+middle part of jejunum	partie moyenne du jéjunum
+distal part of jejunum	partie distale du jéjunum
+taenia mesocolica	bandelette mésocolique
+taenia omentalis	bandelette omentale
+taenia libera	bandelette libre
+upper gastrointestinal tract	tube digestif supérieur
+lower gastrointestinal tract	tube digestif inférieur
+* inferior phrenic artery	artère phrénique inférieure {f}
+superior mesenteric artery	artère mésentérique supérieure
+inferior mesenteric artery	artère mésentérique inférieure
+* renal artery	artère rénale {f}
+* middle suprarenal artery	artère surrénale moyenne {f}
+* testicular artery	artère testiculaire {f}
+common iliac artery	artère iliaque commune
+* common iliac artery	artère iliaque commune {f}
+external iliac artery	artère iliaque externe
+* external iliac artery	artère iliaque externe {f}
+* internal iliac artery	artère iliaque interne {f}
+* common iliac vein	veine iliaque commune {f}
+* external iliac vein	veine iliaque externe {f}
+* internal iliac vein	veine iliaque interne {f}
+* gastric artery	artère gastrique {f}
+common hepatic artery	artère hépatique commune
+hepatic artery proper	artère hépatique propre
+* hepatic artery	artère hépatique {f}
+splenic artery	artère splénique
+gastroduodenal artery	artère gastro-duodénale
+inferior pancreaticoduodenal artery	artère pancréatico-duodénale inférieure
+ileal artery	artère iléale
+middle colic artery	artère colique moyenne
+* colic artery	artère colique {f}
+celiac trunk	tronc cœliaque
+celiac artery	artère cœliaque
+ileocolic artery	artère iléo-colique
+anterior cecal artery	artère cæcale antérieure
+posterior cecal artery	artère cæcale postérieure
+appendicular artery	artère appendiculaire
+inferior branch of ileocolic artery	branche inférieure de l'artère iléo-colique
+ileal branch of inferior branch of ileocolic artery	rameau iléal de l'artère iléo-colique
+ascending branch of inferior branch of ileocolic artery	rameau ascendant de l'artère iléo-colique
+marginal colic artery	artère marginale colique
+marginal artery of colon	artère marginale du côlon
+sigmoid artery	artère sigmoïdienne
+superior rectal artery	artère rectale supérieure
+hepatic portal vein	veine porte hépatique
+* portal vein	branche {f} de la veine porte
+trunk of * portal vein	tronc de la branche {f} de la veine porte
+anterior branch of * portal vein	rameau antérieur de la veine porte {f}
+posterior branch of * portal vein	rameau postérieur de la veine porte {f}
+medial branch of * portal vein	rameau médial de la veine porte {f}
+lateral branch of * portal vein	rameau latéral de la veine porte {f}
+anterior superior segmental branch of * portal vein	rameau segmentaire antéro-supérieur de la veine porte {f}
+anterior inferior segmental branch of * portal vein	rameau segmentaire antéro-inférieur de la veine porte {f}
+posterior superior segmental branch of * portal vein	rameau segmentaire postéro-supérieur de la veine porte {f}
+posterior inferior segmental branch of * portal vein	rameau segmentaire postéro-inférieur de la veine porte {f}
+caudate lobe branch of * portal vein	rameau du lobe caudé de la veine porte {f}
+medial superior segmental branch of * portal vein	rameau segmentaire médial supérieur de la veine porte {f}
+medial inferior segmental branch of * portal vein	rameau segmentaire médial inférieur de la veine porte {f}
+lateral superior segmental branch of * portal vein	rameau segmentaire latéral supérieur de la veine porte {f}
+lateral inferior segmental branch of * portal vein	rameau segmentaire latéral inférieur de la veine porte {f}
+portal venous system	système porte
+portal venous tree	arbre porte
+* ureter	uretère {m}
+* adrenal gland	glande surrénale {f}
+hepatovenous segment ii	segment hépatique II
+hepatovenous segment iii	segment hépatique III
+hepatovenous segment iv	segment hépatique IV
+hepatovenous segment v	segment hépatique V
+hepatovenous segment vi	segment hépatique VI
+hepatovenous segment vii	segment hépatique VII
+hepatovenous segment viii	segment hépatique VIII
+anterior sector of * liver	secteur antérieur du foie {m}
+posterior sector of * liver	secteur postérieur du foie {m}
+anterior inferior segmental tributary of middle hepatic vein	affluent segmentaire antéro-inférieur de la veine hépatique moyenne
+* hemiliver	hémi-foie {m}
+urinary bladder	vessie
+urethra	urètre
+lower urinary tract	voies urinaires basses
+mons pubis	mont du pubis
+pubic hair	poils pubiens
+bony pelvis	bassin osseux
+* side of bony pelvis	bassin osseux, côté {m}
+pelvic girdle	ceinture pelvienne
+* pelvic girdle	ceinture pelvienne {f}
+posterior part of pelvis	partie postérieure du bassin
+* hip bone	os coxal {m}
+external anal sphincter	sphincter externe de l'anus
+* obturator internus	muscle obturateur interne {m}
+* piriformis	muscle piriforme {m}
+* psoas major	muscle grand psoas {m}
+* deep femoral artery	artère profonde de la cuisse {f}
+* lateral circumflex femoral artery	artère circonflexe fémorale latérale {f}
+* descending genicular artery	artère descendante du genou {m}
+* thoraco-acromial artery	artère thoraco-acromiale {f}
+pectoral branch of * thoraco-acromial artery	rameau pectoral de l'artère thoraco-acromiale {f}
+acromial branch of * thoraco-acromial artery	rameau acromial de l'artère thoraco-acromiale {f}
+deltoid branch of * thoraco-acromial artery	rameau deltoïdien de l'artère thoraco-acromiale {f}
+* lateral thoracic artery	artère thoracique latérale {f}
+* subscapular artery	artère subscapulaire {f}
+* circumflex scapular artery	artère circonflexe de la scapula {f}
+* anterior circumflex humeral artery	artère circonflexe humérale antérieure {f}
+* posterior circumflex humeral artery	artère circonflexe humérale postérieure {f}
+* brachial artery	artère brachiale {f}
+* deep brachial artery	artère profonde du bras {m}
+* superior ulnar collateral artery	artère collatérale ulnaire supérieure {f}
+* inferior ulnar collateral artery	artère collatérale ulnaire inférieure {f}
+* radial artery	artère radiale {f}
+* radial recurrent artery	artère récurrente radiale {f}
+dorsal carpal branch of * radial artery	rameau carpien dorsal de l'artère radiale {f}
+* dorsal carpal branch of ulnar artery	rameau carpien dorsal {m} de l'artère ulnaire
+* ulnar artery	artère ulnaire {f}
+* anterior ulnar recurrent artery	artère récurrente ulnaire antérieure {f}
+* posterior ulnar recurrent artery	artère récurrente ulnaire postérieure {f}
+* common interosseous artery	artère interosseuse commune {f}
+* anterior interosseous artery	artère interosseuse antérieure {f}
+* humerus	humérus {m}
+* radius	radius {m}
+* ulna	ulna {f}
+* pectoral girdle	ceinture scapulaire {f}
+* bony pectoral girdle	ceinture scapulaire osseuse {f}
+skeleton of * pectoral girdle	squelette de la ceinture scapulaire {f}
+pectoral part of * pectoral girdle	partie pectorale de la ceinture scapulaire {f}
+scapular part of * pectoral girdle	partie scapulaire de la ceinture scapulaire {f}
+* scaphoid	os scaphoïde {m}
+* lunate	os lunatum {m}
+* triquetral	os triquetrum {m}
+* pisiform	os pisiforme {m}
+* trapezium	os trapèze {m}
+* trapezoid	os trapézoïde {m}
+* capitate	os capitatum {m}
+* hamate	os hamatum {m}
+proximal phalanx of * thumb	phalange proximale du pouce {m}
+distal phalanx of * thumb	phalange distale du pouce {m}
+proximal phalanx of * index finger	phalange proximale de l'index {m}
+middle phalanx of * index finger	phalange moyenne de l'index {m}
+distal phalanx of * index finger	phalange distale de l'index {m}
+proximal phalanx of * middle finger	phalange proximale du majeur {m}
+middle phalanx of * middle finger	phalange moyenne du majeur {m}
+distal phalanx of * middle finger	phalange distale du majeur {m}
+proximal phalanx of * ring finger	phalange proximale de l'annulaire {m}
+middle phalanx of * ring finger	phalange moyenne de l'annulaire {m}
+distal phalanx of * ring finger	phalange distale de l'annulaire {m}
+proximal phalanx of * little finger	phalange proximale de l'auriculaire {m}
+middle phalanx of * little finger	phalange moyenne de l'auriculaire {m}
+distal phalanx of * little finger	phalange distale de l'auriculaire {m}
+* # metacarpal bone	{#m} métacarpien {m}
+* # metatarsal bone	{#m} métatarsien {m}
+proximal phalanx of * big toe	phalange proximale de l'hallux {m}
+distal phalanx of * big toe	phalange distale de l'hallux {m}
+proximal phalanx of * # toe	phalange proximale du {#m} orteil {m}
+middle phalanx of * # toe	phalange moyenne du {#m} orteil {m}
+distal phalanx of * # toe	phalange distale du {#m} orteil {m}
+proximal phalanx of * little toe	phalange proximale du petit orteil {m}
+middle phalanx of * little toe	phalange moyenne du petit orteil {m}
+distal phalanx of * little toe	phalange distale du petit orteil {m}
+* femur	fémur {m}
+* tibia	tibia {m}
+* fibula	fibula {f}
+* talus	talus {m}
+* patella	patella {f}
+* calcaneus	calcanéus {m}
+navicular bone of * foot	os naviculaire du pied {m}
+* medial cuneiform bone	os cunéiforme médial {m}
+* intermediate cuneiform bone	os cunéiforme intermédiaire {m}
+* lateral cuneiform bone	os cunéiforme latéral {m}
+* cuboid bone	os cuboïde {m}
+face	face
+back of neck	nuque
+back of thorax	région dorsale du thorax
+* levator scapulae	muscle élévateur de la scapula {f}
+* coracobrachialis	muscle coraco-brachial {m}
+* brachialis	muscle brachial {m}
+* anconeus	muscle anconé {m}
+flexor retinaculum of * wrist	rétinaculum des fléchisseurs du poignet {m}
+posterior tibial artery	artère tibiale postérieure
+* anterior tibial artery	artère tibiale antérieure {f}
+* posterior tibial artery	artère tibiale postérieure {f}
+* dorsalis pedis artery	artère dorsale du pied {m}
+* medial plantar artery	artère plantaire médiale {f}
+* lateral plantar artery	artère plantaire latérale {f}
+* superficial medial plantar artery	artère plantaire médiale superficielle {f}
+* plantar arch	arcade plantaire {f}
+plantar metatarsal artery	artère métatarsienne plantaire
+systemic arterial system	système artériel systémique
+systemic arterial tree	arbre artériel systémique
+systemic venous system	système veineux systémique
+superior systemic venous tree	arbre veineux systémique supérieur
+inferior systemic venous tree	arbre veineux systémique inférieur
+vasculature of body	vascularisation du corps
+frontal part of head	région frontale de la tête
+occipital part of head	région occipitale de la tête
+basicranial part of head proper	partie basale de la tête
+head proper	tête proprement dite
+nose	nez
+mouth	bouche
+tongue	langue
+skull	crâne
+* levator veli palatini	muscle élévateur du voile du palais {m}
+* tensor veli palatini	muscle tenseur du voile du palais {m}
+uvular muscle	muscle de l'uvule
+* superior rectus	muscle droit supérieur de l'œil {m}
+* inferior rectus	muscle droit inférieur de l'œil {m}
+* lateral rectus	muscle droit latéral de l'œil {m}
+* medial rectus	muscle droit médial de l'œil {m}
+* superior oblique	muscle oblique supérieur de l'œil {m}
+* inferior oblique	muscle oblique inférieur de l'œil {m}
+* levator palpebrae superioris	muscle élévateur de la paupière supérieure {f}
+* ophthalmic artery	artère ophtalmique {f}
+* anterior cerebral artery	artère cérébrale antérieure {f}
+* middle cerebral artery	artère cérébrale moyenne {f}
+* posterior cerebral artery	artère cérébrale postérieure {f}
+* posterior communicating artery	artère communicante postérieure {f}
+anterior communicating artery	artère communicante antérieure
+* anterior choroidal artery	artère choroïdienne antérieure {f}
+* posterior choroidal artery	artère choroïdienne postérieure {f}
+* posterior medial choroidal artery	artère choroïdienne postéro-médiale {f}
+sphenoid part of * middle cerebral artery	segment sphénoïdal de l'artère cérébrale moyenne {f}
+anterolateral central branch of * middle cerebral artery	rameau central antéro-latéral de l'artère cérébrale moyenne {f}
+cerebral arterial circle	cercle artériel du cerveau
+* posterior inferior cerebellar artery	artère cérébelleuse postéro-inférieure {f}
+anterior inferior cerebellar artery	artère cérébelleuse antéro-inférieure
+* superior cerebellar artery	artère cérébelleuse supérieure {f}
+* anterior spinal artery	artère spinale antérieure {f}
+basilar artery	artère basilaire
+* pontine artery	artère pontique {f}
+medial branch of * pontine artery	rameau médial de l'artère pontique {f}
+lateral branch of * pontine artery	rameau latéral de l'artère pontique {f}
+precommunicating part of * posterior cerebral artery	segment précommunicant de l'artère cérébrale postérieure {f}
+* lateral occipital artery	artère occipitale latérale {f}
+* medial occipital artery	artère occipitale médiale {f}
+* thalamoperforating artery	artère thalamo-perforante {f}
+* thalamogeniculate artery	artère thalamo-géniculée {f}
+anterior temporal branch of * lateral occipital artery	rameau temporal antérieur de l'artère occipitale latérale {f}
+middle temporal branch of * lateral occipital artery	rameau temporal moyen de l'artère occipitale latérale {f}
+* splenial artery	artère du splénium {f}
+brain	encéphale
+brainstem	tronc cérébral
+midbrain tectum	tectum du mésencéphale
+neuraxis	névraxe
+ventricular system of neuraxis	système ventriculaire du névraxe
+ventricular system of brain	système ventriculaire de l'encéphale
+cortex of * cerebral hemisphere	cortex de l'hémisphère cérébral {m}
+subcortex of * cerebral hemisphere	sous-cortex de l'hémisphère cérébral {m}
+white matter of * cerebral hemisphere	substance blanche de l'hémisphère cérébral {m}
+cortex of * frontal lobe	cortex du lobe frontal {m}
+* archicortex	archicortex {m}
+* prefrontal cortex	cortex préfrontal {m}
+* hippocampal formation	formation hippocampique {f}
+fascia lata of * thigh	fascia lata de la cuisse {f}
+frontal bone	os frontal
+occipital bone	os occipital
+sphenoid bone	os sphénoïde
+* temporal bone	os temporal {m}
+ethmoid	os ethmoïde
+mandible	mandibule
+hyoid bone	os hyoïde
+* parietal bone	os pariétal {m}
+basicranium	base du crâne
+neurocranium	neurocrâne
+viscerocranium	viscérocrâne
+* zygomatic bone	os zygomatique {m}
+* lacrimal bone	os lacrymal {m}
+* nasal bone	os nasal {m}
+* maxilla	maxillaire {m}
+* palatine bone	os palatin {m}
+* orbit	orbite {f}
+* orbital compartment	loge orbitaire {f}
+* orbital content	contenu de l'orbite {f}
+* cheek	joue {f}
+nasal septum	septum nasal
+upper jaw	mâchoire supérieure
+lower jaw	mâchoire inférieure
+* upper eyelid	paupière supérieure {f}
+* lower eyelid	paupière inférieure {f}
+* eye	œil {m}
+* inferior nasal concha	cornet nasal inférieur {m}
+soft palate	palais mou
+uvula	uvule
+anterior chamber of * eyeball	chambre antérieure de l'œil {m}
+wall of * eyeball	paroi du bulbe de l'œil {m}
+fibrous layer of * eyeball	tunique fibreuse de l'œil {m}
+vascular layer of * eyeball	tunique vasculaire de l'œil {m}
+* iris	iris {m}
+* cornea	cornée {f}
+* lens	cristallin {m}
+* sclera	sclère {f}
+* choroid	choroïde {f}
+musculature of abdomen	musculature de l'abdomen
+thoracic segment of trunk	segment thoracique du tronc
+abdominal segment of trunk	segment abdominal du tronc
+human body	corps humain
+body proper	corps proprement dit
+; Intitules de BodyParts3D 3.0 (version web).
+# lumbrical of * foot	{#m} lombrical du pied {m}
+# plantar interosseous of * foot	{#m} interosseux plantaire du pied {m}
+# rib	{#f} côte
+# toe	{#m} orteil
+# ventricle	{#m} ventricule
+* abductor hallucis	abducteur de l'hallux {m}
+* abductor pollicis brevis	court abducteur du pouce {m}
+* abductor pollicis longus	long abducteur du pouce {m}
+* accessory short gyrus	gyrus court accessoire {m}
+* adductor brevis	court adducteur {m}
+* adductor longus	long adducteur {m}
+* adductor magnus	grand adducteur {m}
+* adductor minimus	petit adducteur {m}
+* amygdala	corps amygdaloïde {m}
+* angular gyrus	gyrus angulaire {m}
+* brachioradialis	brachio-radial {m}
+* buccinator	buccinateur {m}
+* calcaneal tendon	tendon calcanéen {m}
+* caudate nucleus	noyau caudé {m}
+* cervical rotator	muscle rotateur cervical {m}
+* cingulate gyrus	gyrus cingulaire {m}
+* coccygeus	muscle coccygien {m}
+* corrugator supercilii	corrugateur du sourcil {m}
+* costal cartilage	cartilage costal {m}
+* deferent duct	conduit déférent {m}
+* depressor anguli oris	abaisseur de l'angle de la bouche {m}
+* depressor labii inferioris	abaisseur de la lèvre inférieure {m}
+* depressor septi nasi	abaisseur du septum nasal {m}
+* epididymis	épididyme {m}
+* extensor carpi radialis brevis	court extenseur radial du carpe {m}
+* extensor carpi radialis longus	long extenseur radial du carpe {m}
+* extensor digiti minimi	extenseur du petit doigt {m}
+* extensor digitorum	extenseur des doigts {m}
+* extensor digitorum brevis	court extenseur des orteils {m}
+* extensor digitorum longus	long extenseur des orteils {m}
+* extensor hallucis brevis	court extenseur de l'hallux {m}
+* extensor hallucis longus	long extenseur de l'hallux {m}
+* extensor indicis	extenseur de l'index {m}
+* extensor pollicis brevis	court extenseur du pouce {m}
+* extensor pollicis longus	long extenseur du pouce {m}
+* fibularis brevis	court fibulaire {m}
+* fibularis longus	long fibulaire {m}
+* fibularis tertius	troisième fibulaire {m}
+* flexor accessorius	fléchisseur accessoire {m}
+* flexor carpi radialis	fléchisseur radial du carpe {m}
+* flexor digitorum brevis	court fléchisseur des orteils {m}
+* flexor digitorum longus	long fléchisseur des orteils {m}
+* flexor digitorum profundus	fléchisseur profond des doigts {m}
+* flexor hallucis longus	long fléchisseur de l'hallux {m}
+* flexor pollicis longus	long fléchisseur du pouce {m}
+* fornix of forebrain	fornix {m}
+* frontalis	muscle frontal {m}
+* fusiform gyrus	gyrus fusiforme {m}
+* gemellus inferior	jumeau inférieur {m}
+* gemellus superior	jumeau supérieur {m}
+* geniohyoid	muscle génio-hyoïdien {m}
+* globus pallidus	globus pallidus {m}
+* gluteus maximus	grand fessier {m}
+* gluteus medius	moyen fessier {m}
+* gluteus minimus	petit fessier {m}
+* gracilis	muscle gracile {m}
+* hippocampus	hippocampe {m}
+* iliacus	muscle iliaque {m}
+* iliococcygeus	muscle ilio-coccygien {m}
+* iliocostalis cervicis	ilio-costal du cou {m}
+* iliocostalis lumborum	ilio-costal des lombes {m}
+* iliocostalis thoracis	ilio-costal du thorax {m}
+* iliotibial tract	tractus ilio-tibial {m}
+* inferior colliculus	colliculus inférieur {m}
+* inferior temporal gyrus	gyrus temporal inférieur {m}
+* infraspinatus muscle	muscle infra-épineux {m}
+* inguinal ligament	ligament inguinal {m}
+* insula	insula {f}
+* intermediate tendon	tendon intermédiaire {m}
+* internal oblique	oblique interne de l'abdomen {m}
+* lateral geniculate body	corps géniculé latéral {m}
+* lateral ventricle	ventricule latéral {m}
+* latissimus dorsi	grand dorsal {m}
+* levator anguli oris	releveur de l'angle de la bouche {m}
+* levator labii superioris	releveur de la lèvre supérieure {m}
+* levator labii superioris alaeque nasi	releveur de la lèvre supérieure et de l'aile du nez {m}
+* lobe of thymus	lobe du thymus {m}
+* long plantar ligament	ligament plantaire long {m}
+* longissimus capitis	longissimus de la tête {m}
+* longissimus cervicis	longissimus du cou {m}
+* longissimus thoracis	longissimus du thorax {m}
+* longus capitis	long de la tête {m}
+* lower # secondary molar tooth	{#f} molaire inférieure {f}
+* lower # secondary premolar tooth	{#f} prémolaire inférieure {f}
+* lower central secondary incisor tooth	incisive centrale inférieure {f}
+* lower lateral secondary incisor tooth	incisive latérale inférieure {f}
+* lower secondary canine tooth	canine inférieure {f}
+* lumbar rotator	muscle rotateur lombaire {m}
+* medial geniculate body	corps géniculé médial {m}
+* medial pterygoid	ptérygoïdien médial {m}
+* mentalis	muscle mentonnier {m}
+* middle frontal gyrus	gyrus frontal moyen {m}
+* middle temporal gyrus	gyrus temporal moyen {m}
+* multifidus	muscle multifide {m}
+* mylohyoid	muscle mylo-hyoïdien {m}
+* nasalis	muscle nasal {m}
+* obliquus capitis inferior	oblique inférieur de la tête {m}
+* obliquus capitis superior	oblique supérieur de la tête {m}
+* obturator externus	obturateur externe {m}
+* occipital lobe	lobe occipital {m}
+* occipitalis	muscle occipital {m}
+* omohyoid	muscle omo-hyoïdien {m}
+* opponens pollicis	opposant du pouce {m}
+* optic nerve	nerf optique {m}
+* optic tract	tractus optique {m}
+* palmaris longus	long palmaire {m}
+* parahippocampal gyrus	gyrus parahippocampique {m}
+* pectineus	muscle pectiné {m}
+* plantaris	muscle plantaire {m}
+* platysma	platysma {m}
+* popliteus	muscle poplité {m}
+* postcentral gyrus	gyrus postcentral {m}
+* precentral gyrus	gyrus précentral {m}
+* procerus	muscle procérus {m}
+* pronator quadratus	carré pronateur {m}
+* pubococcygeus	muscle pubo-coccygien {m}
+* puborectalis	muscle pubo-rectal {m}
+* putamen	putamen {m}
+* pyramidalis	muscle pyramidal {m}
+* quadratus femoris	carré fémoral {m}
+* quadratus lumborum	carré des lombes {m}
+* rectus abdominis	droit de l'abdomen {m}
+* rectus capitis anterior	droit antérieur de la tête {m}
+* rectus capitis lateralis	droit latéral de la tête {m}
+* rectus capitis posterior major	grand droit postérieur de la tête {m}
+* rectus capitis posterior minor	petit droit postérieur de la tête {m}
+* rectus femoris	droit fémoral {m}
+* renal vein	veine rénale {f}
+* risorius	muscle risorius {m}
+* sartorius	muscle sartorius {m}
+* scalenus anterior	scalène antérieur {m}
+* scalenus medius	scalène moyen {m}
+* scalenus posterior	scalène postérieur {m}
+* semimembranosus	semi-membraneux {m}
+* seminal vesicle	vésicule séminale {f}
+* semispinalis capitis	semi-épineux de la tête {m}
+* semispinalis cervicis	semi-épineux du cou {m}
+* semispinalis thoracis	semi-épineux du thorax {m}
+* semitendinosus	semi-tendineux {m}
+* serratus posterior inferior	dentelé postérieur inférieur {m}
+* serratus posterior superior	dentelé postérieur supérieur {m}
+* soleus	muscle soléaire {m}
+* spinalis cervicis	épineux du cou {m}
+* spinalis thoracis	épineux du thorax {m}
+* splenius capitis	splénius de la tête {m}
+* splenius cervicis	splénius du cou {m}
+* sternocleidomastoid	sterno-cléido-mastoïdien {m}
+* sternohyoid	muscle sterno-hyoïdien {m}
+* sternothyroid	muscle sterno-thyroïdien {m}
+* stria medullaris of thalamus	strie médullaire du thalamus {f}
+* stria terminalis	strie terminale {f}
+* stylohyoid	muscle stylo-hyoïdien {m}
+* subscapularis	muscle subscapulaire {m}
+* superior colliculus	colliculus supérieur {m}
+* superior frontal gyrus	gyrus frontal supérieur {m}
+* superior parietal lobule precuneus	lobule pariétal supérieur et précunéus {m}
+* supinator	muscle supinateur {m}
+* supramarginal gyrus	gyrus supramarginal {m}
+* supraspinatus	muscle supra-épineux {m}
+* temporalis	muscle temporal {m}
+* temporoparietalis	muscle temporo-pariétal {m}
+* tensor fasciae latae	tenseur du fascia lata {m}
+* teres major	grand rond {m}
+* teres minor	petit rond {m}
+* testis	testicule {m}
+* thalamus	thalamus {m}
+* thyrohyoid	muscle thyro-hyoïdien {m}
+* tibialis anterior	tibial antérieur {m}
+* tibialis posterior	tibial postérieur {m}
+* transversus abdominis	transverse de l'abdomen {m}
+* upper # secondary molar tooth	{#f} molaire supérieure {f}
+* upper # secondary premolar tooth	{#f} prémolaire supérieure {f}
+* upper central secondary incisor tooth	incisive centrale supérieure {f}
+* upper lateral secondary incisor tooth	incisive latérale supérieure {f}
+* upper secondary canine tooth	canine supérieure {f}
+* vastus intermedius	vaste intermédiaire {m}
+* vastus lateralis	vaste latéral {m}
+* vastus medialis	vaste médial {m}
+* zygomaticus major	grand zygomatique {m}
+* zygomaticus minor	petit zygomatique {m}
+abdominal part of pectoralis major	partie abdominale du grand pectoral
+abductor digiti minimi of * foot	abducteur du petit orteil {m}
+abductor digiti minimi of * hand	abducteur du petit doigt de la main {f}
+abductor digiti minimi of foot	abducteur du petit orteil
+abductor digiti minimi of hand	abducteur du petit doigt de la main
+abductor hallucis	abducteur de l'hallux
+abductor pollicis brevis	court abducteur du pouce
+abductor pollicis longus	long abducteur du pouce
+acromial part of * deltoid	partie acromiale du deltoïde {m}
+acromial part of deltoid	partie acromiale du deltoïde
+adductor brevis	court adducteur
+adductor hallucis	adducteur de l'hallux
+adductor longus	long adducteur
+adductor magnus	grand adducteur
+adductor minimus	petit adducteur
+adductor pollicis	adducteur du pouce
+allocortex	allocortex
+amygdala	corps amygdaloïde
+anatomical valve	valve anatomique
+anconeus	muscle anconé
+angular gyrus	gyrus angulaire
+anterior belly of * digastric	ventre antérieur du muscle digastrique {m}
+anterior belly of digastric	ventre antérieur du muscle digastrique
+anterior commissure	commissure antérieure
+anterior compartment of arm	loge antérieure du bras
+anterior compartment of forearm	loge antérieure de l'avant-bras
+anterior compartment of leg	loge antérieure de la jambe
+anterior compartment of thigh	loge antérieure de la cuisse
+anterior limb of * internal capsule	bras antérieur de la capsule interne {f}
+anterior limb of internal capsule	bras antérieur de la capsule interne
+anterior part of * superior temporal gyrus	partie antérieure du gyrus temporal supérieur {m}
+anterior part of arm	partie antérieure du bras
+anterior part of elbow	partie antérieure du coude
+anterior part of knee	partie antérieure du genou
+aponeurosis	aponévrose
+aponeurosis of epicranius	aponévrose épicrânienne
+appendicular skeleton	squelette appendiculaire
+archicortex	archicortex
+arm	bras
+artery	artère
+articular system	système articulaire
+ascending part of * trapezius	partie ascendante du trapèze {m}
+ascending part of trapezius	partie ascendante du trapèze
+axial skeleton	squelette axial
+axilla	aisselle
+back	dos
+back of abdomen	partie postérieure de l'abdomen
+basal zone of heart	zone basale du cœur
+biceps brachii	biceps brachial
+biceps femoris	biceps fémoral
+big toe	hallux
+body of penis	corps du pénis
+bony nasal cavity	cavité nasale osseuse
+bony part of nasal septum	partie osseuse du septum nasal
+bony pectoral girdle	ceinture scapulaire osseuse
+brachialis	muscle brachial
+brachiocephalic vein	veine brachiocéphalique
+brachioradialis	brachio-radial
+brachium of * inferior colliculus	bras du colliculus inférieur {m}
+brachium of * superior colliculus	bras du colliculus supérieur {m}
+brachium of inferior colliculus	bras du colliculus inférieur
+brachium of superior colliculus	bras du colliculus supérieur
+bronchus	bronche
+buccal part of mouth	région buccale
+buccinator	buccinateur
+calcaneal tendon	tendon calcanéen
+calcaneus	calcanéus
+canine tooth	canine
+capitate	os capitatum
+cardiac vein	veine cardiaque
+cardinal body part	partie principale du corps
+cartilaginous joint	articulation cartilagineuse
+caudate nucleus	noyau caudé
+central canal of spinal cord	canal central de la moelle spinale
+cerebellum	cervelet
+cerebral aqueduct	aqueduc du mésencéphale
+cerebral cortex	cortex cérébral
+cerebral hemisphere	hémisphère cérébral
+cervical rotator	muscle rotateur cervical
+cheek	joue
+chin	menton
+choroid plexus of * cerebral hemisphere	plexus choroïde de l'hémisphère cérébral {m}
+choroid plexus of cerebral hemisphere	plexus choroïde de l'hémisphère cérébral
+cingulate gyrus	gyrus cingulaire
+clavicle	clavicule
+clavicular part of * deltoid	partie claviculaire du deltoïde {m}
+clavicular part of * pectoralis major	partie claviculaire du grand pectoral {m}
+clavicular part of deltoid	partie claviculaire du deltoïde
+clavicular part of pectoralis major	partie claviculaire du grand pectoral
+coccygeus	muscle coccygien
+colon	côlon
+commissure of fornix of forebrain	commissure du fornix
+common carotid artery	artère carotide commune
+common iliac vein	veine iliaque commune
+coracobrachialis	coraco-brachial
+corpus callosum	corps calleux
+corpus cavernosum of penis	corps caverneux du pénis
+corpus spongiosum of penis	corps spongieux du pénis
+corrugator supercilii	corrugateur du sourcil
+costal cartilage	cartilage costal
+crown of tooth	couronne dentaire
+cuboid bone	os cuboïde
+deep head of * flexor pollicis brevis	chef profond du court fléchisseur du pouce {m}
+deep head of flexor pollicis brevis	chef profond du court fléchisseur du pouce
+deep part of * masseter	partie profonde du masséter {m}
+deep part of masseter	partie profonde du masséter
+deferent duct	conduit déférent
+deltoid	deltoïde
+deltoid part of pectoral girdle	partie deltoïdienne de la ceinture pectorale
+depressor anguli oris	abaisseur de l'angle de la bouche
+depressor labii inferioris	abaisseur de la lèvre inférieure
+depressor septi nasi	abaisseur du septum nasal
+descending part of * trapezius	partie descendante du trapèze {m}
+descending part of trapezius	partie descendante du trapèze
+diencephalon	diencéphale
+digastric	muscle digastrique
+dorsal part of foot	dos du pied
+ear	oreille
+elbow	coude
+epicranius	muscle épicrânien
+epididymis	épididyme
+epithalamus	épithalamus
+extensor carpi radialis brevis	court extenseur radial du carpe
+extensor carpi radialis longus	long extenseur radial du carpe
+extensor digiti minimi	extenseur du petit doigt
+extensor digitorum	extenseur des doigts
+extensor digitorum brevis	court extenseur des orteils
+extensor digitorum longus	long extenseur des orteils
+extensor hallucis brevis	court extenseur de l'hallux
+extensor hallucis longus	long extenseur de l'hallux
+extensor indicis	extenseur de l'index
+extensor pollicis brevis	court extenseur du pouce
+extensor pollicis longus	long extenseur du pouce
+external iliac vein	veine iliaque externe
+external intercostal muscle	muscles intercostaux externes
+external oblique	oblique externe de l'abdomen
+eye	œil
+eyeball	globe oculaire
+fascia lata	fascia lata
+fascicular architecture of muscle	architecture fasciculaire du muscle
+femur	fémur
+fibrous joint	articulation fibreuse
+fibula	fibula
+fibularis brevis	court fibulaire
+fibularis longus	long fibulaire
+fibularis tertius	troisième fibulaire
+flat bone	os plat
+flexor accessorius	fléchisseur accessoire
+flexor carpi radialis	fléchisseur radial du carpe
+flexor carpi ulnaris	fléchisseur ulnaire du carpe
+flexor digiti minimi brevis of * foot	court fléchisseur du petit orteil {m}
+flexor digiti minimi brevis of * hand	court fléchisseur du petit doigt de la main {f}
+flexor digiti minimi brevis of foot	court fléchisseur du petit orteil
+flexor digiti minimi brevis of hand	court fléchisseur du petit doigt de la main
+flexor digitorum brevis	court fléchisseur des orteils
+flexor digitorum longus	long fléchisseur des orteils
+flexor digitorum profundus	fléchisseur profond des doigts
+flexor digitorum superficialis	fléchisseur superficiel des doigts
+flexor hallucis brevis	court fléchisseur de l'hallux
+flexor hallucis longus	long fléchisseur de l'hallux
+flexor pollicis brevis	court fléchisseur du pouce
+flexor pollicis longus	long fléchisseur du pouce
+flexor retinaculum of wrist	rétinaculum des fléchisseurs du poignet
+foot	pied
+forearm	avant-bras
+forebrain	prosencéphale
+fornix of forebrain	fornix
+free taenia	bandelette libre du côlon
+frontal lobe	lobe frontal
+frontalis	muscle frontal
+fusiform gyrus	gyrus fusiforme
+gastrocnemius	gastrocnémien
+gemellus inferior	jumeau inférieur
+gemellus superior	jumeau supérieur
+geniohyoid	muscle génio-hyoïdien
+gingiva	gencive
+gingiva of lower jaw	gencive de la mâchoire inférieure
+gingiva of upper jaw	gencive de la mâchoire supérieure
+glans penis	gland du pénis
+globus pallidus	globus pallidus
+gluteus maximus	grand fessier
+gluteus medius	moyen fessier
+gluteus minimus	petit fessier
+gracilis	muscle gracile
+gray matter of neuraxis	substance grise du névraxe
+habenula	habénula
+hamate	os hamatum
+hand	main
+head of muscle organ	chef musculaire
+hindbrain	rhombencéphale
+hip	hanche
+hip bone	os coxal
+hippocampus	hippocampe
+humeral head of * extensor carpi ulnaris	chef huméral de l'extenseur ulnaire du carpe {m}
+humeral head of * flexor carpi ulnaris	chef huméral du fléchisseur ulnaire du carpe {m}
+humeral head of * pronator teres	chef huméral du rond pronateur {m}
+humeral head of flexor carpi ulnaris	chef huméral du fléchisseur ulnaire du carpe
+humeral head of pronator teres	chef huméral du rond pronateur
+humero-ulnar head of flexor digitorum superficialis	chef huméro-ulnaire du fléchisseur superficiel des doigts
+humeroulnar head of * flexor digitorum superficialis	chef huméro-ulnaire du fléchisseur superficiel des doigts {m}
+humerus	humérus
+hypothalamus	hypothalamus
+hypothenar eminence	éminence hypothénar
+iliacus	muscle iliaque
+iliococcygeus	muscle ilio-coccygien
+iliocostalis	muscle ilio-costal
+iliocostalis cervicis	ilio-costal du cou
+iliocostalis lumborum	ilio-costal des lombes
+iliopsoas	ilio-psoas
+iliotibial tract	tractus ilio-tibial
+incisor tooth	incisive
+index finger	index
+inferior colliculus	colliculus inférieur
+inferior nasal concha	cornet nasal inférieur
+inferior oblique part of * longus colli	partie oblique inférieure du long du cou {m}
+inferior temporal gyrus	gyrus temporal inférieur
+inferior tibiofibular joint	articulation tibio-fibulaire inférieure
+infraspinatus muscle	muscle infra-épineux
+inguinal ligament	ligament inguinal
+innermost intercostal muscle	muscles intercostaux intimes
+insula	insula
+integument	tégument
+integumentary system	système tégumentaire
+intermediate cuneiform bone	os cunéiforme intermédiaire
+intermediate hypothalamic region	région hypothalamique intermédiaire
+intermediate tendon	tendon intermédiaire
+internal capsule	capsule interne
+internal iliac artery	artère iliaque interne
+internal iliac vein	veine iliaque interne
+internal intercostal muscle	muscles intercostaux internes
+internal jugular vein	veine jugulaire interne
+internal oblique	oblique interne de l'abdomen
+interosseous membrane	membrane interosseuse
+interosseous membrane of * forearm	membrane interosseuse de l'avant-bras {m}
+interosseous membrane of * leg	membrane interosseuse de la jambe {f}
+interosseous membrane of forearm	membrane interosseuse de l'avant-bras
+interosseous membrane of leg	membrane interosseuse de la jambe
+interpeduncular fossa	fosse interpédonculaire
+interventricular foramen	foramen interventriculaire
+interventricular septum	septum interventriculaire
+intervertebral joint	articulation intervertébrale
+irregular bone	os irrégulier
+joint	articulation
+kidney	rein
+knee	genou
+labial part of mouth	région labiale de la bouche
+lacrimal bone	os lacrymal
+lamina terminalis	lame terminale
+lateral cuneiform bone	os cunéiforme latéral
+lateral geniculate body	corps géniculé latéral
+lateral head of * flexor hallucis brevis	chef latéral du court fléchisseur de l'hallux {m}
+lateral head of * gastrocnemius	chef latéral du gastrocnémien {m}
+lateral head of * triceps brachii	chef latéral du triceps brachial {m}
+lateral head of flexor hallucis brevis	chef latéral du court fléchisseur de l'hallux
+lateral head of gastrocnemius	chef latéral du gastrocnémien
+lateral head of triceps brachii	chef latéral du triceps brachial
+lateral pterygoid	ptérygoïdien latéral
+lateral ventricle	ventricule latéral
+latissimus dorsi	grand dorsal
+leg	jambe
+levator anguli oris	releveur de l'angle de la bouche
+levator ani	élévateur de l'anus
+levator labii superioris	releveur de la lèvre supérieure
+levator labii superioris alaeque nasi	releveur de la lèvre supérieure et de l'aile du nez
+levator scapulae	élévateur de la scapula
+limbic lobe	lobe limbique
+linea alba	ligne blanche
+little finger	petit doigt
+little toe	petit orteil
+lobe of thymus	lobe du thymus
+long bone	os long
+long head of * biceps brachii	chef long du biceps brachial {m}
+long head of * biceps femoris	chef long du biceps fémoral {m}
+long head of * triceps brachii	chef long du triceps brachial {m}
+long head of biceps brachii	chef long du biceps brachial
+long head of biceps femoris	chef long du biceps fémoral
+long head of triceps brachii	chef long du triceps brachial
+long plantar ligament	ligament plantaire long
+longissimus	muscle longissimus
+longissimus capitis	longissimus de la tête
+longissimus cervicis	longissimus du cou
+longissimus thoracis	longissimus du thorax
+longitudinal muscle layer of colon	couche musculaire longitudinale du côlon
+longus capitis	long de la tête
+longus colli	long du cou
+lower eyelid	paupière inférieure
+lower head of * lateral pterygoid	chef inférieur du ptérygoïdien latéral {m}
+lower head of lateral pterygoid	chef inférieur du ptérygoïdien latéral
+lower lobe of lung	lobe inférieur du poumon
+lumbar rotator	muscle rotateur lombaire
+lunate	os lunatum
+lung	poumon
+lymphoid system	système lymphoïde
+male external genitalia	organes génitaux externes masculins
+male genital system	appareil génital masculin
+male internal genitalia	organes génitaux internes masculins
+mammillary body	corps mamillaire
+mandibular dental arcade	arcade dentaire inférieure
+masseter	masséter
+maxilla	maxillaire
+maxillary dental arcade	arcade dentaire supérieure
+medial compartment of thigh	loge médiale de la cuisse
+medial cuneiform bone	os cunéiforme médial
+medial geniculate body	corps géniculé médial
+medial head of * flexor hallucis brevis	chef médial du court fléchisseur de l'hallux {m}
+medial head of * gastrocnemius	chef médial du gastrocnémien {m}
+medial head of * triceps brachii	chef médial du triceps brachial {m}
+medial head of flexor hallucis brevis	chef médial du court fléchisseur de l'hallux
+medial head of gastrocnemius	chef médial du gastrocnémien
+medial head of triceps brachii	chef médial du triceps brachial
+medial pterygoid	ptérygoïdien médial
+medulla oblongata	bulbe rachidien
+mentalis	muscle mentonnier
+mesocolic taenia	bandelette mésocolique
+metathalamus	métathalamus
+metencephalon	métencéphale
+midbrain	mésencéphale
+middle finger	majeur
+middle frontal gyrus	gyrus frontal moyen
+middle temporal gyrus	gyrus temporal moyen
+molar tooth	molaire
+mucosa of mouth	muqueuse de la bouche
+multifidus	muscle multifide
+muscle belly	ventre musculaire
+muscle layer of colon	couche musculaire du côlon
+muscle of anal triangle	muscle du triangle anal
+muscle of lower limb	muscle du membre inférieur
+muscle of upper limb	muscle du membre supérieur
+muscular part of interventricular septum	partie musculaire du septum interventriculaire
+muscular system	système musculaire
+musculature of back	musculature du dos
+musculature of head	musculature de la tête
+musculature of neck	musculature du cou
+musculature of perineum	musculature du périnée
+musculature of thorax	musculature du thorax
+mylohyoid	muscle mylo-hyoïdien
+myocardium	myocarde
+nasal bone	os nasal
+nasalis	muscle nasal
+navicular bone of foot	os naviculaire du pied
+neocortex	néocortex
+nonsynovial joint	articulation non synoviale
+oblique head of * adductor hallucis	chef oblique de l'adducteur de l'hallux {m}
+oblique head of * adductor pollicis	chef oblique de l'adducteur du pouce {m}
+oblique head of adductor hallucis	chef oblique de l'adducteur de l'hallux
+oblique head of adductor pollicis	chef oblique de l'adducteur du pouce
+obliquus capitis inferior	oblique inférieur de la tête
+obliquus capitis superior	oblique supérieur de la tête
+obturator externus	obturateur externe
+obturator internus	obturateur interne
+occipital lobe	lobe occipital
+occipitalis	muscle occipital
+occipitofrontalis	muscle occipito-frontal
+omental taenia	bandelette omentale
+omohyoid	muscle omo-hyoïdien
+opponens digiti minimi of * foot	opposant du petit orteil {m}
+opponens digiti minimi of * hand	opposant du petit doigt de la main {f}
+opponens digiti minimi of foot	opposant du petit orteil
+opponens digiti minimi of hand	opposant du petit doigt de la main
+opponens pollicis	opposant du pouce
+optic chiasm	chiasma optique
+optic nerve	nerf optique
+optic tract	tractus optique
+orbicularis oculi	orbiculaire de l'œil
+orbicularis oris	orbiculaire de la bouche
+orbital gyri straight gyrus	gyrus orbitaires et gyrus droit
+orbital part of * orbicularis oculi	partie orbitaire de l'orbiculaire de l'œil {m}
+orbital part of orbicularis oculi	partie orbitaire de l'orbiculaire de l'œil
+palatine bone	os palatin
+palm	paume
+palmaris longus	long palmaire
+palpebral part of * orbicularis oculi	partie palpébrale de l'orbiculaire de l'œil {m}
+palpebral part of orbicularis oculi	partie palpébrale de l'orbiculaire de l'œil
+parahippocampal gyrus	gyrus parahippocampique
+parietal bone	os pariétal
+parietal lobe	lobe pariétal
+patella	patella
+pectineus	muscle pectiné
+pectoral girdle	ceinture scapulaire
+pectoral part of chest	région pectorale du thorax
+pectoralis major	grand pectoral
+pectoralis minor	petit pectoral
+peduncle of midbrain	pédoncule cérébral
+pelvic diaphragm	diaphragme pelvien
+penis	pénis
+pineal body	glande pinéale
+piriformis	muscle piriforme
+pisiform	os pisiforme
+plantaris	muscle plantaire
+platysma	platysma
+pneumatized bone	os pneumatisé
+pons	pont
+popliteus	muscle poplité
+postcentral gyrus	gyrus postcentral
+posterior belly of * digastric	ventre postérieur du muscle digastrique {m}
+posterior belly of digastric	ventre postérieur du muscle digastrique
+posterior commissure	commissure postérieure
+posterior compartment of arm	loge postérieure du bras
+posterior compartment of forearm	loge postérieure de l'avant-bras
+posterior compartment of thigh	loge postérieure de la cuisse
+posterior part of * superior temporal gyrus	partie postérieure du gyrus temporal supérieur {m}
+posterior part of arm	partie postérieure du bras
+posterior part of elbow	partie postérieure du coude
+posterior part of forearm	partie postérieure de l'avant-bras
+precentral gyrus	gyrus précentral
+premolar tooth	prémolaire
+procerus	muscle procérus
+pronator quadratus	carré pronateur
+pronator teres	rond pronateur
+psoas major	grand psoas
+pubococcygeus	muscle pubo-coccygien
+puborectalis	muscle pubo-rectal
+pulmonary artery	artère pulmonaire
+pulmonary vein	veine pulmonaire
+putamen	putamen
+pyramidalis	muscle pyramidal
+quadratus femoris	carré fémoral
+quadratus lumborum	carré des lombes
+quadriceps femoris	quadriceps fémoral
+radial head of * flexor digitorum superficialis	chef radial du fléchisseur superficiel des doigts {m}
+radial head of flexor digitorum superficialis	chef radial du fléchisseur superficiel des doigts
+radio-ulnar syndesmosis	syndesmose radio-ulnaire
+radius	radius
+rectus capitis anterior	droit antérieur de la tête
+rectus capitis lateralis	droit latéral de la tête
+rectus capitis posterior major	grand droit postérieur de la tête
+rectus capitis posterior minor	petit droit postérieur de la tête
+rectus femoris	droit fémoral
+renal artery	artère rénale
+rhomboid major	grand rhomboïde
+rhomboid minor	petit rhomboïde
+rib	côte
+right posterolateral branch of right coronary artery	rameau postéro-latéral droit de l'artère coronaire droite
+ring finger	annulaire
+risorius	muscle risorius
+roof of # ventricle	toit du {#m} ventricule
+root of nose	racine du nez
+rotator muscle	muscle rotateur
+rotatores muscle group	muscles rotateurs
+sartorius	muscle sartorius
+scalenus anterior	scalène antérieur
+scalenus medius	scalène moyen
+scalenus posterior	scalène postérieur
+scaphoid	os scaphoïde
+scapula	scapula
+scapular part of pectoral girdle	partie scapulaire de la ceinture pectorale
+scrotum	scrotum
+segment of foot	segment du pied
+segment of hand	segment de la main
+segment of knee	segment du genou
+semimembranosus	semi-membraneux
+seminal vesicle	vésicule séminale
+semispinalis	muscle semi-épineux
+semispinalis capitis	semi-épineux de la tête
+semispinalis cervicis	semi-épineux du cou
+semispinalis thoracis	semi-épineux du thorax
+semitendinosus	semi-tendineux
+sense organ system	système des organes des sens
+septum of telencephalon	septum du télencéphale
+septum pellucidum	septum pellucide
+serratus anterior	dentelé antérieur
+serratus posterior inferior	dentelé postérieur inférieur
+serratus posterior superior	dentelé postérieur supérieur
+sesamoid bone	os sésamoïde
+sesamoid bone of * foot	os sésamoïde du pied {m}
+set of * levatores costarum breves	courts élévateurs des côtes {mp}
+set of * levatores costarum longi	longs élévateurs des côtes {mp}
+set of anterior cardiac veins	veines cardiaques antérieures
+set of anterior cervical intertransversarii	intertransversaires cervicaux antérieurs
+set of arteries	artères
+set of bony joints	articulations osseuses
+set of carpal bones	os du carpe
+set of dorsal interossei of * foot	interosseux dorsaux du pied {m}
+set of dorsal interossei of * hand	interosseux dorsaux de la main {f}
+set of dorsal interossei of foot	interosseux dorsaux du pied
+set of dorsal interossei of hand	interosseux dorsaux de la main
+set of eyebrows	sourcils
+set of fingers	doigts
+set of hairs	poils
+set of head hairs	cheveux
+set of immaterial anatomical entities	espaces anatomiques
+set of interspinales	muscles interépineux
+set of interspinales cervicis	interépineux du cou
+set of interspinales lumborum	interépineux des lombes
+set of interspinales thoracis	interépineux du thorax
+set of interventricular septal branches of * coronary artery	rameaux septaux interventriculaires de l’artère coronaire {f}
+set of joints of free lower limb	articulations du membre inférieur libre
+set of lateral lumbar intertransversarius muscles	intertransversaires lombaires latéraux
+set of levatores costarum	élévateurs des côtes
+set of levatores costarum breves	courts élévateurs des côtes
+set of levatores costarum longi	longs élévateurs des côtes
+set of ligaments	ligaments
+set of lumbricals of * hand	lombricaux de la main {f}
+set of lumbricals of foot	lombricaux du pied
+set of lumbricals of hand	lombricaux de la main
+set of medial lumbar intertransversarius muscles	intertransversaires lombaires médiaux
+set of metacarpal bones	os métacarpiens
+set of metatarsal bones	os métatarsiens
+set of nasal cartilages	cartilages nasaux
+set of palmar interossei of * hand	interosseux palmaires de la main {f}
+set of palmar interossei of hand	interosseux palmaires de la main
+set of phalanges	phalanges
+set of plantar interossei of foot	interosseux plantaires du pied
+set of plantar tarsal ligaments	ligaments plantaires du tarse
+set of posterior cervical intertransversarii	intertransversaires cervicaux postérieurs
+set of posterior veins of * ventricle	veines postérieures du ventricule {m}
+set of pubic hairs	poils pubiens
+set of ribs	côtes
+set of tarsal bones	os du tarse
+set of tarsal ligaments	ligaments du tarse
+set of thoracic vertebrae	vertèbres thoraciques
+set of toes	orteils
+set of veins	veines
+short bone	os court
+short head of * biceps brachii	chef court du biceps brachial {m}
+short head of * biceps femoris	chef court du biceps fémoral {m}
+short head of biceps brachii	chef court du biceps brachial
+short head of biceps femoris	chef court du biceps fémoral
+skeletal system of free lower limb	squelette du membre inférieur libre
+skeletal system of free upper limb	squelette du membre supérieur libre
+skeleton of foot	squelette du pied
+skeleton of lower limb	squelette du membre inférieur
+skeleton of nasal septum	squelette du septum nasal
+skeleton of upper limb	squelette du membre supérieur
+soleus	muscle soléaire
+spinal part of * deltoid	partie spinale du deltoïde {m}
+spinal part of deltoid	partie spinale du deltoïde
+spinalis	muscle épineux
+spinalis cervicis	épineux du cou
+spinalis thoracis	épineux du thorax
+spleen	rate
+splenic vein	veine splénique
+splenius	muscle splénius
+splenius capitis	splénius de la tête
+splenius cervicis	splénius du cou
+stem of * coronary artery	tronc de l'artère coronaire {f}
+sternocleidomastoid	sterno-cléido-mastoïdien
+sternocostal part of pectoralis major	partie sterno-costale du grand pectoral
+sternohyoid	muscle sterno-hyoïdien
+sternothyroid	muscle sterno-thyroïdien
+stria medullaris of thalamus	strie médullaire du thalamus
+stria terminalis	strie terminale
+stylohyoid	muscle stylo-hyoïdien
+subarachnoid space	espace subarachnoïdien
+subclavian artery	artère subclavière
+subclavian vein	veine subclavière
+subclavius	muscle subclavier
+subdivision of external nose	subdivision du nez externe
+subdivision of face	subdivision de la face
+subscapularis	muscle subscapulaire
+superficial head of * flexor pollicis brevis	chef superficiel du court fléchisseur du pouce {m}
+superficial head of flexor pollicis brevis	chef superficiel du court fléchisseur du pouce
+superficial part of * masseter	partie superficielle du masséter {m}
+superficial part of masseter	partie superficielle du masséter
+superior colliculus	colliculus supérieur
+superior frontal gyrus	gyrus frontal supérieur
+superior mesenteric vein	veine mésentérique supérieure
+superior oblique part of * longus colli	partie oblique supérieure du long du cou {m}
+superior parietal lobule precuneus	lobule pariétal supérieur et précunéus
+superior temporal gyrus	gyrus temporal supérieur
+supinator	muscle supinateur
+supramarginal gyrus	gyrus supramarginal
+supraspinatus	muscle supra-épineux
+symphysis	symphyse
+syndesmosis	syndesmose
+synovial joint	articulation synoviale
+talus	talus
+telencephalon	télencéphale
+temporal bone	os temporal
+temporal lobe	lobe temporal
+temporalis	muscle temporal
+temporoparietalis	muscle temporo-pariétal
+tendinous arch of levator ani	arcade tendineuse de l'élévateur de l'anus
+tendon	tendon
+tensor fasciae latae	tenseur du fascia lata
+teres major	grand rond
+teres minor	petit rond
+testis	testicule
+thalamus	thalamus
+thenar eminence	éminence thénar
+thigh	cuisse
+thoracic aorta	aorte thoracique
+thoracic rotator	muscle rotateur thoracique
+thumb	pouce
+thyrohyoid	muscle thyro-hyoïdien
+thyroid cartilage	cartilage thyroïde
+tibia	tibia
+tibialis anterior	tibial antérieur
+tibialis posterior	tibial postérieur
+tibiofibular joint	articulation tibio-fibulaire
+transverse head of * adductor hallucis	chef transverse de l'adducteur de l'hallux {m}
+transverse head of * adductor pollicis	chef transverse de l'adducteur du pouce {m}
+transverse head of adductor hallucis	chef transverse de l'adducteur de l'hallux
+transverse head of adductor pollicis	chef transverse de l'adducteur du pouce
+transverse part of * trapezius	partie transverse du trapèze {m}
+transverse part of trapezius	partie transverse du trapèze
+transversus abdominis	transverse de l'abdomen
+transversus thoracis	transverse du thorax
+trapezium	os trapèze
+trapezius	trapèze
+trapezoid	os trapézoïde
+triceps brachii	triceps brachial
+triceps surae	triceps sural
+triquetral	os triquétrum
+tuber cinereum	tuber cinereum
+ulna	ulna
+ulnar head of * extensor carpi ulnaris	chef ulnaire de l'extenseur ulnaire du carpe {m}
+ulnar head of * flexor carpi ulnaris	chef ulnaire du fléchisseur ulnaire du carpe {m}
+ulnar head of * pronator teres	chef ulnaire du rond pronateur {m}
+ulnar head of flexor carpi ulnaris	chef ulnaire du fléchisseur ulnaire du carpe
+ulnar head of pronator teres	chef ulnaire du rond pronateur
+upper eyelid	paupière supérieure
+upper head of * lateral pterygoid	chef supérieur du ptérygoïdien latéral {m}
+upper head of lateral pterygoid	chef supérieur du ptérygoïdien latéral
+upper limb	membre supérieur
+upper lobe of lung	lobe supérieur du poumon
+urogenital part of perineum	partie urogénitale du périnée
+vastus intermedius	vaste intermédiaire
+vastus lateralis	vaste latéral
+vastus medialis	vaste médial
+vein	veine
+vertebra	vertèbre
+vertical intermediate part of * longus colli	partie verticale intermédiaire du long du cou {m}
+white matter of neuraxis	substance blanche du névraxe
+white matter structure of cerebral hemisphere	substance blanche de l'hémisphère cérébral
+wrist	poignet
+zygomatic bone	os zygomatique
+zygomaticus major	grand zygomatique
+zygomaticus minor	petit zygomatique
