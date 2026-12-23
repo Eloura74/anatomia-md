@@ -329,14 +329,14 @@ void AAnatomiaController::UpdateLayout()
 		{
 			// Beaucoup de pieces : une colonne par couche.
 			FBox All(ForceInit);
-			std::vector<int> Layers;
+			std::vector<int> PartLayers;
 			for (const int32 i : Shown)
 			{
 				All += Parts[i].Center - Parts[i].Half;
 				All += Parts[i].Center + Parts[i].Half;
-				Layers.push_back(static_cast<int>(anatomia::LayerOf(Parts[i].Category)));
+				PartLayers.push_back(static_cast<int>(anatomia::LayerOf(Parts[i].Category)));
 			}
-			const std::vector<double> X = anatomia::ColumnOffsets(Layers, All.GetSize().X * 1.05);
+			const std::vector<double> X = anatomia::ColumnOffsets(PartLayers, All.GetSize().X * 1.05);
 			for (size_t n = 0; n < Shown.size(); ++n) LayoutOffsets[Shown[n]] = FVector(X[n], 0, 0);
 		}
 		else
