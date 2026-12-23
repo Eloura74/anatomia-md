@@ -7,3 +7,5 @@ Aucune relecture anatomique ni validation spécialisée. Usage clinique exclu.
 | Noms français (Content/Lexique/noms_fr.tsv) | non | non |
 | 9 fiches (Content/Lexique/fiches_fr.txt) | non | non |
 | Animations (illustratives) | non | non |
+| 3 visites guidées (Content/Lexique/visites_fr.txt) | non | non |
+| Surface lissée à l’affichage | non | non |

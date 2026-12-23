@@ -211,6 +211,13 @@ void AAnatomiaController::BuildInterface()
 			.OnTextChanged_Lambda([this](const FText& Value) { Filter(Value.ToString()); })
 		]
 		+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 6)[ Quick ]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 2, 0, 2)[ Section(TEXT("VISITES GUIDÉES")) ]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 8)
+		[
+			Row({ MakeButton(Fixed(TEXT("Sang")), [this]() { StartTour(0); }, [this]() { return TourIndex == 0; }),
+				MakeButton(Fixed(TEXT("Digestion")), [this]() { StartTour(1); }, [this]() { return TourIndex == 1; }),
+				MakeButton(Fixed(TEXT("Air")), [this]() { StartTour(2); }, [this]() { return TourIndex == 2; }) })
+		]
 		+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 4)
 		[
 			Row({ MakeButton(Fixed(TEXT("Composants")), [this]() { ShowComponents(); }, nullptr,
@@ -343,6 +350,8 @@ void AAnatomiaController::BuildInterface()
 			return FString(TEXT("Profil graphique : ")) + (Quality < 0 ? TEXT("par défaut") : Names[Quality]);
 		},
 		[this]() { CycleQuality(); }) }));
+	Push(Look, Row({ MakeButton(Fixed(TEXT("Lissage des surfaces")), [this]() { bSmooth = !bSmooth; Apply(); },
+		[this]() { return bSmooth; }, TEXT("Affichage seulement, jusqu'à 300 pièces ; mesures sur la géométrie d'origine")) }));
 	Push(Look, Row({ MakeButton(Fixed(TEXT("Mode présentation (P)")), [this]() { bPanels = false; Announce(TEXT("P : réafficher les panneaux")); }) }));
 
 	TSharedRef<SWidget> Pages = SNew(SWidgetSwitcher)
@@ -402,6 +411,9 @@ void AAnatomiaController::BuildInterface()
 			+ SHorizontalBox::Slot().AutoWidth().Padding(2.f)
 			[ MakeButton(Fixed(TEXT("Respiration")), [this]() { ToggleBreathing(); }, [this]() { return bBreathe; },
 				TEXT("Animation illustrative (R)")) ]
+			+ SHorizontalBox::Slot().AutoWidth().Padding(2.f)
+			[ MakeButton(Fixed(TEXT("Étiquettes")), [this]() { bLabels = !bLabels; }, [this]() { return bLabels; },
+				TEXT("Noms des pièces affichées (T)")) ]
 			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(12.f, 0.f, 6.f, 0.f)
 			[ Hint(TEXT("Vue éclatée")) ]
 			+ SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Center)
@@ -412,6 +424,42 @@ void AAnatomiaController::BuildInterface()
 				.OnValueChanged_Lambda([this](float Value) { SetExplode(Value); })
 			]
 		], 8.f);
+
+	// ---------------- Carte de la visite guidee.
+	TSharedRef<SWidget> TourCard = SNew(SBox).WidthOverride(540.f)
+	[
+		Framed(SNew(SVerticalBox)
+			+ SVerticalBox::Slot().AutoHeight()
+			[
+				MakeText([this]()
+				{
+					return TourIndex == INDEX_NONE ? FString() : Wide(Tours[TourIndex].title)
+						+ FString::Printf(TEXT("  ·  étape %d / %d"), StepIndex + 1, static_cast<int32>(Tours[TourIndex].steps.size()));
+				}, 10, Theme().Accent, true)
+			]
+			+ SVerticalBox::Slot().AutoHeight().Padding(0, 6, 0, 6)
+			[
+				MakeText([this]()
+				{
+					return TourIndex == INDEX_NONE ? FString() : Wide(Tours[TourIndex].steps[StepIndex].text);
+				}, 12, Theme().Ink)
+			]
+			+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 8)
+			[
+				MakeText([this]()
+				{
+					return TourIndex == INDEX_NONE ? FString() : Wide(Tours[TourIndex].source) + TEXT("  ·  non relue");
+				}, 8, Theme().Muted)
+			]
+			+ SVerticalBox::Slot().AutoHeight()
+			[
+				Row({ MakeButton(Fixed(TEXT("Précédent")), [this]() { MoveTour(-1); }),
+					MakeButton(Fixed(TEXT("Lecture auto")), [this]() { bTourPlay = !bTourPlay; TourClock = 0.f; },
+						[this]() { return bTourPlay; }),
+					MakeButton(Fixed(TEXT("Suivant (Espace)")), [this]() { MoveTour(1); }),
+					MakeButton(Fixed(TEXT("Quitter la visite")), [this]() { StopTour(); }) })
+			])
+	];
 
 	// ---------------- Chargement et aide.
 	TSharedRef<SWidget> Loading = SNew(SBox).WidthOverride(440.f)
@@ -437,7 +485,8 @@ void AAnatomiaController::BuildInterface()
 				TEXT("Glisser : tourner · Clic droit ou Maj : déplacer · Molette : zoom · Flèches : tourner\n")
 				TEXT("Clic : sélectionner · Ctrl + clic : ajouter · Double clic : isoler\n\n")
 				TEXT("I isoler · H masquer · F recadrer · M mesurer\n")
-				TEXT("B cœur battant · R respiration · C capture\n")
+				TEXT("B cœur battant · R respiration · C capture · T étiquettes\n")
+				TEXT("Visite : Espace suivant · Retour arrière précédent · Échap quitter\n")
 				TEXT("P présentation · F11 fenêtre · Ctrl + Z / Ctrl + Y\n\n")
 				TEXT("Modèles : BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International. ")
 				TEXT("Couleurs, grain, sections et animations illustratifs. Outil non validé médicalement, sans usage diagnostique.")),
@@ -457,6 +506,13 @@ void AAnatomiaController::BuildInterface()
 		[ SNew(SBox).WidthOverride(330.f).Visibility_Lambda(Chrome)[ Right ] ]
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(310.f, 0.f, 350.f, 44.f)
 		[ SNew(SBox).Visibility_Lambda(Chrome)[ Dock ] ]
+		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(310.f, 0.f, 350.f, 140.f)
+		[
+			SNew(SBox).Visibility_Lambda([this]()
+			{
+				return TourIndex != INDEX_NONE ? EVisibility::SelfHitTestInvisible : EVisibility::Collapsed;
+			})[ TourCard ]
+		]
 		+ SOverlay::Slot().HAlign(HAlign_Fill).VAlign(VAlign_Bottom).Padding(310.f, 0.f, 350.f, 10.f)
 		[
 			SNew(STextBlock).Font(TextFont(8)).ColorAndOpacity(FSlateColor(Theme().Muted))

@@ -107,6 +107,7 @@ void AAnatomiaController::LoadView(int32 Slot)
 		Announce(FString::Printf(TEXT("Aucune vue %d enregistrée."), Slot));
 		return;
 	}
+	StopTour();
 	StopQuiz();
 	ViewTargetPoint = FVector(V.target[0], V.target[1], V.target[2]);
 	SetView(static_cast<float>(V.yaw), static_cast<float>(V.pitch));
@@ -125,6 +126,7 @@ void AAnatomiaController::LoadView(int32 Slot)
 
 void AAnatomiaController::StartQuiz()
 {
+	StopTour();
 	TArray<int32> Candidates;
 	for (int32 i = 0; i < static_cast<int32>(Concepts.size()); ++i)
 	{
@@ -293,38 +295,27 @@ void AAnatomiaController::DrawOverlay(AHUD& Hud)
 		}
 	}
 
-	// Vue eclatee : noms des pieces, ou des colonnes pour le corps entier.
-	if (Explode > 0.3f && QuizTarget == INDEX_NONE)
+	// Vue eclatee du corps entier : noms des colonnes. Sinon, etiquettes si demandees.
+	if (Explode > 0.3f && bColumns && QuizTarget == INDEX_NONE)
 	{
-		if (bColumns)
+		TMap<int32, FBox> Columns;
+		for (const int32 i : LayoutParts)
 		{
-			TMap<int32, FBox> Columns;
-			for (const int32 i : LayoutParts)
-			{
-				const int32 Layer = static_cast<int32>(anatomia::LayerOf(Parts[i].Category));
-				if (!Columns.Contains(Layer)) Columns.Add(Layer, FBox(ForceInit));
-				Columns[Layer] += Meshes[i]->Bounds.GetBox();
-			}
-			for (const TPair<int32, FBox>& Column : Columns)
-			{
-				FVector Top = Column.Value.GetCenter();
-				Top.Z = Column.Value.Max.Z + 6.f;
-				FVector2D P;
-				if (ProjectWorldLocationToScreen(Top, P)) Tag(LayerName(Column.Key), F(P.X) - 30.f, F(P.Y));
-			}
+			const int32 Layer = static_cast<int32>(anatomia::LayerOf(Parts[i].Category));
+			if (!Columns.Contains(Layer)) Columns.Add(Layer, FBox(ForceInit));
+			Columns[Layer] += Meshes[i]->Bounds.GetBox();
 		}
-		else if (LayoutParts.size() <= 60)
+		for (const TPair<int32, FBox>& Column : Columns)
 		{
-			for (const int32 i : LayoutParts)
-			{
-				FVector2D P;
-				const std::vector<std::string>& Names = PartNames[Parts[i].Id];
-				if (!Names.empty() && ProjectWorldLocationToScreen(Meshes[i]->Bounds.Origin, P))
-				{
-					Tag(Display(Names.front()), F(P.X), F(P.Y));
-				}
-			}
+			FVector Top = Column.Value.GetCenter();
+			Top.Z = Column.Value.Max.Z + 6.f;
+			FVector2D P;
+			if (ProjectWorldLocationToScreen(Top, P)) Tag(LayerName(Column.Key), F(P.X) - 30.f, F(P.Y));
 		}
+	}
+	else if ((bLabels || Explode > 0.3f) && QuizTarget == INDEX_NONE)
+	{
+		DrawLabels(Hud);
 	}
 
 	// Indicateur d'orientation anatomique. +Y : avant, +Z : haut, -X : droite du sujet.
@@ -346,7 +337,7 @@ void AAnatomiaController::DrawOverlay(AHUD& Hud)
 
 	// Barre d'echelle, valable a la profondeur du point vise.
 	FVector2D S0, S1;
-	if (ProjectWorldLocationToScreen(OrbitTarget, S0) && ProjectWorldLocationToScreen(OrbitTarget + Right * 10.f, S1))
+	if (TourIndex == INDEX_NONE && ProjectWorldLocationToScreen(OrbitTarget, S0) && ProjectWorldLocationToScreen(OrbitTarget + Right * 10.f, S1))
 	{
 		const float PerCm = static_cast<float>(FVector2D::Distance(S0, S1)) / 10.f;
 		float Cm = 1.f;
@@ -366,4 +357,77 @@ void AAnatomiaController::DrawOverlay(AHUD& Hud)
 	// Le message n'apparait pas sur l'image capturee.
 	if (MessageTime > 0.f && !FScreenshotRequest::IsScreenshotRequested()) Tag(Message, CX - 160.f, 160.f);
 	if (bQuizWaiting) Tag(QuizMessage, CX - 160.f, 190.f);
+}
+
+// Etiquettes en deux colonnes de part et d'autre du modele, sans chevauchement.
+void AAnatomiaController::DrawLabels(AHUD& Hud)
+{
+	UFont* Font = GEngine ? GEngine->GetMediumFont() : nullptr;
+	int32 Width = 0, Height = 0;
+	GetViewportSize(Width, Height);
+	FVector Normal;
+	float Offset = 0.f;
+	ClipPlane(Normal, Offset);
+
+	// Les plus grandes pieces d'abord, une seule etiquette par nom.
+	std::vector<std::pair<double, int32>> Candidates;
+	for (int32 i = 0; i < Meshes.Num(); ++i)
+	{
+		if (!IsShown(i) || Parts[i].bGhost) continue;
+		if (ClipAxis != 0 && FVector::DotProduct(Normal, Parts[i].Center) > Offset) continue;
+		Candidates.push_back({Parts[i].Half.SizeSquared(), i});
+	}
+	std::sort(Candidates.begin(), Candidates.end(),
+		[](const std::pair<double, int32>& A, const std::pair<double, int32>& B) { return A.first > B.first; });
+
+	struct FLabel { FString Text; FVector2D Anchor; };
+	std::vector<FLabel> Labels;
+	std::set<std::string> Seen;
+	for (const std::pair<double, int32>& Candidate : Candidates)
+	{
+		if (Labels.size() >= 36) break;
+		const std::vector<std::string>& Names = PartNames[Parts[Candidate.second].Id];
+		if (Names.empty() || !Seen.insert(Names.front()).second) continue;
+		FVector2D P;
+		if (!ProjectWorldLocationToScreen(Meshes[Candidate.second]->Bounds.Origin, P)) continue;
+		Labels.push_back({Display(Names.front()), P});
+	}
+	if (Labels.empty()) return;
+
+	double MinX = Labels[0].Anchor.X, MaxX = Labels[0].Anchor.X, Mean = 0.0;
+	for (const FLabel& L : Labels)
+	{
+		MinX = FMath::Min(MinX, L.Anchor.X);
+		MaxX = FMath::Max(MaxX, L.Anchor.X);
+		Mean += L.Anchor.X / Labels.size();
+	}
+	// Zone libre entre les deux panneaux.
+	const float Lowest = bPanels ? Width * 0.235f : 10.f;
+	const float Highest = bPanels ? Width * 0.73f : Width - 10.f;
+	const FLinearColor Ink(0.92f, 0.95f, 0.97f), Thread(0.35f, 0.62f, 0.70f, 0.9f), Plate(0.f, 0.f, 0.f, 0.7f);
+	for (int32 Side = 0; Side < 2; ++Side)
+	{
+		std::vector<size_t> Members;
+		std::vector<double> Wanted;
+		for (size_t n = 0; n < Labels.size(); ++n)
+		{
+			if ((Labels[n].Anchor.X < Mean) != (Side == 0)) continue;
+			Members.push_back(n);
+			Wanted.push_back(Labels[n].Anchor.Y - 8.0);
+		}
+		const std::vector<double> Rows = anatomia::StackLabels(Wanted, 22.0, 180.0, Height - 200.0);
+		for (size_t k = 0; k < Members.size(); ++k)
+		{
+			const FLabel& L = Labels[Members[k]];
+			float W = 0.f, H = 0.f;
+			Hud.GetTextSize(L.Text, W, H, Font, 1.f);
+			const float Ideal = Side == 0 ? static_cast<float>(MinX) - 60.f - W : static_cast<float>(MaxX) + 60.f;
+			const float X = FMath::Clamp(Ideal, Lowest, FMath::Max(Lowest, Highest - W));
+			const float Y = static_cast<float>(Rows[k]);
+			Hud.DrawLine(static_cast<float>(L.Anchor.X), static_cast<float>(L.Anchor.Y),
+				Side == 0 ? X + W + 6.f : X - 6.f, Y + H * 0.5f, Thread, 1.f);
+			Hud.DrawRect(Plate, X - 5.f, Y - 2.f, W + 10.f, H + 4.f);
+			Hud.DrawText(L.Text, Ink, X, Y, Font, 1.f);
+		}
+	}
 }

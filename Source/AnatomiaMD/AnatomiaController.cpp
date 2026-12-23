@@ -47,6 +47,19 @@ namespace
 		}
 	}
 
+
+	void BuildSection(UProceduralMeshComponent* Mesh, int32 Section, const anatomia::Mesh& Data, bool bCollision)
+	{
+		TArray<FVector> Vertices, Normals;
+		TArray<int32> Triangles;
+		Vertices.Reserve(static_cast<int32>(Data.positions.size()));
+		Normals.Reserve(static_cast<int32>(Data.normals.size()));
+		for (const anatomia::Vec3& P : Data.positions) Vertices.Add(FVector(P.x, P.y, P.z));
+		for (const anatomia::Vec3& N : Data.normals) Normals.Add(FVector(N.x, N.y, N.z));
+		Triangles.Append(Data.indices.data(), static_cast<int32>(Data.indices.size()));
+		Mesh->CreateMeshSection_LinearColor(Section, Vertices, Triangles, Normals,
+			TArray<FVector2D>(), TArray<FLinearColor>(), TArray<FProcMeshTangent>(), bCollision);
+	}
 }
 
 AAnatomiaController::AAnatomiaController()
@@ -88,6 +101,7 @@ void AAnatomiaController::LoadTexts()
 	const FString Folder = FPaths::ProjectContentDir() / TEXT("Lexique");
 	Translations.Load(ReadText(Folder / TEXT("noms_fr.tsv")));
 	Facts = anatomia::ParseCards(ReadText(Folder / TEXT("fiches_fr.txt")));
+	Tours = anatomia::ParseTours(ReadText(Folder / TEXT("visites_fr.txt")));
 }
 
 FString AAnatomiaController::Display(const std::string& English) const
@@ -219,28 +233,21 @@ void AAnatomiaController::LoadSome()
 		Part.Id = Id;
 		Part.Category = anatomia::Classify(ClassNames[Id], Names);
 
-		TArray<FVector> Vertices, Normals;
-		TArray<int32> Triangles;
-		Vertices.Reserve(static_cast<int32>(Source.positions.size()));
-		Normals.Reserve(static_cast<int32>(Source.normals.size()));
-		for (const anatomia::Vec3& P : Source.positions) Vertices.Add(FVector(P.x, P.y, P.z));
-		for (const anatomia::Vec3& N : Source.normals) Normals.Add(FVector(N.x, N.y, N.z));
-		Triangles.Append(Source.indices.data(), static_cast<int32>(Source.indices.size()));
-
 		UProceduralMeshComponent* Mesh = NewObject<UProceduralMeshComponent>(Body);
 		Mesh->bUseAsyncCooking = true;
 		Mesh->SetupAttachment(Body->GetRootComponent());
 		Mesh->RegisterComponent();
-		Mesh->CreateMeshSection_LinearColor(0, Vertices, Triangles, Normals,
-			TArray<FVector2D>(), TArray<FLinearColor>(), TArray<FProcMeshTangent>(), true);
+		// Section 0 : geometrie d'origine, seule a recevoir le clic et les mesures.
+		BuildSection(Mesh, 0, Source, true);
 		Mesh->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
 		Mesh->SetCollisionResponseToAllChannels(ECR_Block);
 		Mesh->SetVisibility(LayerState[static_cast<int32>(anatomia::LayerOf(Part.Category))] != 2);
 
 		FBox Box(ForceInit);
-		for (const FVector& V : Vertices) Box += V;
+		for (const anatomia::Vec3& V : Source.positions) Box += FVector(V.x, V.y, V.z);
 		Part.Center = Box.GetCenter();
 		Part.Half = Box.GetExtent();
+		Part.Path = Path;
 
 		UMaterialInterface* SolidBase = OpaqueMaterial ? OpaqueMaterial.Get() : BaseMaterial.Get();
 		UMaterialInterface* GlassBase = GlassMaterial ? GlassMaterial.Get() : SolidBase;
@@ -328,6 +335,7 @@ void AAnatomiaController::ApplyMaterial(int32 Index)
 		static_cast<float>(Normal.X), static_cast<float>(Normal.Y), static_cast<float>(Normal.Z), 0.f));
 	Material->SetScalarParameterValue(TEXT("ClipOffset"), Offset);
 	Meshes[Index]->SetMaterial(0, Material);
+	Meshes[Index]->SetMaterial(1, Material);
 }
 
 // Positions de la vue eclatee, recalculees seulement quand les pieces affichees changent.
@@ -409,6 +417,46 @@ void AAnatomiaController::Apply()
 		if (bShown) VisibleBox += Meshes[i]->Bounds.GetBox();
 	}
 	for (int32 i = 0; i < Meshes.Num(); ++i) ApplyMaterial(i);
+	UpdateDetail();
+}
+
+// Le lissage n'est applique qu'aux vues rapprochees : au plus 300 pieces affichees.
+void AAnatomiaController::UpdateDetail()
+{
+	int32 ShownCount = 0;
+	for (int32 i = 0; i < Meshes.Num(); ++i) if (IsShown(i)) ++ShownCount;
+	bDetail = bSmooth && ShownCount <= 300;
+	RefineQueue.clear();
+	for (int32 i = 0; i < Meshes.Num(); ++i)
+	{
+		if (bDetail && IsShown(i) && !Parts[i].bRefined) RefineQueue.push_back(i);
+		ShowSection(i);
+	}
+}
+
+void AAnatomiaController::ShowSection(int32 Index)
+{
+	const bool bFine = bDetail && Parts[Index].bRefined;
+	Meshes[Index]->SetMeshSectionVisible(0, !bFine);
+	Meshes[Index]->SetMeshSectionVisible(1, bFine);
+}
+
+// Affinage progressif : environ 12 ms par image.
+void AAnatomiaController::RefineSome()
+{
+	const double Start = FPlatformTime::Seconds();
+	while (!RefineQueue.empty() && FPlatformTime::Seconds() - Start < 0.012)
+	{
+		const int32 i = RefineQueue.back();
+		RefineQueue.pop_back();
+		if (Parts[i].bRefined) continue;
+		const anatomia::Mesh Source = anatomia::ParseObj(ReadText(Parts[i].Path));
+		if (Source.indices.empty()) continue;
+		BuildSection(Meshes[i], 1, anatomia::Refine(Source), false);
+		Parts[i].bRefined = true;
+		ApplyMaterial(i);
+		ShowSection(i);
+	}
 }
 
 std::vector<std::string> AAnatomiaController::SelectedLoaded() const
@@ -518,6 +566,9 @@ void AAnatomiaController::ResetAll()
 	bTurntable = false;
 	bBeat = false;
 	bBreathe = false;
+	TourIndex = INDEX_NONE;
+	StepIndex = 0;
+	bTourPlay = false;
 	RestPose();
 	Select({}, std::string(), FString());
 	Frame();
@@ -649,18 +700,70 @@ void AAnatomiaController::Filter(const FString& Query)
 	if (List.IsValid()) List->RequestListRefresh();
 }
 
+std::set<std::string> AAnatomiaController::ElementsOf(const std::vector<std::string>& Wanted) const
+{
+	std::set<std::string> Out;
+	for (const anatomia::Concept& C : Concepts)
+	{
+		if (std::find(Wanted.begin(), Wanted.end(), C.name) != Wanted.end()) Out.insert(C.elements.begin(), C.elements.end());
+	}
+	return Out;
+}
+
+// Visite guidee : le trajet entier est isole, l'etape courante est opaque, le reste translucide.
+void AAnatomiaController::StartTour(int32 Index)
+{
+	if (NextFile < Pending.Num() || Index < 0 || Index >= static_cast<int32>(Tours.size())
+		|| Tours[Index].steps.empty()) return;
+	ResetAll();
+	std::vector<std::string> Loaded;
+	for (const anatomia::TourStep& Step : Tours[Index].steps)
+	{
+		for (const std::string& E : ElementsOf(Step.names))
+		{
+			if (!MeshById.count(E)) continue;
+			Loaded.push_back(E);
+			LayerState[static_cast<int32>(anatomia::LayerOf(Parts[MeshById.at(E)].Category))] = 0;
+		}
+	}
+	if (Loaded.empty()) { Announce(TEXT("Structures de la visite absentes des données.")); return; }
+	Atlas.IsolateMany(Loaded);
+	TourIndex = Index;
+	StepIndex = 0;
+	ShowTourStep();
+}
+
+void AAnatomiaController::ShowTourStep()
+{
+	if (TourIndex == INDEX_NONE) return;
+	const anatomia::TourStep& Step = Tours[TourIndex].steps[StepIndex];
+	bGhostOthers = true;
+	Select(ElementsOf(Step.names), Step.names.front(), TEXT("visite"));
+	Frame();
+	// Recul pour garder le contexte autour de l'etape.
+	ViewDistance *= 1.5f;
+	TourClock = 0.f;
+}
+
+void AAnatomiaController::MoveTour(int32 Delta)
+{
+	if (TourIndex == INDEX_NONE) return;
+	const int32 Last = static_cast<int32>(Tours[TourIndex].steps.size()) - 1;
+	StepIndex = FMath::Clamp(StepIndex + Delta, 0, Last);
+	if (StepIndex == Last) bTourPlay = false;
+	ShowTourStep();
+}
+
+void AAnatomiaController::StopTour()
+{
+	if (TourIndex != INDEX_NONE) ResetAll();
+}
+
 // Acces rapide : reinitialise puis isole un ensemble de structures.
 void AAnatomiaController::Explore(const std::vector<std::string>& Wanted, const FString& Label, const std::string& FactKey)
 {
 	if (NextFile < Pending.Num()) return;
-	std::set<std::string> Elements;
-	for (const anatomia::Concept& C : Concepts)
-	{
-		if (std::find(Wanted.begin(), Wanted.end(), C.name) != Wanted.end())
-		{
-			Elements.insert(C.elements.begin(), C.elements.end());
-		}
-	}
+	const std::set<std::string> Elements = ElementsOf(Wanted);
 	bool bAny = false;
 	for (const std::string& E : Elements) bAny |= MeshById.count(E) > 0;
 	if (!bAny) { Announce(TEXT("Structure absente des données chargées.")); return; }
@@ -691,15 +794,6 @@ FVector AAnatomiaController::PartOffset(int32 Index) const
 void AAnatomiaController::PrepareAnimations()
 {
 	Animated.clear();
-	auto ElementsOf = [this](const std::vector<std::string>& Wanted)
-	{
-		std::set<std::string> Out;
-		for (const anatomia::Concept& C : Concepts)
-		{
-			if (std::find(Wanted.begin(), Wanted.end(), C.name) != Wanted.end()) Out.insert(C.elements.begin(), C.elements.end());
-		}
-		return Out;
-	};
 	auto AddGroup = [this](const std::set<std::string>& Elements, const std::set<std::string>& Atria, uint8 Kind, bool bFromTop)
 	{
 		FBox Box(ForceInit);
@@ -794,6 +888,12 @@ void AAnatomiaController::PlayerTick(float DeltaTime)
 	if (bTurntable && !bDragging) ViewYaw += 12.f * DeltaTime;
 
 	Animate(DeltaTime);
+	if (!RefineQueue.empty()) RefineSome();
+	if (bTourPlay && TourIndex != INDEX_NONE)
+	{
+		TourClock += DeltaTime;
+		if (TourClock > 6.f) MoveTour(1);
+	}
 	UpdateHover(DeltaTime);
 	UpdateCamera(DeltaTime);
 }
@@ -851,6 +951,10 @@ bool AAnatomiaController::Shortcut(const FKey& Key, bool bControl)
 	else if (Key == EKeys::F1) bHelp = !bHelp;
 	else if (Key == EKeys::F11) ToggleWindowMode();
 	else if (Key == EKeys::Escape && bHelp) bHelp = false;
+	else if (Key == EKeys::Escape && TourIndex != INDEX_NONE) StopTour();
+	else if (Key == EKeys::SpaceBar && TourIndex != INDEX_NONE) MoveTour(1);
+	else if (Key == EKeys::BackSpace && TourIndex != INDEX_NONE) MoveTour(-1);
+	else if (Key == EKeys::T) bLabels = !bLabels;
 	else if (Key == EKeys::Left) ViewYaw -= 10.f;
 	else if (Key == EKeys::Right) ViewYaw += 10.f;
 	else if (Key == EKeys::Up) ViewPitch = FMath::Min(89.f, ViewPitch + 10.f);

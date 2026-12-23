@@ -4,8 +4,11 @@
 #include "Anatomy/Classify.h"
 #include "Anatomy/Explode.h"
 #include "Anatomy/French.h"
+#include "Anatomy/Labels.h"
 #include "Anatomy/Motion.h"
+#include "Anatomy/Refine.h"
 #include "Anatomy/Session.h"
+#include "Anatomy/Tour.h"
 #include <map>
 #include "AnatomiaController.generated.h"
 
@@ -26,6 +29,9 @@ struct FAnatomyPart
 	FVector Center = FVector::ZeroVector;
 	FVector Half = FVector::ZeroVector;
 	bool bGhost = false;
+	// Fichier source, relu pour creer la version lissee a la demande.
+	FString Path;
+	bool bRefined = false;
 };
 
 // Piece animee : 0 oreillette, 1 ventricule et reste du coeur, 2 poumon, 3 diaphragme.
@@ -96,6 +102,19 @@ private:
 	FString Display(const std::string& English) const;
 	void Explore(const std::vector<std::string>& Wanted, const FString& Label, const std::string& FactKey);
 	void ShowOnlyLayer(int32 Layer);
+	std::set<std::string> ElementsOf(const std::vector<std::string>& Wanted) const;
+
+	// Visites guidees
+	void StartTour(int32 Index);
+	void ShowTourStep();
+	void MoveTour(int32 Delta);
+	void StopTour();
+
+	// Lissage d'affichage et etiquettes
+	void UpdateDetail();
+	void ShowSection(int32 Index);
+	void RefineSome();
+	void DrawLabels(AHUD& Hud);
 
 	// Animations illustratives
 	void PrepareAnimations();
@@ -207,6 +226,15 @@ private:
 	bool bBreathe = false;
 	bool bHelp = false;
 	int32 Tab = 0;
+	std::vector<anatomia::Tour> Tours;
+	int32 TourIndex = INDEX_NONE;
+	int32 StepIndex = 0;
+	float TourClock = 0.f;
+	bool bTourPlay = false;
+	std::vector<int32> RefineQueue;
+	bool bSmooth = true;
+	bool bDetail = false;
+	bool bLabels = false;
 
 	FVector OrbitTarget = FVector(0, 0, 90);
 	float OrbitYaw = -90.f;

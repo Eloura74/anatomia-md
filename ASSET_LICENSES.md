@@ -10,3 +10,4 @@ Aucune ressource redistribuée dans l’archive. `Tools/telecharger_donnees.bat`
   citées dans chaque fiche (consultées le 23/12/2026). Aucun texte ni image de ces ouvrages n'est recopié.
   Les licences de ces ouvrages sont à vérifier avant toute reprise de leur contenu.
 - Build/Windows/Application.ico : dessin original créé pour ce projet.
+- Content/Lexique/visites_fr.txt : textes rédigés pour ce projet à partir des pages citées dans chaque visite.
