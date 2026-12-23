@@ -57,7 +57,6 @@ def build(name, translucent):
     position = node(unreal.MaterialExpressionWorldPosition)
 
     grain = node(unreal.MaterialExpressionNoise, scale=1.3, levels=3, output_min=0.80, output_max=1.14)
-    link(position, grain, "Position")
     base = node(unreal.MaterialExpressionLinearInterpolate)
     link(mul(color, grain), base, "A")
     link(tint, base, "B")
@@ -66,7 +65,6 @@ def build(name, translucent):
     out(mul(mul(tint, highlight), const=0.12), unreal.MaterialProperty.MP_EMISSIVE_COLOR)
 
     wet = node(unreal.MaterialExpressionNoise, scale=0.35, levels=2, output_min=0.75, output_max=1.25)
-    link(position, wet, "Position")
     out(mul(scalar("Roughness", 0.45), wet), unreal.MaterialProperty.MP_ROUGHNESS)
     out(scalar("Specular", 0.45), unreal.MaterialProperty.MP_SPECULAR)
 

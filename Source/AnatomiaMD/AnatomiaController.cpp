@@ -617,7 +617,7 @@ void AAnatomiaController::BuildInterface()
 	Add(Pair(Fixed(TEXT("Annuler"), [this]() { Atlas.Undo(); Apply(); }), Fixed(TEXT("Rétablir"), [this]() { Atlas.Redo(); Apply(); })));
 	Add(Fixed(TEXT("Tout réinitialiser"), [this]() { ResetAll(); }));
 
-	Add(Head(TEXT("COUCHES (clic : visible / translucide / masqué)")), 12);
+	Add(Head(TEXT("COUCHES (cliquer pour changer)")), 12);
 	for (int32 i = 0; i < LayerCount; ++i)
 	{
 		Add(Button([this, i]()
@@ -671,7 +671,7 @@ void AAnatomiaController::BuildInterface()
 	Interface = SNew(SOverlay)
 		+ SOverlay::Slot().HAlign(HAlign_Left)[ SNew(SBox).WidthOverride(300.f)[ Left ] ]
 		+ SOverlay::Slot().HAlign(HAlign_Right)[ SNew(SBox).WidthOverride(330.f)[ Right ] ]
-		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(310, 0, 340, 10)
+		+ SOverlay::Slot().HAlign(HAlign_Fill).VAlign(VAlign_Bottom).Padding(310, 0, 340, 10)
 		[
 			SNew(STextBlock).Font(Small).AutoWrapText(true).Justification(ETextJustify::Center)
 			.Text_Lambda([this]() { return FText::FromString(Status); })
