@@ -6,3 +6,6 @@ atlas_test
 __pycache__/
 Data/
 Distribution/
+node_modules/
+Web/dist/
+*.exe

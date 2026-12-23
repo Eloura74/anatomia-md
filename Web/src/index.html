@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>ANATOMIA MD — atlas anatomique 3D</title>
+<meta name="claude:search" content="ANATOMIA MD est un atlas anatomique 3D du corps humain en français, avec onze organes détaillés. On y fait tourner les modèles, on isole, coupe, écarte les pièces, suit des visites guidées et s'exerce à localiser des structures. Outil pédagogique non validé médicalement.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<!-- import-map -->
+</head>
+<body>
+<canvas id="view" aria-label="Modèle anatomique en trois dimensions"></canvas>
+<svg id="lines" aria-hidden="true"></svg>
+<div id="labels" aria-hidden="true"></div>
+<div id="tip" hidden></div>
+
+<header id="top">
+  <div class="brand"><span class="mark"></span><div><h1>Anatomia <em>MD</em></h1><p>Atlas anatomique 3D</p></div></div>
+  <div class="modes" role="group" aria-label="Mode">
+    <button id="mode-body" class="on">Corps entier</button>
+    <button id="mode-studio">Organes en détail</button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Rechercher : cœur, fémur, grand pectoral…" autocomplete="off" aria-label="Rechercher une structure">
+    <kbd>/</kbd>
+    <ul id="results" role="listbox" hidden></ul>
+  </div>
+  <nav class="actions">
+    <button id="btn-capture" title="Enregistrer une image">Capture</button>
+    <button id="btn-quality" class="on" title="Occlusion ambiante quand l'image est immobile">Rendu fin</button>
+    <button id="btn-help" title="Aide et crédits">Aide</button>
+  </nav>
+</header>
+
+<aside id="systems" class="panel">
+  <h2>Vues</h2>
+  <div id="presets" class="chips"></div>
+  <h2>Systèmes</h2>
+  <ul id="layers"></ul>
+  <p class="hint">Plein : visible · Verre : translucide · Vide : masqué</p>
+</aside>
+
+<aside id="info" class="panel">
+  <button id="info-close" class="close" aria-label="Fermer la fiche">×</button>
+  <div id="welcome">
+    <h2>Explorer</h2>
+    <p>Cliquez une structure, ou cherchez son nom. Double-cliquez pour l'isoler.</p>
+    <h2>Visites guidées</h2>
+    <div id="tour-list"></div>
+    <h2>S'exercer</h2>
+    <button id="btn-quiz" class="wide">Localiser une structure</button>
+  </div>
+  <div id="sheet" hidden>
+    <h3 id="name"></h3>
+    <p id="latin"></p>
+    <div class="row">
+      <button id="act-isolate">Isoler</button>
+      <button id="act-hide">Masquer</button>
+      <button id="act-context">Contexte</button>
+      <button id="act-focus">Centrer</button>
+    </div>
+    <button id="act-studio" class="primary wide" hidden>Voir l'organe en détail</button>
+    <div id="card"></div>
+    <div id="parents-block"><h2>Fait partie de</h2><div id="parents" class="chips"></div></div>
+    <div id="children-block"><h2>Contient</h2><div id="children" class="chips"></div></div>
+    <p class="meta" id="ids"></p>
+  </div>
+</aside>
+
+<div id="views" class="panel" role="group" aria-label="Orientation">
+  <button data-view="front" title="Face (1)">Face</button>
+  <button data-view="back" title="Dos (2)">Dos</button>
+  <button data-view="right" title="Profil droit (3)">Droit</button>
+  <button data-view="left" title="Profil gauche (4)">Gauche</button>
+  <button data-view="top" title="Dessus (5)">Dessus</button>
+</div>
+
+<div id="pop-clip" class="panel pop" hidden>
+  <div class="row" id="axes">
+    <button data-axis="1">Axiale</button><button data-axis="2">Coronale</button><button data-axis="3">Sagittale</button>
+  </div>
+  <label>Position <input id="clip-pos" type="range" min="0" max="1" step="0.002" value="0.5"></label>
+  <label>Inclinaison <input id="clip-tilt" type="range" min="0" max="1" step="0.002" value="0.5"></label>
+  <div class="row"><button id="clip-flip">Inverser</button><button id="clip-off">Sans coupe</button></div>
+  <p class="hint">Coupe géométrique d'un modèle, pas une image radiologique.</p>
+</div>
+
+<div id="pop-explode" class="panel pop" hidden>
+  <label>Écartement des pièces <input id="explode" type="range" min="0" max="1" step="0.005" value="0"></label>
+</div>
+
+<div id="tour" class="panel" hidden>
+  <p class="eyebrow" id="tour-title"></p>
+  <p id="tour-text"></p>
+  <p class="meta" id="tour-source"></p>
+  <div class="progress"><span id="tour-bar"></span></div>
+  <div class="row"><button id="tour-prev">Précédent</button><button id="tour-play">Lecture auto</button><button id="tour-next" class="primary">Suivant</button><button id="tour-quit">Quitter</button></div>
+</div>
+
+<div id="quiz" class="panel" hidden>
+  <p class="eyebrow">Localiser</p>
+  <p id="quiz-text"></p>
+  <p class="meta" id="quiz-score"></p>
+  <div class="row"><button id="quiz-next" class="primary">Question suivante</button><button id="quiz-quit">Arrêter</button></div>
+</div>
+
+<footer id="dock" class="panel">
+  <button id="btn-systems" class="small-only">Systèmes</button>
+  <button id="btn-clip">Coupe</button>
+  <button id="btn-explode">Éclaté</button>
+  <button id="btn-measure" title="Distance entre deux points (M)">Mesurer</button>
+  <button id="btn-labels" title="Noms sur le modèle (T)">Étiquettes</button>
+  <button id="btn-spin">Rotation</button>
+  <button id="btn-undo" title="Ctrl + Z">Annuler</button>
+  <button id="btn-reset">Réinitialiser</button>
+</footer>
+
+<main id="studio">
+  <canvas id="studio-view" aria-label="Organe en trois dimensions"></canvas>
+  <svg id="s-lines" aria-hidden="true"></svg>
+  <div id="s-labels" aria-hidden="true"></div>
+  <nav id="organ-list" class="panel" aria-label="Organes"></nav>
+  <aside id="studio-info" class="panel">
+    <h3 id="studio-title"></h3>
+    <p id="studio-sub"></p>
+    <div id="picked" hidden>
+      <button id="picked-close" class="x" aria-label="Désélectionner">×</button>
+      <p id="picked-name"></p><p id="picked-latin"></p>
+      <button id="picked-only">Afficher seul</button>
+    </div>
+    <div id="studio-card"></div>
+    <h2>Structures</h2>
+    <input id="s-filter" type="search" placeholder="Filtrer…" aria-label="Filtrer les structures">
+    <ul id="part-list"></ul>
+    <p class="meta" id="studio-count"></p>
+    <p class="meta">Human Reference Atlas (HuBMAP / NIH), CC BY 4.0. Couleurs et grain illustratifs. Noms français non relus. Aucun usage diagnostique.</p>
+  </aside>
+  <footer id="studio-dock" class="panel">
+    <button id="s-shell">Enveloppes transparentes</button>
+    <label>Éclaté <input id="s-explode" type="range" min="0" max="1" step="0.005" value="0"></label>
+    <span class="group" id="s-axes">Coupe <button data-axis="1">Axiale</button><button data-axis="2">Coronale</button><button data-axis="3">Sagittale</button></span>
+    <input id="s-clip" type="range" min="0" max="1" step="0.002" value="0.5" aria-label="Position de la coupe">
+    <button id="s-labels-btn">Étiquettes</button>
+    <button id="s-spin">Rotation</button>
+    <button id="s-present" title="Masquer les panneaux pour montrer à un patient ou projeter">Présentation</button>
+    <button id="s-reset">Réinitialiser</button>
+  </footer>
+  <p id="studio-loading" hidden>Chargement de l'organe…</p>
+</main>
+
+<p id="legal">BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japon · pédagogique, non validé médicalement</p>
+<p id="toast" role="status" hidden></p>
+
+<div id="loading">
+  <span class="mark big"></span>
+  <h1>Anatomia <em>MD</em></h1>
+  <p id="load-text">Préparation du modèle…</p>
+  <div class="progress"><span id="load-bar"></span></div>
+</div>
+
+<dialog id="help">
+  <h3>Commandes</h3>
+  <dl>
+    <dt>Glisser</dt><dd>tourner</dd><dt>Clic droit + glisser, ou deux doigts</dt><dd>déplacer</dd>
+    <dt>Molette ou pincement</dt><dd>zoomer vers le curseur</dd><dt>Clic · Ctrl + clic</dt><dd>sélectionner · ajouter</dd>
+    <dt>Double clic</dt><dd>isoler</dd><dt>/ </dt><dd>rechercher</dd><dt>I · H · F</dt><dd>isoler · masquer · centrer</dd>
+    <dt>T · M</dt><dd>étiquettes · mesurer</dd><dt>1 à 5</dt><dd>face, dos, profils, dessus</dd>
+    <dt>Espace · Échap</dt><dd>étape suivante · quitter</dd><dt>Ctrl + Z</dt><dd>annuler</dd>
+  </dl>
+  <h3>Sources et limites</h3>
+  <p>Modèles : <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">BodyParts3D</a> version 3.0, © The Database Center for Life Science, licence
+  <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC BY-SA 2.1 Japon</a>, copie obtenue via
+  <a href="https://github.com/Kevin-Mattheus-Moerman/BodyParts3D" target="_blank" rel="noopener">K. M. Moerman</a>. Surfaces simplifiées pour le web ; ces modèles dérivés sont partagés sous la même licence.</p>
+  <p>Organes en détail : <a href="https://humanatlas.io" target="_blank" rel="noopener">Human Reference Atlas</a> (HuBMAP, NIH), corps masculin version 2.0, licence
+  <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a>, construit à partir du Visible Human (NLM) et de l'atlas cérébral Allen.</p>
+  <p>Un seul sujet masculin ; certaines pièces manquent ou se chevauchent. Couleurs, stries et coupes sont illustratives. Noms français et fiches non relus par un professionnel de santé. Aucun usage diagnostique.</p>
+  <p>Aucune mesure d'audience ajoutée par l'application ; aucune donnée saisie n'est envoyée.</p>
+  <form method="dialog"><button class="primary">Fermer</button></form>
+</dialog>
+
+<!-- app -->
+</body>
+</html>

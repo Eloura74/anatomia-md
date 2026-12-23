@@ -30,3 +30,23 @@ La vue éclatée est schématique : les positions et les rapports anatomiques n�
     python Tests/test_assets.py
     python Tools/check_printf.py
     python Tools/check_shadowing.py
+
+## Version web et installateur (23/12/2026)
+| Fonction | État |
+|---|---|
+| Corps entier (934 pièces) : couches, recherche, fiches, visites, exercice, coupe, éclaté, mesure, étiquettes | Essayé dans Chromium sans carte graphique ; pas encore sur la machine cible |
+| Organes en détail : 11 ensembles, noms français, filtre, enveloppes, coupe, éclaté, étiquettes, présentation | Idem |
+| Page en ligne (artefact privé) | Mise à jour. Bouton Capture masqué : droit de téléchargement non déclaré |
+| Installateur Windows (NSIS) de la page autonome | Compilé, contenu vérifié ; **jamais exécuté** (Wine plante dans l'environnement de construction). Non signé |
+| Fluidité | Non mesurée sur carte graphique |
+
+Limites : un seul sujet masculin ; les deux sources sont des personnes différentes et ne sont pas superposées ;
+les ensembles « atrium », « ventricule » et « myocarde » du corps entier, incomplets dans la source, sont retirés.
+
+Construction :
+
+    node Web/tools/build_meshes.mjs <stl BodyParts3D 3.0> <meta.json> <data>      (meta.json : Web/tools/export_names.cpp)
+    node Web/tools/build_organs.mjs <3d-vh-m-united.glb> Content/Lexique/organes_fr.tsv <organes>
+    python3 -I Web/tools/build.py <data> <organes> <node_modules> <dist>
+    python3 -I Web/tools/thumbs.py <dist>/offline/AnatomiaMD.html <organes>/thumbs   (puis relancer build.py)
+    makensis -DSOURCE=<dist>/offline -DOUT=AnatomiaMD_Installateur.exe -DVERSION=1.1 Web/installer/AnatomiaMD.nsi

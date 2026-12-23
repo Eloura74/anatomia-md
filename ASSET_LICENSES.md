@@ -11,3 +11,17 @@ Aucune ressource redistribuée dans l’archive. `Tools/telecharger_donnees.bat`
   Les licences de ces ouvrages sont à vérifier avant toute reprise de leur contenu.
 - Build/Windows/Application.ico : dessin original créé pour ce projet.
 - Content/Lexique/visites_fr.txt : textes rédigés pour ce projet à partir des pages citées dans chaque visite.
+
+## Version web et installateur (dossier Web/)
+Contrairement à l'application Unreal, la version web **redistribue** des modèles.
+
+- Corps entier : BodyParts3D 3.0, © The Database Center for Life Science, CC BY-SA 2.1 Japon, copie
+  https://github.com/Kevin-Mattheus-Moerman/BodyParts3D. Surfaces simplifiées ; les maillages dérivés restent sous
+  la même licence (partage à l'identique : un tiers peut les réutiliser).
+- Organes en détail : Human Reference Atlas (HuBMAP, NIH), corps masculin v2.0, CC BY 4.0,
+  https://github.com/hubmapconsortium/ccf-releases (v2.0/models/3d-vh-m-united.glb.zip). Visible Human (NLM) et atlas
+  cérébral Allen. Modifications : quantification, retrait de triangles redondants, gros vaisseaux recoupés près du
+  cœur, couleurs et grain illustratifs, noms français.
+- Bibliothèques : three.js 0.170.0, three-mesh-bvh 0.8.3, meshoptimizer 1.3.0 (MIT).
+- Content/Lexique/organes_fr.tsv : traductions rédigées pour ce projet, non validées.
+- Web/installer/anatomia.ico : dessin original.
