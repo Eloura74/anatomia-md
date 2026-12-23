@@ -7,6 +7,8 @@
   ],
   "Plugins": [
     { "Name": "Fab", "Enabled": false },
-    { "Name": "ProceduralMeshComponent", "Enabled": true }
+    { "Name": "ProceduralMeshComponent", "Enabled": true },
+    { "Name": "PythonScriptPlugin", "Enabled": true },
+    { "Name": "EditorScriptingUtilities", "Enabled": true }
   ]
 }

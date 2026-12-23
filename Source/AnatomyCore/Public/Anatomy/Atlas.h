@@ -24,6 +24,9 @@ inline std::string Fold(const std::string& s) {
             else if (d >= 0xAC && d <= 0xAF) out += 'i';
             else if (d >= 0xB2 && d <= 0xB6) out += 'o';
             else if (d >= 0xB9 && d <= 0xBC) out += 'u';
+        } else if (c == 0xC5 && i + 1 < s.size() && (static_cast<unsigned char>(s[i + 1]) | 1) == 0x93) {
+            out += "oe";
+            ++i;
         } else out += static_cast<char>(std::tolower(c));
     }
     return out;

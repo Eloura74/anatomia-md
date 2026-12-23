@@ -97,21 +97,4 @@ inline int Broader(const std::vector<Concept>& sorted, const std::set<std::strin
     return -1;
 }
 
-enum class Tissue { Other, Artery, Vein, Nerve, Muscle, Bone, Skin };
-
-// Couleur conventionnelle deduite du nom anglais : indicative, pas une validation.
-inline Tissue GuessTissue(const std::string& name) {
-    std::string s = " " + Fold(name) + " ";
-    auto has = [&s](const char* w) { return s.find(std::string(" ") + w + " ") != std::string::npos; };
-    if (has("artery") || has("aorta")) return Tissue::Artery;
-    if (has("vein") || has("vena")) return Tissue::Vein;
-    if (has("nerve") || has("brain") || has("ganglion") || has("gyrus") || has("spinal cord")) return Tissue::Nerve;
-    if (has("muscle")) return Tissue::Muscle;
-    if (has("bone") || has("vertebra") || has("rib") || has("femur") || has("tibia") || has("fibula") ||
-        has("humerus") || has("radius") || has("ulna") || has("scapula") || has("clavicle") ||
-        has("sternum") || has("mandible") || has("phalanx")) return Tissue::Bone;
-    if (has("skin")) return Tissue::Skin;
-    return Tissue::Other;
-}
-
 } // namespace anatomia
