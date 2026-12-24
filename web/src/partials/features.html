@@ -52,6 +52,54 @@
   </div>
 </div>
 
+<div id="xr-overlay" hidden>
+  <p id="xr-name" class="pill"></p>
+  <div id="xr-actions"></div>
+</div>
+
+<section id="classe" class="panel" aria-labelledby="classe-heading" hidden>
+  <header><h3 id="classe-heading">Classe en direct</h3><button id="classe-fold">Réduire</button></header>
+  <canvas id="classe-qr" width="220" height="220" role="img" aria-label="QR code pour rejoindre la classe"></canvas>
+  <p id="classe-url"></p>
+  <select id="classe-address" aria-label="Adresse réseau" hidden></select>
+  <p id="classe-count">0 élève connecté</p>
+  <label class="check"><input type="checkbox" id="classe-share" checked> Les élèves suivent mon écran</label>
+  <div id="classe-live" hidden>
+    <p id="classe-asked"></p>
+    <div id="classe-results"></div>
+    <div class="row"><button id="classe-reveal">Montrer la réponse</button><button id="classe-clear">Retirer la question</button></div>
+  </div>
+  <button id="classe-identify" class="wide">Demander le nom de la structure sélectionnée</button>
+  <details>
+    <summary>Poser une autre question</summary>
+    <form id="classe-ask">
+      <textarea id="classe-question" rows="2" maxlength="200" placeholder="Votre question" aria-label="Question"></textarea>
+      <div id="classe-choices">
+        <div><input type="radio" name="classe-correct" aria-label="Réponse A juste"><input type="text" maxlength="80" placeholder="Réponse A" aria-label="Réponse A"></div>
+        <div><input type="radio" name="classe-correct" aria-label="Réponse B juste"><input type="text" maxlength="80" placeholder="Réponse B" aria-label="Réponse B"></div>
+        <div><input type="radio" name="classe-correct" aria-label="Réponse C juste"><input type="text" maxlength="80" placeholder="Réponse C (facultative)" aria-label="Réponse C"></div>
+        <div><input type="radio" name="classe-correct" aria-label="Réponse D juste"><input type="text" maxlength="80" placeholder="Réponse D (facultative)" aria-label="Réponse D"></div>
+      </div>
+      <p class="hint">Cochez la bonne réponse, s’il y en a une.</p>
+      <button class="wide primary">Envoyer la question</button>
+    </form>
+  </details>
+  <button id="classe-end" class="wide">Terminer la séance</button>
+  <p class="hint">Aucun nom n’est demandé et rien n’est enregistré.</p>
+</section>
+<button id="classe-pill" class="pill" hidden></button>
+
+<section id="classe-student" class="panel" aria-live="polite" hidden>
+  <header><h3 id="classe-title">Classe en direct</h3><button id="classe-small" aria-label="Réduire ou agrandir">Réduire</button></header>
+  <button id="classe-resume" class="wide primary" hidden>Revenir à l’écran du professeur</button>
+  <div id="classe-quiz" hidden>
+    <p id="classe-prompt"></p>
+    <div id="classe-answers"></div>
+    <p id="classe-note" class="hint"></p>
+  </div>
+</section>
+<p id="classe-status" role="status"></p>
+
 <button id="review-pill" class="pill" hidden></button>
 <div id="perf-pill" class="pill" role="status" hidden>Mesure en cours, ne touchez à rien</div>
 <dialog id="review" aria-labelledby="review-heading">

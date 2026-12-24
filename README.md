@@ -1,7 +1,8 @@
 # Anatomia MD
 
-Atlas anatomique 3D en français : corps entier (934 pièces) et 11 ensembles d'organes, coupes, dissection,
-exercices, cours, rendu classique, holographique ou rayons X.
+Atlas anatomique 3D en français : corps entier (934 pièces) et 15 ensembles d'organes (dont l'anatomie féminine),
+coupes, dissection, physiologie illustrée, fiches de muscles, exercices, cours, classe en direct, réalité virtuelle et
+augmentée, rendu classique, holographique ou rayons X.
 
 Outil d'enseignement en préparation : **contenu non validé par un anatomiste, aucun usage clinique.**
 
@@ -10,6 +11,7 @@ Outil d'enseignement en préparation : **contenu non validé par un anatomiste, 
     npm ci
     npm run dev        # construit le site puis le sert sur http://localhost:8765
     npm test           # serveur et contenu
+    npm run classe     # classe en direct sur le réseau local (après npm run build)
 
 Node 22 ou plus. Aucune variable d'environnement n'est nécessaire (comptes et paiement désactivés par défaut).
 

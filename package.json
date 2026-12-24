@@ -9,6 +9,7 @@
     "build": "node scripts/build.mjs",
     "dev": "node scripts/build.mjs --web && node scripts/dev-server.mjs",
     "serve": "node scripts/dev-server.mjs",
+    "classe": "node scripts/classe-server.mjs",
     "test": "node --test tests/unit/*.test.mjs",
     "test:e2e": "node --test --test-concurrency=1 tests/e2e/*.test.mjs",
     "sync:unreal": "node scripts/sync-unreal.mjs"

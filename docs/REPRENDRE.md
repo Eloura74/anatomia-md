@@ -14,6 +14,17 @@ construction en ligne :
 
 Ils sont lents sans carte graphique (plusieurs minutes par fichier).
 
+Les essais de réalité virtuelle demandent en plus un casque simulé, sinon ils sont sautés :
+
+    npm install --no-save iwer
+
+## Classe en direct
+
+    npm run build
+    npm run classe      # affiche l'adresse du professeur ; les élèves passent par le QR code
+
+Sous Windows : double-clic sur « Classe en direct.cmd ». Tous les appareils sur le même réseau.
+
 ## Publier
 
 - `main` : le site public. Chaque envoi le redéploie.

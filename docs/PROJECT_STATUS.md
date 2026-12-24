@@ -1,4 +1,24 @@
-# État réel (23/12/2026)
+# État réel (24/12/2026)
+
+## Version 3 (branche `v3`, à valider avant mise en ligne sur le site public)
+| Fonction | État |
+|---|---|
+| Physiologie animée : cœur, circulation, respiration, digestion | Essayée dans Chromium sans carte graphique. **Illustrative** : ni mesures ni proportions réelles, non relue |
+| Fiches de muscles (206 fiches, 416 des 439 pièces musculaires) | Relevées automatiquement d'un ouvrage de 1918 (domaine public) et traduites, **non relues** |
+| Anatomie féminine : utérus et ovaires, sein, placenta, bassin | Essayée dans Chromium ; organes seuls, **pas de corps féminin entier** |
+| Mode relecture (avis sur les noms et les textes, export) | Essayé (ordinateur et écran de téléphone). Il **recueille** des avis : il ne valide rien |
+| Test de fluidité avec réglage automatique | Essayé, mais **seulement sur un rendu logiciel** |
+| Réalité virtuelle et augmentée (WebXR) | Essayée **sur un casque simulé** (IWER). **Jamais essayée sur un casque ni un téléphone réels** |
+| Réalité augmentée : poser le modèle sur une surface détectée | Codée, **jamais essayée** (le simulateur ne détecte pas de surface) |
+| Classe en direct (QR code, écran suivi, questions) | Essayée avec deux navigateurs sur le même ordinateur. **Jamais essayée sur un vrai réseau Wi-Fi ni avec une classe** |
+| Lanceur Windows « Classe en direct.cmd » | Écrit, **jamais exécuté** |
+
+Limites de la classe en direct : elle demande Node.js et ce dossier sur l'ordinateur du professeur, qui doit rester
+allumé ; les élèves doivent être sur le même réseau (certains réseaux d'établissement isolent les appareils entre
+eux) ; la liaison n'est pas chiffrée (HTTP local) ; dessins, pointeur et notes ne sont pas transmis. Le site en
+ligne n'a pas de serveur de classe : la fonction n'y apparaît pas.
+
+iPhone et iPad : Safari n'offre pas la réalité augmentée du Web ; les boutons n'y apparaissent pas.
 
 ## Version web (23/12/2026)
 | Fonction | État |

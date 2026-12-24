@@ -18,7 +18,7 @@ export function readView(hash) {
   return params.has('m') ? Object.fromEntries(params) : null;
 }
 
-function drawQr(canvas, text) {
+export function drawQr(canvas, text) {
   const qr = qrcode(0, 'M');
   qr.addData(text);
   qr.make();

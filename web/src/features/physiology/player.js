@@ -19,6 +19,8 @@ const info = id => app.meta.physiology.find(s => s.id === id);
 let watcher = null;
 // Prevenu a chaque phase affichee (et a la fermeture).
 export const onPhase = fn => { watcher = fn; };
+// La phase affichee, sous la forme "coeur/2" (vide quand l'animation est fermee).
+export const physiologyState = () => (run ? `${run.text.id}/${run.phase}` : '');
 const smooth = x => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
 
 // Effet vise pour une piece pendant une phase : les regles qui la concernent, dans l'ordre.

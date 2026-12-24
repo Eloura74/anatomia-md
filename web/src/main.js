@@ -32,7 +32,9 @@ import { bindAnnotate } from './features/annotate.js';
 import { bindLessons, receiveLink } from './features/lessons.js';
 import { bindNotes } from './features/notes.js';
 import { bindReview } from './features/review/panel.js';
+import { bindClasse } from './features/classe/panel.js';
 import { bindPerformance } from './features/performance/panel.js';
+import { bindXR, startXR, xrSession } from './features/xr/session.js';
 import { bindRevision } from './features/revision.js';
 import { bindSpeech } from './features/speech.js';
 import { bindPhysiology, physiologyButton, startPhysiology } from './features/physiology/player.js';
@@ -155,17 +157,19 @@ async function main() {
   await streamBody();
   await loadStudio();
   bindReview(); // apres l'atelier : il suit l'organe ouvert
+  bindXR();
 
   // Acces pour les essais automatises.
   window.atlas = {
     state, viewer: app.viewer, concepts, choose, startTour, startQuiz, preset, PRESETS, refresh, isolate, reset,
-    studio: app.studio, setMode, quiz, account: app.account, prefs: app.prefs, startPhysiology, meta: app.meta,
+    studio: app.studio, setMode, quiz, account: app.account, prefs: app.prefs, startPhysiology, meta: app.meta, startXR, xrSession,
   };
 
+  const inClass = bindClasse(); // seulement avec une adresse de classe
   const open = view => (view.m === 's' ? receiveLink(view.d) : restoreView(view));
   const view = readView(location.hash);
   if (view) await open(view);
-  else if (!location.hash) welcome();
+  else if (!inClass && !location.hash) welcome();
   window.addEventListener('hashchange', () => { const next = readView(location.hash); if (next) open(next); });
 }
 

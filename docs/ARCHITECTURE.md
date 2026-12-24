@@ -10,6 +10,9 @@ Pas de cadriciel : modules JavaScript, three.js, esbuild. Le site est statique ;
 
     navigateur ── /api/* ── api/index.mjs ── server/app.mjs ── server/lib/*
 
+    classe en direct (ordinateur du professeur, sans Internet)
+    navigateurs ── /classe/* ── scripts/classe-server.mjs ── server/classe.mjs
+
 ## web/src
 
 | Dossier | Rôle | Dépend de |
@@ -21,6 +24,11 @@ Pas de cadriciel : modules JavaScript, three.js, esbuild. Le site est statique ;
 | `body/` | mode « corps entier » : visibilité, sélection, recherche, visites, exercices | core, engine |
 | `organs/` | mode « organes en détail » | core, engine |
 | `features/` | fonctions transversales, une par fichier | body, organs |
+| `features/physiology/` | animations illustratives et leur lecteur | engine/effects |
+| `features/review/` | mode relecture | body, organs |
+| `features/performance/` | test de fluidité | engine |
+| `features/xr/` | réalité virtuelle et augmentée (WebXR) | engine |
+| `features/classe/` | classe en direct, côté professeur et élève | view-link |
 | `partials/` | fragments HTML assemblés par `<!-- include: … -->` | |
 | `styles/` | une feuille par zone ; `index.css` fixe l'ordre | |
 | `pwa/` | installation et usage hors ligne | |
@@ -59,6 +67,19 @@ les lit dans `assets/anatomy/organs/`.
 | `anatomia.notes` | notes et favoris |
 | `anatomia.revision` | structures à revoir |
 | `anatomia.lessons` | cours composés |
+| `anatomia.review`, `anatomia.review.on` | avis de relecture et mode actif |
+| `anatomia.classe` (session) | identifiant tiré au hasard d'un élève, pour compter une seule réponse |
 
 Rien de tout cela n'est envoyé à un serveur. Un changement de navigateur ou d'appareil ne les emporte pas :
 les cours s'exportent en fichier.
+
+## Classe en direct
+La séance vit en mémoire dans le serveur du professeur. Le professeur envoie un « écran » (le même format que les
+liens de vue, plus les pièces masquées, le rendu, la phase de physiologie) ; chaque élève le reconstruit avec le code
+des liens de vue. Les ordres du professeur ne sont acceptés que depuis l'ordinateur serveur, avec la clé affichée au
+démarrage. Aucun nom, aucune trace.
+
+## Réalité virtuelle et augmentée
+Le modèle n'est pas déplacé : c'est l'observateur (caméra et mains, dans un même groupe) qui est posé autour de lui
+(`features/xr/placement.js`). La sélection, la coupe et les animations fonctionnent donc sans changement. Pendant la
+session, `Viewer.tick()` est appelé par la boucle du casque.

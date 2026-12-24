@@ -20,6 +20,26 @@ Aucune relecture anatomique ni validation spécialisée. Usage clinique exclu.
 | Rendus hologramme et rayons X (effets visuels, sans valeur d'imagerie) | sans objet | sans objet |
 | Ordre de la dissection (retrait par système, pas un protocole de dissection) | non | non |
 | Cours composés par les utilisateurs | à la charge de leur auteur | non |
+| Fiches de muscles (content/lexique/muscles_fr.txt) | non | non |
+| Physiologie animée et ses textes (content/lexique/physiologie_fr.txt) | non | non |
+| Organes de l'anatomie féminine (HRA) et leurs noms et fiches | non | non |
+| Questions posées en classe en direct | à la charge du professeur | non |
+
+## Fiches de muscles : à vérifier en priorité
+- Elles ont été **relevées automatiquement** (un petit modèle d'extraction a lu les pages) puis **traduites**, sans
+  relecture ligne à ligne. Des erreurs d'extraction ou de traduction sont possibles.
+- La source est un ouvrage de 1918 : terminologie et connaissances anciennes.
+- Les pages lues (theodora.com) ne mentionnent pas toutes l'auteur ni l'édition sur la page elle-même : comparer à
+  une édition imprimée ou numérisée de *Gray's Anatomy* (1918) lors de la relecture.
+
+## Physiologie animée
+Illustration pédagogique : mouvements, durées, couleurs et tracés sont choisis pour la lisibilité. Ce n'est ni une
+simulation ni une mesure.
+
+## Mode relecture
+Il permet à un anatomiste de noter « Exact », « À corriger » ou « Je doute » sur chaque nom et chaque texte et
+d'exporter ses remarques. **Aucun avis donné dans l'application ne change le statut « non validé »** : les
+corrections se font dans `content/lexique/`, et la validation reste un acte de la personne qualifiée.
 
 ## Erreurs trouvées dans les modèles sources (23/12/2026)
 Contrôle automatique : pour chaque paire gauche/droite, comparaison de la position des deux pièces.

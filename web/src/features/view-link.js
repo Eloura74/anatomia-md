@@ -26,6 +26,9 @@ export function currentView() {
   };
 }
 
+// Numeros de pieces separes par des points, tels que la classe en direct les transmet.
+export const readList = (text, count) => new Set(String(text || '').split('.').filter(Boolean).map(Number).filter(n => Number.isInteger(n) && n >= 0 && n < count));
+
 // Un lien peut venir de n'importe qui : chaque valeur est verifiee avant usage.
 export async function restoreView(view, { smooth = false } = {}) {
   // La camera arrive en douceur pendant une presentation, d'un coup a l'ouverture d'un lien.
@@ -46,6 +49,7 @@ export async function restoreView(view, { smooth = false } = {}) {
     state.reveal = view.r === '1';
     if (view.iso === '1') isolate();
   }
+  if (view.h) state.hidden = readList(view.h, app.meta.parts.length);
   state.explode = Math.min(1, Math.max(0, Number(view.x) || 0));
   $('explode').value = state.explode;
   const [axis, position, tilt, flip] = (view.cl || '').split(',').map(Number);

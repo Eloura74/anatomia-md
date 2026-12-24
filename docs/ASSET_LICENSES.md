@@ -29,6 +29,11 @@ Contrairement à l'application Unreal, la version web **redistribue** des modèl
 - **Manuel OpenStax *Anatomy and Physiology 2e* : licence CC BY-NC-SA 4.0 (pas d'usage commercial)**, constatée le
   24/12/2026 dans son dépôt officiel. Les fiches n'en reprennent que des faits, reformulés en français et cités ;
   aucun texte, tableau ni image n'est copié. À faire confirmer par un juriste avant de proposer une offre payante.
+- Fiches de muscles (`content/lexique/muscles_fr.txt`) : d'après H. Gray, *Anatomy of the Human Body*, 1918, domaine
+  public, lu sur les pages theodora.com citées dans chaque fiche (consultées le 24/12/2026). Traduction rédigée pour
+  ce projet. La mise en page et les ajouts du site lu ne sont pas repris.
+- Textes de physiologie : faits de l'ouvrage OpenStax (ci-dessus), reformulés et cités.
+- Essais de réalité virtuelle : IWER (Meta, licence MIT), installé à part pour les essais, non redistribué.
 - Bibliothèques : three.js 0.170.0, three-mesh-bvh 0.8.3, meshoptimizer 1.3.0, qrcode-generator 2.0.4 (MIT).
 - Police des titres : Chakra Petch, SIL Open Font License 1.1 (paquet @fontsource/chakra-petch 5.3.1), servie par le
   site ; son texte de licence est joint à `licences.txt`.

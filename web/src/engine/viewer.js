@@ -506,23 +506,29 @@ export class Viewer {
     }
   }
 
+  // Tout ce qui bouge d'une image a l'autre, a l'ecran comme dans un casque.
+  tick(now) {
+    let moving = false;
+    for (const item of this.parts) {
+      if (!item || item.offset.distanceToSquared(item.goal) < 1e-8) continue;
+      item.offset.lerp(item.goal, 0.16);
+      if (item.offset.distanceToSquared(item.goal) < 1e-8) item.offset.copy(item.goal);
+      item.mesh.position.copy(item.offset);
+      moving = true;
+    }
+    if (moving) this.invalidate();
+    for (const hook of this.onFrame) hook(now);
+    // Animations holographiques a 30 images par seconde au plus, pour menager la batterie.
+    if (this.animated && now - (this.animatedAt || 0) > 32) { this.animatedAt = now; this.animate(now); }
+  }
+
   start() {
     const loop = now => {
       requestAnimationFrame(loop);
+      if (this.renderer.xr.isPresenting) return; // en realite virtuelle, le casque donne la cadence
       if (this.flight) this.stepFlight(now);
       this.controls.update();
-      let moving = false;
-      for (const item of this.parts) {
-        if (!item || item.offset.distanceToSquared(item.goal) < 1e-8) continue;
-        item.offset.lerp(item.goal, 0.16);
-        if (item.offset.distanceToSquared(item.goal) < 1e-8) item.offset.copy(item.goal);
-        item.mesh.position.copy(item.offset);
-        moving = true;
-      }
-      if (moving) this.invalidate();
-      for (const hook of this.onFrame) hook(now);
-      // Animations holographiques a 30 images par seconde au plus, pour menager la batterie.
-      if (this.animated && now - (this.animatedAt || 0) > 32) { this.animatedAt = now; this.animate(now); }
+      this.tick(now);
       if (this.dirty) {
         this.dirty = false;
         this.watch(now);

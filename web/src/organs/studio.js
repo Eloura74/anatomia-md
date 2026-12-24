@@ -384,6 +384,7 @@ export function createStudio({ catalog, cards, loadOrgan, toast, save, quiz, loc
     state.selection = new Set(organ.parts.map((_, i) => i).filter(i => wanted.has(organ.parts[i].id)));
     state.shell = view.sh ? Number(view.sh) % 3 : 1;
     state.explode = Math.min(1, Number(view.x) || 0);
+    if (view.h) state.hidden = new Set(view.h.split('.').map(Number).filter(n => Number.isInteger(n) && organ.parts[n]));
     const [axis, position] = (view.cl || '0,0.5').split(',').map(Number);
     Object.assign(state.clip, { axis: [1, 2, 3].includes(axis) ? axis : 0, position: Number.isFinite(position) ? position : 0.5 });
     $('s-explode').value = state.explode;
@@ -410,6 +411,9 @@ export function createStudio({ catalog, cards, loadOrgan, toast, save, quiz, loc
     },
     capture() { viewer.render(true); return save(viewer.canvas); },
     open, state,
+    // Designation d'une piece par son numero (realite virtuelle).
+    pick: i => choose(i, false, false),
+    nameOfPart: i => nameOf(organ.parts[i]),
     get organ() { return organ; },
     get viewer() { return viewer; },
   };
