@@ -30,8 +30,9 @@ const remove = [...files.map(f => `  Delete "$INSTDIR\\${windows(f)}"`), ...fold
 await writeFile(path.join(out, 'fichiers.nsh'), `!macro Installer\n${install.join('\n')}\n!macroend\n!macro Retirer\n${remove.join('\n')}\n!macroend\n`);
 
 const target = path.join(out, `AnatomiaMD-Installation-${version}.exe`);
-const run = spawnSync('makensis', ['-V2', '-INPUTCHARSET', 'UTF8', `-DVERSION=${version}`, `-DOUT=${target}`,
+const run = spawnSync(process.env.MAKENSIS || 'makensis', ['-V2', '-INPUTCHARSET', 'UTF8', `-DVERSION=${version}`, `-DOUT=${target}`,
   `-DLIST=${path.join(out, 'fichiers.nsh')}`, `-DICON=${path.join(here, '..', 'web', 'installer', 'anatomia.ico')}`,
   `-DSIZE=${Math.round(bytes / 1024)}`, path.join(here, 'installer.nsi')], { stdio: 'inherit' });
+if (run.error) console.error(`makensis introuvable (installez NSIS, ou donnez son chemin dans MAKENSIS) : ${run.error.message}`);
 if (run.status !== 0) process.exit(run.status || 1);
 console.log(`${target} : ${((await stat(target)).size / 1e6).toFixed(1)} Mo (${files.length} fichiers)`);
