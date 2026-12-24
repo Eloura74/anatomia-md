@@ -1,5 +1,6 @@
 // Atelier d'organes : un organe a la fois, en pleine finesse (Human Reference Atlas, CC BY 4.0).
 import * as THREE from 'three';
+import { anatomyCard, anatomyNodes } from '../body/fiche.js';
 import { $, isSmall } from '../core/dom.js';
 import { fold, label as nameOf } from '../core/text.js';
 import { spread } from '../engine/layout.js';
@@ -179,6 +180,8 @@ export function createStudio({ catalog, cards, loadOrgan, toast, save, quiz, loc
     $('picked-name').textContent = state.selection.size > 1 ? `${state.selection.size} structures` : nameOf(part);
     $('picked-latin').textContent = state.selection.size > 1 ? '' : part.unverified
       ? `Le modèle source la nomme « ${part.origin} », ce que sa position contredit. Nom à faire valider.` : part.en;
+    const card = state.selection.size === 1 && !part.shell && !part.unverified ? anatomyCard(part.en) : null;
+    $('picked-card').replaceChildren(...(card ? anatomyNodes(card) : []));
   }
 
   function choose(i, add, recentre) {

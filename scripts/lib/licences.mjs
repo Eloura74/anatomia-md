@@ -26,6 +26,12 @@ const MODELS = [
   'Placenta : https://doi.org/10.48539/HBM796.CQJZ.982',
   'Bassin : https://doi.org/10.48539/HBM427.CCRP.887',
   'Les trompes, ovaires, ligaments et vaisseaux feminins viennent du meme fichier (HuBMAP CCF 3D Reference Object Library).',
+  '',
+  "Fiches d'anatomie (texte francais redige pour ce projet, non relu) : faits tires de",
+  '- OpenStax, Anatomy and Physiology 2e, https://openstax.org/details/books/anatomy-and-physiology-2e',
+  '  (ouvrage sous licence CC BY-NC-SA 4.0 ; aucun texte ni image recopie) ;',
+  '- Uberon, ontologie anatomique, https://uberon.org, licence CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/) :',
+  '  definitions reformulees en francais, identifiant du terme cite sur chaque fiche.',
 ];
 const LIBRARIES = [['three', 'LICENSE'], ['three-mesh-bvh', 'LICENSE'], ['meshoptimizer', 'LICENSE.md'], ['qrcode-generator', 'LICENSE'], ['@fontsource/chakra-petch', 'LICENSE']];
 

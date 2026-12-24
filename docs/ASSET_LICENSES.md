@@ -53,6 +53,13 @@ Contrairement à l'application Unreal, la version web **redistribue** des modèl
   public, lu sur les pages theodora.com citées dans chaque fiche (consultées le 24/12/2026). Traduction rédigée pour
   ce projet. La mise en page et les ajouts du site lu ne sont pas repris.
 - Textes de physiologie : faits de l'ouvrage OpenStax (ci-dessus), reformulés et cités.
+- Fiches d'anatomie (`content/lexique/anatomie_fr.txt`) : rédigées en français par une IA le 24/12/2026 à partir :
+  - de faits du manuel OpenStax ci-dessus, lu dans https://github.com/openstax/osbooks-anatomy-physiology
+    (numéro de section cité sur chaque fiche ; table des sections dans `sources_anatomie.json`) ;
+  - de définitions de l'ontologie **Uberon**, licence CC BY 3.0, https://github.com/obophenotype/uberon
+    (`src/ontology/uberon-edit.obo`), reformulées en français, identifiant cité sur chaque fiche.
+  **Le manuel OpenStax interdit l'usage commercial** : des faits reformulés ne sont en principe pas protégés, mais
+  c'est à faire confirmer par un juriste avant toute offre payante. Aucun texte, tableau ni image n'est copié.
 - Essais de réalité virtuelle : IWER (Meta, licence MIT), installé à part pour les essais, non redistribué.
 - Bibliothèques : three.js 0.170.0, three-mesh-bvh 0.8.3, meshoptimizer 1.3.0, qrcode-generator 2.0.4 (MIT).
 - Police des titres : Chakra Petch, SIL Open Font License 1.1 (paquet @fontsource/chakra-petch 5.3.1), servie par le

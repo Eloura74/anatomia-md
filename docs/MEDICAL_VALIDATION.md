@@ -21,6 +21,8 @@ Aucune relecture anatomique ni validation spécialisée. Usage clinique exclu.
 | Ordre de la dissection (retrait par système, pas un protocole de dissection) | non | non |
 | Cours composés par les utilisateurs | à la charge de leur auteur | non |
 | Fiches de muscles (content/lexique/muscles_fr.txt) | non | non |
+| Fiches d'anatomie (content/lexique/anatomie_fr.txt) | non | non |
+| Repères mesurés : dimensions, niveau vertébral, structures voisines | non (calcul sur le maillage) | non |
 | Physiologie animée et ses textes (content/lexique/physiologie_fr.txt) | non | non |
 | Organes de l'anatomie féminine (HRA) et leurs noms et fiches | non | non |
 | Corps féminin (HRA) : classement par système, noms français, côtés corrigés | non | non |
@@ -34,6 +36,18 @@ Aucune relecture anatomique ni validation spécialisée. Usage clinique exclu.
 - La source est un ouvrage de 1918 : terminologie et connaissances anciennes.
 - Les pages lues (theodora.com) ne mentionnent pas toutes l'auteur ni l'édition sur la page elle-même : comparer à
   une édition imprimée ou numérisée de *Gray's Anatomy* (1918) lors de la relecture.
+
+## Fiches d'anatomie
+- Rédigées **par une IA** à partir des passages du manuel OpenStax et des définitions Uberon cités sur chaque fiche.
+  Des erreurs de lecture, de résumé ou de traduction sont possibles ; certaines précisions (rattachement d'une petite
+  branche vasculaire, d'un noyau du cerveau) sont générales et reprennent surtout le nom de la structure.
+- Beaucoup de fiches sont courtes : la source n'en disait pas plus. Rien n'a été ajouté de mémoire à dessein.
+- Les noms français eux-mêmes ne sont pas relus.
+
+## Repères mesurés
+Calculés sur les maillages : encombrement, vertèbres à la même hauteur (cou et tronc seulement), pièces dont la surface
+passe à quelques millimètres. La segmentation, la simplification et, pour le corps féminin, l'assemblage de trois
+sources rendent ces mesures **approximatives** : deux structures peuvent être dites voisines à tort.
 
 ## Physiologie animée
 Illustration pédagogique : mouvements, durées, couleurs et tracés sont choisis pour la lisibilité. Ce n'est ni une

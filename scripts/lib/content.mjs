@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { PATHS } from './paths.mjs';
+import { baseName } from '../../web/src/core/text.js';
+
+export { baseName };
 
 const lines = async name => (await readFile(path.join(PATHS.lexique, name), 'utf8')).split(/\r?\n/).filter(l => !l.startsWith(';'));
 
@@ -38,6 +41,46 @@ export async function muscles() {
     }
   }
   return { list, index };
+}
+
+// Fiches d'anatomie (os, vaisseaux, nerfs, organes), rattachees aux noms anglais sans left / right :
+// `@` liste des noms exacts, `@~` expression reguliere. Un nom exact prime sur une expression.
+const PARTS = { D: 'what', S: 'where', F: 'role', P: 'marks', C: 'clinic' };
+
+export async function anatomy(names) {
+  const bases = [...new Set([...names].map(baseName))].sort();
+  const sections = JSON.parse(await readFile(path.join(PATHS.lexique, 'sources_anatomie.json'), 'utf8'));
+  const list = [], exact = new Map(), rules = [];
+  let current = null;
+  for (const line of await lines('anatomie_fr.txt')) {
+    if (line.startsWith('@~')) rules.push([new RegExp(line.slice(2).trim()), list.push(current = {}) - 1]);
+    else if (line.startsWith('@')) {
+      const at = list.push(current = {}) - 1;
+      for (const name of line.slice(1).split('|').map(n => n.trim())) {
+        assert.ok(!exact.has(name), `fiche en double : ${name}`);
+        exact.set(name, at);
+      }
+    } else if (line.startsWith('>')) {
+      const section = line.slice(1).trim(), slug = sections[section];
+      assert.ok(slug, `section inconnue : ${section}`);
+      current.book = [section, slug];
+    } else if (line.startsWith('U ')) current.uberon = line.slice(2).trim();
+    else if (line.trim()) {
+      const field = PARTS[line[0]];
+      assert.ok(current && field && line[1] === ' ', `ligne de fiche illisible : ${line}`);
+      (current[field] ||= []).push(line.slice(2).trim());
+    }
+  }
+  const index = {}, used = new Set();
+  for (const name of bases) {
+    const at = exact.has(name) ? exact.get(name) : rules.find(([pattern]) => pattern.test(name))?.[1];
+    if (at === undefined) continue;
+    index[name] = at;
+    used.add(at);
+  }
+  for (const [at, card] of list.entries()) assert.ok(card.what && (card.book || card.uberon || card.what), `fiche vide ${at}`);
+  const unused = [...exact].filter(([name]) => !bases.includes(name)).map(([name]) => name);
+  return { list, index, unused, orphans: list.map((c, at) => (used.has(at) ? null : c.what[0])).filter(Boolean) };
 }
 
 // Ensembles de la source dont la geometrie est incomplete ou incoherente (par exemple "right atrium"

@@ -1,0 +1,2197 @@
+; Fiches d'anatomie : os, vaisseaux, systeme nerveux, organes.
+; Redigees en francais par une IA le 24/12/2026 a partir des faits des passages cites : OpenStax, Anatomy and
+; Physiology 2e (openstax.org, CC BY-NC-SA 4.0, aucun texte recopie) et definitions de l'ontologie Uberon (CC BY 3.0).
+; NON RELUES par un professionnel de sante. Ne rien ajouter qui ne vienne d'une source citee.
+;
+; @ noms anglais des pieces ou ensembles (sans left/right), separes par | ; @~ expression reguliere
+; D definition   S situation   F role   P reperes   C en clinique   > section du manuel   U terme Uberon
+
+; ---- Crane
+@ skull
+D Squelette de la tête : 22 os chez l'adulte, dont 21 immobiles réunis en un seul bloc ; la mandibule est le seul os mobile.
+F Soutient la face et protège l'encéphale.
+> 7.3
+
+@ frontal bone
+D Os impair qui forme le front.
+S Forme aussi le bord supérieur de l'orbite et une partie de son toit.
+P Il s'épaissit au-dessus de chaque orbite en un relief, l'arcade sourcilière.
+> 7.3
+
+@ parietal bone
+D Os pair qui forme l'essentiel de la partie supérieure et latérale du crâne.
+S Borné en avant par le frontal, en bas par le temporal, en arrière par l'occipital.
+P Sutures : coronale (avec le frontal), lambdoïde (avec l'occipital), squameuse (avec le temporal) ; la suture sagittale unit les deux pariétaux.
+> 7.3
+
+@ temporal bone
+D Os pair de la partie inférieure et latérale du crâne, subdivisé en plusieurs régions.
+P Son processus zygomatique forme, avec l'os zygomatique, l'arcade zygomatique.
+> 7.3
+U UBERON:0001678
+
+@ occipital bone
+D Os impair de l'arrière du crâne et de la base postérieure de la cavité crânienne.
+S Forme le plancher et la paroi postérieure de la fosse crânienne postérieure.
+C Un choc à la base du crâne peut le fracturer et léser l'artère qui traverse le canal carotidien (fracture basilaire).
+> 7.3
+
+@ sphenoid bone
+D Os impair et complexe, au centre du crâne.
+S Forme une grande partie de la base du crâne et s'étend sur ses côtés.
+P La selle turcique doit son nom à sa forme de selle ; les grandes ailes forment le plancher antérieur de la fosse crânienne moyenne.
+> 7.3
+
+@ ethmoid
+D Os impair et médian du toit et des parois latérales de la partie haute des fosses nasales.
+S Forme aussi le haut de la cloison nasale et une partie de la paroi médiale de l'orbite.
+P Dans la cavité crânienne, on en voit la crista galli et la lame criblée. Les cornets nasaux supérieur et moyen en font partie.
+> 7.3
+
+@ mandible
+D Os de la mâchoire inférieure, seul os mobile du crâne.
+P De chaque côté, un corps horizontal et une branche verticale (ramus).
+P Formée de deux moitiés à la naissance, elles fusionnent pendant la première année.
+> 7.3
+
+@ maxilla
+D Os pair de la mâchoire supérieure.
+S Forme la mâchoire supérieure, une grande partie du palais dur, le plancher médial de l'orbite et le bas latéral du nez.
+F Porte les dents du haut.
+P Le foramen infra-orbitaire s'ouvre sur sa face antérieure, sous l'orbite.
+> 7.3
+
+@ zygomatic bone
+D Os pair de la pommette.
+S Forme une grande partie de la paroi latérale de l'orbite ; son processus temporal rejoint le temporal pour former l'arcade zygomatique.
+> 7.3
+
+@ nasal bone
+D Petit os pair : les deux s'unissent pour former la base osseuse de l'arête du nez.
+> 7.3
+
+@ lacrimal bone
+D Petit os rectangulaire de la paroi médiale de l'orbite, en avant.
+P Sa fosse lacrymale se prolonge vers le bas par le canal lacrymo-nasal.
+> 7.3
+
+@ palatine bone
+D Os pair irrégulier qui complète les parois des fosses nasales et de l'orbite.
+S Leurs lames horizontales s'unissent pour former le quart postérieur du palais dur.
+> 7.3
+
+@ vomer
+D Os impair triangulaire de la partie postéro-inférieure de la cloison nasale.
+> 7.3
+
+@ inferior nasal concha
+D Cornet nasal inférieur : os indépendant, le plus grand des cornets, sur la paroi latérale de la fosse nasale.
+> 7.3
+
+@ hyoid bone
+D Os indépendant du cou, qui ne s'articule avec aucun autre os.
+S Sert de base à la langue ; relié au larynx en dessous et au pharynx en arrière, il est suspendu par de petits muscles.
+F Ses mouvements accompagnent la déglutition et la parole.
+> 7.3
+
+@ set of nasal cartilages
+D Cartilages qui complètent en avant le squelette du nez, au-dessous des os nasaux.
+> 7.3
+
+; ---- Colonne vertebrale et thorax
+@ vertebral column
+D Axe osseux du dos : 24 vertèbres, le sacrum et le coccyx.
+P Vertèbres et disques intervertébraux alternent.
+> 7.4
+
+@~ ^(atlas|cervical vertebra 1)$
+D Première vertèbre cervicale (C1), qui porte le crâne.
+P Ni corps ni processus épineux : un anneau formé de deux arcs, antérieur et postérieur.
+F Son arc antérieur s'articule avec la dent de l'axis.
+> 7.4
+
+@~ ^(axis|cervical vertebra 2)$
+D Deuxième vertèbre cervicale (C2).
+P Reconnaissable à la dent (processus odontoïde), saillie verticale au-dessus de son corps, qui s'articule avec l'atlas.
+> 7.4
+
+@~ ^((third|fourth|fifth|sixth|seventh) cervical vertebra|cervical vertebra [3-7])$
+D Vertèbre du cou.
+P Vertèbre cervicale type : petit corps, processus épineux bifide, processus transverses percés d'un foramen transversaire et creusés pour le passage des nerfs spinaux.
+> 7.4
+
+@~ ^((first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth) thoracic vertebra|thoracic vertebra \d+)$
+D Vertèbre du thorax, l'une des douze qui portent les côtes.
+P Processus épineux long, dirigé vers le bas, qui recouvre la vertèbre du dessous.
+F Son corps et ses processus transverses portent les facettes où s'articulent les côtes.
+> 7.4
+
+@~ ^((first|second|third|fourth|fifth) lumbar vertebra|lumbar vertebra \d)$
+D Vertèbre des lombes, la région de la colonne qui porte le plus de poids.
+P Les disques intervertébraux de cette région sont les plus épais.
+> 7.4
+U UBERON:0002414
+
+@ sacrum
+D Os triangulaire formé par la fusion de cinq vertèbres sacrées ; il fait partie du bassin.
+S Large et épais en haut, où il porte le poids du corps, il s'effile vers le bas.
+P Des lignes transversales marquent la fusion des cinq vertèbres.
+> 7.4
+
+@ coccyx
+D Le « bas du dos » : petit os issu de la fusion de quatre vertèbres coccygiennes.
+> 7.4
+
+@~ ^intervertebral disk of
+D Disque intervertébral : coussinet de fibrocartilage entre les corps de deux vertèbres voisines.
+F Se déforme pour permettre les mouvements de la colonne ; il est mince au cou, épais aux lombes.
+> 7.4
+
+@ sternum
+D Os allongé qui ancre l'avant de la cage thoracique.
+P Trois parties de haut en bas : manubrium, corps, processus xiphoïde.
+> 7.5
+
+@ manubrium
+D Partie haute et large du sternum.
+P Il rejoint le corps du sternum à l'angle sternal, une légère coudure palpable.
+> 7.5
+
+@ body of sternum
+D Partie moyenne du sternum, entre le manubrium et le processus xiphoïde.
+P Reçoit les cartilages des côtes 3 à 7.
+> 7.5
+
+@ xiphoid process
+D Petite pointe inférieure du sternum.
+> 7.5
+
+@~ ^(rib \d+|(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth) rib)$
+D Os plat et courbe de la cage thoracique ; il y a douze paires de côtes.
+S Articulée en arrière avec les vertèbres thoraciques ; en avant, elle se prolonge par un cartilage costal.
+P Côtes 1 à 7 : vraies côtes, reliées directement au sternum. Côtes 8 à 12 : fausses côtes.
+> 7.5
+
+@~ costal cartilages?$
+D Cartilage qui prolonge la côte vers l'avant.
+P Ceux des côtes 1 à 7 rejoignent directement le sternum ; ceux des côtes 8 à 10 s'attachent au cartilage de la côte au-dessus.
+> 7.5
+U UBERON:0002236
+
+; ---- Membre superieur
+@ clavicle
+D La clavicule est un os en S, à l'avant de l'épaule.
+S Son extrémité latérale s'articule avec la scapula, juste au-dessus de l'articulation de l'épaule.
+F Par une articulation unique et très mobile, elle relie la ceinture scapulaire au squelette axial.
+> 8.2
+
+@ scapula
+D Os plat et triangulaire, traversé à l'arrière par une crête saillante.
+S À l'arrière de l'épaule.
+F Ancre le membre supérieur au tronc.
+P La cavité glénoïde, à son angle supéro-latéral, reçoit la tête de l'humérus.
+> 8.2
+
+@ humerus
+D Os unique du bras.
+S S'articule en haut à l'épaule et, en bas, avec l'ulna et le radius pour former le coude.
+P Des fosses à son extrémité inférieure (coronoïdienne, radiale, olécrânienne) reçoivent les os de l'avant-bras lors des mouvements du coude.
+> 8.3
+
+@ radius
+D Os latéral de l'avant-bras, parallèle à l'ulna.
+S Participe au coude et au poignet : le scaphoïde et le lunatum s'articulent avec son extrémité inférieure.
+P Sa tête, en forme de disque, est à l'extrémité supérieure ; juste en dessous se trouve le col.
+> 8.3
+
+@ ulna
+D Os médial de l'avant-bras.
+P Son extrémité supérieure porte une grande incisure en C, l'incisure trochléaire.
+P Son extrémité inférieure ne s'articule pas directement avec les os du carpe.
+> 8.3
+
+@ forearm bones
+D Le radius (latéral) et l'ulna (médial), les deux os de l'avant-bras, entre le coude et le poignet.
+F La membrane interosseuse les unit.
+> 8.3
+
+@ scaphoid
+D Os du carpe, rangée proximale.
+S S'articule directement avec le radius et participe à l'articulation radio-carpienne.
+> 8.3
+
+@ lunate
+D Os du carpe, rangée proximale.
+S S'articule directement avec le radius et participe à l'articulation radio-carpienne.
+> 8.3
+
+@ triquetral
+D Os du carpe, rangée proximale.
+S S'appuie sur un disque de fibrocartilage tendu entre le radius et l'ulna ; le pisiforme repose sur sa face antérieure.
+> 8.3
+
+@ pisiform
+D Petit os arrondi du carpe.
+S Posé sur la face antérieure du triquetrum, il forme la saillie palpable à la base médiale de la main.
+> 8.3
+
+@ trapezium
+D Os de la rangée distale du carpe, le plus latéral.
+P Le rétinaculum des fléchisseurs s'y attache.
+> 8.3
+
+@ trapezoid
+D Os de la rangée distale du carpe, entre le trapèze et le capitatum.
+> 8.3
+
+@ capitate
+D Os de la rangée distale du carpe, au nom évoquant une tête.
+> 8.3
+
+@ hamate
+D Os le plus médial de la rangée distale du carpe.
+P Sa face antérieure porte un crochet saillant, l'hamulus.
+> 8.3
+
+@ hand bones
+D Os de la main : huit os du carpe en deux rangées de quatre, cinq métacarpiens et quatorze phalanges.
+> 8.3
+
+@~ metacarpal bone$
+D Os de la paume. Les métacarpiens sont numérotés de 1 à 5 à partir du pouce.
+S Son extrémité proximale s'articule avec un os de la rangée distale du carpe.
+P Le premier, à la base du pouce, est séparé des autres.
+> 8.3
+
+@~ phalanx of (thumb|index finger|middle finger|ring finger|little finger)$
+D Phalange d'un doigt. La main en compte quatorze : deux au pouce, trois aux autres doigts.
+> 8.3
+
+@~ phalanx of (big|second|third|fourth|little) toe$
+D Phalange d'un orteil. Le pied en compte quatorze : deux au gros orteil (proximale et distale), trois aux autres.
+> 8.5
+
+; ---- Bassin et membre inferieur
+@ hip bone
+D L'os coxal forme la ceinture pelvienne : il rattache le membre inférieur au squelette axial par son articulation avec le sacrum.
+P Il réunit trois parties : l'ilium en haut, l'ischium en bas et en arrière, le pubis en avant.
+> 8.4
+
+@~ ^(ilium|ilium compact bone|ilium spongy bone)$
+D Partie supérieure de l'os coxal, large, en éventail : la plus grande des trois.
+S Sa surface auriculaire s'articule avec le sacrum (articulation sacro-iliaque).
+> 8.4
+
+@~ ^(ischium|ischium compact bone|ischium spongy bone)$
+D Partie postéro-inférieure de l'os coxal.
+P Son bord postérieur porte l'épine ischiatique, qui sépare les grande et petite incisures ischiatiques.
+> 8.4
+
+@~ ^(pubis|pubis compact bone|pubis spongy bone)$
+D Partie antérieure de l'os coxal.
+S Les deux pubis s'unissent à la symphyse pubienne.
+> 8.4
+
+@ pelvis
+D Le bassin osseux réunit les deux os coxaux, le sacrum et le coccyx.
+P Le bassin féminin, adapté à l'accouchement, est plus large, avec un angle sous-pubien plus grand, un détroit supérieur plus rond et une cavité plus large et moins profonde que le bassin masculin.
+> 8.4
+
+@ femur
+D Os unique de la cuisse.
+> 8.5
+
+@~ ^(medial|lateral) condyle of femur|^distal most point of medial condyle|^lateral perichondular surface|^medial perichondular surface
+D Repère de l'extrémité inférieure du fémur, à l'articulation du genou.
+> 8.5
+
+@ patella
+D La rotule : le plus grand os sésamoïde du corps.
+S Ne s'articule qu'avec l'extrémité inférieure du fémur.
+> 8.5
+
+@ tibia
+D Os médial de la jambe, le plus gros des deux ; deuxième os le plus long du corps après le fémur.
+F Porte le poids du corps.
+P Sa face médiale, juste sous la peau, se palpe sur toute la longueur de la jambe.
+> 8.5
+
+@ fibula
+D Os grêle du côté latéral de la jambe ; il ne porte pas le poids.
+P Sa tête est en haut ; en bas, il forme la malléole latérale, la saillie latérale de la cheville.
+> 8.5
+
+@ talus
+D Os du tarse qui reçoit le poids du corps, au sommet des arches longitudinales du pied.
+S S'articule en haut avec le tibia et la fibula (cheville), en bas avec le calcanéus, en avant avec l'os naviculaire.
+> 8.5
+
+@ calcaneus
+D Os du talon, le plus gros os du pied.
+F Reçoit le poids transmis par le tibia puis le talus, et le pose sur le sol.
+P Le sustentaculum tali, saillie médiale, soutient le talus.
+> 8.5
+
+@ navicular bone of foot
+D Os du tarse, en avant du talus.
+S S'articule en avant avec les trois os cunéiformes.
+> 8.5
+
+@ cuboid bone
+D Os latéral de la rangée distale du tarse, en avant du calcanéus.
+P Une gouttière profonde sur sa face inférieure laisse passer un tendon.
+> 8.5
+
+@~ cuneiform bone$
+D L'un des trois os cunéiformes (en forme de coin) de la rangée distale du tarse.
+F Transmettent le poids vers les trois premiers métatarsiens.
+> 8.5
+
+@ foot bones
+D Os du pied : sept os du tarse, cinq métatarsiens et quatorze phalanges.
+> 8.5
+
+@~ metatarsal bone$
+D Os long de l'avant-pied, numéroté de 1 (côté du gros orteil) à 5.
+S S'articule avec la phalange proximale d'un orteil (articulation métatarso-phalangienne).
+P Le premier est plus court et plus épais ; le deuxième est le plus long.
+> 8.5
+
+@ sesamoid bone of foot
+D Petit os arrondi, en forme de graine de sésame, inclus dans un tendon.
+P Leur nombre et leur place varient d'une personne à l'autre.
+> 6.3
+U UBERON:0013631
+
+; ---- Ligaments, tendons, cartilages
+@ anterior cruciate ligament of knee
+D Ligament croisé antérieur, à l'intérieur de l'articulation du genou.
+F Se tend quand le genou est étendu et s'oppose à l'hyperextension.
+> 9.7
+
+@ posterior cruciate ligament of knee
+D Ligament croisé postérieur, à l'intérieur du genou ; c'est le plus solide des deux croisés.
+F Empêche le fémur de glisser vers l'avant, soutenant le genou fléchi en charge.
+C Se blesse quand le tibia est poussé en arrière, genou fléchi (chute sur la tubérosité tibiale, choc contre le tableau de bord).
+> 9.7
+
+@ tibial collateral ligament
+D Ligament du côté médial du genou.
+S Fermement fixé, en profondeur, à la capsule articulaire et au ménisque médial.
+F Avec le ligament collatéral fibulaire, s'oppose à l'hyperextension et à la rotation du genou étendu.
+C Un choc violent peut le rompre et abîmer aussi le ménisque médial.
+> 9.7
+
+@ fibular collateral ligament
+D Ligament du côté latéral du genou.
+S Tendu de l'épicondyle latéral du fémur à la tête de la fibula.
+F S'oppose à l'hyperextension et à la rotation du genou étendu.
+> 9.7
+
+@ anterolateral ligament of knee
+D Ligament de la face latérale du genou, en avant du ligament collatéral fibulaire.
+U UBERON:0014899
+
+@ meniscus
+D Les ménisques médial et latéral sont des disques articulaires placés entre les condyles du fémur et du tibia.
+F Amortissent et améliorent l'emboîtement des os.
+> 9.7
+
+@ patellar ligament
+D Ligament qui prolonge la patella jusqu'à la face antérieure du tibia, juste sous le genou.
+F Transmet à la jambe l'action du quadriceps (extension du genou).
+> 9.7
+
+@ tendon of quadriceps femoris
+D Tendon commun aux quatre chefs du quadriceps ; il s'insère sur la patella et se continue par le ligament patellaire.
+> 11.7
+
+@ calcaneal tendon
+D Tendon d'Achille : tendon puissant qui s'insère sur le calcanéus.
+F Attache au talon les muscles superficiels du mollet.
+> 11.7
+
+@ articular cartilage of knee
+D Fine couche de cartilage qui recouvre les surfaces osseuses d'une articulation synoviale.
+F Permet aux os de glisser sans s'abîmer et amortit les chocs.
+C Son usure (arthrose) entraîne douleur et limitation du mouvement.
+> 9.5
+
+@~ cruciate enthesis$|epicondylar enthesis$
+D Enthèse : zone de tissu conjonctif par laquelle un tendon ou un ligament s'attache à l'os.
+F Transmet à l'os la traction des parties molles.
+U UBERON:0035845
+
+@ intercondylar fossa
+D Dépression profonde qui sépare, en arrière, les deux condyles du fémur ; les ligaments croisés s'y attachent.
+> 8.5
+U UBERON:4200096
+
+@ trochlear groove
+D Surface de la face antérieure de l'extrémité inférieure du fémur, où s'articule la patella.
+F La patella évite ainsi au tendon de frotter contre le fémur.
+> 8.5
+
+@ iliotibial tract
+D Longue bandelette fibreuse de la face latérale de la cuisse, formée avec le grand fessier et le tenseur du fascia lata.
+F Tendue, elle aide à stabiliser le côté latéral du genou.
+> 11.7
+
+@ linea alba
+D Ligne blanche : bande fibreuse médiane de la paroi de l'abdomen, réunion des gaines des deux muscles droits.
+> 11.5
+
+@ inguinal ligament
+D Bande fibreuse tendue du tubercule pubien à l'épine iliaque antéro-supérieure.
+S Forme le plancher du canal inguinal, siège possible des hernies.
+U UBERON:0006204
+
+@ flexor retinaculum of wrist
+D Ligament solide tendu sur la gouttière des os du carpe, du trapèze et du scaphoïde à l'hamatum et au pisiforme.
+F Maintient les os du carpe.
+> 8.3
+
+@~ ^interosseous membrane of
+D Membrane fibreuse tendue entre les deux os de l'avant-bras ou de la jambe.
+F Unit les deux os et offre des surfaces d'attache à des muscles ; à l'avant-bras, sa souplesse permet la rotation du radius.
+> 9.3
+
+@ thyroid cartilage
+D Le plus grand cartilage du larynx, en avant.
+P Sa saillie est la « pomme d'Adam », souvent plus marquée chez l'homme.
+> 22.2
+
+@ cricoid cartilage
+D Cartilage épais en forme d'anneau, en bas du larynx : large en arrière, plus mince en avant.
+> 22.2
+
+@ arytenoid cartilage
+D Petit cartilage pair du larynx.
+F Les cordes vocales s'y attachent : il aide à les mouvoir pour la parole.
+> 22.2
+
+@ corniculate cartilage
+D Petit cartilage pair du larynx qui, avec les aryténoïdes, participe aux mouvements des cordes vocales.
+> 22.2
+
+@ epiglotic cartilage
+D Lame très souple de cartilage élastique, fixée au cartilage thyroïde.
+F Couvre l'entrée des voies aériennes pendant la déglutition.
+> 22.2
+
+@~ cartilage of (main|lobar|tertiary) bronchus|tracheal cartilage
+D Cartilage qui soutient la paroi des voies aériennes (trachée ou bronches) et les maintient ouvertes.
+U UBERON:0003604
+
+@ carina
+D Relief saillant à l'endroit où la trachée se divise en bronches principales droite et gauche.
+F Très sensible : un corps étranger y déclenche une toux violente.
+> 22.2
+
+; ---- Dents
+@~ incisor tooth$
+D Incisive : dent de devant, tranchante, qui sert à mordre. L'adulte en a huit.
+> 23.4
+
+@~ canine tooth$
+D Canine : dent pointue placée à côté des incisives, qui déchire les aliments. L'adulte en a quatre.
+> 23.4
+
+@~ premolar tooth$
+D Prémolaire : dent à couronne plus plate, à deux cuspides, qui écrase les aliments. L'adulte en a huit.
+> 23.4
+
+@~ molar tooth$
+D Molaire : dent postérieure, la plus grosse, à plusieurs cuspides, qui broie les aliments. L'adulte en a douze, dents de sagesse comprises.
+> 23.4
+
+@~ ^gingiva
+D La gencive : tissu mou qui recouvre les rebords alvéolaires et entoure le collet des dents.
+> 23.4
+
+; ---- Coeur
+@~ interventricular septum
+D Septum interventriculaire : cloison qui sépare les deux ventricules.
+> 19.2
+
+@~ tricuspid
+D Valve tricuspide, entre l'oreillette droite et le ventricule droit.
+F Des cordages tendineux la relient aux muscles papillaires et l'empêchent de se retourner vers l'oreillette.
+> 19.2
+
+@~ mitral|left atrioventricular valve
+D Valve mitrale (bicuspide), entre l'oreillette gauche et le ventricule gauche.
+F Ses deux cuspides sont retenues par des cordages tendineux attachés à deux muscles papillaires.
+C Une rupture ou une atteinte des cordages peut provoquer son prolapsus.
+> 19.2
+
+@~ aortic valve|cusp of aortic
+D Valve aortique, à la base de l'aorte.
+F S'ouvre pour l'éjection du sang dans l'aorte, puis se ferme pour l'empêcher de refluer vers le ventricule gauche.
+> 19.2
+
+@~ pulmonary valve|cusp of pulmonary
+D Valve pulmonaire, à la base du tronc pulmonaire : trois petits feuillets.
+F Empêche le sang de refluer du tronc pulmonaire vers le ventricule droit.
+> 19.2
+
+@~ papillary muscle
+D Muscle papillaire : saillie du muscle cardiaque à l'intérieur d'un ventricule. On en compte trois à droite et deux à gauche.
+F En se contractant, il tend les cordages tendineux et empêche les valves auriculo-ventriculaires de se retourner.
+> 19.2
+
+@ cardiac atrium | atrial appendage
+D Oreillette du cœur, ou son auricule (petite poche en forme d'oreille) : les oreillettes reçoivent le sang qui revient au cœur.
+> 19.2
+
+@ ventricle
+D Ventricule du cœur : le droit envoie le sang vers les poumons, le gauche dans l'aorte vers tout le corps.
+> 19.2
+
+@ wall of heart
+D Paroi du cœur, faite surtout de muscle cardiaque (le myocarde). Ce modèle ne sépare pas les parois des cavités.
+F Le muscle du cœur est irrigué par les artères coronaires.
+> 19.2
+
+; ---- Arteres
+@ ascending aorta
+D Portion de l'aorte qui monte depuis le ventricule gauche, sur environ 5 cm.
+P Ses premières branches sont les deux artères coronaires, juste au-dessus de la valve aortique.
+> 20.6
+
+@ arch of aorta | aortic arch
+D Crosse de l'aorte : elle fait suite à l'aorte ascendante et redescend jusqu'au disque entre les vertèbres T4 et T5.
+P Elle donne trois grosses branches : le tronc brachiocéphalique, l'artère carotide commune gauche et l'artère subclavière gauche.
+> 20.6
+
+@~ ^descending aorta|^thoracic aorta|^abdominal aorta
+D Aorte descendante : thoracique de T5 jusqu'au diaphragme (T12), puis abdominale après l'avoir traversé.
+P L'aorte abdominale se termine vers L4 en se divisant en deux artères iliaques communes.
+> 20.6
+
+@~ ^brachiocephalic artery
+D Tronc brachiocéphalique : première branche de la crosse de l'aorte.
+P N'existe que du côté droit ; il se divise en artère subclavière droite et artère carotide commune droite.
+> 20.6
+
+@~ ^common carotid artery
+D Artère carotide commune, l'une des grandes artères du cou ; elle se divise en carotides interne et externe.
+P La droite naît du tronc brachiocéphalique, la gauche directement de la crosse de l'aorte.
+> 20.6
+
+@~ ^subclavian artery
+D Artère subclavière (« sous la clavicule »).
+F Irrigue le membre supérieur, le thorax, l'épaule, le dos et une partie du système nerveux central.
+P En quittant le thorax vers l'aisselle, elle devient l'artère axillaire.
+> 20.6
+
+@~ ^(coronary artery|stem of coronary artery|trunk of coronary artery)$
+D Artère coronaire : elle irrigue le muscle du cœur. Les deux coronaires naissent au tout début de l'aorte et cheminent dans les sillons du cœur.
+F La gauche irrigue l'oreillette et le ventricule gauches et le septum ; la droite l'oreillette droite, une partie des ventricules et le tissu de conduction.
+C Son obstruction par une plaque d'athérome provoque l'infarctus du myocarde.
+> 19.2
+
+@~ ^circumflex (artery|branch of coronary artery)
+D Artère circonflexe : branche de la coronaire gauche qui suit le sillon coronaire vers la gauche.
+> 19.2
+
+@ anterior interventricular branch of coronary artery | anterior descending artery
+D Artère interventriculaire antérieure (« IVA »), la plus grosse des deux principales branches de la coronaire gauche.
+> 19.2
+
+@ posterior interventricular branch of coronary artery
+D Artère interventriculaire postérieure (descendante postérieure), issue de la coronaire droite, sur la face arrière du cœur.
+> 19.2
+
+@ marginal branch of coronary artery | marginal artery | marginal branch
+D Artère marginale du cœur.
+F Les artères marginales nées de la coronaire droite irriguent les parties superficielles du ventricule droit.
+> 19.2
+
+@ set of interventricular septal branches of coronary artery
+D Branches des artères coronaires qui pénètrent dans le septum interventriculaire.
+> 19.2
+
+@ diagonal branch of anterior descending artery
+D Branche diagonale de l'artère interventriculaire antérieure.
+> 19.2
+
+@ posterior ventricular branch | posterior descending branch of circumflex branch of coronary artery | posterolateral branch of coronary artery
+D Branche des artères coronaires destinée à la face postérieure ou latérale des ventricules.
+> 19.2
+
+@ pulmonary trunk
+D Tronc pulmonaire : il sort du ventricule droit et se divise en artères pulmonaires.
+P Avec ses branches, ce sont les seules artères de l'adulte à transporter du sang peu oxygéné.
+> 19.2
+
+@ pulmonary artery
+D Artère pulmonaire : elle mène aux poumons le sang peu oxygéné, riche en gaz carbonique.
+> 19.2
+
+@ celiac trunk | celiac artery
+D Tronc cœliaque, branche de l'aorte abdominale.
+P Il donne l'artère gastrique gauche, l'artère hépatique commune et l'artère splénique.
+> 20.6
+
+@~ ^(common hepatic|proper hepatic|hepatic) artery$|segmental hepatic artery|hepatic artery branch
+D Artère hépatique et ses branches : elles apportent au foie le sang oxygéné. L'artère hépatique commune naît du tronc cœliaque.
+> 23.7
+
+@ splenic artery
+D Artère de la rate, née du tronc cœliaque.
+> 20.6
+
+@ gastric artery
+D Artère de l'estomac ; la gastrique gauche naît du tronc cœliaque.
+> 20.6
+
+@ cystic artery
+D Artère de la vésicule biliaire et de son canal (canal cystique).
+U UBERON:0039222
+
+@ superior mesenteric artery
+D Artère mésentérique supérieure : naît de l'aorte environ 2,5 cm sous le tronc cœliaque.
+F Irrigue l'intestin grêle, le pancréas et la majeure partie du gros intestin.
+> 20.6
+
+@ inferior mesenteric artery
+D Artère mésentérique inférieure.
+F Irrigue la fin du gros intestin, rectum compris.
+> 20.6
+
+@ ileocolic artery
+D Branche de la mésentérique supérieure qui descend vers la fosse iliaque droite, pour la fin de l'iléon et le début du côlon.
+U UBERON:0001197
+
+@ middle colic artery | colic artery
+D Artère du côlon ; la colique moyenne, née de la mésentérique supérieure, irrigue surtout le côlon transverse.
+U UBERON:0001196
+
+@~ ^sigmoid artery
+D Artère destinée au côlon sigmoïde, dans le territoire de la mésentérique inférieure.
+> 20.6
+
+@ marginal artery of Drummond
+D Arcade artérielle qui longe le côlon et relie les branches coliques entre elles.
+U UBERON:0001182
+
+@ superior rectal artery
+D Artère rectale supérieure : elle descend dans le bassin pour irriguer le rectum.
+U UBERON:0035040
+
+@ renal artery
+D Artère du rein, née de l'aorte abdominale.
+P La droite est plus longue que la gauche, l'aorte étant à gauche de la colonne.
+> 20.6
+
+@~ ^(common iliac artery|iliac artery)$
+D Artère iliaque commune : née de la division de l'aorte vers la vertèbre L4.
+> 20.6
+
+@ internal iliac artery
+D Artère iliaque interne.
+F Irrigue la vessie, les parois du bassin, les organes génitaux et la partie médiale de la cuisse.
+> 20.6
+
+@ external iliac artery
+D Artère iliaque externe, bien plus grosse que l'interne.
+F Principale artère du membre inférieur.
+> 20.6
+
+@ uterine artery
+D Artère de l'utérus, branche de l'iliaque interne ; elle irrigue aussi le haut du vagin.
+U UBERON:0002493
+
+@ central retinal artery
+D Artère de la rétine, née de l'artère ophtalmique ; elle gagne l'œil le long du nerf optique.
+U UBERON:0001620
+
+@ opthalmic artery
+D Artère ophtalmique, branche de la carotide interne : elle entre dans l'orbite avec le nerf optique et irrigue l'œil.
+> 20.6
+U UBERON:0001619
+
+@ long posterior ciliary artery
+D Branche de l'artère ophtalmique destinée au globe oculaire.
+U UBERON:0001619
+
+; ---- Veines
+@ superior vena cava
+D Veine cave supérieure.
+F Ramène à l'oreillette droite le sang de la tête, du cou, des membres supérieurs et du thorax.
+> 20.6
+
+@~ ^inferior vena cava
+D Veine cave inférieure, à droite de la colonne et de l'aorte.
+F Ramène à l'oreillette droite le sang des membres inférieurs, du bassin et de l'abdomen.
+P Formée vers L5 par la réunion des deux veines iliaques communes.
+> 20.6
+
+@ brachiocephalic vein
+D Veine brachiocéphalique : réunion des veines jugulaires et subclavière. Les deux rejoignent la veine cave supérieure.
+> 20.6
+
+@ subclavian vein
+D Veine subclavière, qui prolonge la veine axillaire ; elle reçoit la veine jugulaire externe.
+P Les grands vaisseaux lymphatiques s'y déversent.
+> 20.6
+
+@ internal jugular vein
+D Veine jugulaire interne : elle draine le sang du cerveau, de la face et du cou, le long de l'artère carotide commune.
+> 20.6
+
+@ hepatic portal vein | branch of portal vein
+D Veine porte hépatique : née vers L2 de la réunion des veines mésentérique supérieure et splénique.
+F Apporte au foie le sang chargé des nutriments absorbés par l'intestin.
+> 20.6
+
+@~ ^(middle )?hepatic vein$
+D Veine hépatique (droite, moyenne ou gauche) : elle ramène le sang du foie dans la veine cave inférieure.
+> 20.6
+
+@ splenic vein
+D Veine de la rate, qui reçoit aussi du sang du pancréas et de l'estomac ; elle participe à la formation de la veine porte.
+> 20.6
+
+@ superior mesenteric vein
+D Veine qui draine l'intestin grêle, les deux tiers du gros intestin et l'estomac ; elle rejoint la veine splénique pour former la veine porte.
+> 20.6
+
+@ inferior mesenteric vein
+D Veine qui draine la fin du gros intestin (côlon descendant, sigmoïde, rectum) vers la veine splénique.
+> 20.6
+
+@ cystic vein
+D Veine de la vésicule biliaire, qui rejoint la veine porte.
+> 20.6
+U UBERON:0035392
+
+@ ileocolic vein
+D Veine qui draine l'iléon, le cæcum et le côlon.
+U UBERON:0001219
+
+@ middle colic vein | colic vein
+D Veine du côlon ; la colique moyenne draine le côlon transverse vers la veine mésentérique supérieure.
+U UBERON:0001218
+
+@~ ^sigmoid vein
+D Veine du côlon sigmoïde, dans le territoire de la veine mésentérique inférieure.
+> 20.6
+
+@~ ^(superior|middle|inferior) rectal vein$
+D Veine du rectum.
+> 20.6
+
+@ inferior pancreaticoduodenal vein
+D Veine qui draine le pancréas et le duodénum.
+U UBERON:0011383
+
+@ renal vein
+D Veine du rein, qui se jette directement dans la veine cave inférieure.
+P La gauche est plus longue que la droite, la veine cave étant à droite de la colonne.
+> 20.6
+
+@ common iliac vein
+D Veine iliaque commune : réunion des veines iliaques externe et interne, près de l'articulation sacro-iliaque.
+> 20.6
+
+@ internal iliac vein
+D Veine iliaque interne : elle draine les organes et la paroi du bassin.
+> 20.6
+
+@ external iliac vein
+D Veine iliaque externe : prolongement de la veine fémorale dans le bassin ; elle ramène le sang du membre inférieur.
+> 20.6
+
+@ median sacral vein
+D Veine qui monte devant le sacrum et se jette dans le système des veines iliaques communes.
+> 20.6
+U UBERON:0006687
+
+@ internal pudendal vein
+D Veine qui accompagne l'artère pudendale interne.
+U UBERON:0018252
+
+@ uterine vein
+D Veine de l'utérus, organe du bassin ; les organes du bassin se drainent vers la veine iliaque interne.
+> 20.6
+
+@ coronary sinus
+D Sinus coronaire : grosse veine à paroi mince sur la face arrière du cœur.
+F Rassemble la plupart des veines du cœur et s'abouche dans l'oreillette droite.
+> 19.2
+
+@ great cardiac vein
+D Grande veine du cœur : elle longe l'artère interventriculaire antérieure puis le sillon coronaire jusqu'au sinus coronaire.
+> 19.2
+
+@ middle cardiac vein
+D Veine moyenne du cœur : elle accompagne l'artère interventriculaire postérieure et rejoint le sinus coronaire.
+> 19.2
+
+@ small cardiac vein
+D Petite veine du cœur : elle longe l'artère coronaire droite et draine l'arrière de l'oreillette et du ventricule droits.
+> 19.2
+
+@ anterior cardiac vein | set of anterior cardiac veins
+D Veines antérieures du cœur : elles drainent la face avant du ventricule droit directement, sans passer par le sinus coronaire.
+> 19.2
+
+@ posterior vein of ventricle | set of posterior veins of ventricle
+D Veine postérieure du ventricule : elle accompagne la branche marginale de l'artère circonflexe et rejoint le sinus coronaire.
+> 19.2
+
+@ oblique vein of atrium | marginal vein
+D Petite veine de la paroi du cœur.
+> 19.2
+
+@~ ^pulmonary vein
+D Veine pulmonaire : elle sort du poumon par le hile et ramène le sang oxygéné à l'oreillette gauche.
+P Ce sont les seules veines de l'adulte à transporter du sang très oxygéné.
+> 19.2
+
+@ central retinal vein
+D Veine de la rétine, qui chemine dans le nerf optique.
+U UBERON:0001673
+
+@ ophthalmic vein
+D Veine de l'orbite : elle draine le sang venu de l'œil et de ses annexes.
+U UBERON:0011192
+
+@ superior ophthalmic vein
+D Veine supérieure de l'orbite, qui suit le même trajet que l'artère ophtalmique.
+U UBERON:0011192
+
+@ inferior ophthalmic vein
+D Veine née d'un réseau sur le plancher de l'orbite.
+U UBERON:0011193
+
+; ---- Encephale
+@ cerebellum
+D Le cervelet (« petit cerveau ») : environ 10 % de la masse de l'encéphale, derrière le tronc cérébral.
+F Coordonne le mouvement et participe à l'équilibre et à la posture.
+P Relié au tronc cérébral surtout par le pont.
+> 13.2
+U UBERON:0002037
+
+@ medulla oblongata
+D Bulbe rachidien : partie basse du tronc cérébral, qui se continue par la moelle épinière.
+F Contient des noyaux de nerfs crâniens et des centres qui règlent des fonctions comme la circulation et la respiration.
+> 13.3
+
+@ pons
+D Pont : partie moyenne du tronc cérébral, entre le mésencéphale et le bulbe rachidien.
+F Principale liaison entre le tronc cérébral et le cervelet.
+> 13.3
+
+@ midbrain
+D Mésencéphale : partie haute du tronc cérébral, petite comparée au reste de l'encéphale.
+P Traversé par l'aqueduc du mésencéphale.
+> 13.3
+
+@ basilar part of pons
+D Partie basilaire du pont : sa grosse saillie ventrale.
+U UBERON:0002567
+
+@ pontine tegmentum | midbrain tegmentum | tegmentum of medulla oblongata
+D Tegmentum : partie dorsale du tronc cérébral, qui contient des noyaux de nerfs crâniens et des centres de régulation vitale.
+> 13.3
+
+@ pyramidal part of medulla oblongata
+D Pyramides du bulbe : gros faisceaux de substance blanche à l'avant du bulbe rachidien.
+F Les fibres motrices de la voie corticospinale y passent puis, pour la plupart, changent de côté.
+> 14.4
+
+@ inferior olive
+D Olive inférieure : noyau du bulbe rachidien.
+F Transmet au cervelet des informations sensitives venues des muscles, des articulations et de l'équilibre.
+> 13.3
+
+@ cerebral peduncle crus cerebri | peduncle of midbrain
+D Pédoncule cérébral : partie antérieure du mésencéphale, où passent les grandes voies motrices descendantes.
+> 14.4
+U UBERON:0002631
+
+@ red nucleus
+D Noyau rouge : gros noyau arrondi du mésencéphale.
+F Envoie vers la moelle des commandes qui corrigent le mouvement.
+> 14.4
+
+@ substantia nigra
+D Substance noire : noyau du mésencéphale.
+F Sa partie compacte libère de la dopamine dans le striatum et favorise le mouvement.
+> 13.3
+
+@ superior colliculus
+D Colliculus supérieur, à l'arrière du mésencéphale.
+F Combine vue, ouïe et toucher pour orienter les yeux et la tête vers un stimulus.
+> 13.3
+
+@ inferior colliculus
+D Colliculus inférieur, sous le colliculus supérieur.
+F Relais de la voie auditive vers le thalamus.
+> 13.3
+
+@ brachium of inferior colliculus
+D Faisceau qui porte les fibres auditives du colliculus inférieur au corps géniculé médial.
+U UBERON:0003025
+
+@ brachium of superior colliculus
+D Faisceau qui amène au colliculus supérieur des fibres venues de la rétine.
+U UBERON:0002580
+
+@ superior cerebellar peduncle brachium conjunctivum | middle cerebellar peduncle | inferior cerebellar peduncle
+D Pédoncule cérébelleux (supérieur, moyen ou inférieur) : l'un des trois gros faisceaux de fibres qui relient le cervelet au tronc cérébral.
+U UBERON:0007416
+
+@ interpeduncular fossa
+D Dépression entre les deux pédoncules cérébraux, à la face antérieure du mésencéphale.
+U UBERON:0004047
+
+@ cerebellar vermis
+D Vermis : partie médiane du cervelet.
+U UBERON:0004720
+
+@ lateral hemisphere of cerebellum | paravermis of cerebellum
+D Hémisphère du cervelet, de part et d'autre du vermis médian ; le paravermis en est la zone la plus proche du vermis.
+U UBERON:0002245
+
+@ cerebellar deep nuclei
+D Noyaux profonds du cervelet, enfouis dans sa substance blanche.
+F Reçoivent les signaux du cortex du cervelet.
+U UBERON:0002130
+
+@ white matter of hindbrain | white matter of forebrain | white matter structure of cerebral hemisphere
+D Substance blanche : tissu fait d'axones gainés de myéline (d'où sa couleur), qui relie les régions de substance grise.
+> 12.2
+U UBERON:0002316
+
+; ---- Diencephale
+@ thalamus
+D Thalamus : ensemble de noyaux profonds du cerveau.
+F Relais entre le cortex cérébral et le reste du système nerveux.
+> 13.3
+
+@ hypothalamus
+D Hypothalamus : ensemble de noyaux sous le thalamus.
+F Règle l'équilibre interne du corps ; commande le système nerveux autonome et, par l'hypophyse, le système endocrinien. Participe aussi à la mémoire et aux émotions.
+> 13.3
+
+@ pineal body
+D Glande pinéale, petite glande endocrine du diencéphale, en arrière et sous le thalamus.
+> 17.8
+
+@ habenula | habenular nuclei
+D Habénula : petite partie de l'épithalamus, et ses noyaux.
+U UBERON:0001904
+
+@ stria medullaris of thalamus
+D Principal faisceau qui amène à l'habénula des informations venues de l'avant du cerveau.
+U UBERON:0006086
+
+@ pulvinar of thalamus
+D Pulvinar : ensemble de noyaux de l'arrière du thalamus, reliés aux aires visuelles.
+U UBERON:0002981
+
+@ lateral geniculate body | dorsal lateral geniculate nucleus
+D Corps géniculé latéral : relais de la vision dans le thalamus.
+F Reçoit les fibres de la rétine et les transmet au cortex visuel.
+> 14.3
+
+@ medial geniculate body | medial geniculate nuclei
+D Corps géniculé médial : relais de l'audition dans le thalamus, vers le cortex auditif.
+> 14.3
+
+@ anterior nuclear complex of thalamus | lateral dorsal nucleus of thalamus | lateral posterior nucleus of thalamus | mediodorsal nucleus of thalamus | ventral anterior nucleus of thalamus | ventral lateral nucleus of thalamus | ventral posterior lateral nucleus | ventral posterior medial nucleus | centromedian nucleus of thalamus | parafascicular nucleus of thalamus | reuniens nucleus medioventral nucleus of thalamus | midline nuclear complex
+D Un des noyaux du thalamus, ensemble qui relaie les informations entre le cortex cérébral et le reste du système nerveux.
+> 13.3
+
+@ subthalamic nucleus
+D Noyau sous-thalamique, en forme de lentille, sous le thalamus ; il appartient au circuit des noyaux de la base.
+> 13.3
+U UBERON:0001906
+
+@ zona incerta
+D Zona incerta : bande de substance grise située sous le thalamus.
+U UBERON:0001907
+
+@ preoptic region of HTH
+D Région préoptique de l'hypothalamus, entre la commissure antérieure et le chiasma optique.
+U UBERON:0001928
+
+@ supraoptic region of HTH | tuberal region of HTH | mammillary region of HTH
+D Région de l'hypothalamus, qui règle l'équilibre interne du corps.
+> 13.3
+
+@ mammillary body
+D Corps mamillaire : petit relief de la base du cerveau où aboutit une partie des fibres du fornix, venues de l'hippocampe.
+U UBERON:0000052
+
+@ mammillothalamic tract
+D Faisceau qui relie le corps mamillaire au thalamus.
+U UBERON:0002990
+
+@ tuber cinereum
+D Saillie de substance grise de l'hypothalamus, entre les corps mamillaires et le chiasma optique.
+U UBERON:0002620
+
+@ pretectal region
+D Groupe de noyaux entre le thalamus et le mésencéphale, qui reçoit des informations de la rétine.
+U UBERON:0001944
+
+; ---- Voies et commissures
+@ corpus callosum
+D Corps calleux : grande lame de substance blanche, principale voie de communication entre les deux hémisphères.
+> 13.3
+
+@ anterior commissure | posterior commissure | commissure of fornix of forebrain
+D Commissure : faisceau de fibres qui relie les deux côtés du cerveau.
+U UBERON:0000935
+
+@ fornix | fornix of forebrain
+D Fornix : faisceau en C qui porte les signaux de l'hippocampe aux corps mamillaires et aux noyaux septaux.
+U UBERON:0000052
+
+@ anterior limb of internal capsule
+D Bras antérieur de la capsule interne, grosse lame de substance blanche entre le noyau caudé et le putamen.
+> 13.3
+
+@ stria terminalis
+D Faisceau de fibres qui longe le bord du thalamus, dans le plancher du ventricule.
+U UBERON:0003029
+
+@ optic nerve
+D Nerf optique : il transmet à l'encéphale les informations de la rétine.
+> 14.3
+
+@ optic chiasm
+D Chiasma optique : croisement des nerfs optiques, où une partie des fibres passe du côté opposé.
+> 14.3
+
+@ optic tract
+D Tractus optique : il prolonge le chiasma vers le thalamus et le mésencéphale.
+> 14.3
+
+@ optic radiation
+D Radiation optique : fibres qui vont du corps géniculé latéral au cortex visuel.
+U UBERON:0022264
+
+@ olfactory tract
+D Tractus olfactif : il relie le bulbe olfactif, sous le lobe frontal, au cortex et au système limbique.
+> 14.2
+
+@ lateral olfactory gyrus
+D Région de l'olfaction, à la base du cerveau, qui reçoit des fibres du tractus olfactif.
+U UBERON:0001888
+
+@ anterior olfactory nucleus | piriform region
+D Région du cortex ou du noyau olfactif, qui traite les informations venues du bulbe olfactif.
+U UBERON:0004725
+
+; ---- Noyaux de la base et systeme limbique
+@ caudate nucleus | head of caudate | body of caudate | tail of caudate
+D Noyau caudé : long noyau en C qui suit la courbure du cerveau, avec une tête, un corps et une queue. Avec le putamen, il forme le striatum.
+F Les noyaux de la base participent à la préparation et au déclenchement du mouvement.
+> 13.3
+
+@ putamen | posteroventral putamen
+D Putamen : noyau profond qui forme le striatum avec le noyau caudé.
+F Participe à la commande du mouvement.
+> 13.3
+
+@ globus pallidus | external segment of globus pallidus | internal segment of globus pallidus
+D Globus pallidus : noyau situé juste en dedans du putamen, en deux segments, externe et interne. Il participe au contrôle du mouvement.
+> 13.3
+
+@ amygdala | amygdaloid complex | central nuclear group | anterior amygdaloid area | amygdalohippocampal area | anterior cortical nucleus | posterior cortical nucleus | basolateral nucleus basal nucleus | basomedial nucleus accessory basal nucleus | lateral nucleus | medial nucleus
+D Complexe amygdalien (ou l'un de ses noyaux), au fond du lobe temporal.
+F Participe aux émotions et à la mémoire ; agit sur l'hypothalamus.
+> 15.4
+
+@ hippocampus | head of hippocampus | body of hippocampus | tail of hippocampus
+D Hippocampe, à la face interne du lobe temporal.
+F Essentiel à la formation des souvenirs à long terme ; participe aux émotions.
+> 13.3
+
+@ claustrum
+D Claustrum : mince lame de substance grise entre le noyau lenticulaire et l'insula.
+U UBERON:0002023
+
+@ nucleus accumbens
+D Noyau accumbens, sous le noyau caudé et le putamen, en continuité avec eux.
+U UBERON:0001882
+
+@ basal forebrain
+D Région à la base de l'avant du cerveau.
+F Ses noyaux produisent l'acétylcholine qui module le cortex ; ils comptent pour l'attention et la mémoire.
+> 13.3
+
+@ septal nuclei
+D Noyaux septaux, en avant de la commissure antérieure.
+U UBERON:0002663
+
+@ bed nucleus of stria terminalis
+D Noyau enroulé autour de la strie terminale.
+U UBERON:0001880
+
+; ---- Ventricules et enveloppes
+@ lateral ventricle | anterior horn of lateral ventricle | body of lateral ventricle | atrium of lateral ventricle | posterior horn of lateral ventricle | inferior horn of lateral ventricle
+D Ventricule latéral (ou l'une de ses cornes), cavité de chaque hémisphère remplie de liquide cérébrospinal.
+> 13.4
+
+@ third ventricle
+D Troisième ventricule : cavité médiane entre les deux moitiés du diencéphale.
+> 13.4
+
+@ fourth ventricle
+D Quatrième ventricule : cavité entre le cervelet d'une part, le pont et le haut du bulbe de l'autre.
+> 13.4
+
+@ cerebral aqueduct
+D Aqueduc du mésencéphale : canal étroit qui relie le troisième au quatrième ventricule.
+> 13.4
+
+@ interventricular foramen
+D Trou interventriculaire : passage entre un ventricule latéral et le troisième ventricule.
+U UBERON:0003993
+
+@ choroid plexus of cerebral hemisphere
+D Plexus choroïde : réseau de vaisseaux des ventricules qui fabrique le liquide cérébrospinal.
+> 13.4
+
+@ central canal of medulla oblongata | central canal of spinal cord
+D Canal central : mince canal rempli de liquide cérébrospinal, qui prolonge le quatrième ventricule dans la moelle.
+> 13.4
+
+@ septum pellucidum
+D Septum pellucidum : mince double membrane qui sépare les cornes antérieures des deux ventricules latéraux.
+U UBERON:0004714
+
+@ lamina terminalis
+D Lame terminale : mince paroi médiane à l'avant du troisième ventricule.
+U UBERON:0005078
+
+@ dura mater
+D Dure-mère : la plus externe et la plus solide des trois méninges, fibreuse et épaisse.
+F Protège l'encéphale et la moelle ; elle est accrochée à l'os.
+> 13.4
+
+; ---- Cortex
+@ precentral gyrus
+D Gyrus précentral, dans le lobe frontal : le cortex moteur primaire.
+F Commande les mouvements volontaires.
+> 13.3
+
+@ postcentral gyrus
+D Gyrus postcentral, dans le lobe pariétal : le cortex somatosensoriel primaire.
+F Reçoit le toucher et les sensations du corps, représentés point par point.
+> 13.3
+
+@ superior frontal gyrus | middle frontal gyrus | inferior frontal gyrus opercular part | inferior frontal gyrus triangular part
+D Gyrus du lobe frontal, sur la face latérale du cerveau.
+F Le lobe frontal prépare et commande les mouvements.
+> 13.3
+
+@ superior temporal gyrus | anterior part of superior temporal gyrus | posterior part of superior temporal gyrus | middle temporal gyrus | inferior temporal gyrus
+D Gyrus du lobe temporal.
+F Le lobe temporal traite l'audition (en haut) et participe à la mémoire.
+> 13.3
+
+@ transverse temporal gyrus Heschls gyrus
+D Gyrus temporal transverse (de Heschl) : siège du cortex auditif primaire.
+> 14.3
+U UBERON:0003939
+
+@ planum temporale
+D Planum temporale : surface triangulaire juste en arrière du cortex auditif, au cœur de l'aire de Wernicke (langage).
+U UBERON:0022268
+
+@ planum polare
+D Partie du gyrus temporal supérieur proche du pôle temporal.
+U UBERON:0023861
+
+@ temporal pole
+D Pôle temporal : extrémité antérieure du lobe temporal.
+U UBERON:0002576
+
+@ occipital pole
+D Pôle occipital : extrémité postérieure de l'hémisphère.
+U UBERON:0002902
+
+@ occipital lobe
+D Lobe occipital, à l'arrière du cerveau.
+F Début du traitement de la vision.
+> 13.3
+
+@ superior occipital gyrus | inferior occipital gyrus
+D Gyrus du lobe occipital, qui traite la vision.
+> 13.3
+
+@ cuneus
+D Cunéus : région du lobe occipital située au-dessus du sillon calcarin.
+U UBERON:0006092
+
+@ lingual gyrus medial occipitotemporal gyrus
+D Gyrus lingual, dans le lobe occipital, à la face interne du cerveau.
+U UBERON:0002943
+
+@ precuneus
+D Précunéus : région du lobe pariétal à la face interne de l'hémisphère.
+U UBERON:0006093
+
+@ superior parietal lobule precuneus | supraparietal lobule
+D Lobule pariétal supérieur.
+F Le lobe pariétal traite les sensations du corps.
+> 13.3
+
+@ angular gyrus
+D Gyrus angulaire : partie du lobule pariétal inférieur autour de l'extrémité du sillon temporal supérieur.
+U UBERON:0002686
+
+@ supramarginal gyrus
+D Gyrus supramarginal, dans le lobe pariétal.
+U UBERON:0002688
+
+@ paracentral lobule caudal part | paracentral lobule rostral part
+D Lobule paracentral : réunion des gyrus précentral et postcentral à la face interne de l'hémisphère.
+U UBERON:0035933
+
+@ frontal operculum | parietal operculum
+D Opercule : partie du lobe frontal ou pariétal qui recouvre l'insula.
+U UBERON:0002947
+
+@ insula | frontal agranular insular cortex area Fl | temporal agranular insular cortex area Tl | short insular gyri | long insular gyri | limen insula | accessory short gyrus
+D Insula (ou l'une de ses parties) : cortex enfoui au fond du sillon latéral, recouvert par les lobes frontal, pariétal et temporal.
+U UBERON:0002022
+
+@ cingulate gyrus | cingulate gyrus caudal posterior part | cingulate gyrus rostral anterior part | ingulo parahippocampal isthmus
+D Gyrus cingulaire : circonvolution de la face interne de l'hémisphère, autour du corps calleux.
+F Appartient au système limbique (émotions, mémoire).
+> 15.4
+U UBERON:0002967
+
+@ parahippocampal gyrus | anterior parahippocampal gyrus | posterior parahippocampal gyrus
+D Gyrus parahippocampique, à la face interne du lobe temporal, près de l'hippocampe.
+U UBERON:0002973
+
+@ fusiform gyrus | lateral occipitotemporal fusiform gyrus occipital part | occipitotemporal fusiform gyrus temporal part
+D Gyrus fusiforme (occipito-temporal), sous les lobes temporal et occipital.
+U UBERON:0002766
+
+@ gyrus rectus straight gyrus
+D Gyrus droit : bord interne de la face inférieure du lobe frontal.
+U UBERON:0004671
+
+@ orbital gyri straight gyrus
+D Gyrus orbitaires et gyrus droit : les circonvolutions de la face inférieure du lobe frontal.
+S Le gyrus droit en forme le bord interne ; les gyrus orbitaires sont au-dessus de l'orbite.
+U UBERON:0007193
+U UBERON:0004671
+
+@ anterior intermediate orbital gyrus | posterior intermediate orbital gyrus | lateral orbital gyrus | medial orbital gyrus
+D Gyrus orbitaire : circonvolution de la face inférieure du lobe frontal, au-dessus de l'orbite.
+U UBERON:0007193
+
+@ subcallosal gyrus parolfactory gyrus
+D Mince lame de cortex de la face interne, sous l'avant du corps calleux.
+U UBERON:0002603
+
+@ paracingulate gyrus
+D Circonvolution de la face interne du lobe frontal, qui double le gyrus cingulaire.
+U UBERON:0022398
+
+@ rostral gyrus | gyrus ambiens
+D Petite circonvolution du cortex cérébral.
+> 13.3
+
+@ unverified cortical area A | unverified cortical area B | unverified cortical area C
+D Zone du cortex que la source du modèle n'a pas identifiée. Son nom n'est pas vérifié.
+> 13.3
+
+; ---- Moelle epiniere
+@~ segment of cervical spinal cord
+D Segment cervical de la moelle épinière : tranche de moelle d'où part une paire de nerfs spinaux. Il existe en tout 31 paires de nerfs spinaux.
+P La corne postérieure de la substance grise traite la sensibilité ; la corne antérieure commande les muscles.
+> 13.3
+
+@~ thoracic spinal cord segment
+D Segment thoracique de la moelle épinière : tranche de moelle d'où part une paire de nerfs spinaux.
+P Possède, en plus des cornes antérieure et postérieure, une corne latérale qui contient des neurones du système nerveux autonome. De T2 à T11, ses nerfs forment les nerfs intercostaux.
+> 13.3
+
+@~ lumbar spinal cord segment
+D Segment lombaire de la moelle épinière : tranche de moelle d'où part une paire de nerfs spinaux.
+F Les nerfs lombaires alimentent le plexus lombaire, destiné notamment à l'avant du membre inférieur.
+> 13.5
+
+@~ sacral spinal cord segment
+D Segment sacré de la moelle épinière : tranche de moelle d'où part une paire de nerfs spinaux.
+P Sa corne latérale contient des neurones du système nerveux autonome.
+> 13.3
+
+; ---- Glandes et lymphatique
+@ adrenal gland
+D Glande surrénale : glande endocrine posée sur le sommet du rein.
+F Produit notamment l'aldostérone (équilibre de l'eau et des sels) et le cortisol (métabolisme).
+> 17.7
+
+@ thyroid gland
+D Glande thyroïde : glande endocrine à deux lobes, devant et de chaque côté de la trachée.
+F Ses hormones sont fabriquées dans les follicules ; son activité est commandée par la TSH de l'hypophyse.
+> 17.4
+U UBERON:0002046
+
+@ pituitary gland
+D Hypophyse : glande qui commande de nombreuses autres glandes.
+S Logée dans la selle turcique de l'os sphénoïde, suspendue à l'hypothalamus.
+> 17.4
+
+@ lobe of thymus | thymus lobe
+D Lobe du thymus, organe de l'immunité où se forment les lymphocytes T.
+P Volumineux dans l'enfance, il s'atrophie avec l'âge.
+> 17.11
+U UBERON:0002370
+
+@ spleen
+D Rate : organe fragile, rouge sombre, très vascularisé.
+F « Filtre du sang » : elle en retire microbes et globules rouges âgés.
+> 21.2
+
+@ hilum of spleen
+D Hile de la rate : la zone par où passent ses vaisseaux.
+> 21.2
+
+@~ surface of spleen
+D Une des faces de la rate, nommée d'après l'organe voisin qu'elle touche (diaphragme, estomac, rein ou côlon).
+> 21.2
+
+@ capsule of lymph node | medulla of lymph node | paracortex | follicles | afferent lymphatic vessel | efferent lymph node | blood vasculature
+D Partie d'un ganglion lymphatique, petit organe en forme de haricot placé sur le trajet des vaisseaux lymphatiques.
+F Le ganglion filtre la lymphe grâce à ses nombreux lymphocytes.
+> 21.2
+U UBERON:0000029
+
+@ palatine tonsil
+D Amygdale palatine : amas de tissu lymphoïde de chaque côté, au fond de la gorge.
+F Contribue à l'immunité contre les microbes venus par la bouche.
+> 21.2
+
+; ---- Appareil digestif
+@ labial part of mouth
+D Région des lèvres : très vascularisées, elles recouvrent le muscle orbiculaire de la bouche.
+> 23.4
+
+@ duodenum | duodenum ascending | duodenum descending | duodenum horizontal | duodenum superior
+D Duodénum, première partie de l'intestin grêle (ou l'un de ses segments), en forme d'anse après l'estomac.
+F Reçoit la bile et le suc pancréatique ; ses glandes sécrètent un mucus alcalin qui neutralise l'acidité venue de l'estomac.
+> 23.6
+
+@ jejunum | jejenum
+D Jéjunum : partie moyenne de l'intestin grêle, environ 0,9 m chez le vivant.
+S Rattaché à la paroi arrière de l'abdomen par le mésentère.
+> 23.6
+
+@ ileum | ileum terminal
+D Iléon : dernière et plus longue partie de l'intestin grêle, environ 1,8 m ; il rejoint le cæcum.
+> 23.6
+
+@ ileocecal valve
+D Valve iléo-cæcale : sphincter entre l'iléon et le cæcum.
+F Reste contractée puis se relâche pour laisser passer le contenu intestinal.
+> 23.6
+
+@ caecum
+D Cæcum : première partie du gros intestin, en cul-de-sac, où arrive l'iléon.
+> 23.6
+
+@ appendix | vermiform appendix
+D Appendice vermiforme : petit tube borgne attaché au cæcum, d'environ 7,6 cm.
+P Contient du tissu lymphoïde, mais on le considère en général comme vestigial.
+> 23.6
+
+@ colon
+D Côlon : la plus grande partie du gros intestin, du cæcum au rectum.
+> 23.6
+
+@ ascending colon
+D Côlon ascendant : il remonte du côté droit de l'abdomen.
+> 23.6
+
+@ hepatic flexure of colon
+D Angle droit (hépatique) du côlon : le coude sous le foie.
+> 23.6
+
+@ transverse colon
+D Côlon transverse : il traverse l'abdomen d'un côté à l'autre, tenu par le mésocôlon.
+> 23.6
+
+@ splenic flexure of colon
+D Angle gauche (splénique) du côlon, entre côlon transverse et côlon descendant.
+> 23.6
+
+@ descending colon
+D Côlon descendant : il longe le côté gauche de la paroi arrière de l'abdomen.
+> 23.6
+
+@ sigmoid colon
+D Côlon sigmoïde : boucle qui précède le rectum.
+> 23.6
+
+@ rectum
+D Rectum : fin du gros intestin, à partir de la 3e vertèbre sacrée environ.
+P Malgré son nom (« droit »), il suit la courbure du sacrum.
+> 23.6
+
+@ free taenia | mesocolic taenia | omental taenia
+D Bandelette du côlon (ténia) : l'une des trois bandes de muscle lisse longitudinales du gros intestin.
+F Leur tonus plisse le côlon en bosselures (haustrations).
+> 23.6
+
+@ pancreatic duct | ventral pancreatic duct | dorsal pancreatic duct
+D Canal pancréatique : il conduit le suc pancréatique vers le duodénum. Il existe un canal principal et un canal accessoire, plus petit.
+> 23.7
+
+@ head of pancreas | neck of pancreas | body of pancreas | tail of pancreas | ucinate process1
+D Partie du pancréas (tête, col, corps, queue ou processus unciné), glande longue située derrière la moitié basse de l'estomac.
+F Produit des enzymes digestives et des hormones qui règlent le sucre du sang (insuline, glucagon).
+> 17.10
+
+@ hepatopancreatic ampulla | duodenal ampulla
+D Ampoule hépato-pancréatique (de Vater) : confluent du canal biliaire et du canal pancréatique principal, dans la paroi du duodénum.
+> 23.6
+
+@ sphincter of heptopancreatic ampulla
+D Sphincter d'Oddi : muscle qui règle l'arrivée de la bile et du suc pancréatique dans le duodénum.
+> 23.6
+
+@ hepatic duct | common hepatic duct
+D Canal hépatique : il emporte la bile hors du foie ; les canaux droit et gauche se réunissent en canal hépatique commun.
+> 23.7
+
+@ cystic duct
+D Canal cystique : court canal (1 à 2 cm) de la vésicule biliaire.
+> 23.7
+
+@ common bile duct
+D Canal cholédoque : réunion du canal cystique et du canal hépatique commun.
+> 23.7
+U UBERON:0001174
+
+@ quadrate lobe | caudate lobe
+D Petit lobe du foie (carré en bas, caudé en arrière), décrit à l'intérieur du lobe droit.
+> 23.7
+
+@ porta hepatis
+D Hile du foie (« porte du foie ») : point d'entrée de l'artère hépatique et de la veine porte.
+> 23.7
+
+@ falciform ligament | round ligament of liver
+D Ligament du foie, vestige de la veine ombilicale ; il sépare en avant les lobes droit et gauche.
+> 23.7
+
+@ coronary ligament of liver | triangular ligament of liver
+D Un des ligaments qui tiennent le foie.
+> 23.7
+
+@ ligamentum venosum | hepataduodenal ligament | bare area of liver | capsule of the liver
+D Élément de l'enveloppe ou des attaches du foie.
+> 23.7
+
+@~ impression of liver|surface of liver
+D Zone de la surface du foie marquée par l'organe voisin qui lui a donné son nom.
+> 23.7
+
+@~ (antero|postero|supero|infero)(lateral|medial|superior|inferior) segment1?$
+D Segment du foie, désigné par sa position (avant ou arrière, haut ou bas, côté médial ou latéral).
+F Le foie transforme le sang venu de l'intestin par la veine porte.
+> 23.7
+
+; ---- Appareil respiratoire
+@ main bronchus | bronchus
+D Bronche : conduit qui fait entrer et sortir l'air du poumon. La trachée se divise en deux bronches principales.
+> 22.2
+
+@ superior lobar bronchus | middle lobar bronchus | inferior lobar bronchus
+D Bronche lobaire : elle ventile un lobe du poumon.
+> 22.2
+
+@~ bronchus$|bronchi$|^posterior basal$
+D Bronche segmentaire : elle ventile un segment du poumon.
+> 22.3
+U UBERON:8600017
+
+@~ bronchopulmonary segm
+D Segment broncho-pulmonaire : territoire d'un lobe en forme de pyramide, avec sa propre bronche.
+C Une maladie peut se limiter à quelques segments, que l'on peut parfois retirer sans beaucoup gêner les voisins.
+> 22.3
+U UBERON:8600017
+
+@ upper lobe of lung | lower lobe of lung | middle lobe of lung
+D Lobe du poumon. Le poumon droit, plus court et plus large, a trois lobes (supérieur, moyen, inférieur) ; le gauche, plus petit, en a deux.
+> 22.3
+
+@~ ^hilum (upper|middle|lower)$|^hilum$
+D Hile : zone d'un organe par où entrent et sortent les vaisseaux et les conduits.
+> 22.3
+
+; ---- Appareil urinaire
+@ hilum of kidney
+D Hile du rein : entrée et sortie des vaisseaux, des nerfs, des lymphatiques et de l'uretère.
+> 25.4
+
+@ kidney capsule
+D Capsule du rein : enveloppe fibreuse résistante, entourée de graisse, qui le protège.
+U UBERON:0002015
+
+@ outer cortex of kidney
+D Cortex rénal : la partie externe du rein.
+> 25.4
+
+@~ ^renal pyramid
+D Pyramide rénale : cône de la médullaire du rein, fait de tubules qui forment l'urine.
+> 25.4
+U UBERON:0004200
+
+@ renal column
+D Colonne rénale : prolongement du cortex qui sépare les pyramides et porte les vaisseaux.
+> 25.4
+
+@~ ^renal papilla
+D Papille rénale : sommet d'une pyramide, qui s'ouvre dans un calice mineur.
+> 25.4
+U UBERON:0001228
+
+@~ ^(minor|major) calyx
+D Calice : petit entonnoir qui recueille l'urine ; les calices mineurs se réunissent en calices majeurs, puis dans le bassinet.
+> 25.3
+
+@ renal pelvis
+D Bassinet : entonnoir formé par les calices, qui se rétrécit en uretère.
+> 25.3
+
+@ ureter
+D Uretère : conduit musculaire du rein à la vessie.
+F Pousse l'urine par des ondes péristaltiques.
+> 25.3
+
+@ fundus of urinary bladder base | fundus of urinary bladder dome
+D Partie de la vessie, réservoir musculaire du bassin qui recueille l'urine des deux uretères.
+> 25.3
+
+@ trigone of urinary bladder
+D Trigone vésical : zone triangulaire à la base de la vessie, d'où part l'urètre.
+> 25.3
+
+@ urinary bladder neck smooth muscle
+D Muscle lisse du col de la vessie, à la sortie vers l'urètre.
+> 25.3
+
+@ ureteral orifice
+D Orifice de l'uretère dans la vessie.
+> 25.3
+
+@ urethra
+D Urètre : conduit qui évacue l'urine de la vessie ; chez l'homme, il conduit aussi le sperme.
+> 25.3
+U UBERON:0000057
+
+; ---- Appareil reproducteur masculin
+@ testis
+D Testicule : gonade masculine, logée dans le scrotum.
+F Produit les spermatozoïdes et les androgènes.
+> 27.2
+
+@ epididymis
+D Épididyme : long tube enroulé contre le testicule.
+F Les spermatozoïdes y mûrissent et y sont stockés.
+> 27.2
+U UBERON:0001301
+
+@ deferent duct
+D Canal déférent : tube épais et musculeux qui porte les spermatozoïdes hors de l'épididyme, dans le cordon spermatique.
+C Sa section (vasectomie) est une méthode de stérilisation.
+> 27.2
+
+@ seminal vesicle
+D Vésicule séminale : glande qui fournit environ 60 % du volume du sperme, riche en fructose.
+> 27.2
+
+@ prostate
+D Prostate : glande en partie musculaire, à la base de l'urètre, dont la sécrétion fait partie du sperme.
+C Le cancer de la prostate évolue lentement dans certaines formes, agressivement dans d'autres.
+> 27.2
+U UBERON:0002367
+
+@ corpus cavernosum of penis
+D Corps caverneux : l'une des deux grandes chambres érectiles du pénis.
+> 27.2
+
+@ corpus spongiosum of penis
+D Corps spongieux : chambre érectile plus petite qui entoure l'urètre.
+> 27.2
+
+@ glans penis
+D Gland : extrémité du pénis, recouverte par le prépuce.
+> 27.2
+
+; ---- Appareil reproducteur feminin
+@ ovary
+D Ovaire : gonade féminine.
+F Contient les follicules ovariens et sécrète les hormones sexuelles.
+> 27.3
+
+@ uterine tube infundibulum
+D Infundibulum de la trompe : extrémité évasée, bordée de franges, qui capte l'ovocyte.
+> 27.3
+
+@ fibria of uterine tube
+D Franges de la trompe : prolongements en doigts qui balaient l'ovocyte vers la trompe.
+> 27.3
+
+@ abdominal ostium of uterine tube
+D Orifice abdominal de la trompe, côté ovaire : la trompe n'est pas directement reliée à l'ovaire.
+> 27.3
+
+@ ampulla of uterine tube
+D Ampoule de la trompe de Fallope, portion large entre l'infundibulum et l'isthme.
+> 27.3
+
+@ isthmus of fallopian tube
+D Isthme : partie étroite de la trompe, reliée à l'utérus.
+> 27.3
+
+@ cornua | fundus of uterus | body of uterus | anterior wall of uterus | posterior wall of uterus | lower uterine segment
+D Partie de l'utérus, organe musculaire qui abrite et nourrit l'embryon.
+> 27.3
+
+@ cervix | internal cervical os | external cervical os | cervicovaginal junction
+D Col de l'utérus (ou l'un de ses orifices) : partie basse et étroite de l'utérus, qui fait saillie dans le vagin et produit un mucus.
+> 27.3
+
+@ vagina
+D Vagin : canal musculaire d'environ 10 cm, entrée de l'appareil reproducteur.
+> 27.3
+
+@ broad ligament
+D Ligament large : repli du péritoine qui soutient l'utérus et le relie à la paroi du bassin.
+> 27.3
+
+@ mesosalpinx | mesovarium
+D Repli du péritoine, partie du ligament large, qui tient la trompe (mésosalpinx) ou l'ovaire (mésovarium).
+> 27.3
+
+@ suspensory ligament of ovary
+D Ligament suspenseur de l'ovaire : il porte les vaisseaux sanguins et lymphatiques de l'ovaire.
+> 27.3
+
+@ ovarian ligament
+D Ligament propre de l'ovaire : il l'attache à l'utérus.
+> 27.3
+
+@ round ligament of uterus
+D Ligament rond : de l'utérus, près des trompes, jusqu'aux grandes lèvres.
+> 27.3
+
+@ uterosacral ligament
+D Ligament utéro-sacré : il stabilise l'utérus en arrière, du col à la paroi du bassin.
+> 27.3
+
+@ cardinal ligament of uterus
+D Ligament cardinal : bande de tissu qui attache le col de l'utérus à la paroi du bassin.
+> 27.3
+
+@ uterovesical pouch
+D Cul-de-sac vésico-utérin : repli du péritoine entre la vessie et l'utérus.
+> 27.3
+
+@ nipple
+D Mamelon : saillie où s'ouvrent les canaux lactifères.
+> 27.3
+U UBERON:0002030
+
+@ areola
+D Aréole : zone pigmentée, souvent ronde, autour du mamelon.
+> 27.3
+
+@ areolar tubercles
+D Tubercules de l'aréole : petites glandes en relief qui lubrifient le mamelon pendant l'allaitement.
+> 27.3
+
+@ main lactiferous ducts | main lactiferous sinuses
+D Canal ou sinus lactifère : il conduit le lait des lobes de la glande vers le mamelon.
+> 27.3
+
+@ mammary lobes
+D Lobes de la glande mammaire, qui contiennent les alvéoles productrices de lait.
+> 27.3
+
+@ suspensory ligaments
+D Ligaments suspenseurs : bandes de tissu conjonctif qui soutiennent un organe, ici le sein.
+> 27.3
+U UBERON:0008841
+
+; ---- Oeil et oreille
+@ eyeball
+D Globe oculaire : organe de la vue, fait de trois tuniques et de milieux transparents.
+> 14.2
+
+@ cornea
+D Cornée : partie avant, transparente, de l'enveloppe de l'œil.
+C La toucher déclenche le clignement.
+> 14.2
+
+@ sclera
+D Sclère : le « blanc de l'œil », enveloppe opaque qui couvre les cinq sixièmes de sa surface.
+> 14.2
+
+@ corneo scleral junction
+D Limbe : jonction entre la cornée et la sclère.
+> 14.2
+
+@ iris
+D Iris : le muscle lisse coloré qui ouvre ou ferme la pupille.
+> 14.2
+
+@ pupil
+D Pupille : orifice central de l'iris par où entre la lumière ; elle se resserre à la lumière vive et se dilate dans la pénombre.
+> 14.2
+
+@ lens
+D Cristallin : lentille transparente derrière l'iris, qui fait converger la lumière sur la rétine.
+> 14.2
+U UBERON:0000965
+
+@ ciliary body | ciliary muscle | ciliary processes
+D Corps ciliaire : structure musculaire reliée au cristallin par des ligaments suspenseurs.
+> 14.2
+
+@ suspensory ligament of lens
+D Zonule : fibres qui relient le corps ciliaire au cristallin.
+> 14.2
+
+@ optic choroid
+D Choroïde : couche très vascularisée qui apporte le sang au globe oculaire.
+> 14.2
+
+@ retina | ora serrata of retina
+D Rétine : couche interne sensible à la lumière, avec les photorécepteurs ; l'ora serrata marque son bord antérieur.
+> 14.2
+U UBERON:0011221
+
+@ macula lutea | fovea
+D Macula et fovéa : centre de la vision précise. À la fovéa, il n'y a que des photorécepteurs.
+> 14.2
+
+@ optic disc
+D Papille optique : point de départ du nerf optique, sans photorécepteur (tache aveugle).
+> 14.2
+U UBERON:0001783
+
+@ aqueous humor
+D Humeur aqueuse : liquide de l'avant de l'œil, entre cornée et cristallin.
+> 14.2
+
+@ vitreous humor
+D Corps vitré : liquide visqueux qui remplit l'arrière de l'œil, derrière le cristallin.
+> 14.2
+
+@ trabecular meshwork | schlemms canal
+D Voie d'évacuation de l'humeur aqueuse vers le sang, à l'angle de la chambre antérieure de l'œil.
+U UBERON:0004029
+
+@ bulbar conjunctiva | palpebral conjunctiva of upper eyelid | palpebral conjunctiva of lower eyelid
+D Conjonctive : fine membrane qui tapisse l'intérieur des paupières et couvre le blanc de l'œil.
+> 14.2
+
+; ---- Peau et annexes
+@ skin
+D La peau : organe de protection qui couvre le corps, faite de l'épiderme et du derme, sur l'hypoderme.
+F Protège, règle la température, perçoit et synthétise la vitamine D.
+> 5.1
+
+@ fat
+D Tissu adipeux : réserve d'énergie, isolant et amortisseur.
+> 5.1
+
+@ ear
+D L'oreille : organe de l'audition et de l'équilibre ; le pavillon est sa partie visible.
+> 14.1
+
+@ set of head hairs | set of pubic hairs | set of eyebrows
+D Ensemble de poils : filaments de kératine nés de follicules de la peau.
+> 5.2
+
+; ---- Muscles restants
+@ aponeurosis of epicranius
+D Aponévrose épicrânienne : large lame fibreuse du sommet du crâne.
+> 11.3
+
+@ temporoparietalis
+D Muscle temporo-pariétal, mince muscle du cuir chevelu sur le côté de la tête.
+> 11.3
+
+@~ extraocular muscle$
+D Muscle oculomoteur : il fait tourner le globe oculaire. Six muscles commandent chaque œil : quatre droits et deux obliques.
+> 11.3
+
+@ cervical rotator | lumbar rotator | deep back muscles
+D Muscles profonds du dos, courts, entre les vertèbres.
+F Stabilisent et font tourner la colonne.
+> 11.4
+
+@ innermost intercostal muscle
+D Muscle intercostal intime, le plus profond des muscles entre les côtes ; il participe à la respiration.
+> 11.5
+
+@ opponens digiti minimi of foot
+D Petit muscle de la plante du pied, destiné au cinquième orteil.
+> 11.6
+
+@ long plantar ligament
+D Long ligament plantaire : ligament de la plante du pied, sous le tarse, qui aide à soutenir la voûte.
+> 8.5
+
+@ intermediate tendon
+D Tendon intermédiaire : tendon qui sépare deux ventres d'un même muscle, comme celui du digastrique.
+> 11.4
+
+; ---- Grands systemes et ensembles
+@ nervous system
+D Système nerveux : le système central (encéphale et moelle épinière) et le système périphérique (tout le reste).
+> 12.2
+
+@ neuraxis
+D Névraxe : le système nerveux central, encéphale et moelle épinière.
+> 12.2
+
+@ spinal cord
+D Moelle épinière : partie du système nerveux central logée dans la colonne, qui prolonge le tronc cérébral ; on y distingue des régions cervicale, thoracique, lombaire et sacrée.
+> 13.3
+
+@ cerebral cortex | neocortex
+D Cortex cérébral : la surface plissée du cerveau, couche de substance grise divisée en quatre lobes (frontal, pariétal, temporal, occipital).
+> 13.3
+
+@ cerebral hemisphere | telencephalon | forebrain
+D Cerveau (hémisphères cérébraux) : la plus grande partie de l'encéphale, avec son cortex plissé et ses noyaux profonds.
+> 13.3
+
+@ diencephalon
+D Diencéphale : région profonde sous le cerveau, avec le thalamus et l'hypothalamus, autour du troisième ventricule.
+> 13.3
+
+@ frontal lobe
+D Lobe frontal : en avant du sillon central ; il prépare et commande les mouvements.
+> 13.3
+
+@ parietal lobe
+D Lobe pariétal : au-dessus du sillon latéral, derrière le sillon central ; il traite les sensations du corps.
+> 13.3
+
+@ temporal lobe
+D Lobe temporal : sous le sillon latéral ; audition et mémoire.
+> 13.3
+
+@ frontomarginal gyrus | frontal pole
+D Région de l'extrémité antérieure du lobe frontal.
+> 13.3
+U UBERON:0002795
+
+@ perirhinal gyrus rostral part of FuGt
+D Cortex périrhinal, près du sillon rhinal, à la face inférieure du lobe temporal.
+U UBERON:0006083
+
+@ skeletal system | skeleton
+D Système squelettique : les os et les cartilages.
+F Soutient le corps, protège les organes, permet le mouvement, stocke des minéraux et abrite la moelle qui fabrique le sang.
+> 6.2
+
+@ axial skeleton
+D Squelette axial : crâne, colonne vertébrale et cage thoracique, soit 80 os chez l'adulte ; c'est l'axe vertical du corps.
+> 7.2
+
+@ appendicular skeleton
+D Squelette appendiculaire : os des membres et les ceintures qui les rattachent au squelette axial.
+> 8.2
+
+@ rib cage | thoracic cage
+D Cage thoracique : le sternum et douze paires de côtes avec leurs cartilages.
+> 7.5
+
+@ ribs | set of ribs
+D Les côtes : douze paires, qui forment avec le sternum la cage thoracique.
+> 7.5
+
+@ muscular system
+D Système musculaire. Le corps compte trois types de tissu musculaire : squelettique, cardiaque et lisse.
+> 10.2
+
+@ cardiovascular system | circulatory system
+D Système cardiovasculaire : le cœur et les vaisseaux.
+F Transporte gaz, nutriments, déchets et autres substances vers les cellules et depuis elles.
+> 20.4
+
+@ blood vessels
+D Les vaisseaux sanguins : les artères emportent le sang du cœur, les veines l'y ramènent.
+> 20.1
+
+@ lymphatic system | lymphoid system
+D Système lymphatique : vaisseaux, cellules et organes.
+F Ramène vers le sang l'excès de liquide des tissus et filtre les microbes.
+> 21.2
+
+@ lymph node
+D Ganglion lymphatique : petit organe en forme de haricot, sur le trajet des vaisseaux lymphatiques.
+> 21.2
+
+@ respiratory system
+D Système respiratoire.
+F Apporte l'oxygène et élimine le gaz carbonique ; sert aussi à la parole et à l'odorat.
+> 22.2
+
+@ larynx
+D Larynx : structure cartilagineuse entre le pharynx et la trachée.
+F Règle le passage de l'air et contient les cordes vocales.
+> 22.2
+
+@ lungs
+D Les poumons : le droit a trois lobes, le gauche deux.
+> 22.3
+
+@ tracheobronchial tree
+D Arbre trachéo-bronchique : la trachée et les bronches, qui se ramifient jusqu'aux poumons.
+> 22.2
+
+@ digestive system | alimentary system
+D Système digestif.
+F Ingère et digère les aliments, absorbe les nutriments et élimine ce qui n'est pas digéré.
+> 23.2
+
+@ biliary tree
+D Voies biliaires : les canaux qui mènent la bile du foie à la vésicule et au duodénum.
+> 23.7
+
+@ urinary system | kidneys and ureters
+D Système urinaire.
+F Épure le sang, élimine les déchets, puis stocke et évacue l'urine.
+> 25.1
+
+@ female reproductive system
+D Appareil reproducteur féminin : ses principaux organes sont dans la cavité pelvienne.
+> 27.3
+
+@ male genital system | male internal genitalia | male external genitalia | genital system
+D Appareil reproducteur masculin : testicules, voies du sperme, glandes annexes et pénis.
+> 27.2
+
+@ uterine tubes
+D Les trompes utérines, qui conduisent l'ovocyte de l'ovaire à l'utérus.
+> 27.3
+
+@ ovaries
+D Les ovaires, gonades féminines.
+> 27.3
+
+@ uterine ligaments
+D Ligaments de l'utérus, qui le soutiennent et le relient à la paroi du bassin.
+> 27.3
+
+@ endocrine system | endocrine glands
+D Système endocrinien : cellules, tissus et organes qui sécrètent des hormones.
+F Les hormones contribuent à l'équilibre interne.
+> 17.2
+
+@ integumentary system | integument
+D Système tégumentaire : la peau et ses annexes, barrière avec l'extérieur.
+> 5.1
+
+@ mediastinum
+D Médiastin : espace central du thorax, entre les deux poumons, qui contient le cœur.
+> 19.2
+
+@ synovial joint | joint
+D Articulation. Dans une articulation synoviale, les surfaces se touchent dans une cavité remplie d'un liquide lubrifiant : ce sont les articulations les plus mobiles et les plus courantes.
+> 9.2
+
+@ heart ventricle
+D Ventricule du cœur : le droit envoie le sang vers les poumons, le gauche dans l'aorte.
+> 19.2
+
+@ posterior descending artery
+D Artère interventriculaire postérieure, sur la face arrière du cœur.
+> 19.2
+
+@ diagonal branch of anterior descending branch of coronary artery
+D Branche diagonale de l'artère interventriculaire antérieure.
+> 19.2
+
+@ liver capsule | caudate lobe of liver | quadrate lobe of liver | superiomedial segment | diaphragmatic surface
+D Partie ou surface du foie.
+> 23.7
+
+@ gallbladder
+D Vésicule biliaire : réservoir de 8 à 10 cm logé sous le lobe droit du foie.
+F Stocke et concentre la bile.
+> 23.7
+
+@ portal vein
+D Veine porte hépatique : elle apporte au foie le sang chargé des nutriments absorbés par l'intestin.
+> 23.7
+
+@ posterior cricoarytenoid
+D Muscle crico-aryténoïdien postérieur : petit muscle pair du larynx.
+F En faisant tourner les aryténoïdes vers l'extérieur, il écarte les cordes vocales.
+U UBERON:0008572
+
+@ lateral cricoarytenoid
+D Muscle crico-aryténoïdien latéral.
+F En faisant tourner les aryténoïdes vers l'intérieur, il rapproche les cordes vocales.
+U UBERON:0008573
+
+@ cricothyroid
+D Muscle crico-thyroïdien, muscle propre du larynx tendu entre les cartilages cricoïde et thyroïde, innervé par une branche du nerf vague.
+U UBERON:0001566
+
+@ thyroarytenoid | vocalis
+D Muscle thyro-aryténoïdien (et sa partie haute, le muscle vocal), le long du pli vocal.
+F Règle finement le son de la voix.
+U UBERON:0008576
+
+@ thyroepiglottideus
+D Fibres du thyro-aryténoïdien qui gagnent l'épiglotte ; elles ferment l'entrée du larynx.
+U UBERON:0010927
+
+@ arytenoid
+D Muscle aryténoïdien : il rapproche les deux cartilages aryténoïdes.
+U UBERON:0008574
+
+@ epiglottic cartilage
+D Cartilage de l'épiglotte, très souple, qui couvre l'entrée des voies aériennes à la déglutition.
+> 22.2
+
+@ trachea
+D Trachée : conduit qui prolonge le larynx et se divise en deux bronches principales.
+F Ses anneaux de cartilage la maintiennent ouverte.
+> 22.2
+
+@ uncinate process of the pancreas
+D Processus unciné : prolongement du bas de la tête du pancréas.
+U UBERON:0010373
+
+@ duodenum horizonal
+D Partie horizontale du duodénum.
+> 23.6
+
+@ sphincter of hepatopancreatic ampulla
+D Sphincter d'Oddi : il règle l'arrivée de la bile et du suc pancréatique dans le duodénum.
+> 23.6
+
+@ papilla of santorini
+D Petite papille duodénale : orifice du canal pancréatique accessoire, parfois absente.
+U UBERON:0012272
+
+@ vas deferens
+D Canal déférent : tube musculeux qui porte les spermatozoïdes hors de l'épididyme.
+> 27.2
+
+@ ejaculatory duct
+D Conduit éjaculateur, d'environ 2 cm : réunion du canal déférent et du conduit de la vésicule séminale ; il traverse la prostate.
+U UBERON:0000999
+
+@ prostatic utricle
+D Utricule prostatique : petite dépression de l'urètre prostatique, entre les orifices des conduits éjaculateurs.
+U UBERON:0011199
+
+@ seminal colliculus
+D Colliculus séminal : relief de la paroi de l'urètre prostatique, où s'ouvrent les conduits éjaculateurs.
+U UBERON:0011199
+
+@ prostate duct
+D Canaux prostatiques : ils conduisent les sécrétions de la prostate dans l'urètre.
+U UBERON:0002485
+
+@ apex of prostate
+D Apex de la prostate : sa partie la plus basse.
+U UBERON:0035441
+
+@ base of prostate
+D Base de la prostate : sa partie haute, contre la vessie.
+U UBERON:0035331
+
+@ peripheral zone of prostate
+D Zone périphérique de la prostate, en arrière.
+C C'est là que naissent la grande majorité des cancers de la prostate.
+U UBERON:8410026
+
+@ transition zone of prostate
+D Zone de transition de la prostate, autour du début de l'urètre.
+C C'est la zone qui grossit le plus avec l'âge, à l'origine de l'hypertrophie bénigne.
+U UBERON:8410025
+
+@ central zone of prostate
+D Zone centrale de la prostate, autour des conduits éjaculateurs.
+C Rarement à l'origine de cancers, mais souvent agressifs.
+U UBERON:8410027
+
+@ anterior fibromuscular stroma
+D Partie antérieure de la prostate, faite de tissu fibreux et musculaire.
+> 27.2
+
+@ fundus of urinary bladder base1
+D Partie de la vessie, réservoir musculaire du bassin qui recueille l'urine.
+> 25.3
+
+@ rectus femoris
+D Droit fémoral : l'un des quatre chefs du quadriceps, à l'avant de la cuisse.
+> 11.6
+
+@ anterior cruciate ligament of knee joint
+D Ligament croisé antérieur, à l'intérieur du genou ; il s'oppose à l'hyperextension.
+> 9.7
+
+@ posterior cruciate ligament of knee joint
+D Ligament croisé postérieur, à l'intérieur du genou ; il empêche le fémur de glisser vers l'avant quand le genou est fléchi en charge.
+> 9.7
+
+@ tibial collaterial ligament
+D Ligament collatéral tibial, du côté médial du genou.
+> 9.7
+
+@ patellar surface
+D Surface de la face antérieure du bas du fémur, où s'articule la patella.
+> 8.5
+
+@ basal plate | chorionic plate
+D Plaque du placenta : la plaque chorionique est du côté du fœtus, la plaque basale contre l'utérus.
+> 28.3
+U UBERON:0004027
+
+@ placenta vessels
+D Vaisseaux du placenta, où se font les échanges entre le sang maternel et le sang fœtal.
+> 28.3
+
+@ amnion
+D Amnios : membrane fine qui contient le liquide amniotique, où baigne l'embryon puis le fœtus.
+> 28.3
+U UBERON:0000305
+
+@ umbilical cord
+D Cordon ombilical : il relie le fœtus au placenta ; il contient deux artères et une veine.
+> 28.3
+
+@ umbilical artery 1 | umbilical artery 2
+D Artère ombilicale : elle porte vers le placenta le sang désoxygéné et les déchets du fœtus.
+> 28.3
+
+@ umbilical vein
+D Veine ombilicale : elle apporte au fœtus les nutriments et l'oxygène venus du placenta.
+> 28.3
+
+@ prostatic urethra
+D Urètre prostatique : portion de l'urètre qui traverse la prostate, où débouchent les conduits éjaculateurs.
+U UBERON:0000999
+
+@ other urethra
+D Portion de l'urètre, conduit qui évacue l'urine et, chez l'homme, le sperme.
+> 25.3

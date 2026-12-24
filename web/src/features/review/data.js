@@ -2,7 +2,7 @@
 // L'application ne « valide » rien d'elle-meme : ce fichier ne fait que garder ce qu'une personne a saisi.
 
 export const VERDICTS = { ok: 'Exact', fix: 'À corriger', doubt: 'Je doute' };
-export const KINDS = { nom: 'Noms du corps', organe: 'Noms des organes', muscle: 'Fiches de muscles', fiche: 'Fiches', physio: 'Physiologie' };
+export const KINDS = { nom: 'Noms du corps', organe: 'Noms des organes', muscle: 'Fiches de muscles', anatomie: 'Fiches d’anatomie', fiche: 'Fiches d’organes', physio: 'Physiologie' };
 
 export const emptyReview = () => ({ reviewer: { name: '', role: '' }, entries: {} });
 export const kindOf = key => key.slice(0, key.indexOf(':'));

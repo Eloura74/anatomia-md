@@ -5,6 +5,7 @@ import { female, PART_SOURCES, sourcesOf } from './sex.js';
 import { $, el } from '../core/dom.js';
 import { label } from '../core/text.js';
 import { cardFor, containing, contained, muscleFor } from './concepts.js';
+import { anatomyCard, anatomyNodes, hasDetails, measures, neighbours } from './fiche.js';
 import { refresh, remember, frameSelection } from './visibility.js';
 import { leaveModes, studioOf, syncClip } from './modes.js';
 
@@ -25,6 +26,42 @@ function muscleBlock(muscle) {
   return nodes;
 }
 
+// Regions et ensembles sans fiche propre : ce qu'ils reunissent, compte sur le modele.
+const KINDS = [['peau et poils', 'peau et poils'], ['muscle', 'muscles'], ['os, cartilage ou ligament', 'os, cartilages et ligaments'],
+  ['artère', 'artères'], ['veine', 'veines'], ['pièce du système nerveux', 'pièces du système nerveux'], ['organe', 'pièces d’organes'], ['autre', 'autres']];
+
+function composition(concept) {
+  const count = KINDS.map(() => 0);
+  for (const i of concept.els) count[app.meta.parts[i].layer]++;
+  const parts = count.flatMap((n, layer) => (n ? [`${n} ${KINDS[layer][n > 1 ? 1 : 0]}`] : []));
+  return `Cet ensemble réunit ${concept.els.length} pièces du modèle : ${parts.join(', ')}. Touchez l'une d'elles, ci-dessous, pour lire sa fiche.`;
+}
+
+function showLandmarks(concept) {
+  const list = $('measures');
+  list.replaceChildren(...measures(concept).flatMap(([title, value]) => [el('dt', title), el('dd', value)]));
+  const near = neighbours(concept);
+  $('near').replaceChildren(...near.map(chip));
+  $('near-block').hidden = !near.length;
+  $('act-near').onclick = () => showNeighbours(concept, near);
+}
+
+// Isole la structure et ses voisines, la structure restant selectionnee.
+function showNeighbours(concept, near) {
+  leaveModes();
+  remember();
+  state.isolated = new Set([concept, ...near].flatMap(c => c.els));
+  for (const i of state.isolated) {
+    state.hidden.delete(i);
+    if (state.layers[app.meta.parts[i].layer] !== 0) state.layers[app.meta.parts[i].layer] = 0;
+  }
+  state.context = false;
+  state.reveal = false;
+  state.isolatedQuiet = true;
+  select(concept.els, concept);
+  app.viewer.flyTo(app.viewer.visibleBox(i => state.isolated.has(i)));
+}
+
 export function showSheet(concept) {
   state.concept = concept;
   $('welcome').hidden = !!concept;
@@ -36,10 +73,13 @@ export function showSheet(concept) {
   $('latin').textContent = concept.fr ? concept.en : 'nom français non disponible';
   const card = $('card');
   card.replaceChildren();
-  const muscle = muscleFor(concept);
+  const muscle = muscleFor(concept), anatomy = anatomyCard(concept.en);
   let found = cardFor(concept);
-  // La fiche precise du muscle prime sur celle d'un ensemble plus large.
-  if (muscle && found?.of) found = null;
+  // La fiche precise de la structure ou du muscle prime sur celle d'un ensemble plus large.
+  if ((muscle || anatomy) && found?.of) found = null;
+  // Quand une fiche detaillee existe deja, la fiche d'anatomie ne la complete que si elle apporte des rubriques.
+  const completes = found && !found.of;
+  if (anatomy && !completes) card.append(...anatomyNodes(anatomy));
   if (found) {
     if (found.of) card.append(el('p', `Fiche de l'ensemble : ${label(found.of)}`, { className: 'meta' }));
     const list = el('ul'), source = el('p', null, { className: 'source' });
@@ -49,12 +89,14 @@ export function showSheet(concept) {
       else if (line.startsWith('Source')) source.append(line);
     }
     card.append(list, source, el('p', 'Fiche non relue par un professionnel de santé.', { className: 'meta' }));
-  } else if (!muscle) {
-    card.append(el('p', 'Pas encore de fiche pour cette structure.'));
+    if (anatomy && completes && hasDetails(anatomy)) card.append(...anatomyNodes(anatomy, false));
+  } else if (!muscle && !anatomy) {
+    card.append(el('p', composition(concept)));
   }
-  if (muscle) card.append(...muscleBlock(muscle));
+  if (muscle) card.append(...(anatomy ? [el('h2', 'Le muscle')] : []), ...muscleBlock(muscle));
   const origins = [...new Set(concept.els.map(i => app.meta.parts[i].src))];
   for (const origin of origins) if (PART_SOURCES[origin]) card.append(el('p', PART_SOURCES[origin][1], { className: 'meta origin' }));
+  showLandmarks(concept);
   const parents = containing(concept).slice(0, 6);
   $('parents').replaceChildren(...parents.map(chip));
   $('parents-block').hidden = !parents.length;

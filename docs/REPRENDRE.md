@@ -57,6 +57,9 @@ Dans un shader, ne jamais normaliser un vecteur qui peut être nul : un seul pix
 
 **Un thème** : `styles/themes.css`. **Un fond de scène** : `engine/stages.js`.
 
+**Une fiche d'anatomie** : `content/lexique/anatomie_fr.txt` (format en tête de fichier), avec sa section OpenStax
+(`>`) ou son terme Uberon (`U`). Puis `npm test` et `npm run build`.
+
 **Un texte, un nom ou une visite** : modifier `content/lexique/`, puis `npm run sync:unreal` et `npm test`.
 Citer la source ; ne rien présenter comme relu tant qu'un professionnel ne l'a pas fait.
 

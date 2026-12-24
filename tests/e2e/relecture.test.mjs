@@ -44,7 +44,8 @@ test('organe et phase de physiologie ont aussi leur avis', async () => {
 
 test('bilan, element suivant et export tableur', async () => {
   await s.page.click('#review-pill');
-  assert.equal(await s.page.locator('#review-stats tr').count(), 5);
+  assert.equal(await s.page.locator('#review-stats tr').count(), 6);
+  assert.match(await s.page.locator('#review-stats').innerText(), /Fiches d’anatomie/);
   const [download] = await Promise.all([s.page.waitForEvent('download'), s.page.click('#review-csv')]);
   const csv = await readFile(await download.path(), 'utf8');
   assert.match(csv, /muscle:pectoralis major;.*;À corriger;à préciser;Relecteur d essai/);

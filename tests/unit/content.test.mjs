@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { PATHS } from '../../scripts/lib/paths.mjs';
-import { cards, correct, muscles, tours } from '../../scripts/lib/content.mjs';
+import { anatomy, baseName, cards, correct, muscles, tours } from '../../scripts/lib/content.mjs';
 
 const json = async file => JSON.parse(await readFile(file, 'utf8'));
 const load = async () => [await json(path.join(PATHS.body, 'atlas.json')), await json(path.join(PATHS.organs, 'organs.json'))];
@@ -55,5 +55,21 @@ test('corps feminin : chaque piece a un nom francais, gauche et droite sont du b
   const side = name => { const p = female.parts.find(q => q.en === name); assert.ok(p, `absent : ${name}`); return p.mesh.center?.[0] ?? (p.mesh.min[0] + p.mesh.max[0]) / 2; };
   for (const thing of ['nipple', 'ovary', 'round ligament of uterus']) {
     assert.ok(side(`left ${thing}`) > side(`right ${thing}`), `${thing} : gauche et droite inversees`);
+  }
+});
+
+test('chaque piece des deux corps et des organes a un texte, et chaque fiche d anatomie cite sa source', async () => {
+  const [meta, catalog] = await load(), female = await loadFemale();
+  await correct(meta, catalog, female);
+  const organParts = catalog.organs.flatMap(o => o.parts);
+  const named = [...meta.parts, ...meta.groups, ...female.parts, ...female.groups, ...organParts];
+  const { list, index, unused } = await anatomy(named.map(s => s.en));
+  assert.deepEqual(unused, [], 'noms de fiche sans structure');
+  for (const card of list) assert.ok(card.what?.length && (card.book || card.uberon), JSON.stringify(card));
+  const short = await cards(), { index: muscle } = await muscles();
+  const covered = name => index[name] !== undefined || muscle[name] !== undefined
+    || short[name] || short[`* ${name}`] || short[`female ${name}`];
+  for (const parts of [meta.parts, female.parts, organParts]) {
+    assert.deepEqual([...new Set(parts.map(p => baseName(p.en)))].filter(name => !covered(name)), []);
   }
 });

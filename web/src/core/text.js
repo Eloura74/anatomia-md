@@ -2,6 +2,8 @@
 export const fold = s => s.toLowerCase().replace(/œ/g, 'oe').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 export const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 export const label = item => cap(item.fr || item.en);
+// Nom anglais sans la mention du cote : les fiches sont communes aux deux cotes.
+export const baseName = en => en.replace(/\b(left|right)\b\s*| \((left|right)\)/g, '').replace(/\s+/g, ' ').trim();
 
 // Note d'un nom (deja replie) face a une requete (deja repliee) : 0 si elle ne correspond pas.
 export function score(name, query) {

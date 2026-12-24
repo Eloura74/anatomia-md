@@ -9,8 +9,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as esbuild from 'esbuild';
 import { PATHS } from './lib/paths.mjs';
-import { cards, correct, INCOMPLETE, muscles, physiology, tours } from './lib/content.mjs';
+import { anatomy, cards, correct, INCOMPLETE, muscles, physiology, tours } from './lib/content.mjs';
 import { licences } from './lib/licences.mjs';
+import { relations } from './lib/relations.mjs';
 
 const ENTRY = { script: 'main.js', style: 'styles/index.css' };
 const FONTS = Object.fromEntries([500, 600].map(weight => [`chakra-${weight}.woff2`,
@@ -61,6 +62,13 @@ async function load() {
   const catalog = await json(path.join(PATHS.organs, 'organs.json'));
   for (const organ of catalog.organs) organ.premium = !plans.free_organs.includes(organ.id);
   await correct(meta, catalog, female);
+  // Fiches d'anatomie (apres correction des noms) et voisinages mesures sur les maillages.
+  const named = [...[meta, female].flatMap(m => [...m.parts, ...m.groups]), ...catalog.organs.flatMap(o => o.parts)];
+  const { list, index, unused } = await anatomy(named.map(s => s.en));
+  if (unused.length) throw new Error(`content/lexique/anatomie_fr.txt : noms sans structure : ${unused.join(' ; ')}`);
+  meta.anatomy = female.anatomy = { list, index };
+  meta.near = (await relations(meta, PATHS.body)).near;
+  female.near = (await relations(female, PATHS.female)).near;
   const unknown = plans.free_organs.filter(id => !catalog.organs.some(o => o.id === id));
   if (unknown.length) throw new Error(`server/plans.json : organes inconnus ${unknown}`);
   return { meta, female, catalog };

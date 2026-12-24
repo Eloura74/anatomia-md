@@ -46,6 +46,13 @@ Il est assemblé par `scripts/data/build_female.mjs` (atlas HRA, raccords) et `f
 muscles des jambes, peau). Chaque pièce venue d'ailleurs que l'atlas porte `src` (`ct`, `and`, `fit`), affiché dans
 sa fiche (`PART_SOURCES`, `body/sex.js`).
 
+## Fiches et repères
+- `content/lexique/anatomie_fr.txt` : une fiche par `@` (noms anglais exacts, sans côté) ou `@~` (expression
+  régulière) ; lecture dans `scripts/lib/content.mjs` (`anatomy`). La construction **échoue** si un nom écrit ne
+  correspond à aucune structure.
+- `scripts/lib/relations.mjs` : à la construction, voisins de chaque pièce (grille de 2,5 mm) → `meta.near`.
+- `web/src/body/fiche.js` : rendu de la fiche, dimensions, niveau vertébral, voisins. Sert au corps et aux organes.
+
 ## Dissection
 
 `features/dissection.js` : curseur par systèmes, scalpel (la structure cliquée est masquée) et « couche visible »

@@ -6,6 +6,8 @@ import { label } from '../../core/text.js';
 import { read, write } from '../../core/store.js';
 import { toast } from '../../core/toast.js';
 import { concepts, conceptByName, cardFor, muscleFor } from '../../body/concepts.js';
+import { anatomyCard, anatomyText } from '../../body/fiche.js';
+import { baseName as cardName } from '../../core/text.js';
 import { choose, sheetExtensions } from '../../body/selection.js';
 import { setMode } from '../../body/modes.js';
 import { CARD_KEYS } from '../../organs/studio.js';
@@ -55,7 +57,8 @@ function box(title, key, shown) {
 function sheetBoxes(concept) {
   if (!on || !concept || conceptByName.get(concept.en)?.id !== concept.id) return [];
   const out = [box('Ce nom français', `nom:${concept.en}`, concept.fr || '')];
-  const muscle = muscleFor(concept), found = cardFor(concept);
+  const muscle = muscleFor(concept), found = cardFor(concept), anatomy = anatomyCard(concept.en);
+  if (anatomy) out.push(box('Cette fiche d’anatomie', `anatomie:${cardName(concept.en)}`, anatomyText(anatomy)));
   if (muscle) out.push(box('Cette fiche musculaire', `muscle:${muscle.name}`, muscleText(muscle)));
   if (found && !found.of) out.push(box('Cette fiche', `fiche:${found.key}`, found.text));
   return out;
@@ -74,6 +77,15 @@ function inventory(kind) {
       const concept = conceptByName.get(m.name) || concepts.find(c => baseName(c.en) === m.name);
       return concept ? [body(concept, `muscle:${m.name}`, muscleText(m))] : [];
     });
+  }
+  if (kind === 'anatomie') {
+    // Une entree par fiche, ouverte sur la premiere structure qui la porte.
+    const first = new Map();
+    for (const c of concepts) {
+      const at = meta.anatomy.index[cardName(c.en)];
+      if (at !== undefined && !first.has(at)) first.set(at, c);
+    }
+    return [...first].map(([at, c]) => body(c, `anatomie:${cardName(c.en)}`, anatomyText(meta.anatomy.list[at])));
   }
   if (kind === 'fiche') {
     return Object.entries(meta.cards).flatMap(([key, text]) => {
