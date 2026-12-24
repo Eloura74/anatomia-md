@@ -78,6 +78,8 @@ test('le serveur exige la cle du professeur et le code de la classe', async () =
     assert.equal((await post('rep', { code: room.code, id: 'eleve0001', question: 1, choice: 0 })).status, 200);
     assert.equal((await post('rep', 'x'.repeat(2000))).status, 403);
     assert.equal((await fetch(base + 'events?code=ZZZZZZ')).status, 403);
+    // Une adresse illisible ne doit pas arreter le serveur.
+    assert.notEqual((await fetch(base.replace('classe/', '%E0%A4%A'))).status, 200);
     const info = await (await fetch(base + 'info')).json();
     assert.deepEqual(info, { service: 'anatomia-classe' });
     assert.equal((await (await fetch(base + 'info', { headers: { 'x-prof': token } })).json()).code, 'BBBBBB');

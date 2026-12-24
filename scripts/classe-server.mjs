@@ -52,7 +52,8 @@ export function createClassServer({ room = createRoom(), token = randomBytes(18)
     return LOOPBACK.has(req.socket.remoteAddress) && given.length === secret.length && timingSafeEqual(given, secret);
   };
 
-  const server = http.createServer(async (req, res) => {
+  let streams = 0;
+  async function route(req, res) {
     const url = new URL(req.url, 'http://classe');
     // En classe, ni comptes ni paiement : la fonction serveur tourne sans aucun reglage.
     if (url.pathname.startsWith('/api/')) return serveApi(req, res, url, {});
@@ -68,12 +69,15 @@ export function createClassServer({ room = createRoom(), token = randomBytes(18)
     if (url.pathname === '/classe/events' && req.method === 'GET') {
       const teacher = isTeacher(req, url.searchParams.get('prof'));
       if (!teacher && url.searchParams.get('code') !== room.code) return json(res, 403, { error: 'code' });
-      const id = url.searchParams.get('id') || '';
+      if (streams >= 1000) return json(res, 503, { error: 'complet' });
+      streams++;
+      const asked = url.searchParams.get('id') || '';
+      const id = /^[a-z0-9]{8,40}$/.test(asked) ? asked : req.socket.remoteAddress;
       res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store', connection: 'keep-alive' });
       res.write('retry: 2000\n\n');
       const leave = room.join(teacher ? 'teacher' : 'student', id, state => res.write(`data: ${JSON.stringify(state)}\n\n`));
       const beat = setInterval(() => res.write(': \n\n'), 20_000);
-      req.on('close', () => { clearInterval(beat); leave(); });
+      req.on('close', () => { streams--; clearInterval(beat); leave(); });
       return;
     }
     if (url.pathname === '/classe/prof' && req.method === 'POST') {
@@ -87,7 +91,12 @@ export function createClassServer({ room = createRoom(), token = randomBytes(18)
       return room.answer(message) ? json(res, 200, { ok: true }) : json(res, 409, { error: 'reponse' });
     }
     json(res, 404, { error: 'introuvable' });
-  });
+  }
+  // Une requete tordue ne doit jamais arreter la seance.
+  const server = http.createServer((req, res) => route(req, res).catch(() => {
+    if (!res.headersSent) json(res, 400, { error: 'requete' });
+    else res.end();
+  }));
   return { server, room, token };
 }
 

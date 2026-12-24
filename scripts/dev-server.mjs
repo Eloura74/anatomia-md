@@ -18,8 +18,8 @@ const TYPES = {
 
 // Fichiers du site construit, avec les en-tetes de securite.
 export async function serveFile(url, res) {
-  const file = path.join(PUBLIC, path.normalize(decodeURIComponent(url.pathname)));
   try {
+    const file = path.join(PUBLIC, path.normalize(decodeURIComponent(url.pathname)));
     if (!file.startsWith(PUBLIC)) throw new Error('hors du site');
     const target = url.pathname.endsWith('/') ? path.join(file, 'index.html') : file;
     const body = await readFile(target);
