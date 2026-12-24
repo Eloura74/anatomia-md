@@ -1,4 +1,5 @@
 // Image enregistree : elle porte la mention de la source exigee par la licence des modeles.
+import { female } from '../body/sex.js';
 import { app } from '../core/app.js';
 import { el } from '../core/dom.js';
 import { toast } from '../core/toast.js';
@@ -22,7 +23,7 @@ export async function saveImage(canvas) {
   g.textAlign = 'right';
   const credit = inStudio()
     ? 'ANATOMIA MD · Human Reference Atlas (HuBMAP), CC BY 4.0'
-    : 'ANATOMIA MD · BodyParts3D © DBCLS, CC BY-SA 2.1 JP';
+    : `ANATOMIA MD · ${female ? 'Human Reference Atlas, CC BY 4.0' : 'BodyParts3D © DBCLS, CC BY-SA 2.1 JP'}`;
   g.fillText(credit, out.width - size, out.height - size);
   const blob = await new Promise(done => out.toBlob(done, 'image/png'));
   const filename = `anatomia-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.png`;

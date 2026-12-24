@@ -560,3 +560,66 @@ ilium_compact_bone	Ilium, os compact
 ilium_spongy_bone	Ilium, os spongieux
 ischium_compact_bone	Ischium, os compact
 ischium_spongy_bone	Ischium, os spongieux
+skin	Peau
+palpebral_conjunctiva_of_right_upper_eyelid	Conjonctive de la paupière supérieure droite
+palpebral_conjunctiva_of_right_lower_eyelid	Conjonctive de la paupière inférieure droite
+palpebral_conjunctiva_of_left_upper_eyelid	Conjonctive de la paupière supérieure gauche
+palpebral_conjunctiva_of_left_lower_eyelid	Conjonctive de la paupière inférieure gauche
+eigth_thoracic_spinal_cord_segment	Huitième segment thoracique de la moelle spinale
+palatine_tonsil	Tonsille palatine
+sphincter_of_heptopancreatic_ampulla	Sphincter de l'ampoule hépato-pancréatique
+duodenum_horizontal	Partie horizontale du duodénum
+jejenum	Jéjunum
+capsule_of_the_liver	Capsule du foie
+diaphragmatic_surface_of_liver	Face diaphragmatique du foie
+left_superomedial_segment	Segment médial supérieur gauche du foie
+left_superomedial_segment1	Segment médial supérieur gauche du foie (2)
+quadrate_lobe	Lobe carré
+caudate_lobe	Lobe caudé
+ucinate_process1	Processus unciné du pancréas
+right_ureter	Uretère droit
+left_ureter	Uretère gauche
+left_ventricle	Ventricule gauche
+right_ventricle	Ventricule droit
+papillary_muscle_of_heart_ant	Muscle papillaire antérieur
+papillary_muscle_of_heart_antlat	Muscle papillaire antérolatéral
+papillary_muscle_of_heart_med	Muscle papillaire médial
+papillary_muscle_of_heart_pos	Muscle papillaire postérieur
+papillary_muscle_of_heart_posmed	Muscle papillaire postéromédial
+left_renal_vein	Veine rénale gauche
+right_renal_vein	Veine rénale droite
+left_common_iliac_vein	Veine iliaque commune gauche
+right_common_iliac_vein	Veine iliaque commune droite
+median_sacral_vein	Veine sacrale médiane
+inferior_pancreaticoduodenal_vein	Veine pancréatico-duodénale inférieure
+superior_rectal_artery	Artère rectale supérieure
+left_marginal_vein	Veine marginale gauche
+left_circumflex_artery	Rameau circonflexe de l'artère coronaire gauche
+left_posterior_descending_branch_of_circumflex_branch_of_left_coronary_artery	Rameau interventriculaire postérieur gauche du rameau circonflexe
+posterior_left_ventricular_branch	Rameau postérieur du ventricule gauche
+lingula_superior_bronchopulmonary_segment	Segment lingulaire supérieur
+lingula_inferior_bronchopulmonary_segment	Segment lingulaire inférieur
+left_posterior_basal_bronchopulmonary_segment	Segment basal postérieur gauche
+right_lateral_bronchopulmonary_segmennt	Segment latéral droit
+right_anterior_bronchopulmonary_segm	Segment antérieur droit
+epiglotic_cartilage	Cartilage épiglottique
+cartilage_of_main_bronchus	Cartilage des bronches principales
+cartilage_of_lobar_bronchus	Cartilage des bronches lobaires
+cartilage_of_tertiary_bronchus	Cartilage des bronches segmentaires
+left_posterior_bronchus	Bronche postérieure gauche
+left_lingula_inferior_bronchi	Bronche lingulaire inférieure gauche
+right_inferior_lobar_bronchus	Bronche lobaire inférieure droite
+right_posterior_basal_bronchus	Bronche basale postérieure droite
+thymus_lobe	Lobe du thymus
+afferent_lymphatic_vessel	Vaisseau lymphatique afférent
+capsule_of_lymph_node	Capsule du nœud lymphatique
+follicles	Follicules lymphatiques
+efferent_lymph_node	Vaisseau lymphatique efférent
+medulla_of_lymph_node	Médulla du nœud lymphatique
+paracortex	Paracortex
+blood_vasculature	Vaisseaux sanguins du nœud lymphatique
+right_tibial_collateral_ligament	Ligament collatéral tibial droit
+anterior_cruciate_ligament_of_knee	Ligament croisé antérieur du genou
+posterior_cruciate_ligament_of_knee	Ligament croisé postérieur du genou
+trochlear_groove	Gorge trochléaire
+distal_most_point_of_medial_condyle	Point le plus distal du condyle médial

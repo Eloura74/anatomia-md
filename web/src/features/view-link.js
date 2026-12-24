@@ -1,4 +1,5 @@
 // Lien de vue : decrire ce qui est affiche, puis le reconstruire.
+import { female, switchBody } from '../body/sex.js';
 import { app, state } from '../core/app.js';
 import { $ } from '../core/dom.js';
 import { toast } from '../core/toast.js';
@@ -7,7 +8,7 @@ import { refresh } from '../body/visibility.js';
 import { select, isolate, reset } from '../body/selection.js';
 import { setMode, syncClip, inStudio } from '../body/modes.js';
 import { startTour, showStep } from '../body/tours.js';
-import { decodeCamera, encodeCamera, showShare } from './share.js';
+import { decodeCamera, encodeCamera, encodeView, showShare } from './share.js';
 
 // Retourne null si la vue ne peut pas encore etre decrite (organe en cours de chargement).
 export function currentView() {
@@ -18,7 +19,7 @@ export function currentView() {
   const concept = state.concept && conceptByName.get(state.concept.en) === state.concept ? state.concept : null;
   const c = state.clip;
   return {
-    m: 'c', l: state.layers.join(''), s: concept?.en || '', iso: state.isolated && concept ? 1 : '',
+    m: 'c', f: female ? 1 : '', l: state.layers.join(''), s: concept?.en || '', iso: state.isolated && concept ? 1 : '',
     r: !state.isolated && (state.reveal || state.context) ? 1 : '', x: state.explode || '',
     cl: c.axis ? [c.axis, c.position, c.tilt, c.flip ? 1 : 0].join(',') : '',
     t: state.tour ? app.meta.tours.findIndex(t => t.title === state.tour.title) : '', e: state.tour ? state.tour.step : '',
@@ -39,6 +40,8 @@ export async function restoreView(view, { smooth = false } = {}) {
     if (await app.studio.restore(view)) aim(app.studio.viewer);
     return;
   }
+  // La vue concerne l'autre corps : changer, puis retrouver la meme adresse.
+  if ((view.f === '1') !== female && switchBody(!female, encodeView(view))) return;
   await setMode('body');
   reset();
   if (/^[012]{8}$/.test(view.l || '')) state.layers = [...view.l].map(Number);

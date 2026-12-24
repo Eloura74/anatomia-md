@@ -1,6 +1,7 @@
 // Lecteur des animations de physiologie : enchaine les phases et applique les effets aux pieces.
 import * as THREE from 'three';
 import { app, state } from '../../core/app.js';
+import { female } from '../../body/sex.js';
 import { $, el } from '../../core/dom.js';
 import { toast } from '../../core/toast.js';
 import { refresh } from '../../body/visibility.js';
@@ -15,7 +16,9 @@ const SECONDS = 5; // duree de lecture d'une phase, sans rapport avec la duree r
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 let run = null;
 
-const info = id => app.meta.physiology.find(s => s.id === id);
+// Les animations du corps entier s'appuient sur des pieces du corps masculin ; le corps feminin ne garde que les organes.
+const scenarios = () => app.meta.physiology.filter(s => !female || SCENARIOS[s.id]?.organ);
+const info = id => scenarios().find(s => s.id === id);
 let watcher = null;
 // Prevenu a chaque phase affichee (et a la fermeture).
 export const onPhase = fn => { watcher = fn; };
@@ -182,7 +185,7 @@ export function physiologyButton(organ) {
 }
 
 export function bindPhysiology() {
-  const buttons = where => app.meta.physiology.map(s => {
+  const buttons = where => scenarios().map(s => {
     const button = el('button', null, { onclick: () => startPhysiology(s.id) });
     button.dataset.physio = s.id;
     button.append(el('span', s.title), where ? el('small', `${s.phases.length} phases`) : '');
@@ -207,5 +210,5 @@ export function bindPhysiology() {
   };
   window.addEventListener('keydown', e => { if (e.key === 'Escape' && run) { e.preventDefault(); $('physio-quit').click(); } }, true);
   onLeave(stopPhysiology);
-  addCommands(() => app.meta.physiology.map(s => ({ group: 'Physiologie', title: s.title, keywords: 'animation fonctionnement', run: () => startPhysiology(s.id) })));
+  addCommands(() => scenarios().map(s => ({ group: 'Physiologie', title: s.title, keywords: 'animation fonctionnement', run: () => startPhysiology(s.id) })));
 }

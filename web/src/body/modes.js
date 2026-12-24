@@ -4,6 +4,7 @@ import { $ } from '../core/dom.js';
 import { toast } from '../core/toast.js';
 import { quiz } from '../features/quiz.js';
 import { refresh } from './visibility.js';
+import { female } from './sex.js';
 import { setMeasure, scheduleLabels } from './overlay.js';
 
 const POPOVERS = ['pop-clip', 'pop-explode', 'pop-dissect', 'pop-physio'];
@@ -50,7 +51,12 @@ const STUDIO_OF = [
   [/colon|jejunum|ileum|duodenum|pancreas|intestine|rectum/, 'digestif'], [/bladder|prostate|urethra|seminal|deferent|vas deferens/, 'pelvis'],
   [/patella|menisc/, 'genou'], [/spinal cord|vertebra/, 'rachis'], [/spleen/, 'rate'],
 ];
-export const studioOf = concept => concept && STUDIO_OF.find(([re]) => re.test(concept.en))?.[1];
+// Le corps feminin a ses propres organes detailles pour l'appareil genital, le sein et le bassin.
+const STUDIO_OF_FEMALE = [
+  [/uterus|uterine|ovar|vagina|cervix|fallopian|mesosalpinx|ampulla/, 'uterus'], [/mammary|nipple|areola|breast|lactiferous/, 'sein'],
+  [/bladder|urethra|pubis|ilium|ischium/, 'bassin'],
+];
+export const studioOf = concept => concept && [...(female ? STUDIO_OF_FEMALE : []), ...STUDIO_OF].find(([re]) => re.test(concept.en))?.[1];
 
 export const inStudio = () => document.body.classList.contains('studio');
 

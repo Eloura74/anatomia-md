@@ -8,6 +8,7 @@ import { cards, correct, muscles, tours } from '../../scripts/lib/content.mjs';
 
 const json = async file => JSON.parse(await readFile(file, 'utf8'));
 const load = async () => [await json(path.join(PATHS.body, 'atlas.json')), await json(path.join(PATHS.organs, 'organs.json'))];
+const loadFemale = () => json(path.join(PATHS.female, 'atlas.json'));
 
 test('la copie Unreal du lexique est a jour (sinon : npm run sync:unreal)', async () => {
   for (const name of ['fiches_fr.txt', 'noms_fr.tsv', 'organes_fr.tsv', 'visites_fr.txt']) {
@@ -18,7 +19,7 @@ test('la copie Unreal du lexique est a jour (sinon : npm run sync:unreal)', asyn
 test('les corrections de noms s appliquent et restent symetriques', async () => {
   const [meta, catalog] = await load();
   const before = new Map(catalog.organs.find(o => o.id === 'cerveau').parts.map(p => [p.id, p.fr]));
-  await correct(meta, catalog);
+  await correct(meta, catalog, await loadFemale());
   const brain = catalog.organs.find(o => o.id === 'cerveau').parts;
   assert.ok(brain.some(p => p.fr !== before.get(p.id)), 'aucun nom corrige');
   assert.equal(brain.filter(p => p.unverified).length, 6);
@@ -41,5 +42,18 @@ test('fiches des muscles : chaque nom existe dans le modele et chaque entree est
   for (const muscle of list) {
     assert.ok(muscle.title && muscle.url?.startsWith('https://theodora.com/anatomy/'), `sans titre ou sans source : ${muscle.name}`);
     assert.ok(muscle.origin || muscle.nerve || muscle.note, `entree vide : ${muscle.name}`);
+  }
+});
+
+test('corps feminin : chaque piece a un nom francais, gauche et droite sont du bon cote', async () => {
+  const [meta, catalog] = await load();
+  const female = await loadFemale();
+  await correct(meta, catalog, female);
+  for (const p of female.parts) assert.ok(p.fr, `sans nom francais : ${p.en}`);
+  assert.equal(new Set(female.parts.map(p => p.id)).size, female.parts.length, 'identifiants en double');
+  // Vu de face, la gauche du sujet est du cote des x positifs.
+  const side = name => { const p = female.parts.find(q => q.en === name); assert.ok(p, `absent : ${name}`); return p.mesh.center?.[0] ?? (p.mesh.min[0] + p.mesh.max[0]) / 2; };
+  for (const thing of ['nipple', 'ovary', 'round ligament of uterus']) {
+    assert.ok(side(`left ${thing}`) > side(`right ${thing}`), `${thing} : gauche et droite inversees`);
   }
 });

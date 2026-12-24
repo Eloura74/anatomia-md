@@ -11,6 +11,7 @@ export const PATHS = {
   unrealLexique: at('unreal', 'Content', 'Lexique'),
   body: at('assets', 'anatomy', 'body'),
   organs: at('assets', 'anatomy', 'organs'),
+  female: at('assets', 'anatomy', 'female'),
   plans: at('server', 'plans.json'),
   public: at('public'),
   offline: at('dist', 'offline'),

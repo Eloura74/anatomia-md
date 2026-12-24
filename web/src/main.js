@@ -1,5 +1,6 @@
 // Point d'entree : charge les donnees, cree la vue 3D puis branche les fonctionnalites.
 import * as THREE from 'three';
+import { BODY_FILES, bindSex } from './body/sex.js';
 import { app, state, LAYERS, PRESETS } from './core/app.js';
 import { $ } from './core/dom.js';
 import { toast } from './core/toast.js';
@@ -112,7 +113,7 @@ async function streamBody() {
   for (const layer of order) {
     const text = `Chargement : ${LAYERS[layer].name.toLowerCase()} · ${Math.round(done / total * 100)} %`;
     $(first ? 'load-text' : 'streaming').textContent = text;
-    await viewer.addLayer(layer, await readBinary(`layer${layer}`));
+    await viewer.addLayer(layer, await readBinary(BODY_FILES.layer(layer)));
     done += meta.files[layer].bytes;
     $('load-bar').style.width = `${done / total * 100}%`;
     refresh();
@@ -147,12 +148,13 @@ async function loadStudio() {
 }
 
 async function main() {
-  app.meta = await readJson('atlas');
+  app.meta = await readJson(BODY_FILES.atlas);
   buildConcepts(app.meta);
   app.viewer = createViewer(app.meta);
   setupPrefs();
   app.viewer.start();
   bindUi();
+  bindSex();
   setupInstall();
   await streamBody();
   await loadStudio();

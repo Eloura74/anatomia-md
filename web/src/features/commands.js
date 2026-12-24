@@ -1,5 +1,6 @@
 // Registre des commandes : tout ce que l'application sait faire, sous un nom cherchable.
 // Une nouvelle fonctionnalite s'y declare pour apparaitre dans la palette (Ctrl + K).
+import { female, switchBody } from '../body/sex.js';
 import { app, PRESETS, VIEWS } from '../core/app.js';
 import { $ } from '../core/dom.js';
 import { setMode, inStudio } from '../body/modes.js';
@@ -39,6 +40,7 @@ export function addBaseCommands() {
     { group: 'Outil', title: 'Enregistrer une image', keywords: 'capture png', run: click('btn-capture') },
     { group: 'Outil', title: 'Revenir à l’accueil', keywords: 'reinitialiser', run: body(reset) },
     { group: 'Réglage', title: 'Apparence et taille du texte', keywords: 'theme clair sombre fond', run: click('btn-look') },
+    { group: 'Vue', title: female ? 'Afficher le corps masculin' : 'Afficher le corps féminin', keywords: 'femme homme sexe', run: () => switchBody(!female) },
     { group: 'Réglage', title: 'Aide, commandes et sources', run: click('btn-help') },
   ]);
 }

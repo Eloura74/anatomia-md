@@ -10,9 +10,16 @@
     { "organe": "uterus", "ids": "^VH_F_(left|right)_round_ligament_of_uterus$",
       "motif": "Modèle féminin : le ligament rond nommé gauche est du côté droit du corps, et inversement." },
     { "organe": "corps", "noms": "^brachium of (left|right) superior colliculus$",
-      "motif": "La pièce nommée gauche est à droite de la pièce nommée droite." }
+      "motif": "La pièce nommée gauche est à droite de la pièce nommée droite." },
+    { "organe": "corps_femme", "ids": "^Allen_.*_[LR](_[a-z0-9]+)?$",
+      "motif": "Corps féminin : comme chez l'homme, les paires de l'encéphale portent le côté opposé à leur position." },
+    { "organe": "corps_femme", "ids": "^VH_F_(left|right)_round_ligament_of_uterus$",
+      "motif": "Corps féminin : le ligament rond nommé gauche est du côté droit du corps, et inversement." }
   ],
   "noms_a_verifier": [
+    { "organe": "corps_femme", "ids": "^Allen_frontal_pole_[LR]", "repere": "A", "motif": "Même erreur de placement que chez l'homme." },
+    { "organe": "corps_femme", "ids": "^Allen_frontomarginal_gyrus_[LR]", "repere": "B", "motif": "Même erreur de placement que chez l'homme." },
+    { "organe": "corps_femme", "ids": "^Allen_perirhinal_gyrus[a-zA-Z_]*_[LR]", "repere": "C", "motif": "Même erreur de placement que chez l'homme." },
     { "organe": "cerveau", "ids": "^Allen_frontal_pole_[LR]", "repere": "A",
       "motif": "Nommée « pôle frontal » mais située en arrière et en bas de l'hémisphère." },
     { "organe": "cerveau", "ids": "^Allen_frontomarginal_gyrus_[LR]", "repere": "B",

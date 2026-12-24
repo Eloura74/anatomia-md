@@ -99,10 +99,11 @@ export async function physiology() {
 }
 
 // Applique content/lexique/corrections_source.json aux noms du corps et des organes.
-export async function correct(meta, catalog) {
+export async function correct(meta, catalog, female) {
   const rules = JSON.parse(await readFile(path.join(PATHS.lexique, 'corrections_source.json'), 'utf8'));
   const sets = Object.fromEntries(catalog.organs.map(o => [o.id, o.parts]));
   sets.corps = meta.parts;
+  sets.corps_femme = female.parts;
   const opposite = { left: 'right', right: 'left', L: 'R', R: 'L' };
   for (const rule of rules.inverser_cotes) {
     const [key, field] = rule.noms ? ['noms', 'en'] : ['ids', 'id'];
@@ -121,8 +122,8 @@ export async function correct(meta, catalog) {
     const matched = sets[rule.organe].filter(p => pattern.test(p.id));
     assert.ok(matched.length, `correction sans objet : ${rule.ids}`);
     for (const p of matched) {
-      const right = p.en.includes('(right)');
-      p.origin = p.en.replace(/ \([^(]*$/, '');
+      const right = /(^right |\(right\))/.test(p.en);
+      p.origin = p.en.replace(/^(left|right) | \([^(]*$/g, '');
       p.fr = `aire corticale à vérifier ${rule.repere} (${right ? 'côté droit' : 'côté gauche'})`;
       p.en = `unverified cortical area ${rule.repere} (${right ? 'right' : 'left'})`;
       p.unverified = true;

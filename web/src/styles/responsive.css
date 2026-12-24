@@ -16,7 +16,8 @@
 @media (max-width: 860px) {
   .search kbd, #btn-capture, #views, #legal, .brand { display: none; }
   #top { gap: 8px; padding: 8px; flex-wrap: wrap; }
-  .search { order: 3; flex-basis: 100%; max-width: none; }
+  .search { order: 3; flex: 1 1 calc(100% - 146px); max-width: none; margin: 0; }
+  .sexes { order: 4; }
   .modes button { padding: 6px 9px; font-size: 12px; }
   .modes .long { display: none; }
   .actions button { padding: 6px 8px; }

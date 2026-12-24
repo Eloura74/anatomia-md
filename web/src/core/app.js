@@ -1,4 +1,5 @@
 // Contexte partage de l'application : les modules du corps entier lisent et modifient ces objets.
+import { female } from '../body/sex.js';
 export const LAYERS = [
   { id: 0, name: 'Peau', color: '#c99a83' }, { id: 1, name: 'Muscles', color: '#c2483d' },
   { id: 2, name: 'Squelette', color: '#d9ccae' }, { id: 3, name: 'Artères', color: '#e0433b' },
@@ -18,7 +19,8 @@ export const PRESETS = [
 export const VIEWS = { front: [0, 0, 1], back: [0, 0, -1], right: [-1, 0, 0], left: [1, 0, 0], top: [0, 1, 0.001] };
 
 export const initialState = () => ({
-  layers: PRESETS[0].layers.slice(), hidden: new Set(), isolated: null, selection: new Set(), concept: null,
+  // Corps feminin : la peau translucide donne la silhouette, les muscles y manquant.
+  layers: female ? [1, ...PRESETS[0].layers.slice(1)] : PRESETS[0].layers.slice(), hidden: new Set(), isolated: null, selection: new Set(), concept: null,
   context: false, reveal: false, isolatedQuiet: false, explode: 0, clip: { axis: 0, position: 0.5, tilt: 0.5, flip: false },
   labels: false, measure: null, tour: null, scene: null, history: [],
 });

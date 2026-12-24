@@ -55,24 +55,28 @@ async function load() {
   meta.tours = await tours(names);
   meta.physiology = await physiology();
   meta.muscles = await muscles();
+  // Corps feminin : memes textes, mais ni les visites (noms du corps masculin) ni les animations du corps entier.
+  const female = await json(path.join(PATHS.female, 'atlas.json'));
+  Object.assign(female, { cards: meta.cards, tours: [], physiology: meta.physiology, muscles: meta.muscles });
   const catalog = await json(path.join(PATHS.organs, 'organs.json'));
   for (const organ of catalog.organs) organ.premium = !plans.free_organs.includes(organ.id);
-  await correct(meta, catalog);
+  await correct(meta, catalog, female);
   const unknown = plans.free_organs.filter(id => !catalog.organs.some(o => o.id === id));
   if (unknown.length) throw new Error(`server/plans.json : organes inconnus ${unknown}`);
-  return { meta, catalog };
+  return { meta, female, catalog };
 }
 
 export async function build({ offline = true } = {}) {
-  const { meta, catalog } = await load();
+  const { meta, female, catalog } = await load();
   const layers = Object.entries(meta.files).map(([layer, info]) => [layer, path.join(PATHS.body, info.name)]);
+  const femaleLayers = Object.entries(female.files).map(([layer, info]) => [layer, path.join(PATHS.female, info.name)]);
   const organFile = organ => path.join(PATHS.organs, `organ_${organ.id}.bin`);
   const thumb = organ => path.join(PATHS.organs, 'thumbs', `${organ.id}.jpg`);
 
   // L'empreinte des sources et des donnees sert de numero de version au cache.
   const digest = createHash('sha256');
-  for (const file of [...await walk(PATHS.src), ...layers.map(l => l[1]), ...catalog.organs.map(organFile)]) digest.update(await readFile(file));
-  digest.update(JSON.stringify(meta) + JSON.stringify(catalog));
+  for (const file of [...await walk(PATHS.src), ...layers.map(l => l[1]), ...femaleLayers.map(l => l[1]), ...catalog.organs.map(organFile)]) digest.update(await readFile(file));
+  digest.update(JSON.stringify(meta) + JSON.stringify(female) + JSON.stringify(catalog));
   const version = digest.digest('hex').slice(0, 10);
 
   const script = await bundle(ENTRY.script, { format: 'iife', target: 'es2022', define: { BUILD: JSON.stringify(version) } });
@@ -87,6 +91,8 @@ export async function build({ offline = true } = {}) {
   await mkdir(out('data', 'thumbs'), { recursive: true });
   await writeFile(out('data', 'atlas.json'), JSON.stringify(meta));
   for (const [layer, file] of layers) await cp(file, out('data', `layer${layer}.bin`));
+  await writeFile(out('data', 'atlas_f.json'), JSON.stringify(female));
+  for (const [layer, file] of femaleLayers) await cp(file, out('data', `f_layer${layer}.bin`));
   const web = structuredClone(catalog);
   for (const organ of web.organs) {
     if (!organ.premium) await cp(organFile(organ), out('data', `organ_${organ.id}.bin`));
@@ -113,6 +119,8 @@ export async function build({ offline = true } = {}) {
     const base64 = async file => (await readFile(file)).toString('base64');
     const blobs = { atlas: JSON.stringify(meta) };
     for (const [layer, file] of layers) blobs[`layer${layer}`] = JSON.stringify({ b64: await base64(file) });
+    blobs.atlas_f = JSON.stringify(female);
+    for (const [layer, file] of femaleLayers) blobs[`f_layer${layer}`] = JSON.stringify({ b64: await base64(file) });
     const full = structuredClone(catalog);
     for (const organ of full.organs) {
       organ.premium = false;

@@ -1,6 +1,7 @@
 // Selection, fiche de la structure et actions sur la selection.
 import * as THREE from 'three';
 import { app, state, initialState } from '../core/app.js';
+import { female, BODY_SOURCE } from './sex.js';
 import { $, el } from '../core/dom.js';
 import { label } from '../core/text.js';
 import { cardFor, containing, contained, muscleFor } from './concepts.js';
@@ -58,8 +59,12 @@ export function showSheet(concept) {
   const children = contained(concept).slice(0, 30);
   $('children').replaceChildren(...children.map(chip));
   $('children-block').hidden = !children.length;
-  $('act-studio').hidden = !studioOf(concept);
-  $('ids').textContent = `${concept.id} · ${concept.els.length} pièce${concept.els.length > 1 ? 's' : ''} · BodyParts3D 3.0`;
+  const organ = studioOf(concept);
+  $('act-studio').hidden = !organ;
+  // Depuis le corps feminin, l'atelier n'a pour la plupart des organes qu'un modele masculin : le dire.
+  const male = female && organ && app.catalog?.organs.find(o => o.id === organ)?.sex !== 'f';
+  $('act-studio').textContent = male ? "Voir l'organe en détail (modèle masculin)" : "Voir l'organe en détail";
+  $('ids').textContent = `${concept.id} · ${concept.els.length} pièce${concept.els.length > 1 ? 's' : ''} · ${BODY_SOURCE}`;
   $('info').scrollTop = 0;
 }
 

@@ -1,5 +1,6 @@
 // Structures nommees : pieces seules et ensembles ("poumon droit" = plusieurs pieces).
 import { app } from '../core/app.js';
+import { female } from './sex.js';
 import { fold } from '../core/text.js';
 
 export const concepts = [];
@@ -23,7 +24,8 @@ export function conceptOfPart(i) {
 }
 
 export function cardFor(concept) {
-  const keys = c => [c.en, c.en.replace(/\b(left|right)\b/, '*')];
+  // Sein, uterus, bassin : le corps feminin reprend les fiches de l'atelier (cle "female ...").
+  const keys = c => [...(female ? [`female ${c.en}`] : []), c.en, c.en.replace(/\b(left|right)\b/, '*')];
   for (const k of keys(concept)) if (app.meta.cards[k]) return { text: app.meta.cards[k], of: null, key: k };
   // Sinon, la fiche du plus petit ensemble qui contient la structure.
   for (const parent of concepts) {
