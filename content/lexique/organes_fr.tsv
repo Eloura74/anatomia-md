@@ -499,3 +499,64 @@ second_sacral_spinal_cord_segment	Moelle sacrée, segment S2
 third_sacral_spinal_cord_segment	Moelle sacrée, segment S3
 fourth_sacral_spinal_cord_segment	Moelle sacrée, segment S4
 fifth_sacral_spinal_cord_segment	Moelle sacrée, segment S5
+; Corps feminin (appareil genital, sein, placenta, bassin). Traductions NON RELUES.
+vagina	Vagin
+cervicovaginal_junction	Jonction cervico-vaginale
+ampulla_of_uterine_tube	Ampoule de la trompe utérine
+isthmus_of_fallopian_tube	Isthme de la trompe utérine
+fibria_of_uterine_tube	Franges de la trompe utérine
+uterine_tube_infundibulum	Infundibulum de la trompe utérine
+uterovesical_pouch	Cul-de-sac vésico-utérin
+right_round_ligament_of_uterus	Ligament rond de l'utérus droit
+left_round_ligament_of_uterus	Ligament rond de l'utérus gauche
+right_uterosacral_ligament	Ligament utéro-sacré droit
+left_uterosacral_ligament	Ligament utéro-sacré gauche
+right_cardinal_ligament_of_uterus	Ligament cardinal de l'utérus droit
+left_cardinal_ligament_of_uterus	Ligament cardinal de l'utérus gauche
+suspensory_ligament_of_ovary	Ligament suspenseur de l'ovaire
+ovarian_ligament	Ligament propre de l'ovaire
+broad_ligament	Ligament large
+mesosalpinx	Mésosalpinx
+mesovarium	Mésovarium
+left_ovary	Ovaire gauche
+right_ovary	Ovaire droit
+abdominal_ostium_of_uterine_tube	Ostium abdominal de la trompe utérine
+body_of_uterus	Corps de l'utérus
+fundus_of_uterus	Fond de l'utérus
+cornua	Cornes de l'utérus
+lower_uterine_segment	Segment inférieur de l'utérus
+posterior_wall_of_uterus	Paroi postérieure de l'utérus
+anterior_wall_of_uterus	Paroi antérieure de l'utérus
+cervix	Col de l'utérus
+internal_cervical_os	Orifice interne du col de l'utérus
+external_cervical_os	Orifice externe du col de l'utérus
+fundus_of_urinary_bladder_base	Fond (base) de la vessie
+left_uterine_artery	Artère utérine gauche
+right_uterine_artery	Artère utérine droite
+left_uterine_vein	Veine utérine gauche
+right_uterine_vein	Veine utérine droite
+internal_iliac_vein	Veine iliaque interne
+internal_pudendal_vein	Veine pudendale interne
+fat	Tissu adipeux du sein
+areolar_tubercles	Tubercules de l'aréole
+nipple	Mamelon
+areola	Aréole
+mammary_lobes	Lobes mammaires
+main_lactiferous_ducts	Conduits lactifères principaux
+main_lactiferous_sinuses	Sinus lactifères principaux
+suspensory_ligaments	Ligaments suspenseurs du sein
+basal_plate	Plaque basale du placenta
+chorionic_plate	Plaque chorionique
+placenta_vessels	Vaisseaux placentaires
+amnion	Amnios
+umbilical_cord	Cordon ombilical
+umbilical_artery	Artère ombilicale
+umbilical_vein	Veine ombilicale
+sacrum	Sacrum
+coccyx	Coccyx
+pubis_spongy_bone	Pubis, os spongieux
+pubis_compact_bone	Pubis, os compact
+ilium_compact_bone	Ilium, os compact
+ilium_spongy_bone	Ilium, os spongieux
+ischium_compact_bone	Ischium, os compact
+ischium_spongy_bone	Ischium, os spongieux

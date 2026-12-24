@@ -172,7 +172,7 @@ export async function createAccount({ toast, onPlan }) {
       h('p', { textContent: 'Le corps entier reste gratuit, pour tout le monde.' }),
       h('div', { className: 'plans' },
         plan('Découverte', 'Gratuit', ['Corps entier, coupes et vues éclatées', 'Visites guidées et exercices', 'Organes : cœur, cerveau, reins']),
-        plan('Pro', config.prices?.monthly || '', ['Les onze organes détaillés', 'Tous les exercices par organe'],
+        plan('Pro', config.prices?.monthly || '', ['Tous les organes détaillés', 'Tous les exercices par organe'],
           h('button', { className: 'primary', textContent: 'S’abonner au mois', onclick: subscribe('monthly') }),
           config.prices?.yearly && h('button', { textContent: `À l’année — ${config.prices.yearly}`, onclick: subscribe('yearly') })),
         plan('Établissement', 'Sur devis', ['Accès Pro pour une classe ou une promotion', 'Un code à saisir, sans compte élève'],

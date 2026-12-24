@@ -137,3 +137,42 @@ https://openstax.org/books/anatomy-and-physiology/pages/8-4-bones-of-the-lower-l
 
 Source : OpenStax, Anatomy and Physiology 2e, §20.5
 https://openstax.org/books/anatomy-and-physiology-2e/pages/20-5-circulatory-pathways
+@female uterus
+• Utérus : organe musculaire qui accueille et nourrit l'embryon ; environ 7 cm de long sur 5 cm de large hors grossesse.
+• Trois régions : le fond, au-dessus de l'abouchement des trompes, le corps, et le col qui fait saillie dans le vagin.
+• Paroi en trois couches : périmétrium, myomètre (muscle lisse) et endomètre, qui s'épaissit à chaque cycle.
+• Maintenu notamment par les ligaments larges, ronds et utéro-sacrés.
+• Ovaires : deux glandes de 2 à 3 cm, qui produisent les ovocytes et des hormones.
+• Trompes utérines : isthme, ampoule (lieu habituel de la fécondation) et infundibulum bordé de franges.
+
+Source : OpenStax, Anatomy and Physiology 2e, §27.2
+https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system
+@female breast
+• Organe annexe de l'appareil reproducteur, dont la fonction est la lactation.
+• La glande mammaire est une glande sudoripare modifiée, organisée en lobes.
+• Le lait quitte le sein par le mamelon, grâce à 15 à 20 conduits lactifères précédés chacun d'un sinus lactifère.
+• L'aréole est la zone pigmentée qui entoure le mamelon.
+• Le tissu adipeux autour des lobes détermine la taille du sein, sans effet sur la quantité de lait produite.
+• Des ligaments suspenseurs relient le tissu mammaire au derme.
+
+Source : OpenStax, Anatomy and Physiology 2e, §27.2
+https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system
+@female placenta
+• Organe temporaire de la grossesse, formé de tissus de l'embryon et de tissus maternels.
+• Sa mise en place est achevée entre la 14e et la 16e semaine.
+• Il assure les échanges nutritifs et respiratoires, l'élimination des déchets et une fonction hormonale.
+• Le cordon ombilical contient deux artères, qui portent le sang du fœtus au placenta, et une veine, qui ramène le sang oxygéné.
+• Les sangs maternel et fœtal échangent des substances sans échange de cellules sanguines.
+• Il laisse passer des substances nocives, comme l'alcool, la nicotine et certains agents infectieux.
+
+Source : OpenStax, Anatomy and Physiology 2e, §28.2
+https://openstax.org/books/anatomy-and-physiology-2e/pages/28-2-embryonic-development
+@female pelvis
+• Le bassin réunit les deux os coxaux, le sacrum et le coccyx.
+• Chaque os coxal résulte de la fusion de trois os : l'ilium, l'ischium et le pubis.
+• L'acétabulum, où se loge la tête du fémur, réunit ces trois parties.
+• Le bassin porte le poids du tronc, donne attache à des muscles et protège les organes pelviens.
+• Comparé au bassin masculin, le bassin féminin est plus large, son détroit supérieur plus arrondi, son angle sous-pubien plus ouvert et son petit bassin moins profond : des adaptations à l'accouchement.
+
+Source : OpenStax, Anatomy and Physiology 2e, §8.3
+https://openstax.org/books/anatomy-and-physiology-2e/pages/8-3-the-pelvic-girdle-and-pelvis

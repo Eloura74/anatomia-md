@@ -62,12 +62,12 @@ test('exercices : localiser et nommer', async () => {
   await s.page.click('#quiz-quit');
 });
 
-test('les onze organes s ouvrent', async () => {
+test('les quinze ensembles d organes s ouvrent', async () => {
   const ids = await run(async () => {
     await window.atlas.setMode('studio', 'coeur');
     return [...document.querySelectorAll('#organ-list button')].map(b => b.dataset.id);
   });
-  assert.equal(ids.length, 11);
+  assert.equal(ids.length, 15);
   for (const id of ids) {
     await run(id => window.atlas.studio.open(id), id);
     const [open, count] = await run(() => [window.atlas.studio.organ.id, window.atlas.studio.viewer.parts.filter(Boolean).length]);

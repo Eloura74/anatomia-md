@@ -22,6 +22,13 @@ Contrairement à l'application Unreal, la version web **redistribue** des modèl
   https://github.com/hubmapconsortium/ccf-releases (v2.0/models/3d-vh-m-united.glb.zip). Visible Human (NLM) et atlas
   cérébral Allen. Modifications : quantification, retrait de triangles redondants, gros vaisseaux recoupés près du
   cœur, couleurs et grain illustratifs, noms français.
+- Anatomie féminine : Human Reference Atlas, corps féminin v2.0 (`v2.0/models/3d-vh-f-united.glb.7z`, même dépôt).
+  Licence CC BY 4.0 lue dans les fiches officielles `v2.0/markdown/ref-organs/3d-vh-f-*.md` (utérus, ovaires, sein,
+  placenta, bassin) le 24/12/2026. Auteurs : Kristen Browne, Heidi Schlehlein. DOI : HBM228.JBNJ.299 (utérus),
+  HBM378.VWZG.633 et HBM989.SNHP.535 (sein), HBM796.CQJZ.982 (placenta), HBM427.CCRP.887 (bassin).
+- **Manuel OpenStax *Anatomy and Physiology 2e* : licence CC BY-NC-SA 4.0 (pas d'usage commercial)**, constatée le
+  24/12/2026 dans son dépôt officiel. Les fiches n'en reprennent que des faits, reformulés en français et cités ;
+  aucun texte, tableau ni image n'est copié. À faire confirmer par un juriste avant de proposer une offre payante.
 - Bibliothèques : three.js 0.170.0, three-mesh-bvh 0.8.3, meshoptimizer 1.3.0, qrcode-generator 2.0.4 (MIT).
 - Police des titres : Chakra Petch, SIL Open Font License 1.1 (paquet @fontsource/chakra-petch 5.3.1), servie par le
   site ; son texte de licence est joint à `licences.txt`.

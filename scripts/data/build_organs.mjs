@@ -1,6 +1,7 @@
 // Organes detailles du Human Reference Atlas (GLB) -> geometrie quantifiee et compressee, un fichier par organe.
-// usage : node build_organs.mjs <3d-vh-m-united.glb> <noms_organes_fr.tsv> <dossier sortie>
-// Source : HuBMAP Human Reference Atlas, corps masculin v2.0, CC BY 4.0.
+// usage : node build_organs.mjs <3d-vh-[mf]-united.glb> <noms_organes_fr.tsv> <dossier sortie>
+// Source : HuBMAP Human Reference Atlas, corps masculin et feminin v2.0, CC BY 4.0.
+// Le fichier donne le sexe ; seuls les ensembles de ce sexe sont reconstruits, les autres sont conserves.
 import fs from 'node:fs';
 import path from 'node:path';
 import { MeshoptSimplifier, MeshoptEncoder } from 'meshoptimizer';
@@ -31,7 +32,15 @@ const ORGANS = [
 ];
 
 // Enveloppes affichees en transparence pour laisser voir l'interieur.
-const SHELL = /(liver_capsule|kidney_capsule|diaphragmatic_surface$|outer_cortex_of_kidney|renal_column|dura_mater|sclera|bulbar_conjunctiva|palpebral_conjunctiva|cornea$|vitreous_humor|aqueous_humor|tracheal_cartilage$|cervical_vertebra|thoracic_vertebra|lumbar_vertebra)/;
+// Ensembles propres au corps feminin. Le reste (coeur, foie...) vient du corps masculin.
+const FEMALE = [
+  { id: 'uterus', fr: 'Utérus et ovaires', sub: 'Trompes, ligaments, vagin et vaisseaux', take: [{ group: 'VH_F_uterus' }, { group: 'VH_F_ovary' }, { group: 'VH_F_fallopian_tube' }, { group: 'VH_F_ligaments_of_uterus_and_ovaries' }, { group: 'VH_F_vagina' }, { group: 'VH_F_urinary_bladder' }, { group: 'VH_F_blood_vasculature', match: /uterine|internal_iliac|pudendal/ }] },
+  { id: 'sein', fr: 'Sein', sub: 'Lobes, conduits lactifères, graisse', take: [{ group: 'VH_F_mammary_gland' }] },
+  { id: 'placenta', fr: 'Placenta', sub: 'Plaques, amnios et cordon ombilical', take: [{ group: 'VH_F_placenta' }] },
+  { id: 'bassin', fr: 'Bassin féminin', sub: 'Os coxaux, sacrum et coccyx', take: [{ group: 'VH_F_pelvis' }] },
+];
+
+const SHELL = /(_fat_|broad_ligament|mesosalpinx|mesovarium|amnion|uterovesical_pouch|liver_capsule|kidney_capsule|diaphragmatic_surface$|outer_cortex_of_kidney|renal_column|dura_mater|sclera|bulbar_conjunctiva|palpebral_conjunctiva|cornea$|vitreous_humor|aqueous_humor|tracheal_cartilage$|cervical_vertebra|thoracic_vertebra|lumbar_vertebra)/;
 
 // ---------------- Lecture du GLB
 const glb = fs.readFileSync(glbFile);
@@ -88,7 +97,7 @@ const names = new Map(fs.existsSync(namesFile) ? fs.readFileSync(namesFile, 'utf
   .filter(l => l && !l.startsWith(';')).map(l => l.split('\t')) : []);
 const missing = new Set();
 function french(name, group) {
-  let stem = name.replace(/^(VH_M_|Allen_|Yao_)/, '');
+  let stem = name.replace(/^(VH_[MF]_|Allen_|Yao_)/, '');
   let side = '', mark = '';
   let m = stem.match(/^(.*?)_([LR])(?:_([a-z]|\d+))?$/);
   if (m) { stem = m[1]; side = m[2]; mark = m[3] || ''; }
@@ -101,8 +110,11 @@ function french(name, group) {
 }
 
 // ---------------- Conversion
-const catalog = { organs: [] };
-for (const organ of ORGANS) {
+const female = found.some(item => item.group.startsWith('VH_F_'));
+const target = path.join(outDir, 'organs.json');
+const previous = fs.existsSync(target) ? JSON.parse(fs.readFileSync(target, 'utf8')).organs : [];
+const catalog = { organs: previous.filter(o => (o.sex === 'f') !== female) };
+for (const organ of female ? FEMALE : ORGANS) {
   const chunks = [], parts = [];
   let size = 0, triangles = 0;
   let window_ = null;
@@ -158,9 +170,10 @@ for (const organ of ORGANS) {
   }
   if (!parts.length) throw new Error('Organe vide : ' + organ.id);
   fs.writeFileSync(path.join(outDir, `organ_${organ.id}.bin`), Buffer.concat(chunks));
-  catalog.organs.push({ id: organ.id, fr: organ.fr, sub: organ.sub, bytes: size, triangles, parts });
+  catalog.organs.push({ id: organ.id, ...(female && { sex: 'f' }), fr: organ.fr, sub: organ.sub, bytes: size, triangles, parts });
   console.log(organ.id.padEnd(10), String(parts.length).padStart(4), 'pieces', String(triangles).padStart(8), 'triangles', (size / 1e6).toFixed(2), 'Mo');
 }
-fs.writeFileSync(path.join(outDir, 'organs.json'), JSON.stringify(catalog));
+catalog.organs.sort((a, b) => (a.sex === 'f') - (b.sex === 'f'));
+fs.writeFileSync(target, JSON.stringify(catalog));
 console.log('noms sans traduction :', missing.size);
 if (process.env.LIST_MISSING) console.log([...missing].join('\n'));

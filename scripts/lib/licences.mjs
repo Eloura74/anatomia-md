@@ -12,13 +12,20 @@ const MODELS = [
   'Copie obtenue via https://github.com/Kevin-Mattheus-Moerman/BodyParts3D',
   'Modifications : surfaces simplifiees et quantifiees. Les modeles derives restent sous la meme licence.',
   '',
-  'Organes detailles : Human Reference Atlas (HuBMAP, NIH), corps masculin v2.0, https://humanatlas.io',
+  'Organes detailles : Human Reference Atlas (HuBMAP, NIH), corps masculin et feminin v2.0, https://humanatlas.io',
   'licence Creative Commons Attribution 4.0 International (CC BY 4.0)',
   'https://creativecommons.org/licenses/by/4.0/',
   "Construit a partir du Visible Human (National Library of Medicine) et de l'atlas cerebral Allen.",
   'Modifications : quantification, triangles redondants retires (0,01 mm), gros vaisseaux recoupes pres du coeur,',
   'couleurs et grain de surface illustratifs, noms francais ajoutes, noms errones de la source corriges',
   '(cotes gauche/droite inverses, trois aires corticales marquees a verifier).',
+  '',
+  'Corps feminin (objets de reference 3D, CC BY 4.0), auteurs : Kristen Browne et Heidi Schlehlein.',
+  'Uterus : https://doi.org/10.48539/HBM228.JBNJ.299',
+  'Sein : https://doi.org/10.48539/HBM378.VWZG.633 et https://doi.org/10.48539/HBM989.SNHP.535',
+  'Placenta : https://doi.org/10.48539/HBM796.CQJZ.982',
+  'Bassin : https://doi.org/10.48539/HBM427.CCRP.887',
+  'Les trompes, ovaires, ligaments et vaisseaux feminins viennent du meme fichier (HuBMAP CCF 3D Reference Object Library).',
 ];
 const LIBRARIES = [['three', 'LICENSE'], ['three-mesh-bvh', 'LICENSE'], ['meshoptimizer', 'LICENSE.md'], ['qrcode-generator', 'LICENSE'], ['@fontsource/chakra-petch', 'LICENSE']];
 

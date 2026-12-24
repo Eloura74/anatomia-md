@@ -72,7 +72,8 @@ export function createStudio({ catalog, cards, loadOrgan, toast, save, quiz, loc
   }
 
   function cardFor(id) {
-    const keys = { coeur: 'heart', cerveau: 'brain', reins: 'kidney', foie: 'liver', poumons: 'lung', oeil: 'eyeball', pelvis: 'urinary bladder', digestif: 'small intestine', rate: 'spleen' };
+    const keys = { coeur: 'heart', cerveau: 'brain', reins: 'kidney', foie: 'liver', poumons: 'lung', oeil: 'eyeball', pelvis: 'urinary bladder', digestif: 'small intestine', rate: 'spleen',
+      uterus: 'female uterus', sein: 'female breast', placenta: 'female placenta', bassin: 'female pelvis' };
     const key = keys[id];
     const text = key && (cards[key] || cards[`* ${key}`] || cards[`right ${key}`]);
     if (!text) return [];
@@ -340,7 +341,7 @@ export function createStudio({ catalog, cards, loadOrgan, toast, save, quiz, loc
   };
 
   function renderList() {
-    $('organ-list').replaceChildren(...catalog.organs.map(o => {
+    const items = catalog.organs.map(o => {
       const button = document.createElement('button');
       button.dataset.id = o.id;
       button.classList.toggle('on', o.id === organ?.id);
@@ -352,7 +353,11 @@ export function createStudio({ catalog, cards, loadOrgan, toast, save, quiz, loc
       button.append(text);
       button.onclick = () => open(o.id);
       return button;
-    }));
+    });
+    // Les ensembles propres au corps feminin sont annonces par un intertitre.
+    const first = catalog.organs.findIndex(o => o.sex === 'f');
+    if (first >= 0) items.splice(first, 0, Object.assign(document.createElement('h2'), { textContent: 'Anatomie féminine' }));
+    $('organ-list').replaceChildren(...items);
   }
   renderList();
 

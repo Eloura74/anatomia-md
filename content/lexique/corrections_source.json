@@ -7,6 +7,8 @@
       "motif": "L'artère nommée gauche rejoint le rein droit, et inversement." },
     { "organe": "pelvis", "ids": "^VH_M_vas_deferens_[LR]$",
       "motif": "Le conduit nommé gauche est du côté droit du corps, et inversement." },
+    { "organe": "uterus", "ids": "^VH_F_(left|right)_round_ligament_of_uterus$",
+      "motif": "Modèle féminin : le ligament rond nommé gauche est du côté droit du corps, et inversement." },
     { "organe": "corps", "noms": "^brachium of (left|right) superior colliculus$",
       "motif": "La pièce nommée gauche est à droite de la pièce nommée droite." }
   ],
