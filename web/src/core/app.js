@@ -20,7 +20,7 @@ export const VIEWS = { front: [0, 0, 1], back: [0, 0, -1], right: [-1, 0, 0], le
 export const initialState = () => ({
   layers: PRESETS[0].layers.slice(), hidden: new Set(), isolated: null, selection: new Set(), concept: null,
   context: false, reveal: false, isolatedQuiet: false, explode: 0, clip: { axis: 0, position: 0.5, tilt: 0.5, flip: false },
-  labels: false, measure: null, tour: null, history: [],
+  labels: false, measure: null, tour: null, scene: null, history: [],
 });
 export const state = initialState();
 

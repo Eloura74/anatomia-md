@@ -33,6 +33,7 @@ import { bindLessons, receiveLink } from './features/lessons.js';
 import { bindNotes } from './features/notes.js';
 import { bindRevision } from './features/revision.js';
 import { bindSpeech } from './features/speech.js';
+import { bindPhysiology, physiologyButton, startPhysiology } from './features/physiology/player.js';
 
 function createViewer(meta) {
   try {
@@ -82,6 +83,7 @@ function bindUi() {
   bindNotes();
   bindRevision();
   bindSpeech();
+  bindPhysiology();
   $('btn-capture').onclick = capture;
   $('btn-help').onclick = () => $('help').showModal();
   $('btn-share').onclick = shareCurrentView;
@@ -130,6 +132,7 @@ async function loadStudio() {
     locked: id => app.account.locked(id),
     onLocked: () => app.account.offers(),
     onViewer: viewer => { applyLook(viewer, app.prefs.get()); bindCompass(viewer, 's-compass'); },
+    extras: physiologyButton,
     loadOrgan: id => {
       const organ = app.catalog.organs.find(o => o.id === id);
       const url = organ.premium ? `api/organ?id=${id}&v=${VERSION.slice(3)}` : `data/organ_${id}.bin${VERSION}`;
@@ -152,7 +155,7 @@ async function main() {
   // Acces pour les essais automatises.
   window.atlas = {
     state, viewer: app.viewer, concepts, choose, startTour, startQuiz, preset, PRESETS, refresh, isolate, reset,
-    studio: app.studio, setMode, quiz, account: app.account, prefs: app.prefs,
+    studio: app.studio, setMode, quiz, account: app.account, prefs: app.prefs, startPhysiology, meta: app.meta,
   };
 
   const open = view => (view.m === 's' ? receiveLink(view.d) : restoreView(view));

@@ -9,7 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as esbuild from 'esbuild';
 import { PATHS } from './lib/paths.mjs';
-import { cards, correct, INCOMPLETE, tours } from './lib/content.mjs';
+import { cards, correct, INCOMPLETE, muscles, physiology, tours } from './lib/content.mjs';
 import { licences } from './lib/licences.mjs';
 
 const ENTRY = { script: 'main.js', style: 'styles/index.css' };
@@ -53,6 +53,8 @@ async function load() {
   const names = new Set([...meta.parts.map(p => p.en), ...meta.groups.map(g => g.en)]);
   meta.cards = await cards();
   meta.tours = await tours(names);
+  meta.physiology = await physiology();
+  meta.muscles = await muscles();
   const catalog = await json(path.join(PATHS.organs, 'organs.json'));
   for (const organ of catalog.organs) organ.premium = !plans.free_organs.includes(organ.id);
   await correct(meta, catalog);

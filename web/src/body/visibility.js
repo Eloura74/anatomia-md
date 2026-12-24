@@ -10,7 +10,8 @@ export const isShown = i => state.layers[app.meta.parts[i].layer] !== 2 && !stat
 
 export function refresh() {
   const { viewer } = app;
-  if (state.tour) {
+  if (state.scene) viewer.apply(state.scene); // animation de physiologie : elle choisit ce qui est montre
+  else if (state.tour) {
     const { path, current } = state.tour;
     viewer.apply(i => ({ shown: path.has(i), ghost: !current.has(i), selected: current.has(i) }));
   } else {

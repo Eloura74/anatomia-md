@@ -72,3 +72,43 @@ body.lecturing #legal { display: block !important; bottom: 2px; }
 #annotate-colors button { width: 26px; height: 26px; padding: 0; border-radius: 50% !important; background: var(--c); border: 2px solid var(--line-strong); }
 #annotate-colors button.on { box-shadow: 0 0 0 2px var(--accent); }
 body.annotating #tip { display: none !important; }
+
+/* ---------- Physiologie ---------- */
+/* Sur grand ecran, le lecteur prend la place de la fiche : rien ne recouvre le modele. */
+#physio { position: fixed; top: 70px; right: 14px; width: 320px; max-height: calc((100% - 90px) / var(--zoom)); overflow: auto; z-index: 6; padding: 16px 18px; zoom: var(--zoom); }
+body.physiology :is(#info, #studio-info) { display: none !important; }
+#physio p { margin: 0; }
+#physio-title { font-size: 11.5px; font-weight: 600; color: var(--accent); }
+#physio-phase { font: 500 19px var(--serif); margin: 6px 0 2px !important; }
+#physio-text { font-size: 13.5px; line-height: 1.5; min-height: 4.5em; }
+#physio-steps { display: flex; gap: 4px; margin-top: 7px; }
+#physio-steps i { flex: 1; height: 2px; background: var(--line); }
+#physio-steps i.on { background: var(--accent); }
+#physio-trace { display: block; width: 100%; height: 52px; color: var(--accent); }
+#physio-trace-box small { color: var(--muted); font-size: 10.5px; }
+#physio .meta { margin: 6px 0 8px; }
+#physio .row { flex-wrap: wrap; gap: 6px; }
+#physio .row button { flex: 1 1 auto; }
+#physio-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0 2px; font-size: 12px; color: var(--muted); }
+#physio-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+#physio select { flex: none; padding: 6px 8px; border: 1px solid var(--line); border-radius: 9px; background: var(--solid); color: var(--ink); font: inherit; }
+body.physiology :is(#dock, #studio-dock, #legal, #systems) { display: none !important; }
+#physio-list { display: flex; flex-direction: column; gap: 6px; }
+#physio-list button { display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left; }
+#physio-list small { color: var(--muted); }
+#pop-physio p { margin: 0 0 6px; }
+body.projecting #physio { display: none !important; }
+body.studio #pop-physio { display: none; }
+@media (max-width: 860px) {
+  #physio { top: auto; bottom: 8px; left: 8px; right: 8px; width: auto; padding: 10px 12px; max-height: 44vh; }
+  #physio-text { font-size: 12.5px; min-height: 0; }
+  #physio-phase { font-size: 16px; }
+  #physio-trace { height: 38px; }
+  #physio .row { flex-wrap: nowrap; }
+  #physio .row button { padding: 6px 7px; font-size: 12px; }
+  #physio-legend { font-size: 11px; }
+  /* Le modele se loge au-dessus du lecteur. */
+  body.physiology #view { height: 62%; -webkit-mask-image: linear-gradient(#000 86%, transparent); mask-image: linear-gradient(#000 86%, transparent); }
+  body.physiology .search { display: none; }
+  body.studio.physiology #studio-view { height: calc(60% - 112px); }
+}

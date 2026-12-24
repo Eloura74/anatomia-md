@@ -16,6 +16,30 @@ export async function cards() {
   return Object.fromEntries([...out].map(([k, v]) => [k, v.join('\n')]));
 }
 
+// Fiches des muscles : une entree par muscle, rattachee aux noms anglais des pieces (sans left / right).
+const FIELDS = { O: 'origin', T: 'insertion', N: 'nerve', A: 'action', R: 'note' };
+export async function muscles() {
+  const list = [], index = {};
+  let current = null;
+  for (const line of await lines('muscles_fr.txt')) {
+    if (line.startsWith('@')) {
+      const names = line.slice(1).split('|').map(n => n.trim());
+      list.push(current = { name: names[0], title: '' });
+      for (const name of names) {
+        assert.ok(!(name in index), `muscle decrit deux fois : ${name}`);
+        index[name] = list.length - 1;
+      }
+    } else if (line.startsWith('=')) current.title = line.slice(1).trim();
+    else if (line.startsWith('>')) current.url = `https://theodora.com/anatomy/${line.slice(1).trim()}.html`;
+    else if (line.trim()) {
+      const field = FIELDS[line[0]];
+      assert.ok(current && field && line[1] === ' ', `ligne de muscle illisible : ${line}`);
+      current[field] = line.slice(2).trim();
+    }
+  }
+  return { list, index };
+}
+
 // Ensembles de la source dont la geometrie est incomplete ou incoherente (par exemple "right atrium"
 // ne contient que la valve tricuspide) : ils ne sont pas proposes.
 export const INCOMPLETE = new Set(['right atrium', 'left atrium', 'right ventricle', 'left ventricle', 'myocardium']);
@@ -52,6 +76,23 @@ export async function tours(names) {
         found = names.has(other) ? [other] : [];
       }
       out.at(-1).steps.push({ names: found, text: rest.join('|'), note });
+    }
+  }
+  return out;
+}
+
+// Animations de physiologie : textes et sources. Le mouvement est decrit dans le code (features/physiology/).
+export async function physiology() {
+  const out = [];
+  for (const line of await lines('physiologie_fr.txt')) {
+    if (line.startsWith('@')) {
+      const [id, title] = line.slice(1).split('|').map(p => p.trim());
+      out.push({ id, title, source: '', url: '', phases: [] });
+    } else if (line.startsWith('=')) out.at(-1).source = line.slice(1).trim();
+    else if (line.startsWith('>')) out.at(-1).url = line.slice(1).trim();
+    else if (line.includes('|')) {
+      const [id, title, ...text] = line.split('|').map(p => p.trim());
+      out.at(-1).phases.push({ id, title, text: text.join('|') });
     }
   }
   return out;

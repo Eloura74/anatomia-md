@@ -34,6 +34,14 @@ export function cardFor(concept) {
   return null;
 }
 
+// Fiche musculaire : les cotes partagent la meme ; certaines parties reprennent celle du muscle entier.
+export function muscleFor(concept) {
+  const base = concept.en.replace(/\b(left|right)\s+/i, '');
+  const { list, index } = app.meta.muscles, at = index[base];
+  if (at === undefined || !concept.els.every(i => app.meta.parts[i].layer === 1)) return null;
+  return { ...list[at], shared: list[at].name !== base };
+}
+
 export const containing = concept => concepts.filter(c => c.els.length > concept.els.length && concept.els.every(i => c.set.has(i)));
 export const contained = concept => concept.els.length > 1
   ? concepts.filter(c => c.els.length < concept.els.length && c.els.every(i => concept.set.has(i))).reverse() : [];

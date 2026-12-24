@@ -6,13 +6,20 @@ import { quiz } from '../features/quiz.js';
 import { refresh } from './visibility.js';
 import { setMeasure, scheduleLabels } from './overlay.js';
 
+const POPOVERS = ['pop-clip', 'pop-explode', 'pop-dissect', 'pop-physio'];
+
 export function closePopovers() {
-  for (const id of ['pop-clip', 'pop-explode', 'pop-dissect']) $(id).hidden = true;
+  for (const id of POPOVERS) $(id).hidden = true;
   $('btn-explode').classList.toggle('on', state.explode > 0);
   $('btn-clip').classList.toggle('on', !!state.clip.axis);
 }
 
+// Les fonctions qui occupent la vue s'inscrivent ici pour etre arretees au changement de mode.
+const leaving = [];
+export const onLeave = stop => leaving.push(stop);
+
 export function leaveModes() {
+  for (const stop of leaving) stop();
   quiz.stop();
   closePopovers();
   if (state.tour) { state.tour = null; $('tour').hidden = true; state.selection = new Set(); refresh(); }
@@ -29,7 +36,7 @@ export function syncClip() {
 
 export function popover(id) {
   const open = $(id).hidden;
-  for (const other of ['pop-clip', 'pop-explode', 'pop-dissect']) $(other).hidden = true;
+  for (const other of POPOVERS) $(other).hidden = true;
   $(id).hidden = !open;
   $('systems').classList.remove('open');
   syncClip();
@@ -50,7 +57,7 @@ export const inStudio = () => document.body.classList.contains('studio');
 export async function setMode(mode, organ) {
   const toStudio = mode === 'studio';
   if (toStudio && !app.studio) return toast('Les organes détaillés se chargent encore.');
-  if (toStudio) leaveModes(); else quiz.stop();
+  if (toStudio) leaveModes(); else { for (const stop of leaving) stop(); quiz.stop(); }
   document.body.classList.toggle('studio', toStudio);
   document.body.classList.remove('present');
   $('s-present').classList.remove('on');

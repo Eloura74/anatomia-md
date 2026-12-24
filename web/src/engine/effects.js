@@ -1,0 +1,69 @@
+// Effets animes sur les pieces : lueur, onde qui parcourt les vaisseaux, mouvement et transparence.
+// Un seul jeu d'uniformes par piece, partage par tous les rendus (classique, hologramme, rayons X).
+import * as THREE from 'three';
+
+// Commun a toutes les pieces : une seule animation joue a la fois.
+export const wave = {
+  uFlowOrigin: { value: new THREE.Vector3() },
+  uFlowTime: { value: 0 },
+  uFlowFreq: { value: 60 }, // ondes par metre (x 2 pi)
+};
+
+export const partUniforms = () => ({
+  uGlow: { value: new THREE.Vector4(0, 0, 0, 0) }, // couleur et intensite
+  uFlow: { value: 0 },                            // +1 : l'onde s'eloigne de l'origine, -1 : elle y revient
+  uAlpha: { value: 1 },
+});
+
+export const EFFECT_PARS = /* glsl */`
+uniform vec4 uGlow; uniform float uFlow; uniform float uAlpha;
+uniform vec3 uFlowOrigin; uniform float uFlowTime; uniform float uFlowFreq;
+float flowWave(vec3 at) {
+  if (uFlow == 0.0) return 0.0;
+  float phase = distance(at, uFlowOrigin) * uFlowFreq - uFlowTime * 7.0 * sign(uFlow);
+  return pow(0.5 + 0.5 * sin(phase), 6.0) * abs(uFlow);
+}
+`;
+
+const WHITE = new THREE.Vector3(1, 1, 1);
+
+// effect : { glow: [r, g, b, a], flow, alpha, scale: Vector3, shift: Vector3 }
+export function setEffect(item, effect) {
+  const u = item.solid.userData.uniforms;
+  u.uGlow.value.set(...effect.glow);
+  u.uFlow.value = effect.flow;
+  u.uAlpha.value = effect.alpha;
+  const { mesh, center, offset } = item;
+  mesh.scale.copy(effect.scale);
+  // L'agrandissement se fait autour du centre de la piece, pas de l'origine du monde.
+  mesh.position.copy(center).multiply(WHITE.clone().sub(effect.scale)).add(offset).add(effect.shift);
+  const see = effect.alpha < 0.999, material = mesh.material;
+  if (material.userData.seeThrough !== see && (see || material.userData.seeThrough)) {
+    material.userData.seeThrough = see;
+    material.transparent = see;
+    material.depthWrite = !see;
+    material.needsUpdate = true;
+  }
+  if (!material.isShaderMaterial) material.opacity = effect.alpha;
+  if (see) mesh.renderOrder = 3;
+}
+
+export const rest = () => ({ glow: [0, 0, 0, 0], flow: 0, alpha: 1, scale: new THREE.Vector3(1, 1, 1), shift: new THREE.Vector3() });
+
+export function clearEffects(viewer) {
+  for (const item of viewer.parts) {
+    if (!item) continue;
+    setEffect(item, rest());
+    // Les materiaux des autres rendus ont pu etre rendus translucides eux aussi.
+    for (const material of [item.solid, ...Object.values(item.holo || {})]) {
+      if (!material.userData.seeThrough) continue;
+      material.userData.seeThrough = false;
+      material.transparent = false;
+      material.depthWrite = true;
+      if (!material.isShaderMaterial) material.opacity = 1;
+      material.needsUpdate = true;
+    }
+    item.mesh.renderOrder = item.ghost ? 2 : 0;
+  }
+  viewer.invalidate();
+}

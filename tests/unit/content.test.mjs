@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { PATHS } from '../../scripts/lib/paths.mjs';
-import { cards, correct, tours } from '../../scripts/lib/content.mjs';
+import { cards, correct, muscles, tours } from '../../scripts/lib/content.mjs';
 
 const json = async file => JSON.parse(await readFile(file, 'utf8'));
 const load = async () => [await json(path.join(PATHS.body, 'atlas.json')), await json(path.join(PATHS.organs, 'organs.json'))];
@@ -30,4 +30,16 @@ test('chaque fiche cite sa source et chaque visite a des etapes', async () => {
   const all = await tours(new Set([...meta.parts.map(p => p.en), ...meta.groups.map(g => g.en)]));
   assert.ok(all.length >= 3);
   for (const tour of all) assert.ok(tour.steps.length >= 2 && tour.source, tour.title);
+});
+
+test('fiches des muscles : chaque nom existe dans le modele et chaque entree est sourcee', async () => {
+  const { list, index } = await muscles();
+  const atlas = JSON.parse(await readFile(new URL('../../assets/anatomy/body/atlas.json', import.meta.url), 'utf8'));
+  const base = name => name.replace(/\b(left|right)\s+/i, '');
+  const names = new Set([...atlas.parts, ...atlas.groups].map(p => base(p.en)));
+  for (const name of Object.keys(index)) assert.ok(names.has(name), `muscle absent du modele : ${name}`);
+  for (const muscle of list) {
+    assert.ok(muscle.title && muscle.url?.startsWith('https://theodora.com/anatomy/'), `sans titre ou sans source : ${muscle.name}`);
+    assert.ok(muscle.origin || muscle.nerve || muscle.note, `entree vide : ${muscle.name}`);
+  }
 });

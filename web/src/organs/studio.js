@@ -10,7 +10,7 @@ import { BRAIN, tint } from './tints.js';
 const DIRECTIONS = { cerveau: [1, 0.22, 0.62], genou: [0.45, 0.12, 1], rachis: [0.85, 0.1, 0.55], oeil: [0.45, 0.25, 1], reins: [0, 0.06, 1], pelvis: [0.6, 0.18, 1] };
 const directionOf = id => new THREE.Vector3(...(DIRECTIONS[id] || [0.22, 0.12, 1]));
 
-export function createStudio({ catalog, cards, loadOrgan, toast, save, quiz, locked, onLocked, onViewer }) {
+export function createStudio({ catalog, cards, loadOrgan, toast, save, quiz, locked, onLocked, onViewer, extras = () => [] }) {
   let viewer = null, organ = null, token = 0;
   const state = { shell: 1, explode: 0, clip: { axis: 0, position: 0.5 }, labels: false, selection: new Set(), hidden: new Set() };
   const SHELL_NAMES = ['opaques', 'transparentes', 'retirées'];
@@ -60,7 +60,7 @@ export function createStudio({ catalog, cards, loadOrgan, toast, save, quiz, loc
     $('studio-title').textContent = organ.fr;
     $('studio-sub').textContent = organ.sub;
     const card = cardFor(organ.id);
-    $('studio-card').replaceChildren(...card, ...(organ.id === 'cerveau' ? [legend()] : []));
+    $('studio-card').replaceChildren(...extras(organ.id), ...card, ...(organ.id === 'cerveau' ? [legend()] : []));
     $('studio-count').textContent = `${organ.parts.length} structures · ${Math.round(organ.triangles / 1000).toLocaleString('fr-FR')} 000 triangles`;
     $('s-shell').hidden = !organ.parts.some(p => p.shell);
     $('s-filter').value = '';

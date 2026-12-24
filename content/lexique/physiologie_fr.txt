@@ -1,0 +1,34 @@
+; Animations de physiologie : textes rediges a partir des sources citees. NON RELUS par un professionnel de sante.
+; @ identifiant | titre     = source     > adresse     puis une ligne par phase : identifiant | titre | texte
+@coeur | Cycle cardiaque
+= OpenStax, Anatomy and Physiology 2e, §19.3
+> https://openstax.org/books/anatomy-and-physiology-2e/pages/19-3-cardiac-cycle
+remplissage | Remplissage | Atriums et ventricules sont relâchés. Le sang arrive des veines caves, du sinus coronaire et des veines pulmonaires, puis passe dans les ventricules par les valves tricuspide et mitrale, ouvertes.
+atriale | Systole auriculaire | Après la dépolarisation des atriums (onde P), ils se contractent et complètent le remplissage des ventricules.
+isovolumique | Contraction isovolumique | La dépolarisation des ventricules (complexe QRS) déclenche leur contraction. La pression monte et les valves tricuspide et mitrale se ferment : c'est le premier bruit du cœur. Les valves aortique et pulmonaire sont encore fermées.
+ejection | Éjection | La pression dépasse celle de l'aorte et du tronc pulmonaire : les valves aortique et pulmonaire s'ouvrent et le sang est éjecté.
+relaxation | Relaxation isovolumique | Les ventricules se repolarisent (onde T) et se relâchent. Les valves aortique et pulmonaire se ferment : c'est le second bruit du cœur.
+@circulation | Circulation du sang
+= OpenStax, Anatomy and Physiology 2e, §20.5
+> https://openstax.org/books/anatomy-and-physiology-2e/pages/20-5-circulatory-pathways
+arteres | Vers les organes | Le sang riche en oxygène quitte le ventricule gauche par l'aorte, dont les branches desservent presque tous les organes.
+tissus | Échanges dans les tissus | Dans les capillaires, le sang cède de l'oxygène aux tissus et se charge en dioxyde de carbone. Les capillaires ne sont pas représentés dans le modèle.
+veines | Retour veineux | Le sang pauvre en oxygène revient à l'atrium droit par les veines caves supérieure et inférieure et par le sinus coronaire.
+aller | Vers les poumons | Le ventricule droit envoie ce sang aux poumons par le tronc et les artères pulmonaires.
+retour | Retour des poumons | Réoxygéné dans les poumons, le sang revient à l'atrium gauche par les quatre veines pulmonaires.
+@respiration | Respiration au repos
+= OpenStax, Anatomy and Physiology 2e, §22.3
+> https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing
+inspiration | Inspiration | Le diaphragme se contracte et s'abaisse, les muscles intercostaux externes écartent les côtes. Le volume du thorax augmente, la pression dans les alvéoles passe sous la pression atmosphérique et l'air entre.
+suivi | Les poumons suivent | Les poumons ne se gonflent pas d'eux-mêmes : le liquide pleural les rend solidaires de la paroi du thorax, qui les étire en s'agrandissant.
+expiration | Expiration | Au repos elle est passive : les muscles se relâchent et l'élasticité des poumons les ramène à leur volume. La pression dans les alvéoles dépasse la pression atmosphérique et l'air sort.
+@digestion | Trajet et digestion
+= OpenStax, Anatomy and Physiology 2e, §23.2
+> https://openstax.org/books/anatomy-and-physiology-2e/pages/23-2-digestive-system-processes-and-regulation
+bouche | Bouche | La mastication fragmente les aliments et les mêle à la salive, dont les enzymes commencent la digestion chimique.
+oesophage | Œsophage | La déglutition, volontaire, pousse le bol alimentaire. Le péristaltisme, involontaire, le fait ensuite progresser par des ondes de contraction.
+estomac | Estomac | Il brasse les aliments avec les sucs gastriques et forme le chyme, libéré peu à peu dans le duodénum.
+duodenum | Duodénum, foie et pancréas | La bile produite par le foie émulsionne les graisses. Le suc pancréatique, riche en bicarbonates, neutralise l'acidité du chyme.
+grele | Intestin grêle | La digestion s'y achève et la plupart des nutriments y sont absorbés. La segmentation brasse le contenu.
+colon | Côlon | Les résidus y sont concentrés et stockés temporairement.
+rectum | Élimination | La défécation élimine les matières non digérées.

@@ -1,5 +1,6 @@
 // Materiaux du rendu classique : surfaces anatomiques et verre translucide.
 import * as THREE from 'three';
+import { EFFECT_PARS, partUniforms, wave } from './effects.js';
 
 // Categories dans l'ordre de l'enum anatomia::Category. Couleurs illustratives.
 const LOOKS = [
@@ -41,6 +42,8 @@ float noise3(vec3 x) {
 const SURFACE_COLOR = /* glsl */`
 #include <color_fragment>
 {
+  // Au-dela de 1,5 la lueur repeint la piece : la couleur reste lisible sur les surfaces claires.
+  diffuseColor.rgb = mix(diffuseColor.rgb, uGlow.rgb * 0.55, 0.9 * step(1.5, uGlow.a));
   float mottle = noise3(vObject * 95.0) * 0.65 + noise3(vObject * 330.0) * 0.35;
   diffuseColor.rgb *= 1.0 + (mottle - 0.5) * 0.22 * (1.0 + uGrain * 0.35);
   if (uFiber > 0.0) {
@@ -63,6 +66,8 @@ const SURFACE_LIGHT = /* glsl */`
   totalEmissiveRadiance += diffuseColor.rgb * rim * 0.28;
   totalEmissiveRadiance += vec3(0.02, 0.50, 0.43) * uSelected * (0.16 + rim * 1.5);
   totalEmissiveRadiance += vec3(0.35, 0.55, 0.60) * uHover * (0.07 + rim * 0.45);
+  totalEmissiveRadiance += uGlow.rgb * min(uGlow.a, 1.4) * (0.22 + rim * (uGlow.a < 1.5 ? 1.1 : 0.25));
+  totalEmissiveRadiance += mix(diffuseColor.rgb, vec3(1.0), 0.45) * flowWave(vObject) * 0.85;
 }
 `;
 
@@ -87,15 +92,16 @@ export function decorate(material, look, axis, extra) {
     uAxis: { value: axis }, uFiber: { value: look.fiber || 0 }, uGrain: { value: look.grain || 0 },
     uSelected: { value: 0 }, uHover: { value: 0 },
     uCapColor: { value: new THREE.Color(material.color).multiplyScalar(0.55) },
+    ...partUniforms(),
   };
   material.userData.uniforms = uniforms;
   material.onBeforeCompile = shader => {
-    Object.assign(shader.uniforms, uniforms);
+    Object.assign(shader.uniforms, uniforms, wave);
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', '#include <common>\nvarying vec3 vObject;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObject = position;');
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', '#include <common>\n' + SURFACE_PARS)
+      .replace('#include <common>', '#include <common>\n' + SURFACE_PARS + EFFECT_PARS)
       .replace('#include <color_fragment>', SURFACE_COLOR)
       .replace('#include <emissivemap_fragment>', SURFACE_LIGHT)
       .replace('#include <dithering_fragment>', SURFACE_END);

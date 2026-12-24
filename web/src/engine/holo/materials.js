@@ -1,12 +1,14 @@
 // Materiaux du rendu holographique et du rendu rayons X. Purement illustratif : la couleur indique
 // toujours le systeme (os, artere, veine, nerf...), aucune information n'est ajoutee au modele.
 import * as THREE from 'three';
+import { EFFECT_PARS, wave } from '../effects.js';
 
 const VERTEX = /* glsl */`
 #include <clipping_planes_pars_vertex>
-varying vec3 vNormalView; varying vec3 vView; varying vec3 vWorld;
+varying vec3 vNormalView; varying vec3 vView; varying vec3 vWorld; varying vec3 vObject;
 void main() {
   #include <begin_vertex>
+  vObject = position;
   vWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;
   #include <project_vertex>
   #include <clipping_planes_vertex>
@@ -17,7 +19,8 @@ const PARS = /* glsl */`
 #include <clipping_planes_pars_fragment>
 uniform vec3 uColor; uniform float uSelected; uniform float uHover;
 uniform float uTime; uniform float uSweep; uniform float uReveal; uniform float uFreq; uniform float uBand;
-varying vec3 vNormalView; varying vec3 vView; varying vec3 vWorld;
+varying vec3 vNormalView; varying vec3 vView; varying vec3 vWorld; varying vec3 vObject;
+${EFFECT_PARS}
 float band(float at, float sharp) { float d = clamp((vWorld.y - at) * sharp, -40.0, 40.0); return exp(-d * d); }
 // Une normale nulle (triangle degenere) donnerait un pixel invalide que le halo etalerait sur tout l'ecran.
 vec3 unit(vec3 a) { float l = length(a); return l > 1e-6 ? a / l : vec3(0.0, 0.0, 1.0); }
@@ -50,7 +53,9 @@ void main() {
   picked *= 0.90 + 0.10 * line;
   color = mix(color, picked * (1.0 + 0.10 * sin(uTime * 4.5)), uSelected);
   color += vec3(0.10, 0.28, 0.34) * uHover;
-  gl_FragColor = vec4(color, 1.0);
+  color = mix(color, uGlow.rgb * (0.25 + 0.55 * light + rim), uGlow.a * 0.7);
+  color += mix(uColor, vec3(0.6, 0.9, 1.0), 0.5) * flowWave(vObject) * 0.8;
+  gl_FragColor = vec4(color, uAlpha);
   #include <colorspace_fragment>
 }`;
 
@@ -68,6 +73,9 @@ void main() {
   alpha += band(uSweep, uBand * 0.035) * 0.02;
   alpha = mix(alpha, 0.20 + 0.7 * rim, uSelected) + uHover * 0.12;
   color = mix(color, vec3(1.0, 0.45, 0.04), uSelected);
+  float flow = flowWave(vObject);
+  color = mix(color, uGlow.rgb, uGlow.a * 0.8) + vec3(0.5, 0.85, 1.0) * flow * 0.6;
+  alpha += uGlow.a * (0.10 + 0.3 * rim) + flow * 0.3;
   gl_FragColor = vec4(color, alpha);
   #include <colorspace_fragment>
 }`;
@@ -89,6 +97,7 @@ export function holoMaterial(item, { kind, shared, planes, strength, fade, weigh
   const state = item.solid.userData.uniforms; // selection et survol sont communs a tous les rendus
   const uniforms = {
     uColor: { value: vivid(item.solid.color) }, uSelected: state.uSelected, uHover: state.uHover, ...shared,
+    uGlow: state.uGlow, uFlow: state.uFlow, uAlpha: state.uAlpha, ...wave,
   };
   if (kind === 'surface') return material(SOLID, uniforms, planes, { side: THREE.DoubleSide });
   Object.assign(uniforms, { uStrength: strength, uFade: fade, uWeight: { value: weight } });

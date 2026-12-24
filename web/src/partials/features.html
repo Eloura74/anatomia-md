@@ -30,3 +30,23 @@
   <button id="annotate-clear">Effacer</button>
   <button id="annotate-quit" class="primary">Terminer</button>
 </div>
+
+<div id="physio" class="panel" hidden role="group" aria-label="Animation de physiologie">
+  <p id="physio-title"></p>
+  <div id="physio-steps" aria-hidden="true"></div>
+  <p id="physio-phase"></p>
+  <p id="physio-text"></p>
+  <div id="physio-legend"></div>
+  <div id="physio-trace-box">
+    <canvas id="physio-trace" aria-hidden="true"></canvas>
+    <small>Tracé électrique schématique, pas un enregistrement.</small>
+  </div>
+  <p class="meta"><span id="physio-source"></span> · Animation illustrative : durées, amplitudes et trajets simplifiés.</p>
+  <div class="row">
+    <button id="physio-prev">Précédent</button>
+    <button id="physio-play" class="primary">Pause</button>
+    <button id="physio-next">Suivant</button>
+    <select id="physio-speed" aria-label="Vitesse"><option value="0.5">× 0,5</option><option value="1" selected>× 1</option><option value="2">× 2</option></select>
+    <button id="physio-quit">Quitter</button>
+  </div>
+</div>

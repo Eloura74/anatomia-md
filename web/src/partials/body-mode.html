@@ -13,6 +13,8 @@
     <p>Cliquez une structure, ou cherchez son nom. Double-cliquez pour l'isoler.</p>
     <h2>Visites guidées</h2>
     <div id="tour-list"></div>
+    <h2>Physiologie</h2>
+    <div id="physio-list"></div>
     <div id="favorites-block" hidden><h2>Mes favoris et notes</h2><div id="favorites" class="chips"></div></div>
     <h2>S'exercer</h2>
     <div class="stack">
@@ -50,6 +52,11 @@
   <button data-view="right" title="Profil droit (3)">Droit</button>
   <button data-view="left" title="Profil gauche (4)">Gauche</button>
   <button data-view="top" title="Dessus (5)">Dessus</button>
+</div>
+
+<div id="pop-physio" class="panel pop" hidden>
+  <p class="hint">Animations illustratives</p>
+  <div id="pop-physio-list" class="stack"></div>
 </div>
 
 <div id="pop-clip" class="panel pop" hidden>
@@ -93,6 +100,7 @@
   <button id="btn-systems" class="small-only"><svg><use href="#i-layers"/></svg><span>Systèmes</span></button>
   <button id="btn-clip"><svg><use href="#i-cut"/></svg><span>Coupe</span></button>
   <button id="btn-explode"><svg><use href="#i-explode"/></svg><span>Éclaté</span></button>
+  <button id="btn-physio" title="Voir les fonctions en mouvement"><svg><use href="#i-pulse"/></svg><span>Physiologie</span></button>
   <button id="btn-dissect" title="Retirer les systèmes un à un"><svg><use href="#i-dissect"/></svg><span>Dissection</span></button>
   <button id="btn-measure" title="Distance entre deux points (M)"><svg><use href="#i-ruler"/></svg><span>Mesurer</span></button>
   <button id="btn-labels" title="Noms sur le modèle (T)"><svg><use href="#i-tag"/></svg><span>Étiquettes</span></button>

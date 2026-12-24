@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { app, state, initialState } from '../core/app.js';
 import { $, el } from '../core/dom.js';
 import { label } from '../core/text.js';
-import { cardFor, containing, contained } from './concepts.js';
+import { cardFor, containing, contained, muscleFor } from './concepts.js';
 import { refresh, remember, frameSelection } from './visibility.js';
 import { leaveModes, studioOf, syncClip } from './modes.js';
 
@@ -11,6 +11,18 @@ import { leaveModes, studioOf, syncClip } from './modes.js';
 export const sheetExtensions = [];
 
 const chip = c => el('button', label(c), { onclick: () => choose(c) });
+
+const MUSCLE_FIELDS = [['origin', 'Origine'], ['insertion', 'Terminaison'], ['nerve', 'Innervation'], ['action', 'Action'], ['note', 'À noter']];
+
+function muscleBlock(muscle) {
+  const list = el('dl', null, { className: 'muscle' });
+  for (const [field, title] of MUSCLE_FIELDS) if (muscle[field]) list.append(el('dt', title), el('dd', muscle[field]));
+  const source = el('p', 'D’après H. Gray, Anatomy of the Human Body, 1918 (domaine public)', { className: 'source' });
+  source.append(' · ', el('a', 'voir la page', { href: muscle.url, target: '_blank', rel: 'noopener' }));
+  const nodes = [list, source, el('p', 'Relevé et traduit automatiquement d’un ouvrage ancien, non relu par un professionnel de santé.', { className: 'meta' })];
+  if (muscle.shared) nodes.unshift(el('p', `Fiche commune : ${muscle.title}`, { className: 'meta' }));
+  return nodes;
+}
 
 export function showSheet(concept) {
   state.concept = concept;
@@ -23,7 +35,10 @@ export function showSheet(concept) {
   $('latin').textContent = concept.fr ? concept.en : 'nom français non disponible';
   const card = $('card');
   card.replaceChildren();
-  const found = cardFor(concept);
+  const muscle = muscleFor(concept);
+  let found = cardFor(concept);
+  // La fiche precise du muscle prime sur celle d'un ensemble plus large.
+  if (muscle && found?.of) found = null;
   if (found) {
     if (found.of) card.append(el('p', `Fiche de l'ensemble : ${label(found.of)}`, { className: 'meta' }));
     const list = el('ul'), source = el('p', null, { className: 'source' });
@@ -33,9 +48,10 @@ export function showSheet(concept) {
       else if (line.startsWith('Source')) source.append(line);
     }
     card.append(list, source, el('p', 'Fiche non relue par un professionnel de santé.', { className: 'meta' }));
-  } else {
+  } else if (!muscle) {
     card.append(el('p', 'Pas encore de fiche pour cette structure.'));
   }
+  if (muscle) card.append(...muscleBlock(muscle));
   const parents = containing(concept).slice(0, 6);
   $('parents').replaceChildren(...parents.map(chip));
   $('parents-block').hidden = !parents.length;
