@@ -44,6 +44,7 @@ h2:first-child { margin-top: 0; }
 .pill { position: fixed; left: 50%; transform: translateX(-50%); background: var(--solid); border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px; box-shadow: var(--shadow); max-width: calc(100vw - 30px); text-align: center; white-space: nowrap; }
 /* Corps feminin : l'avertissement et ce qui n'existe que pour le corps masculin. */
 .notice { display: none; font-size: 12px; line-height: 1.5; color: var(--muted); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; padding: 8px 10px; margin-bottom: 12px; }
-.notice .link { padding: 0; font-size: 12px; }
+.notice .link { padding: 0; margin: 0; font-size: 12px; }
 body.female .notice { display: block; }
 body.female #tour-list, body.female h2:has(+ #tour-list), body.studio .sexes { display: none; }
+#card .origin { margin-bottom: 12px; }

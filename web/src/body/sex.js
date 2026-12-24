@@ -1,4 +1,4 @@
-// Corps affiche : masculin (BodyParts3D) ou feminin (Human Reference Atlas, partiel).
+// Corps affiche : masculin (BodyParts3D) ou feminin (composite de trois sources issues du Visible Human Female).
 // Changer de corps recharge la page : tout ce qui en depend repart proprement.
 const KEY = 'anatomia.corps';
 
@@ -9,9 +9,18 @@ export const female = stored();
 
 export const BODY_FILES = female ? { atlas: 'atlas_f', layer: n => `f_layer${n}` } : { atlas: 'atlas', layer: n => `layer${n}` };
 export const BODY_SOURCE = female ? 'Human Reference Atlas 2.0' : 'BodyParts3D 3.0';
+// Pieces du corps feminin venues d'ailleurs que l'atlas (champ src de la piece) : origine, et ce qu'il faut en dire.
+export const PART_SOURCES = {
+  ct: ['The Every Body Exhibit 0.4', 'Reconstruction automatique à partir d’un scanner, non vérifiée.'],
+  and: ['Andreassen et coll. 2023', 'Muscle segmenté par une équipe de recherche, puis placé automatiquement sur ce corps : position approchée, à quelques centimètres près.'],
+  fit: ['Human Reference Atlas 2.0, retouché', 'Forme aplatie pour tenir dans la peau du scanner.'],
+};
 export const BODY_CREDIT = female
-  ? 'Human Reference Atlas (HuBMAP, NIH), CC BY 4.0'
+  ? 'Human Reference Atlas (HuBMAP), The Every Body Exhibit (Solara Frequency Foundation), Andreassen et al. 2023, Visible Human Project (NLM), CC BY 4.0'
   : 'BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japon';
+
+// D'ou viennent les pieces d'une structure.
+export const sourcesOf = (parts, els) => [...new Set(els.map(i => PART_SOURCES[parts[i].src]?.[0] || BODY_SOURCE))].join(', ');
 
 // Enregistre le choix puis recharge. Une adresse de classe est gardee ; sinon la vue voulue, s'il y en a une.
 export function switchBody(toFemale, view = '') {
@@ -38,5 +47,5 @@ export function bindSex() {
     if (!localStorage.getItem(`${KEY}.vu`)) { localStorage.setItem(`${KEY}.vu`, '1'); about.showModal(); }
   } catch { about.showModal(); }
   const set = (id, text) => { const node = document.getElementById(id); if (node) node.textContent = text; };
-  set('legal', `Corps féminin partiel · ${BODY_CREDIT} · pédagogique, non validé médicalement`);
+  set('legal', 'HuBMAP, The Every Body Exhibit, Andreassen et al., CC BY 4.0 · pédagogique, non validé médicalement');
 }

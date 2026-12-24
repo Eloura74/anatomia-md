@@ -39,8 +39,17 @@ Pas de cadriciel : modules JavaScript, three.js, esbuild. Le site est statique ;
 
 Deux jeux de données au même format : `data/atlas.json` + `layer*.bin` et `data/atlas_f.json` + `f_layer*.bin`.
 `body/sex.js` choisit, mémorise et **recharge la page** au changement : rien n'est à remettre à zéro. Les liens de
-vue portent `f=1`. Ce qui dépend des pièces du corps masculin (visites, animations du corps entier) est absent du
-corps féminin.
+vue portent `f=1`. Le corps féminin n'a ni visites guidées, ni animations de la circulation et de la respiration ;
+sa digestion commence à l'œsophage (`features/physiology/`).
+
+Il est assemblé par `scripts/data/build_female.mjs` (atlas HRA, raccords) et `female_extra.mjs` (pièces du scanner,
+muscles des jambes, peau). Chaque pièce venue d'ailleurs que l'atlas porte `src` (`ct`, `and`, `fit`), affiché dans
+sa fiche (`PART_SOURCES`, `body/sex.js`).
+
+## Dissection
+
+`features/dissection.js` : curseur par systèmes, scalpel (la structure cliquée est masquée) et « couche visible »
+(une grille de rayons depuis la caméra ; le squelette est gardé). Chaque retrait s'annule.
 
 ## Application Windows
 

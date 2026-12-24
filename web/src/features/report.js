@@ -1,5 +1,5 @@
 // Signaler une erreur : le texte part vers l'adresse de contact, ou est copie.
-import { BODY_SOURCE } from '../body/sex.js';
+import { sourcesOf } from '../body/sex.js';
 import { app, state } from '../core/app.js';
 import { $ } from '../core/dom.js';
 import { label } from '../core/text.js';
@@ -8,7 +8,7 @@ import { inStudio } from '../body/modes.js';
 
 function report() {
   const subject = inStudio() ? app.studio.subject()
-    : state.concept ? `${label(state.concept)} (${state.concept.en}, ${state.concept.id}) — ${BODY_SOURCE}` : 'Corps entier';
+    : state.concept ? `${label(state.concept)} (${state.concept.en}, ${state.concept.id}) — ${sourcesOf(app.meta.parts, state.concept.els)}` : 'Corps entier';
   const contact = app.account?.config.contact;
   $('report-text').value = `Structure : ${subject}\nRemarque : `;
   $('report-note').textContent = contact ? `Le message s’ouvrira dans votre messagerie, à l’adresse ${contact}.`

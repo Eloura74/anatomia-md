@@ -23,7 +23,7 @@ export async function saveImage(canvas) {
   g.textAlign = 'right';
   const credit = inStudio()
     ? 'ANATOMIA MD · Human Reference Atlas (HuBMAP), CC BY 4.0'
-    : `ANATOMIA MD · ${female ? 'Human Reference Atlas, CC BY 4.0' : 'BodyParts3D © DBCLS, CC BY-SA 2.1 JP'}`;
+    : `ANATOMIA MD · ${female ? 'HuBMAP, Every Body (Solara), Andreassen et al., NLM · CC BY 4.0' : 'BodyParts3D © DBCLS, CC BY-SA 2.1 JP'}`;
   g.fillText(credit, out.width - size, out.height - size);
   const blob = await new Promise(done => out.toBlob(done, 'image/png'));
   const filename = `anatomia-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.png`;

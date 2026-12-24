@@ -66,7 +66,10 @@ Citer la source ; ne rien présenter comme relu tant qu'un professionnel ne l'a 
 
     node scripts/data/build_meshes.mjs <stl BodyParts3D 3.0> <meta.json> assets/anatomy/body
     node scripts/data/build_organs.mjs <3d-vh-m-united.glb> content/lexique/organes_fr.tsv assets/anatomy/organs
-    node scripts/data/build_female.mjs <3d-vh-f-united.glb> content/lexique/organes_fr.tsv assets/anatomy/female
+    node scripts/data/build_female.mjs <3d-vh-f-united.glb> <every_body_female_v0.4.glb> <human-atlas/public/models> content/lexique/organes_fr.tsv assets/anatomy/female
+
+Les trois sources du corps féminin, leurs versions et leurs empreintes sont dans `ASSET_LICENSES.md`. Ces dépôts
+tiers ne sont que des données : ne pas exécuter leurs scripts.
 
 `meta.json` vient de `scripts/data/export_names.cpp` ; les vignettes de `scripts/data/thumbs.py`.
 

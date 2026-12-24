@@ -40,6 +40,12 @@ li.off span { color: var(--faint); }
 #dock .small-only { display: none; }
 .pop { left: 50%; bottom: 100px; transform: translateX(-50%); width: min(340px, calc(100vw - 20px)); padding: 14px; display: grid; gap: 10px; z-index: 5; }
 .pop label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+#pop-dissect { width: min(620px, calc(100vw - 20px)); padding: 10px 12px; gap: 8px; }
+#pop-dissect .tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 6px; }
+#pop-dissect .tools button { padding-inline: 6px; white-space: nowrap; }
+#dissect-status { margin: 0; }
+#dissect-status:empty { display: none; }
+body.scalpel #view { cursor: crosshair; }
 
 #tour, #quiz { left: 50%; bottom: 100px; transform: translateX(-50%); width: min(520px, calc((100vw - 20px) / var(--zoom))); max-height: calc((100% - 180px) / var(--zoom)); overflow: auto; padding: 16px 18px; z-index: 4; }
 .eyebrow { font-size: 12px; font-weight: 600; color: var(--accent); }

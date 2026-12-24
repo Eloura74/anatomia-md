@@ -29,3 +29,4 @@ textarea { resize: vertical; }
 #account .plan ul { list-style: none; display: grid; gap: 4px; font-size: 12px; color: var(--muted); flex: 1; }
 #account .price { font-size: 15px; font-weight: 600; }
 #account hr { border: 0; border-top: 1px solid var(--line); margin: 16px 0; width: 100%; }
+#female-about ul { padding-left: 18px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }

@@ -1,6 +1,6 @@
 # Anatomia MD
 
-Atlas anatomique 3D en français : corps masculin (934 pièces), corps féminin partiel (878 pièces), 15 ensembles d'organes,
+Atlas anatomique 3D en français : corps masculin (934 pièces), corps féminin composite, incomplet (1 007 pièces), 15 ensembles d'organes,
 coupes, dissection, physiologie illustrée, fiches de muscles, exercices, cours, classe en direct, réalité virtuelle et
 augmentée, rendu classique, holographique ou rayons X.
 

@@ -6,7 +6,7 @@
 | Physiologie animée : cœur, circulation, respiration, digestion | Essayée dans Chromium sans carte graphique. **Illustrative** : ni mesures ni proportions réelles, non relue |
 | Fiches de muscles (206 fiches, 416 des 439 pièces musculaires) | Relevées automatiquement d'un ouvrage de 1918 (domaine public) et traduites, **non relues** |
 | Anatomie féminine : utérus et ovaires, sein, placenta, bassin (organes détaillés) | Essayée dans Chromium |
-| Corps féminin (bouton Homme / Femme, 878 pièces) | Essayé dans Chromium, ordinateur et écran de téléphone. **Partiel** : ni muscles (sauf yeux et genoux), ni crâne, côtes, membres supérieurs, estomac, œsophage, diaphragme. La source numérote **six vertèbres lombaires** (variation du sujet ou erreur : à faire vérifier). Ni visites guidées, ni animations du corps entier |
+| Corps féminin (bouton Homme / Femme, 1 007 pièces, trois sources) | Essayé dans Chromium sans carte graphique, ordinateur et écran de 390 px. **Composite et non vérifié** : peau, crâne, côtes, bras, pieds, estomac reconstruits automatiquement d'un scanner ; muscles des jambes placés à quelques centimètres près ; seins aplatis. **Manquent** : muscles de la tête, du cou, du tronc (hors dos profond) et des bras, diaphragme, plancher pelvien, la plupart des nerfs. Avant-bras, mains et pieds en blocs, os non séparés. Six vertèbres lombaires dans la source. Pas de visites guidées ; digestion et cycle cardiaque animés, ni circulation ni respiration. Petits défauts visibles : fente de la peau aux cuisses, muscles qui se touchent aux mollets |
 | Application Windows (dossier `desktop/`) | Construite, installée, ouverte (homme, femme, cœur, classe) puis désinstallée sur une machine Windows de GitHub, sans carte graphique (24/12/2026). **Non signée** (Windows affiche un avertissement). Sur le PC de l’auteur, il la dit fluide et fonctionnelle (24/12, retour non chiffré) ; classe en direct jamais essayée sur un vrai réseau |
 | Mode relecture (avis sur les noms et les textes, export) | Essayé (ordinateur et écran de téléphone). Il **recueille** des avis : il ne valide rien |
 | Test de fluidité avec réglage automatique | Essayé, mais **seulement sur des rendus logiciels** (dont le PC de l'auteur : 4 images par seconde). L'application avertit désormais quand la carte graphique n'est pas utilisée |
@@ -48,12 +48,13 @@ les ensembles « atrium », « ventricule » et « myocarde » du corps entier, 
 | Repère d'orientation cliquable | Idem |
 | Pyramide holographique (illusion de Pepper : **pas un véritable hologramme**) | Image contrôlée à l'écran, **jamais essayée avec une pyramide** |
 | Relief rouge et cyan | Image contrôlée à l'écran, **jamais essayé avec des lunettes** |
-| Palette de commandes, dissection, dessin et pointeur, notes, favoris, révision | Essais automatisés dans Chromium |
+| Palette de commandes, dessin et pointeur, notes, favoris, révision | Essais automatisés dans Chromium |
+| Dissection : curseur, scalpel (retirer au clic), « couche visible », annuler | Essayée à la souris dans Chromium (le curseur refermait son propre panneau au premier toucher : corrigé). **Pas encore essayée au doigt sur un appareil tactile** |
 | Cours : composer, présenter, partager par lien, exporter, importer | Idem ; importation de fichier non essayée automatiquement |
 | Prononciation (voix française installée sur l'appareil) | Codée, **jamais entendue** : l'environnement d'essai n'a pas de voix |
 | Code découpé en modules, dépôt réorganisé, construction par Node chez Vercel | Construit et essayé ici |
 
-La dissection retire des systèmes entiers dans un ordre choisi : ce n'est pas un protocole de dissection.
+La dissection masque des structures (par système, au clic ou par ce qui se voit) : ce n'est pas un protocole de dissection.
 Notes, cours et révision restent dans le navigateur : ils ne suivent pas l'utilisateur d'un appareil à l'autre.
 
 ## Application Unreal (dossier unreal/)

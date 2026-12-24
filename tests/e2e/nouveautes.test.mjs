@@ -72,6 +72,45 @@ test('dissection : le curseur retire les systemes', async () => {
   await s.page.click('#btn-reset');
 });
 
+test('dissection a la souris : le panneau reste ouvert, scalpel et couche visible retirent', async () => {
+  const hidden = () => run(() => window.atlas.state.hidden.size);
+  const open = () => s.page.isVisible('#pop-dissect');
+  await s.page.click('#btn-dissect');
+  // Un vrai glissement : l'ancien defaut refermait le panneau des que le doigt touchait le curseur.
+  const bar = await s.page.locator('#dissect').boundingBox(), y = bar.y + bar.height / 2;
+  await s.page.mouse.move(bar.x + 4, y);
+  await s.page.mouse.down();
+  await s.page.mouse.move(bar.x + bar.width - 1, y, { steps: 6 });
+  await s.page.mouse.up();
+  assert.ok(await open());
+  assert.equal(await s.page.textContent('#dissect-name'), 'Squelette seul');
+  await s.page.mouse.click(bar.x + 2, y);
+  assert.equal(await s.page.textContent('#dissect-name'), 'Corps entier');
+
+  await s.page.click('#dissect-scalpel');
+  const target = await run(() => {
+    const { viewer } = window.atlas, box = viewer.canvas.getBoundingClientRect();
+    for (let dy = 0; dy < 200; dy += 7) {
+      const x = box.left + box.width / 2, y = box.top + box.height / 2 - dy;
+      if (document.elementFromPoint(x, y) === viewer.canvas && viewer.pick(x, y)) return { x, y };
+    }
+  });
+  await s.page.mouse.click(target.x, target.y);
+  assert.ok(await open());
+  const one = await hidden();
+  assert.ok(one >= 1);
+  assert.match(await s.page.textContent('#dissect-status'), /^Retiré/);
+  await s.page.click('#dissect-peel');
+  assert.ok(await hidden() > one);
+  await s.page.click('#dissect-undo');
+  assert.equal(await hidden(), one);
+  await s.page.click('#dissect-restore');
+  assert.equal(await hidden(), 0);
+  await s.page.click('#btn-dissect');
+  assert.equal(await run(() => document.body.classList.contains('scalpel')), false);
+  await s.page.click('#btn-reset');
+});
+
 test('favori et note : conserves apres rechargement', async () => {
   await find('femur');
   await s.page.click('#note-favorite');

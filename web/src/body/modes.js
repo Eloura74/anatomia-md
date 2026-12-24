@@ -9,8 +9,8 @@ import { setMeasure, scheduleLabels } from './overlay.js';
 
 const POPOVERS = ['pop-clip', 'pop-explode', 'pop-dissect', 'pop-physio'];
 
-export function closePopovers() {
-  for (const id of POPOVERS) $(id).hidden = true;
+export function closePopovers(keep) {
+  for (const id of POPOVERS) if (id !== keep) $(id).hidden = true;
   $('btn-explode').classList.toggle('on', state.explode > 0);
   $('btn-clip').classList.toggle('on', !!state.clip.axis);
 }
@@ -19,10 +19,11 @@ export function closePopovers() {
 const leaving = [];
 export const onLeave = stop => leaving.push(stop);
 
-export function leaveModes() {
-  for (const stop of leaving) stop();
+// keep : panneau qui demande a quitter les autres activites sans se fermer lui-meme.
+export function leaveModes(keep) {
+  for (const stop of leaving) stop(keep);
   quiz.stop();
-  closePopovers();
+  closePopovers(keep);
   if (state.tour) { state.tour = null; $('tour').hidden = true; state.selection = new Set(); refresh(); }
   if (state.measure) setMeasure(false);
 }

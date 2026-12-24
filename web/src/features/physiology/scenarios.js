@@ -2,6 +2,8 @@
 // Les textes et les sources sont dans content/lexique/physiologie_fr.txt (memes identifiants).
 // Tout est illustratif : durees, amplitudes et trajets sont simplifies.
 
+import { female } from '../../body/sex.js';
+
 const en = re => part => re.test(part.en);
 const id = re => part => re.test(part.id);
 const layer = (...wanted) => part => wanted.includes(part.layer);
@@ -46,8 +48,9 @@ const inhaled = [
 ];
 
 const teeth = en(/ tooth$|^gingiva$/), esophagus = en(/^esophagus$/), stomach = en(/^stomach$/);
-const duodenum = en(/^duodenum$/), glands = en(/^liver$|^gallbladder$|^pancreas$/);
-const smallBowel = en(/^jejunum$|^ileum$/), colon = en(/^colon$/), rectum = en(/^rectum$/);
+// Le corps feminin decoupe ses organes autrement (quatre parties du duodenum, segments du colon) et n'a pas de dents.
+const duodenum = en(/^duodenum( |$)/), glands = en(female ? /liver|gallbladder|pancrea/ : /^liver$|^gallbladder$|^pancreas$/);
+const smallBowel = en(/^jejunum$|^ileum( terminal)?$/), colon = en(female ? /colon|caecum|appendix/ : /^colon$/), rectum = en(/^rectum$/);
 const tract = part => [teeth, esophagus, stomach, duodenum, glands, smallBowel, colon, rectum].some(test => test(part));
 const lit = (test, extra = {}) => [test, { alpha: 1, ...glow(LIT, 1.6), ...extra }];
 
@@ -91,7 +94,7 @@ export const SCENARIOS = {
   },
   digestion: {
     show: part => (tract(part) ? 'solid' : part.layer === 2 ? 'ghost' : false),
-    wave: { around: teeth, frequency: 80 },
+    wave: { around: female ? esophagus : teeth, frequency: 80 },
     base: [[tract, { alpha: 0.2 }]],
     phases: {
       bouche: [lit(teeth)],

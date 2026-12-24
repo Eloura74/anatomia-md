@@ -16,8 +16,11 @@ const SECONDS = 5; // duree de lecture d'une phase, sans rapport avec la duree r
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 let run = null;
 
-// Les animations du corps entier s'appuient sur des pieces du corps masculin ; le corps feminin ne garde que les organes.
-const scenarios = () => app.meta.physiology.filter(s => !female || SCENARIOS[s.id]?.organ);
+// Le corps feminin garde les animations d'organes et la digestion, sans la bouche (il n'a pas de dents). Les
+// autres animations du corps entier s'appuient sur des pieces qu'il n'a pas.
+const scenarios = () => (!female ? app.meta.physiology : app.meta.physiology
+  .filter(s => SCENARIOS[s.id]?.organ || s.id === 'digestion')
+  .map(s => (s.id === 'digestion' ? { ...s, phases: s.phases.filter(p => p.id !== 'bouche') } : s)));
 const info = id => scenarios().find(s => s.id === id);
 let watcher = null;
 // Prevenu a chaque phase affichee (et a la fermeture).

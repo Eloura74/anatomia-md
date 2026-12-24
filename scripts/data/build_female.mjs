@@ -1,21 +1,27 @@
-// Corps feminin : tous les maillages du Human Reference Atlas feminin v2.0, simplifies et ranges par systeme,
-// au meme format que le corps masculin (atlas.json + un fichier par couche).
-// usage : node build_female.mjs <3d-vh-f-united.glb> <organes_fr.tsv> <dossier sortie> [triangles cibles]
-// Source : HuBMAP Human Reference Atlas, corps feminin v2.0, CC BY 4.0 (Visible Human Female et atlas associes).
+// Corps feminin, assemble de trois sources issues de la meme femme (Visible Human Female), au meme format que
+// le corps masculin (atlas.json + un fichier par couche) :
+//   - Human Reference Atlas feminin v2.0 (HuBMAP, CC BY 4.0) : organes, bassin, colonne, jambes ;
+//   - The Every Body Exhibit v0.4 (Solara Frequency Foundation, CC BY 4.0) : peau, crane, cage thoracique,
+//     membres superieurs, pieds et quelques organes, reconstruits automatiquement du scanner et NON VERIFIES ;
+//   - Andreassen et al. 2023 (CC BY 4.0) : muscles des membres inferieurs, pris dans slorksmo/human-atlas.
+// usage : node build_female.mjs <3d-vh-f-united.glb> <every_body_female.glb> <human-atlas/public/models>
+//                               <organes_fr.tsv> <dossier sortie> [triangles cibles]
 import fs from 'node:fs';
 import path from 'node:path';
 import { readGlb, readNames, splitName, pack, MeshoptSimplifier, MeshoptEncoder } from './hra.mjs';
+import { ctParts, donorParts, legFit, fitSkin } from './female_extra.mjs';
 
-const [glbFile, namesFile, outDir, budgetArg] = process.argv.slice(2);
-const budget = Number(budgetArg || 1_700_000);
+const [glbFile, ctFile, donorDir, namesFile, outDir, budgetArg] = process.argv.slice(2);
+const budget = Number(budgetArg || 2_200_000);
 await MeshoptSimplifier.ready;
 await MeshoptEncoder.ready;
 fs.mkdirSync(outDir, { recursive: true });
 
 // Le placenta est un organe de reference a part : ce corps n'est pas celui d'une femme enceinte.
-const EXCLUDED = new Set(['VH_F_placenta']);
+// La peau de ce modele a les bras ecartes, a l'inverse du squelette : celle du scanner la remplace.
+const EXCLUDED = new Set(['VH_F_placenta', 'VH_F_skin']);
 // Part de triangles conservee, selon la richesse du maillage d'origine.
-const WEIGHT = { VH_F_skin: 0.5, VH_F_mammary_gland: 0.22, VH_F_eyes: 0.14, VH_F_nerves_of_eye: 0.3, VH_F_muscles_of_eye: 0.3,
+const WEIGHT = { ct_skin: 0.45, ct_bone: 0.55, ct_organ: 0.5, donor: 0.9, VH_F_mammary_gland: 0.22, VH_F_eyes: 0.14, VH_F_nerves_of_eye: 0.3, VH_F_muscles_of_eye: 0.3,
   Allen_brain: 1.2, VH_F_vertebrae: 0.9, VH_F_tracheobronchial_tree: 0.6, Yao_lymph_node: 0.12 };
 
 // Groupes du fichier source -> nom (anglais technique, francais), dans l'ordre d'affichage.
@@ -41,6 +47,11 @@ const SYSTEMS = {
   VH_F_lymphatic_system: ['lymphatic system', 'Système lymphatique'], VH_F_skeletal_system: ['skeleton', 'Squelette'],
 };
 
+const EXTRA_GROUPS = {
+  ribs: ['ribs', 'Côtes'], thoracic_cage: ['thoracic cage', 'Cage thoracique'], upper_limbs: ['upper limbs', 'Membres supérieurs'],
+  lower_muscles: ['muscles of the lower limbs', 'Muscles des membres inférieurs'], endocrine: ['endocrine glands', 'Glandes endocrines'],
+};
+
 // Couches : 0 peau, 1 muscles, 2 squelette, 3 arteres, 4 veines, 5 nerfs et encephale, 6 organes.
 function layerOf(group, name) {
   if (group === 'VH_F_skin' || /_fat_[LR]$/.test(name)) return 0;
@@ -62,25 +73,32 @@ function categoryOf(group, name, layer) {
   return { VH_F_heart: 9, VH_F_liver: 10, VH_F_lungs: 11, VH_F_spleen: 13 }[group] ?? 14;
 }
 
-const { found, geometry } = readGlb(glbFile);
+const hra = readGlb(glbFile), ct = readGlb(ctFile);
 const names = readNames(namesFile);
-const items = found.filter(f => f.name.length && !EXCLUDED.has(f.group));
+const items = hra.found.filter(f => f.name.length && !EXCLUDED.has(f.group) && !EXCLUDED.has(f.name))
+  .map(f => ({ ...f, geometry: hra.geometry(f.node) }));
 const missing = new Set();
+
+// Les jambes du scanner n'ont pas la pose de celles de l'atlas : les pieces des jambes les suivent.
+const legs = legFit(hra, ct);
+for (const item of items) {
+  const side = item.name.match(/_([LR])(?:_|$)/)?.[1] || { left: 'L', right: 'R' }[item.name.match(/_(left|right)_/)?.[1]];
+  if (side && ['VH_F_lower_limb', 'VH_F_muscles_of_knee'].includes(item.group)) legs[side](item.geometry.positions);
+}
+const extra = [...ctParts(ct), ...donorParts(donorDir, legs)];
 
 // Repere commun : pieds au sol (y = 0), corps centre. +x est la gauche du sujet, +z l'avant.
 const box = { min: [Infinity, Infinity, Infinity], max: [-Infinity, -Infinity, -Infinity] };
-const meshes = items.map(item => {
-  const g = geometry(item.node);
-  if (item.group === 'VH_F_skin') for (let v = 0; v < g.positions.length; v++) {
-    box.min[v % 3] = Math.min(box.min[v % 3], g.positions[v]);
-    box.max[v % 3] = Math.max(box.max[v % 3], g.positions[v]);
-  }
-  return g;
-});
+for (const item of extra) if (item.weight === 'ct_skin') for (let v = 0; v < item.geometry.positions.length; v++) {
+  box.min[v % 3] = Math.min(box.min[v % 3], item.geometry.positions[v]);
+  box.max[v % 3] = Math.max(box.max[v % 3], item.geometry.positions[v]);
+}
 const offset = [-(box.min[0] + box.max[0]) / 2, -box.min[1], -(box.min[2] + box.max[2]) / 2];
-for (const g of meshes) for (let v = 0; v < g.positions.length; v++) g.positions[v] += offset[v % 3];
+const all = [...items, ...extra];
+for (const item of all) for (let v = 0; v < item.geometry.positions.length; v++) item.geometry.positions[v] += offset[v % 3];
+fitSkin(items, extra);
 
-const wanted = items.map((item, i) => meshes[i].indices.length / 3 * (WEIGHT[item.group] ?? 1));
+const wanted = all.map(item => item.geometry.indices.length / 3 * (WEIGHT[item.weight || item.group] ?? 1));
 const ratio = budget / wanted.reduce((a, b) => a + b, 0);
 
 function french(item) {
@@ -93,39 +111,43 @@ function french(item) {
   return { en, fr: fr && mark ? `${fr} ${mark}` : fr, stem, side };
 }
 
-const parts = [], files = {}, members = new Map(), pairs = new Map();
+const parts = [], files = {}, members = new Map(), pairs = new Map(), shared = new Map();
 const join = (map, key, i) => map.set(key, [...(map.get(key) || []), i]);
 let source = 0, kept = 0;
-items.forEach((item, at) => {
-  const { positions, indices } = meshes[at];
+all.forEach((item, at) => {
+  const { positions, indices } = item.geometry;
   source += indices.length / 3;
   const target = Math.min(indices.length / 3, Math.max(300, Math.round(wanted[at] * ratio)));
   const [simple] = MeshoptSimplifier.simplify(indices, positions, 3, target * 3, 0.0015, ['ErrorAbsolute']);
   const tris = new Uint32Array(simple);
   if (tris.length < 30) return;
-  const layer = layerOf(item.group, item.name);
+  const layer = item.layer ?? layerOf(item.group, item.name);
   const file = files[layer] ||= { chunks: [], size: 0 };
   const packed = pack(positions, tris, file.size);
   file.chunks.push(...packed.chunks);
   file.size += packed.size;
   kept += tris.length / 3;
-  const { en, fr, stem, side } = french(item);
-  const i = parts.push({ id: item.name, en, fr, cat: categoryOf(item.group, item.name, layer), layer, mesh: packed.mesh }) - 1;
-  join(members, item.group, i);
-  join(members, item.chain[1], i);
+  const { en, fr, stem, side } = item.en ? item : french(item);
+  const cat = item.cat ?? categoryOf(item.group, item.name, layer);
+  const i = parts.push({ id: item.name, en, fr, cat, layer, ...(item.src && { src: item.src }), mesh: packed.mesh }) - 1;
+  for (const key of item.groups || [item.group, item.chain[1]]) join(members, key, i);
   if (side) join(pairs, `${item.group}|${stem}`, i);
+  if (item.shared) shared.set(`${item.group}|${stem}`, item.shared);
 });
 
 // Ensembles : appareils, organes, et les paires gauche-droite.
 const groups = [];
-for (const [key, [en, fr]] of [...Object.entries(SYSTEMS), ...Object.entries(GROUPS)]) {
+for (const [key, [en, fr]] of [...Object.entries(SYSTEMS), ...Object.entries(GROUPS), ...Object.entries(EXTRA_GROUPS)]) {
   const els = members.get(key);
   if (els?.length > 1 || (els && !parts.some(p => p.en === en))) groups.push({ id: key, en, fr, els });
 }
 for (const [key, els] of pairs) {
   if (els.length < 2) continue;
   const stem = key.split('|')[1];
-  const en = stem.replace(/_+/g, ' ').trim(), fr = names.get(stem);
+  // Les pieces ajoutees portent deja le nom commun aux deux cotes.
+  const known = shared.get(key);
+  const en = known ? known[0] : stem.replace(/_+/g, ' ').trim();
+  const fr = known ? known[1] : names.get(stem);
   if (fr && !groups.some(g => g.en === en) && !parts.some(p => p.en === en)) groups.push({ id: key, en, fr, els });
 }
 

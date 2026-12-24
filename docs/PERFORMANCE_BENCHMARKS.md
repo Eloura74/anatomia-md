@@ -1,6 +1,6 @@
 # Performances
-**Aucune mesure de fluidité (images par seconde) sur une carte graphique.** L'environnement de développement
-rend la 3D par le processeur : ses durées ne sont pas représentatives et ne sont pas publiées.
+Une seule mesure sur une carte graphique, faite par l'auteur dans l'application Windows (tableau plus bas).
+L'environnement de développement rend la 3D par le processeur : ses durées ne sont pas publiées.
 
 Tailles mesurées (avant compression réseau) au 23/12/2026 (version 3 au 24/12/2026 : site public 15,4 Mo, fichier hors ligne 30,6 Mo) :
 
@@ -17,8 +17,7 @@ temps jusqu'au premier affichage, fluidité en rotation, mémoire.
 
 Rendu 2 (hologramme, rayons X) : plus coûteux que le classique (passes supplémentaires, animation à 30 images par
 seconde au plus). La pyramide dessine la scène quatre fois, le relief deux fois. L'animation s'arrête en qualité
-économique et quand l'appareil demande moins d'animations. **Aucun de ces coûts n'a été mesuré sur une carte
-graphique.**
+économique et quand l'appareil demande moins d'animations. **Le coût propre de chaque rendu n'est pas mesuré.**
 
 ## Mesurer sur vos machines (version 3)
 Réglages d'affichage → « Tester la fluidité » : une rotation de 4 secondes, puis la qualité est réglée en
@@ -27,4 +26,5 @@ conséquence. « Copier le résultat » donne le texte à coller ici.
 | Machine | Carte graphique | Écran | Images par seconde (haute / économe) | Date |
 |---|---|---|---|---|
 | PC Windows de l'auteur, navigateur **sans accélération** | aucune (Microsoft Basic Render Driver) | 1868 × 914 à 1×, 2,5 M de triangles | 4 / 4,5 (image nette au repos : 575 ms) | 24/12/2026 |
-| à remplir, avec carte graphique | | | | |
+| PC Windows de l'auteur, **application Windows** | NVIDIA GeForce RTX 3060 (Direct3D 11) | 1920 × 983 à 1×, 2,5 M de triangles | 100 (les plus lentes : 99), qualité haute ; le test ne dépasse pas la fréquence de l'écran. Image nette au repos : 15 ms | 24/12/2026 |
+| à remplir : PC sans carte dédiée, tablette, téléphone | | | | |

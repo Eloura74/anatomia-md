@@ -1,5 +1,5 @@
 <aside id="systems" class="panel">
-  <p id="female-note" class="notice">Corps féminin <strong>partiel</strong> : ni muscles (sauf yeux et genoux), ni crâne, côtes, membres supérieurs ou estomac. <button class="link" data-female-more>Détails</button></p>
+  <p id="female-note" class="notice">Corps <strong>composite</strong> : muscles des jambes et du dos profond seulement ; une partie vient d’un scanner, sans vérification. <button class="link" data-female-more>Détails</button></p>
   <h2>Vues</h2>
   <div id="presets" class="chips"></div>
   <h2>Systèmes</h2>
@@ -77,7 +77,14 @@
 
 <div id="pop-dissect" class="panel pop" hidden>
   <label><span id="dissect-name">Corps entier</span><input id="dissect" type="range" min="0" max="8" step="1" value="0"></label>
-  <div class="row"><button id="dissect-play">Dérouler automatiquement</button></div>
+  <div class="tools">
+    <button id="dissect-play" title="Retirer les systèmes l’un après l’autre">Dérouler</button>
+    <button id="dissect-scalpel" aria-pressed="false" title="Cliquer une structure pour la retirer">Scalpel</button>
+    <button id="dissect-peel" title="Retirer tout ce qui se voit en premier, hors squelette">Couche visible</button>
+    <button id="dissect-undo" title="Revenir d’un retrait en arrière">Annuler</button>
+    <button id="dissect-restore">Tout remettre</button>
+  </div>
+  <p id="dissect-status" class="meta" role="status"></p>
 </div>
 
 <div id="tour" class="panel" hidden>

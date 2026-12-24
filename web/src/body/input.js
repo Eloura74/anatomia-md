@@ -11,6 +11,7 @@ import { leaveModes, popover, syncClip, inStudio } from './modes.js';
 import { addMeasurePoint, setMeasure } from './overlay.js';
 import { showStep } from './tours.js';
 import { toggleHolo } from '../features/render-mode.js';
+import { scalpel, cut } from '../features/dissection.js';
 
 const lookFrom = name => app.viewer.flyTo(app.viewer.visibleBox(), new THREE.Vector3(...VIEWS[name]));
 
@@ -19,6 +20,7 @@ function click(event) {
   if (state.measure) { if (hit) addMeasurePoint(hit.point); return; }
   if (quiz.active) { if (hit && quiz.finding) quiz.picked(hit.index, label(conceptOfPart(hit.index))); return; }
   if (state.tour) return;
+  if (scalpel()) { if (hit) cut(hit.index); return; }
   state.reveal = false;
   if (!hit) { if (!event.ctrlKey) select([], null); return; }
   if (event.ctrlKey || event.metaKey) {
@@ -37,7 +39,8 @@ function bindPointer(canvas) {
   canvas.addEventListener('pointerdown', e => {
     down = { x: e.clientX, y: e.clientY, button: e.button };
     viewer.flight = null;
-    for (const id of ['pop-clip', 'pop-explode', 'pop-dissect']) $(id).hidden = true;
+    // La dissection reste ouverte : on tourne le corps et on y clique avec elle.
+    for (const id of ['pop-clip', 'pop-explode']) $(id).hidden = true;
     $('systems').classList.remove('open');
     $('results').hidden = true;
   });
@@ -46,7 +49,7 @@ function bindPointer(canvas) {
     down = null;
     const now = performance.now(), twice = now - last < 320;
     last = now;
-    if (twice && !state.measure && !quiz.active && !state.tour) { isolate(); return; }
+    if (twice && !state.measure && !quiz.active && !state.tour && !scalpel()) { isolate(); return; }
     click(e);
   });
   canvas.addEventListener('pointermove', e => {

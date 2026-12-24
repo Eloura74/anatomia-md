@@ -26,10 +26,10 @@ test('le bouton Femme recharge le corps feminin et dit ce qui lui manque', async
   assert.notEqual(state.parts, male);
   assert.equal(state.skin, 1, 'peau translucide');
   assert.equal(state.tours, 0);
-  for (const name of ['uterus', 'left ovary', 'right nipple', 'skin']) assert.ok(state.names.includes(name), name);
+  for (const name of ['uterus', 'left ovary', 'right nipple', 'skin', 'skull', 'left rib 4', 'right humerus', 'stomach', 'left vastus lateralis']) assert.ok(state.names.includes(name), name);
   assert.ok(await t.page.isVisible('#female-note'));
-  assert.equal(await t.page.locator('#physio-list button').count(), 1, 'seule l animation du coeur reste');
-  assert.match(await t.page.textContent('#legal'), /Human Reference Atlas/);
+  assert.equal(await t.page.locator('#physio-list button').count(), 2, 'le coeur et la digestion');
+  assert.match(await t.page.textContent('#legal'), /Every Body.*Andreassen/);
 });
 
 test('uterus : fiche sourcee et passage a l organe detaille', async () => {
@@ -39,6 +39,30 @@ test('uterus : fiche sourcee et passage a l organe detaille', async () => {
   await t.page.click('#act-studio');
   await t.page.waitForFunction(() => window.atlas.studio.organ?.id === 'uterus');
   await t.page.click('#mode-body');
+});
+
+test('chaque piece dit d ou elle vient', async () => {
+  const sheet = async name => {
+    await t.page.evaluate(name => window.atlas.choose(window.atlas.concepts.find(c => c.en === name)), name);
+    return `${await t.page.textContent('#card')} ${await t.page.textContent('#ids')}`;
+  };
+  assert.match(await sheet('skull'), /scanner, non vérifiée.*Every Body/s);
+  assert.match(await sheet('left vastus lateralis'), /Origine.*position approchée.*Andreassen/s);
+  assert.match(await sheet('left nipple'), /aplatie.*retouché/s);
+});
+
+test('digestion du corps feminin : elle commence a l oesophage', async () => {
+  await t.page.click('#btn-reset');
+  await t.page.locator('#physio-list button', { hasText: 'digestion' }).click();
+  await t.page.waitForSelector('#physio', { state: 'visible' });
+  const seen = await t.page.evaluate(() => {
+    const { viewer, meta } = window.atlas;
+    return meta.parts.filter((p, i) => viewer.parts[i].mesh.visible && p.layer === 6).map(p => p.en);
+  });
+  for (const name of ['esophagus', 'stomach', 'duodenum descending', 'ileum', 'rectum']) assert.ok(seen.includes(name), name);
+  assert.equal(await t.page.locator('#physio-steps i').count(), 6);
+  await t.page.keyboard.press('Escape');
+  await t.page.click('#btn-reset');
 });
 
 test('le choix est memorise, et un lien vers le corps masculin y revient', async () => {
