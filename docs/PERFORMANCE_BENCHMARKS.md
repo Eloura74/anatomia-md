@@ -26,4 +26,5 @@ conséquence. « Copier le résultat » donne le texte à coller ici.
 
 | Machine | Carte graphique | Écran | Images par seconde (haute / économe) | Date |
 |---|---|---|---|---|
-| à remplir | | | | |
+| PC Windows de l'auteur, navigateur **sans accélération** | aucune (Microsoft Basic Render Driver) | 1868 × 914 à 1×, 2,5 M de triangles | 4 / 4,5 (image nette au repos : 575 ms) | 24/12/2026 |
+| à remplir, avec carte graphique | | | | |

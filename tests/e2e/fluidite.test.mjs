@@ -21,4 +21,15 @@ test('le test mesure, regle la qualite et rend la vue', async () => {
   assert.deepEqual(await position(), before);
 });
 
+// Les essais tournent eux-memes sans carte graphique : l'avertissement doit donc etre la.
+test('sans carte graphique, l application le dit et explique quoi faire', async () => {
+  await s.page.keyboard.press('Escape');
+  await s.page.click('#gpu-pill');
+  assert.match(await s.page.textContent('#gpu-help'), /accélération graphique/);
+  await s.page.click('#gpu-help form button');
+  assert.equal(await s.page.locator('#gpu-help').evaluate(d => d.open), false);
+  await s.page.evaluate(() => window.atlas.prefs.set('quality', 'auto'));
+  assert.deepEqual(await s.page.evaluate(() => [window.atlas.viewer.software, window.atlas.viewer.quality]), [true, false]);
+});
+
 test('aucune erreur dans la console', () => assert.deepEqual(s.errors, []));

@@ -14,10 +14,10 @@ export function summarize(times, warmup = 5) {
 
 export const feel = fps => (fps >= 45 ? 'Fluide' : fps >= 28 ? 'Correct' : 'Lent');
 
-// Le mode econome n'est retenu que s'il apporte un gain net ; sinon la qualite automatique suffit.
+// Une machine lente passe en econome des que cela aide un peu : ce mode supprime aussi l'image nette calculee
+// au repos, qui fige la vue apres chaque geste. Entre les deux, il faut un gain net.
 export function recommend(full, eco) {
   if (full.fps >= 45 || !eco) return 'auto';
+  if (full.fps < 28) return 'eco';
   return eco.fps >= full.fps * 1.15 ? 'eco' : 'auto';
 }
-
-export const isSoftware = renderer => /swiftshader|llvmpipe|softpipe|software|basic render/i.test(renderer || '');

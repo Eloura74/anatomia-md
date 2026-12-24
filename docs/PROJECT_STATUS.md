@@ -7,7 +7,7 @@
 | Fiches de muscles (206 fiches, 416 des 439 pièces musculaires) | Relevées automatiquement d'un ouvrage de 1918 (domaine public) et traduites, **non relues** |
 | Anatomie féminine : utérus et ovaires, sein, placenta, bassin | Essayée dans Chromium ; organes seuls, **pas de corps féminin entier** |
 | Mode relecture (avis sur les noms et les textes, export) | Essayé (ordinateur et écran de téléphone). Il **recueille** des avis : il ne valide rien |
-| Test de fluidité avec réglage automatique | Essayé, mais **seulement sur un rendu logiciel** |
+| Test de fluidité avec réglage automatique | Essayé, mais **seulement sur des rendus logiciels** (dont le PC de l'auteur : 4 images par seconde). L'application avertit désormais quand la carte graphique n'est pas utilisée |
 | Réalité virtuelle et augmentée (WebXR) | Essayée **sur un casque simulé** (IWER). **Jamais essayée sur un casque ni un téléphone réels** |
 | Réalité augmentée : poser le modèle sur une surface détectée | Codée, **jamais essayée** (le simulateur ne détecte pas de surface) |
 | Classe en direct (QR code, écran suivi, questions) | Essayée avec deux navigateurs sur le même ordinateur. **Jamais essayée sur un vrai réseau Wi-Fi ni avec une classe** |

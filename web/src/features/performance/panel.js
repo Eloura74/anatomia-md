@@ -5,7 +5,8 @@ import { $ } from '../../core/dom.js';
 import { toast } from '../../core/toast.js';
 import { addCommands } from '../commands.js';
 import { activeViewer } from '../render-mode.js';
-import { summarize, feel, recommend, isSoftware } from './stats.js';
+import { isSoftware, rendererName } from '../../engine/gpu.js';
+import { summarize, feel, recommend } from './stats.js';
 
 const SECONDS = 4;
 const UP = new Vector3(0, 1, 0);
@@ -63,12 +64,10 @@ function sharpTime(viewer) {
 }
 
 function facts(viewer) {
-  const gl = viewer.renderer.getContext();
-  const info = gl.getExtension('WEBGL_debug_renderer_info');
   viewer.renderer.render(viewer.scene, viewer.camera);
   const { canvas } = viewer;
   return {
-    renderer: String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)),
+    renderer: rendererName(viewer.renderer.getContext()),
     size: `${canvas.clientWidth} × ${canvas.clientHeight}`,
     triangles: viewer.renderer.info.render.triangles,
   };
@@ -112,16 +111,22 @@ function show(result) {
   const lines = [line(`${feel((chosen === 'eco' ? eco : full).fps)} : ${fr(full.fps)} images par seconde en qualité haute (les plus lentes : ${fr(full.low)}).`, 'main')];
   if (eco) lines.push(line(`En qualité économe : ${fr(eco.fps)} images par seconde.`));
   lines.push(line(`Qualité réglée sur « ${LABELS[chosen]} ».`));
-  if (isSoftware(renderer)) lines.push(line('Le navigateur dessine sans la carte graphique : activez l’accélération matérielle dans ses réglages.'));
+  if (isSoftware(renderer)) lines.push(line('Le navigateur dessine sans la carte graphique : aucun réglage de l’atlas n’y changera grand-chose.'));
   const detail = `Vue de ${size} px à ${fr(window.devicePixelRatio || 1, 2)}× · ${fr(triangles / 1e6)} M de triangles · image nette au repos : ${fr(sharp, 0)} ms · ${renderer}`;
   lines.push(line(detail, 'hint'), line('La mesure ne peut pas dépasser la fréquence de l’écran.', 'hint'));
   const copy = Object.assign(document.createElement('button'), { textContent: 'Copier le résultat', className: 'wide' });
   copy.onclick = () => navigator.clipboard.writeText([...lines.map(p => p.textContent), new Date().toLocaleString('fr-FR')].join('\n'))
     .then(() => toast('Résultat copié.'), () => toast('La copie a été refusée par le navigateur.'));
-  box.replaceChildren(...lines, copy);
+  const help = isSoftware(renderer) && Object.assign(document.createElement('button'), { textContent: 'Comment corriger', className: 'wide', onclick: showGpuHelp });
+  box.replaceChildren(...lines, ...(help ? [help] : []), copy);
 }
+
+const showGpuHelp = () => $('gpu-help').showModal();
 
 export function bindPerformance() {
   $('perf-run').onclick = runTest;
+  // Averti des l'ouverture : sans cela, on croit que l'atlas est lent.
+  $('gpu-pill').hidden = !app.viewer.software;
+  $('gpu-pill').onclick = showGpuHelp;
   addCommands(() => [{ group: 'Réglage', title: 'Tester la fluidité et régler la qualité', keywords: 'performance images seconde lent saccade', run: runTest }]);
 }

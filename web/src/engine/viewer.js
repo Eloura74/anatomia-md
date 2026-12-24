@@ -15,6 +15,7 @@ import { createShared } from './holo/shared.js';
 import { holoMaterial } from './holo/materials.js';
 import { createProjector, holoBackdrop } from './holo/projector.js';
 import { createPyramid, createAnaglyph } from './projection.js';
+import { isSoftware, rendererName } from './gpu.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -40,6 +41,7 @@ export class Viewer {
     this.renderer.toneMapping = THREE.AgXToneMapping;
     this.renderer.toneMappingExposure = 1.22;
     this.renderer.localClippingEnabled = true;
+    this.software = isSoftware(rendererName(this.renderer.getContext()));
     this.ratio = Math.min(window.devicePixelRatio || 1, 2);
     this.lift = { value: 0 };
     this.slow = 0;
@@ -162,6 +164,8 @@ export class Viewer {
   // 'auto' : nettete maximale, abaissee d'elle-meme si l'appareil peine ; 'haute' ; 'eco'.
   setQuality(mode) {
     const device = window.devicePixelRatio || 1;
+    // Sans carte graphique, « automatique » commence d'emblee en econome.
+    if (mode === 'auto' && this.software) mode = 'eco';
     this.auto = mode === 'auto';
     this.quality = mode !== 'eco';
     this.ratio = mode === 'eco' ? 1 : Math.min(2, Math.max(device, this.minRatio || 1));

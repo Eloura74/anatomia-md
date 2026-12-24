@@ -12,7 +12,7 @@ body.studio #compass { display: none; }
 /* ---------- Projections en relief ---------- */
 .row.projections { margin-top: 6px; }
 body.projecting { background: #000 !important; }
-body.projecting :is(#top, #prefs, #compass, #s-compass, #labels, #lines, #s-labels, #s-lines, #legal, #quiz, #tour, #tip, #streaming, .pop, #systems, #info, #views, #dock, #organ-list, #studio-info, #studio-dock) { display: none !important; }
+body.projecting :is(#gpu-pill, #top, #prefs, #compass, #s-compass, #labels, #lines, #s-labels, #s-lines, #legal, #quiz, #tour, #tip, #streaming, .pop, #systems, #info, #views, #dock, #organ-list, #studio-info, #studio-dock) { display: none !important; }
 body.projecting :is(#view, #studio-view) { top: 0 !important; height: 100% !important; }
 #projection-bar { top: auto; bottom: 10px; left: 10px; transform: none; display: flex; align-items: center; gap: 10px; z-index: 8; opacity: .55; white-space: normal; text-align: left; border-radius: 12px; max-width: min(460px, calc(100vw - 20px)); flex-wrap: wrap; font-size: 11.5px; }
 #projection-bar:hover, #projection-bar:focus-within { opacity: 1; }
@@ -150,6 +150,12 @@ body:is(.lecturing, .projecting, .present, .quizzing) #review-pill { display: no
 #perf-result .hint { margin-top: 6px; }
 #perf-result button { margin-top: 10px; }
 #perf-pill { top: 68px; z-index: 9; }
+#gpu-pill { top: 68px; z-index: 5; font-size: 12px; padding: 5px 12px; border-color: #c8902f; }
+#gpu-help { max-width: min(480px, calc(100vw - 24px)); }
+#gpu-help ol { padding-left: 20px; margin: 10px 0; display: grid; gap: 8px; }
+#gpu-help code { overflow-wrap: anywhere; user-select: all; }
+body.physiology #gpu-pill, body.reviewing #gpu-pill { display: none; }
+@media (max-width: 860px) { #gpu-pill { top: 100px; left: 10px; transform: none; white-space: normal; max-width: calc(100vw - 100px); text-align: left; } body.studio #gpu-pill { top: 132px; } }
 
 /* Realite augmentee sur telephone : commandes superposees a la camera */
 #xr-overlay { position: fixed; inset: 0; z-index: 20; pointer-events: none; }
