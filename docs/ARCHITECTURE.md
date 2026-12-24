@@ -35,6 +35,20 @@ Pas de cadriciel : modules JavaScript, three.js, esbuild. Le site est statique ;
 
 `main.js` est le seul endroit qui assemble le tout : charger les données, créer les vues, brancher les fonctions.
 
+## Corps masculin, corps féminin
+
+Deux jeux de données au même format : `data/atlas.json` + `layer*.bin` et `data/atlas_f.json` + `f_layer*.bin`.
+`body/sex.js` choisit, mémorise et **recharge la page** au changement : rien n'est à remettre à zéro. Les liens de
+vue portent `f=1`. Ce qui dépend des pièces du corps masculin (visites, animations du corps entier) est absent du
+corps féminin.
+
+## Application Windows
+
+`desktop/main.js` (Electron) sert le site construit sur `localhost:47831` avec les scripts du dépôt, sans Internet.
+Le port est fixe pour que les notes et cours restent à la même adresse. La classe en direct n'ouvre le port au réseau
+que lorsqu'on la lance depuis le menu. `desktop/installer.nsi` fabrique l'installateur ;
+`.github/workflows/windows.yml` le construit, l'installe et l'essaie sur une machine Windows.
+
 ## Règles
 
 - **État du corps entier** : `state` (`core/app.js`). Après une modification, appeler `refresh()`
@@ -62,6 +76,7 @@ les lit dans `assets/anatomy/organs/`.
 | Clé | Contenu |
 |---|---|
 | `anatomia.prefs` | apparence, rendu, taille du texte, qualité |
+| `anatomia.corps`, `anatomia.corps.vu` | corps affiché ; avertissement du corps féminin déjà lu |
 | `anatomia.intro` | accueil déjà vu |
 | `anatomia.session` | session de compte (si les comptes sont activés) |
 | `anatomia.notes` | notes et favoris |

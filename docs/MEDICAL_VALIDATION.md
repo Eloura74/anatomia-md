@@ -23,6 +23,7 @@ Aucune relecture anatomique ni validation spécialisée. Usage clinique exclu.
 | Fiches de muscles (content/lexique/muscles_fr.txt) | non | non |
 | Physiologie animée et ses textes (content/lexique/physiologie_fr.txt) | non | non |
 | Organes de l'anatomie féminine (HRA) et leurs noms et fiches | non | non |
+| Corps féminin (HRA) : classement par système, noms français, côtés corrigés | non | non |
 | Questions posées en classe en direct | à la charge du professeur | non |
 
 ## Fiches de muscles : à vérifier en priorité
@@ -51,6 +52,8 @@ Contrôle visuel : position de chacune des 45 structures corticales, vue de prof
 | Cerveau (HRA) : les 140 paires portaient le côté opposé | Côtés inversés à la construction |
 | Artères rénales et conduits déférents (HRA) : côtés échangés | Idem |
 | Bras des colliculus supérieurs (BodyParts3D) : côtés échangés | Idem |
+| Corps féminin (HRA) : mêmes 140 paires de l'encéphale au côté opposé ; ligaments ronds de l'utérus échangés | Côtés inversés à la construction |
+| Corps féminin (HRA) : six vertèbres lombaires numérotées | **Affiché tel quel** ; variation du sujet ou erreur de la source, à vérifier |
 | « frontal pole », « frontomarginal gyrus », « perirhinal gyrus » mal placés | Affichés « aire corticale à vérifier A, B, C », exclus des exercices |
 
 Détail et motifs : `content/lexique/corrections_source.json`. Ces erreurs montrent que les noms des sources ne sont

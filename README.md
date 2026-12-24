@@ -1,6 +1,6 @@
 # Anatomia MD
 
-Atlas anatomique 3D en français : corps entier (934 pièces) et 15 ensembles d'organes (dont l'anatomie féminine),
+Atlas anatomique 3D en français : corps masculin (934 pièces), corps féminin partiel (878 pièces), 15 ensembles d'organes,
 coupes, dissection, physiologie illustrée, fiches de muscles, exercices, cours, classe en direct, réalité virtuelle et
 augmentée, rendu classique, holographique ou rayons X.
 
@@ -17,7 +17,8 @@ Node 22 ou plus. Aucune variable d'environnement n'est nécessaire (comptes et p
 
 ## Le dépôt
 
-    web/        sources du site (web/src) et installateur Windows (web/installer)
+    web/        sources du site (web/src)
+    desktop/    application Windows et son installateur
     server/     fonction serveur (comptes, organes de l'offre payante) ; api/ est son point d'entrée Vercel
     content/    textes et noms français : la référence
     assets/     modèles 3D prêts à l'emploi

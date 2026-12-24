@@ -25,6 +25,16 @@ Les essais de réalité virtuelle demandent en plus un casque simulé, sinon ils
 
 Sous Windows : double-clic sur « Classe en direct.cmd ». Tous les appareils sur le même réseau.
 
+## Application Windows
+
+    npm run build
+    cd desktop && npm ci
+    npm start           # essai sans installer
+    npm run dist        # installateur dans dist/desktop/ (demande NSIS : makensis)
+
+Sur GitHub, l'envoi de la branche `v3` construit l'installateur, l'installe, ouvre l'application et la désinstalle
+(onglet Actions ; l'installateur est joint à l'exécution pendant 30 jours).
+
 ## Publier
 
 - `main` : le site public. Chaque envoi le redéploie.
@@ -56,10 +66,11 @@ Citer la source ; ne rien présenter comme relu tant qu'un professionnel ne l'a 
 
     node scripts/data/build_meshes.mjs <stl BodyParts3D 3.0> <meta.json> assets/anatomy/body
     node scripts/data/build_organs.mjs <3d-vh-m-united.glb> content/lexique/organes_fr.tsv assets/anatomy/organs
+    node scripts/data/build_female.mjs <3d-vh-f-united.glb> content/lexique/organes_fr.tsv assets/anatomy/female
 
 `meta.json` vient de `scripts/data/export_names.cpp` ; les vignettes de `scripts/data/thumbs.py`.
 
-**L'installateur Windows** (NSIS), après `npm run build` :
+**L'ancien installateur** (page autonome ouverte dans Edge, remplacé par l'application de `desktop/`) :
 
     makensis -DSOURCE=$PWD/dist/offline -DOUT=$PWD/dist/AnatomiaMD_Installateur.exe -DVERSION=2.0 web/installer/AnatomiaMD.nsi
 

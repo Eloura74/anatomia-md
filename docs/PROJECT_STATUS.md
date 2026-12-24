@@ -7,7 +7,7 @@
 | Fiches de muscles (206 fiches, 416 des 439 pièces musculaires) | Relevées automatiquement d'un ouvrage de 1918 (domaine public) et traduites, **non relues** |
 | Anatomie féminine : utérus et ovaires, sein, placenta, bassin (organes détaillés) | Essayée dans Chromium |
 | Corps féminin (bouton Homme / Femme, 878 pièces) | Essayé dans Chromium, ordinateur et écran de téléphone. **Partiel** : ni muscles (sauf yeux et genoux), ni crâne, côtes, membres supérieurs, estomac, œsophage, diaphragme. La source numérote **six vertèbres lombaires** (variation du sujet ou erreur : à faire vérifier). Ni visites guidées, ni animations du corps entier |
-| Application Windows (dossier `desktop/`) | WINDOWS_STATE. **Non signée** (Windows affiche un avertissement). **Jamais essayée sur une machine avec carte graphique** ; classe en direct jamais essayée sur un vrai réseau |
+| Application Windows (dossier `desktop/`) | Construite, installée, ouverte (homme, femme, cœur, classe) puis désinstallée sur une machine Windows de GitHub, sans carte graphique (24/12/2026). **Non signée** (Windows affiche un avertissement). **Jamais essayée sur une machine avec carte graphique** ; classe en direct jamais essayée sur un vrai réseau |
 | Mode relecture (avis sur les noms et les textes, export) | Essayé (ordinateur et écran de téléphone). Il **recueille** des avis : il ne valide rien |
 | Test de fluidité avec réglage automatique | Essayé, mais **seulement sur des rendus logiciels** (dont le PC de l'auteur : 4 images par seconde). L'application avertit désormais quand la carte graphique n'est pas utilisée |
 | Réalité virtuelle et augmentée (WebXR) | Essayée **sur un casque simulé** (IWER). **Jamais essayée sur un casque ni un téléphone réels** |
@@ -35,7 +35,7 @@ iPhone et iPad : Safari n'offre pas la réalité augmentée du Web ; les boutons
 | Comptes, abonnement, codes établissement | Codés, **désactivés**. Testés contre un simulateur, **jamais avec Supabase ni Stripe réels** |
 | Mentions légales, confidentialité | Modèles avec champs « à compléter », **non relus par un juriste** |
 | Déploiement Vercel | En ligne (branche `main`) |
-| Installateur Windows (NSIS) | Compilé ; **jamais exécuté**. Non signé |
+| Installateur Windows (NSIS) de la page autonome | Remplacé par l’application de `desktop/` (voir version 3) |
 | Fluidité | **Non mesurée** sur carte graphique |
 
 Limites : un seul sujet masculin ; les deux sources sont des personnes différentes et ne sont pas superposées ;

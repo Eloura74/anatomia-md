@@ -26,6 +26,11 @@ Contrairement à l'application Unreal, la version web **redistribue** des modèl
   Licence CC BY 4.0 lue dans les fiches officielles `v2.0/markdown/ref-organs/3d-vh-f-*.md` (utérus, ovaires, sein,
   placenta, bassin) le 24/12/2026. Auteurs : Kristen Browne, Heidi Schlehlein. DOI : HBM228.JBNJ.299 (utérus),
   HBM378.VWZG.633 et HBM989.SNHP.535 (sein), HBM796.CQJZ.982 (placenta), HBM427.CCRP.887 (bassin).
+- Corps féminin (`assets/anatomy/female/`) : le même fichier `3d-vh-f-united.glb`, CC BY 4.0. Modifications :
+  maillages simplifiés (de 5,4 à 1,7 million de triangles), recentrage pieds au sol, placenta retiré, classement par
+  système, couleurs illustratives, noms français, côtés corrigés.
+- Application Windows (`desktop/`) : Electron 45 (MIT) et Chromium (licences jointes à l'application :
+  `LICENSE.electron.txt`, `LICENSES.chromium.html`) ; installateur NSIS (licence zlib).
 - **Manuel OpenStax *Anatomy and Physiology 2e* : licence CC BY-NC-SA 4.0 (pas d'usage commercial)**, constatée le
   24/12/2026 dans son dépôt officiel. Les fiches n'en reprennent que des faits, reformulés en français et cités ;
   aucun texte, tableau ni image n'est copié. À faire confirmer par un juriste avant de proposer une offre payante.
