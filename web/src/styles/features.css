@@ -154,7 +154,9 @@ body:is(.lecturing, .projecting, .present, .quizzing) #review-pill { display: no
 #gpu-help { max-width: min(480px, calc(100vw - 24px)); }
 #gpu-help ol { padding-left: 20px; margin: 10px 0; display: grid; gap: 8px; }
 #gpu-help code { overflow-wrap: anywhere; user-select: all; }
-body.physiology #gpu-pill, body.reviewing #gpu-pill { display: none; }
+body.physiology #gpu-pill, body.reviewing #gpu-pill, body.teaching #gpu-pill { display: none; }
+.in-desktop, body.desktop .in-browser { display: none; }
+body.desktop .in-desktop { display: list-item; }
 @media (max-width: 860px) { #gpu-pill { top: 100px; left: 10px; transform: none; white-space: normal; max-width: calc(100vw - 100px); text-align: left; } body.studio #gpu-pill { top: 132px; } }
 
 /* Realite augmentee sur telephone : commandes superposees a la camera */

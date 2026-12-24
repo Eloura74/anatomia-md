@@ -1,0 +1,68 @@
+# Construit l'installateur Windows, l'installe, lance l'application, puis la desinstalle.
+name: Application Windows
+
+on:
+  push:
+    branches: [v3]
+    paths: ['desktop/**', 'web/**', 'assets/**', 'server/**', 'scripts/**', 'content/**', '.github/workflows/windows.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Garder les fins de ligne du depot
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Construire le site
+        run: |
+          npm ci
+          npm run build
+      - name: Construire l'installateur
+        working-directory: desktop
+        shell: pwsh
+        run: |
+          npm ci
+          $env:PATH += ";${env:ProgramFiles(x86)}\NSIS"
+          npm run dist
+      - name: Garder l'installateur
+        uses: actions/upload-artifact@v4
+        with:
+          name: AnatomiaMD-Windows
+          path: dist/desktop/AnatomiaMD-Installation-*.exe
+          retention-days: 30
+      - name: Installer
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem dist/desktop/AnatomiaMD-Installation-*.exe | Select-Object -First 1
+          Start-Process $setup.FullName -ArgumentList '/S' -Wait
+          $exe = "$env:LOCALAPPDATA\Programs\Anatomia MD\Anatomia MD.exe"
+          if (-not (Test-Path $exe)) { throw "application absente apres installation" }
+          "APP=$exe" >> $env:GITHUB_ENV
+      - name: Essayer l'application installee
+        working-directory: desktop
+        shell: pwsh
+        run: |
+          npm install --no-save playwright@1.63.0
+          node smoke.mjs "$env:APP" ../dist/captures
+      - name: Garder les captures d'ecran
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: captures
+          path: dist/captures
+          if-no-files-found: ignore
+      - name: Desinstaller
+        shell: pwsh
+        run: |
+          $dir = "$env:LOCALAPPDATA\Programs\Anatomia MD"
+          Start-Process "$dir\Desinstaller.exe" -ArgumentList '/S' -Wait
+          Start-Sleep -Seconds 20
+          if (Test-Path "$dir\Anatomia MD.exe") { throw "desinstallation incomplete" }

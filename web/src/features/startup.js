@@ -1,7 +1,7 @@
 // Accueil de la premiere visite et installation en application.
 import { $ } from '../core/dom.js';
 import { read, write } from '../core/store.js';
-import { embedded } from '../data/loader.js';
+import { desktop, embedded } from '../data/loader.js';
 import { setMode } from '../body/modes.js';
 import { startQuiz } from '../body/exercise.js';
 
@@ -21,7 +21,7 @@ export function welcome() {
 }
 
 export function setupInstall() {
-  if (!('serviceWorker' in navigator) || !location.protocol.startsWith('http') || embedded('atlas')) return;
+  if (desktop || !('serviceWorker' in navigator) || !location.protocol.startsWith('http') || embedded('atlas')) return;
   navigator.serviceWorker.register('sw.js').catch(() => {});
   window.addEventListener('beforeinstallprompt', event => {
     event.preventDefault();

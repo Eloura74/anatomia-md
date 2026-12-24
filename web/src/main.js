@@ -4,7 +4,7 @@ import { BODY_FILES, bindSex } from './body/sex.js';
 import { app, state, LAYERS, PRESETS } from './core/app.js';
 import { $ } from './core/dom.js';
 import { toast } from './core/toast.js';
-import { readJson, readBinary, VERSION } from './data/loader.js';
+import { readJson, readBinary, VERSION, desktop } from './data/loader.js';
 import { Viewer } from './engine/viewer.js';
 import { buildConcepts, concepts } from './body/concepts.js';
 import { refresh } from './body/visibility.js';
@@ -155,6 +155,7 @@ async function main() {
   app.viewer.start();
   bindUi();
   bindSex();
+  document.body.classList.toggle('desktop', desktop);
   setupInstall();
   await streamBody();
   await loadStudio();

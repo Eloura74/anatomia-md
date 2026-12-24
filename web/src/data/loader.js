@@ -1,5 +1,7 @@
 // La version hors ligne embarque les donnees dans la page ; la version web les charge a cote.
 /* global BUILD */
+// Vrai dans l'application Windows (dossier desktop/).
+export const desktop = navigator.userAgent.includes('Electron');
 export const VERSION = typeof BUILD === 'undefined' ? '' : `?v=${BUILD}`;
 export const embedded = name => document.getElementById('data-' + name);
 

@@ -104,9 +104,10 @@
 <button id="gpu-pill" class="pill" hidden>Carte graphique non utilisée : comment corriger</button>
 <dialog id="gpu-help" aria-labelledby="gpu-help-title">
   <h3 id="gpu-help-title">La carte graphique n'est pas utilisée</h3>
-  <p>Votre navigateur calcule l'image avec le processeur seul : l'atlas est saccadé, quel que soit son réglage.</p>
+  <p>L'image est calculée par le processeur seul : l'atlas est saccadé, quel que soit son réglage.</p>
   <ol>
-    <li>Chrome ou Edge : tapez <code>chrome://settings/system</code> ou <code>edge://settings/system</code> dans la barre d'adresse, activez l'accélération graphique, puis relancez le navigateur.</li>
+    <li class="in-browser">Chrome ou Edge : tapez <code>chrome://settings/system</code> ou <code>edge://settings/system</code> dans la barre d'adresse, activez l'accélération graphique, puis relancez le navigateur.</li>
+    <li class="in-desktop">Windows : Paramètres, Système, Affichage, Graphiques. Ajoutez Anatomia MD et choisissez « Performances élevées ».</li>
     <li>Redémarrez l'ordinateur.</li>
     <li>Sous Windows : Gestionnaire de périphériques, Cartes graphiques. « Carte vidéo de base Microsoft » signifie que le pilote manque : installez celui du fabricant (NVIDIA, AMD ou Intel).</li>
   </ol>

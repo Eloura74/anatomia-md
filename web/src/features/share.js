@@ -1,5 +1,6 @@
 // Liens de vue : tout l'affichage tient dans le fragment de l'adresse, rien n'est envoye a un serveur.
 import qrcode from 'qrcode-generator';
+import { desktop } from '../data/loader.js';
 
 const round = n => Math.round(n * 1000) / 1000;
 
@@ -32,7 +33,7 @@ export function drawQr(canvas, text) {
 
 export function showShare(view, toast, description) {
   const dialog = document.getElementById('share');
-  const online = location.protocol === 'https:' || location.protocol === 'http:';
+  const online = !desktop && (location.protocol === 'https:' || location.protocol === 'http:');
   const url = `${location.href.split('#')[0]}#${encodeView(view)}`;
   const input = document.getElementById('share-url');
   input.value = url;

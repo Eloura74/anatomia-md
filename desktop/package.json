@@ -1,0 +1,60 @@
+{
+  "name": "anatomia-md-desktop",
+  "productName": "Anatomia MD",
+  "version": "3.0.0",
+  "description": "Atlas anatomique 3D en français",
+  "author": "Anatomia MD",
+  "private": true,
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64 --publish never && node installer.mjs"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "fr.anatomiamd.atlas",
+    "productName": "Anatomia MD",
+    "directories": {
+      "output": "../dist/desktop",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../public",
+        "to": "site/public"
+      },
+      {
+        "from": "../server",
+        "to": "site/server"
+      },
+      {
+        "from": "../scripts/classe-server.mjs",
+        "to": "site/scripts/classe-server.mjs"
+      },
+      {
+        "from": "../scripts/dev-server.mjs",
+        "to": "site/scripts/dev-server.mjs"
+      },
+      {
+        "from": "../vercel.json",
+        "to": "site/vercel.json"
+      }
+    ],
+    "electronLanguages": [
+      "fr",
+      "en-US"
+    ],
+    "win": {
+      "target": "dir",
+      "icon": "build/icon.png"
+    }
+  }
+}

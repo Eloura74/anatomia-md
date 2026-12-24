@@ -111,7 +111,7 @@ function show(result) {
   const lines = [line(`${feel((chosen === 'eco' ? eco : full).fps)} : ${fr(full.fps)} images par seconde en qualité haute (les plus lentes : ${fr(full.low)}).`, 'main')];
   if (eco) lines.push(line(`En qualité économe : ${fr(eco.fps)} images par seconde.`));
   lines.push(line(`Qualité réglée sur « ${LABELS[chosen]} ».`));
-  if (isSoftware(renderer)) lines.push(line('Le navigateur dessine sans la carte graphique : aucun réglage de l’atlas n’y changera grand-chose.'));
+  if (isSoftware(renderer)) lines.push(line('L’image est dessinée sans la carte graphique : aucun réglage de l’atlas n’y changera grand-chose.'));
   const detail = `Vue de ${size} px à ${fr(window.devicePixelRatio || 1, 2)}× · ${fr(triangles / 1e6)} M de triangles · image nette au repos : ${fr(sharp, 0)} ms · ${renderer}`;
   lines.push(line(detail, 'hint'), line('La mesure ne peut pas dépasser la fréquence de l’écran.', 'hint'));
   const copy = Object.assign(document.createElement('button'), { textContent: 'Copier le résultat', className: 'wide' });

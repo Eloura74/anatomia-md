@@ -1,4 +1,5 @@
 // Classe en direct : s'active seulement quand la page est servie par « npm run classe » avec une cle ou un code.
+import { desktop } from '../../data/loader.js';
 import { app, state } from '../../core/app.js';
 import { $, el } from '../../core/dom.js';
 import { toast } from '../../core/toast.js';
@@ -105,7 +106,7 @@ async function teach(token) {
   $('classe-clear').onclick = () => send({ question: null });
   $('classe-end').onclick = async () => {
     if (!await send({ end: true })) return;
-    $('classe-status').textContent = 'Séance terminée. Fermez la fenêtre du serveur.';
+    $('classe-status').textContent = desktop ? 'Séance terminée. Menu « Classe », puis « Terminer la classe ».' : 'Séance terminée. Fermez la fenêtre du serveur.';
     source.close();
   };
 
