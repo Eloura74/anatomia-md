@@ -16,6 +16,9 @@ const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 let run = null;
 
 const info = id => app.meta.physiology.find(s => s.id === id);
+let watcher = null;
+// Prevenu a chaque phase affichee (et a la fermeture).
+export const onPhase = fn => { watcher = fn; };
 const smooth = x => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
 
 // Effet vise pour une piece pendant une phase : les regles qui la concernent, dans l'ordre.
@@ -44,7 +47,7 @@ function prepare(scenario, text, viewer, parts) {
   return targets;
 }
 
-export async function startPhysiology(id) {
+export async function startPhysiology(id, at = 0) {
   const scenario = SCENARIOS[id], text = info(id);
   if (!scenario || !text) return;
   if (scenario.organ) {
@@ -84,7 +87,7 @@ export async function startPhysiology(id) {
     return item;
   }));
   $('physio-source').textContent = `${text.source} · non relu`;
-  showPhase(0);
+  showPhase(at);
   window.dispatchEvent(new Event('resize'));
   const frameBox = scenario.frame ? viewer.visibleBox(i => scenario.frame(parts[i])) : viewer.visibleBox();
   if (!frameBox.isEmpty()) viewer.flyTo(frameBox.expandByScalar(scenario.organ ? 0 : 0.04), new THREE.Vector3(0.12, 0.05, 1));
@@ -97,6 +100,7 @@ export function stopPhysiology() {
   clearEffects(viewer);
   document.body.classList.remove('physiology');
   $('physio').hidden = true;
+  watcher?.(null);
   window.dispatchEvent(new Event('resize'));
   if (!scenario.organ) { state.scene = null; refresh(); }
 }
@@ -122,6 +126,7 @@ function showPhase(n) {
     refresh();
   }
   apply(run.playing ? 0 : 1);
+  watcher?.({ scenario: run.text.id, id: phase.id, text: phase.text });
 }
 
 // progress : avancement dans la phase, de 0 (depart de la precedente) a 1 (objectif atteint).

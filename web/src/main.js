@@ -31,6 +31,7 @@ import { bindDissection } from './features/dissection.js';
 import { bindAnnotate } from './features/annotate.js';
 import { bindLessons, receiveLink } from './features/lessons.js';
 import { bindNotes } from './features/notes.js';
+import { bindReview } from './features/review/panel.js';
 import { bindRevision } from './features/revision.js';
 import { bindSpeech } from './features/speech.js';
 import { bindPhysiology, physiologyButton, startPhysiology } from './features/physiology/player.js';
@@ -151,6 +152,7 @@ async function main() {
   setupInstall();
   await streamBody();
   await loadStudio();
+  bindReview(); // apres l'atelier : il suit l'organe ouvert
 
   // Acces pour les essais automatises.
   window.atlas = {

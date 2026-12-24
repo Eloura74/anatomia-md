@@ -37,6 +37,7 @@
   <p id="physio-phase"></p>
   <p id="physio-text"></p>
   <div id="physio-legend"></div>
+  <div id="review-phase"></div>
   <div id="physio-trace-box">
     <canvas id="physio-trace" aria-hidden="true"></canvas>
     <small>Tracé électrique schématique, pas un enregistrement.</small>
@@ -50,3 +51,22 @@
     <button id="physio-quit">Quitter</button>
   </div>
 </div>
+
+<button id="review-pill" class="pill" hidden></button>
+<dialog id="review" aria-labelledby="review-heading">
+  <h3 id="review-heading">Relecture</h3>
+  <p>Vos avis restent sur cet appareil. Rien n'est validé ni modifié dans l'application : exportez-les et transmettez-les à l'auteur.</p>
+  <div class="row fields">
+    <label>Votre nom<input id="review-name" autocomplete="name"></label>
+    <label>Votre qualité<input id="review-role" placeholder="ex. : professeur d'anatomie"></label>
+  </div>
+  <table>
+    <thead><tr><th scope="col">Catégorie</th><th scope="col">Relus</th><th scope="col">À corriger</th><th scope="col">Doutes</th></tr></thead>
+    <tbody id="review-stats"></tbody>
+  </table>
+  <div class="row"><select id="review-kind" aria-label="Catégorie à relire"></select><button id="review-next" class="primary">Élément suivant à relire</button></div>
+  <ul id="review-list"></ul>
+  <div class="row"><button id="review-csv">Exporter (tableur)</button><button id="review-json">Exporter (fichier de relecture)</button><button id="review-import">Importer un fichier</button></div>
+  <input id="review-file" type="file" accept=".json,application/json" hidden>
+  <div class="row end"><button id="review-stop">Quitter le mode relecture</button><button id="review-close" class="primary">Continuer</button></div>
+</dialog>

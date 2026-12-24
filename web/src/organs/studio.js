@@ -10,10 +10,16 @@ import { BRAIN, tint } from './tints.js';
 const DIRECTIONS = { cerveau: [1, 0.22, 0.62], genou: [0.45, 0.12, 1], rachis: [0.85, 0.1, 0.55], oeil: [0.45, 0.25, 1], reins: [0, 0.06, 1], pelvis: [0.6, 0.18, 1] };
 const directionOf = id => new THREE.Vector3(...(DIRECTIONS[id] || [0.22, 0.12, 1]));
 
+// Fiche de chaque atelier dans content/lexique/fiches_fr.txt.
+export const CARD_KEYS = { coeur: 'heart', cerveau: 'brain', reins: 'kidney', foie: 'liver', poumons: 'lung', oeil: 'eyeball', pelvis: 'urinary bladder', digestif: 'small intestine', rate: 'spleen',
+      uterus: 'female uterus', sein: 'female breast', placenta: 'female placenta', bassin: 'female pelvis' };
+
 export function createStudio({ catalog, cards, loadOrgan, toast, save, quiz, locked, onLocked, onViewer, extras = () => [] }) {
   let viewer = null, organ = null, token = 0;
   const state = { shell: 1, explode: 0, clip: { axis: 0, position: 0.5 }, labels: false, selection: new Set(), hidden: new Set() };
   const SHELL_NAMES = ['opaques', 'transparentes', 'retirées'];
+  // Les fonctionnalites (relecture) sont prevenues de l'organe ouvert et de la structure choisie.
+  let watcher = null;
 
   function ensureViewer() {
     if (viewer) return;
@@ -65,6 +71,7 @@ export function createStudio({ catalog, cards, loadOrgan, toast, save, quiz, loc
     $('s-shell').hidden = !organ.parts.some(p => p.shell);
     $('s-filter').value = '';
     renderParts();
+    watcher?.organ(organ);
     refresh();
     viewer.flyTo(viewer.visibleBox(), directionOf(organ.id), true);
     viewer.materialize();
@@ -72,9 +79,7 @@ export function createStudio({ catalog, cards, loadOrgan, toast, save, quiz, loc
   }
 
   function cardFor(id) {
-    const keys = { coeur: 'heart', cerveau: 'brain', reins: 'kidney', foie: 'liver', poumons: 'lung', oeil: 'eyeball', pelvis: 'urinary bladder', digestif: 'small intestine', rate: 'spleen',
-      uterus: 'female uterus', sein: 'female breast', placenta: 'female placenta', bassin: 'female pelvis' };
-    const key = keys[id];
+    const key = CARD_KEYS[id];
     const text = key && (cards[key] || cards[`* ${key}`] || cards[`right ${key}`]);
     if (!text) return [];
     const list = document.createElement('ul'), source = document.createElement('p');
@@ -168,6 +173,7 @@ export function createStudio({ catalog, cards, loadOrgan, toast, save, quiz, loc
   function showPicked() {
     const [first] = state.selection;
     $('picked').hidden = first === undefined;
+    watcher?.part(state.selection.size === 1 ? organ.parts[first] : null);
     if (first === undefined) return;
     const part = organ.parts[first];
     $('picked-name').textContent = state.selection.size > 1 ? `${state.selection.size} structures` : nameOf(part);
@@ -395,6 +401,7 @@ export function createStudio({ catalog, cards, loadOrgan, toast, save, quiz, loc
 
   return {
     snapshot, restore, subject, renderList, scheduleLabels,
+    watch(next) { watcher = next; if (organ) { watcher.organ(organ); showPicked(); } },
     show() {
       ensureViewer();
       viewer.resize();

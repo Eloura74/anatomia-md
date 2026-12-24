@@ -24,7 +24,7 @@ export function conceptOfPart(i) {
 
 export function cardFor(concept) {
   const keys = c => [c.en, c.en.replace(/\b(left|right)\b/, '*')];
-  for (const k of keys(concept)) if (app.meta.cards[k]) return { text: app.meta.cards[k], of: null };
+  for (const k of keys(concept)) if (app.meta.cards[k]) return { text: app.meta.cards[k], of: null, key: k };
   // Sinon, la fiche du plus petit ensemble qui contient la structure.
   for (const parent of concepts) {
     if (parent.els.length <= concept.els.length || parent.els.length > 60) continue;
