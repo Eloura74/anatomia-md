@@ -38,6 +38,9 @@ import { bindPerformance } from './features/performance/panel.js';
 import { bindXR, startXR, xrSession } from './features/xr/session.js';
 import { bindRevision } from './features/revision.js';
 import { bindSpeech } from './features/speech.js';
+import { bindSlices } from './features/slices/panel.js';
+import { bindProbe } from './features/probe/panel.js';
+import { bindPrint } from './features/print.js';
 import { bindPhysiology, physiologyButton, startPhysiology } from './features/physiology/player.js';
 
 function createViewer(meta) {
@@ -88,6 +91,9 @@ function bindUi() {
   bindNotes();
   bindRevision();
   bindSpeech();
+  bindSlices();
+  bindProbe();
+  bindPrint();
   bindPhysiology();
   bindPerformance();
   $('btn-capture').onclick = capture;

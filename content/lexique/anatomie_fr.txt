@@ -2195,3 +2195,892 @@ U UBERON:0000999
 @ other urethra
 D Portion de l'urètre, conduit qui évacue l'urine et, chez l'homme, le sperme.
 > 25.3
+
+; ---- Regions et ensembles (les pieces presentes sur le modele sont listees a part, par l'application)
+@ human body
+D Le corps humain entier, tel que ce modèle le montre.
+F Les termes d'anatomie le découpent en régions et le rangent en systèmes d'organes.
+> 1.7
+
+@ cardinal body part
+D Grandes parties du corps : la tête, le cou, le tronc et les membres.
+> 1.7
+
+@ set of immaterial anatomical entities
+D Ensemble de la source qui réunit les parties situées autour des espaces et des limites du corps plutôt qu'une structure unique.
+S C'est un classement de la base de données d'origine, pas un organe.
+> 1.7
+
+@ head
+D La tête : partie la plus haute du corps, qui contient l'encéphale et les principaux organes des sens.
+U UBERON:0000033
+
+@ occipital part of head
+D Région occipitale : l'arrière de la tête.
+S Elle entoure, autour de l'os occipital, le foramen magnum par lequel passe la moelle.
+> 7.3
+
+@ face
+D La face : le devant de la tête, avec la bouche, le nez et les yeux.
+U UBERON:0001456
+
+@ subdivision of face
+D Régions de la face.
+U UBERON:0001456
+
+@ chin
+D Le menton : partie la plus avancée de la mâchoire inférieure.
+U UBERON:0008199
+
+@ cheek
+D La joue : côté charnu de la face, entre l'œil, l'oreille et le nez.
+U UBERON:0001567
+
+@ mouth
+D La bouche : première partie du tube digestif, avec les lèvres, les dents, les gencives et la langue.
+F Saisit, mâche et humidifie les aliments ; participe à la parole.
+> 23.3
+
+@ buccal part of mouth
+D Région de la bouche située du côté des joues.
+F La mastication fait intervenir les muscles de la face et de la mâchoire.
+> 23.3
+
+@ mucosa of mouth
+D Muqueuse de la bouche : la membrane qui la tapisse.
+U UBERON:0003729
+
+@ maxillary dental arcade
+D Arcade dentaire supérieure : la rangée des dents implantées dans les deux maxillaires.
+S Chez l'adulte complet, seize dents : quatre incisives, deux canines, quatre prémolaires et six molaires.
+> 23.3
+
+@ mandibular dental arcade
+D Arcade dentaire inférieure : la rangée des dents implantées dans la mandibule.
+S Chez l'adulte complet, seize dents : quatre incisives, deux canines, quatre prémolaires et six molaires.
+> 23.3
+
+@ crown of tooth
+D Couronne : la partie visible de la dent, recouverte d'émail.
+F L'émail est la substance la plus dure du corps.
+> 23.3
+U UBERON:0003675
+
+@ nose
+D Le nez : entrée des voies respiratoires et siège de l'odorat.
+F Il réchauffe, humidifie et filtre l'air inspiré.
+> 22.2
+
+@ root of nose
+D Racine du nez : son attache en haut, entre les deux orbites.
+> 22.2
+
+@ subdivision of external nose
+D Parties du nez externe, la partie visible : racine, dos, pointe et ailes.
+> 22.2
+
+@ nasal septum | skeleton of nasal septum
+D Septum nasal : la cloison qui sépare les deux cavités du nez.
+S Son squelette est osseux en arrière et cartilagineux en avant.
+> 7.3
+U UBERON:0001706
+
+@ bony part of nasal septum
+D Partie osseuse de la cloison du nez.
+S Formée en haut par l'ethmoïde et en bas par le vomer.
+> 7.3
+
+@ bony nasal cavity
+D Cavité nasale osseuse : l'espace du crâne occupé par les fosses nasales.
+S Divisée en deux par la cloison ; ses parois latérales portent les cornets.
+> 7.3
+
+@ basicranium
+D Base du crâne : le plancher de la boîte crânienne, sur lequel repose l'encéphale.
+S Elle est percée d'orifices où passent nerfs et vaisseaux.
+> 7.3
+U UBERON:0002517
+
+@ neurocranium
+D Neurocrâne : la partie du crâne qui entoure et protège l'encéphale.
+> 7.3
+U UBERON:0001703
+
+@ viscerocranium
+D Viscérocrâne : le squelette de la face.
+F Soutient la face et encadre les entrées des voies respiratoires et digestives.
+> 7.3
+
+@ eyes
+D Les deux yeux, organes de la vue.
+> 14.1
+
+@ upper eyelid
+D Paupière supérieure : repli mobile qui recouvre l'avant de l'œil par le haut.
+F Protège l'œil et étale les larmes à sa surface.
+> 14.1
+
+@ lower eyelid
+D Paupière inférieure : repli qui borde l'œil en bas.
+F Protège l'avant de l'œil.
+> 14.1
+
+@ sense organ system
+D Organes des sens : les structures qui captent les informations, comme la vue et l'ouïe.
+> 14.1
+
+@ neck
+D Le cou : la partie qui relie la tête au tronc, avec la colonne cervicale.
+F Il laisse passer les voies aériennes et digestives, les grands vaisseaux et la moelle.
+U UBERON:0000974
+
+@ back of neck
+D La nuque : la région postérieure du cou.
+U UBERON:0012477
+
+@ trunk
+D Le tronc : thorax, abdomen, bassin et périnée.
+U UBERON:0002100
+
+@ thorax
+D Le thorax : partie haute du tronc, entre le cou et l'abdomen.
+S Sa cage osseuse réunit vertèbres thoraciques, côtes et sternum ; elle contient le cœur et les poumons.
+F Protège ces organes et change de volume à chaque respiration.
+> 7.5
+
+@ anterior chest
+D Région antérieure de la poitrine.
+U UBERON:0016416
+
+@ pectoral part of chest
+D Région pectorale : le devant et le haut de la poitrine, là où se trouvent les muscles pectoraux.
+> 11.5
+
+@ abdomen
+D L'abdomen : partie du tronc située entre le thorax et le bassin.
+S Il loge la plus grande partie des organes digestifs ; le diaphragme le sépare du thorax.
+U UBERON:0000916
+
+@ back of abdomen
+D Partie postérieure de la paroi de l'abdomen, dans la région des lombes.
+U UBERON:0005462
+
+@ back
+D Le dos : la face postérieure du tronc.
+F Ses muscles redressent la colonne et maintiennent la posture.
+> 11.4
+
+@ perineum
+D Le périnée : région en losange entre la symphyse pubienne, le coccyx et les deux tubérosités ischiatiques.
+S Situé juste sous le diaphragme pelvien, il se divise en un triangle urogénital en avant et un triangle anal en arrière.
+> 11.5
+
+@ anal part of perineum
+D Triangle anal : la partie postérieure du périnée, qui contient l'anus.
+> 11.5
+
+@ urogenital part of perineum
+D Triangle urogénital : la partie antérieure du périnée, avec les organes génitaux externes.
+> 11.5
+
+@ pelvic diaphragm
+D Diaphragme pelvien : le plancher musculaire du bassin, formé du muscle élévateur de l'anus et du muscle coccygien.
+F Soutient les organes du bassin et résiste à la pression de l'abdomen.
+> 11.5
+
+@ posterior part of pelvis
+D Partie postérieure du bassin, dans la région du sacrum.
+> 8.4
+
+@ anterior mediastinum
+D Médiastin antérieur : la partie du médiastin située en avant du cœur, derrière le sternum.
+U UBERON:0008820
+
+@ middle mediastinum
+D Médiastin moyen : la partie qui contient le péricarde, le cœur et les gros vaisseaux qui en partent.
+U UBERON:0008821
+> 19.1
+
+@ superior mediastinum
+D Médiastin supérieur : la partie haute, entre le manubrium du sternum et les premières vertèbres thoraciques.
+U UBERON:0008818
+
+@ inferior mediastinum
+D Médiastin inférieur : la partie située sous le niveau de l'angle du sternum, divisée en médiastins antérieur, moyen et postérieur.
+U UBERON:0008819
+
+@ upper limb | upper limbs
+D Le membre supérieur : épaule, bras, avant-bras et main.
+S Rattaché au tronc par la ceinture scapulaire.
+F Un membre très mobile, fait pour saisir et manipuler.
+> 8.3
+
+@ lower limb | lower limbs
+D Le membre inférieur : cuisse, jambe et pied.
+S Rattaché au tronc par la ceinture pelvienne.
+F Porte le poids du corps et assure la marche.
+> 8.5
+
+@ axilla
+D L'aisselle : le creux situé sous l'articulation de l'épaule.
+U UBERON:0009472
+
+@ arm
+D Le bras : en anatomie, la seule partie du membre supérieur entre l'épaule et le coude.
+S Son squelette est l'humérus.
+> 1.7
+> 8.3
+
+@ anterior part of arm | anterior compartment of arm
+D Partie antérieure du bras, ou loge antérieure.
+F Ses muscles fléchissent surtout le coude.
+> 11.6
+
+@ posterior part of arm | posterior compartment of arm
+D Partie postérieure du bras, ou loge postérieure.
+F Son muscle principal, le triceps, étend le coude.
+> 11.6
+
+@ elbow
+D Le coude : la région de l'articulation entre l'humérus, le radius et l'ulna.
+F Permet de fléchir et d'étendre l'avant-bras ; la rotation de l'avant-bras se fait entre radius et ulna.
+> 9.7
+U UBERON:0001461
+
+@ anterior part of elbow
+D Partie antérieure du coude, du côté du pli.
+> 9.7
+
+@ posterior part of elbow
+D Partie postérieure du coude, du côté de la pointe formée par l'ulna.
+> 9.7
+
+@ forearm
+D L'avant-bras : la partie du membre supérieur entre le coude et le poignet.
+S Deux os : le radius, du côté du pouce, et l'ulna.
+> 8.3
+
+@ anterior compartment of forearm
+D Loge antérieure de l'avant-bras.
+F Ses muscles fléchissent surtout le poignet et les doigts.
+> 11.6
+
+@ posterior compartment of forearm | posterior part of forearm
+D Partie postérieure de l'avant-bras, ou loge postérieure.
+F Ses muscles étendent surtout le poignet et les doigts.
+> 11.6
+
+@ wrist
+D Le poignet : la région des os du carpe, entre l'avant-bras et la main.
+> 8.3
+U UBERON:0004452
+
+@ hand | segment of hand
+D La main, ou l'une de ses parties : carpe, métacarpe et doigts.
+F L'organe de la préhension et du toucher.
+> 8.3
+
+@ palm
+D La paume : la face antérieure de la main.
+S Elle porte, à sa base, les saillies musculaires du pouce et du petit doigt.
+> 11.6
+
+@ thenar eminence
+D Éminence thénar : le relief charnu de la paume à la base du pouce.
+F Ses muscles agissent sur le pouce.
+> 11.6
+
+@ hypothenar eminence
+D Éminence hypothénar : le relief de la paume du côté du petit doigt.
+F Ses muscles agissent sur le petit doigt.
+> 11.6
+
+@ set of fingers
+D Les doigts de la main.
+S Le pouce a deux phalanges, les quatre autres doigts en ont trois.
+> 8.3
+
+@ thumb
+D Le pouce, premier doigt de la main.
+S Deux phalanges seulement.
+F Son opposition aux autres doigts permet de saisir les objets.
+> 8.3
+
+@ index finger
+D L'index, deuxième doigt de la main.
+S Trois phalanges : proximale, moyenne et distale.
+> 8.3
+
+@ middle finger
+D Le majeur, troisième doigt de la main.
+S Trois phalanges : proximale, moyenne et distale.
+> 8.3
+
+@ ring finger
+D L'annulaire, quatrième doigt de la main.
+S Trois phalanges : proximale, moyenne et distale.
+> 8.3
+
+@ little finger
+D Le petit doigt, ou auriculaire, cinquième doigt de la main.
+S Trois phalanges : proximale, moyenne et distale.
+> 8.3
+
+@ hip
+D La hanche : la région latérale située sous la crête iliaque, autour de l'articulation avec le fémur.
+> 8.4
+U UBERON:0001464
+
+@ thigh
+D La cuisse : la partie du membre inférieur entre la hanche et le genou.
+S Son squelette est le fémur.
+> 8.5
+U UBERON:0000376
+
+@ anterior compartment of thigh
+D Loge antérieure de la cuisse, où se trouve notamment le quadriceps.
+F Ses muscles étendent surtout le genou.
+> 11.7
+
+@ medial compartment of thigh
+D Loge médiale de la cuisse.
+F Ses muscles rapprochent la cuisse de l'axe du corps (adduction).
+> 11.7
+
+@ posterior compartment of thigh
+D Loge postérieure de la cuisse, celle des ischio-jambiers.
+F Ses muscles fléchissent le genou et étendent la hanche.
+> 11.7
+
+@ knee | segment of knee
+D Le genou : la région de l'articulation entre le fémur, le tibia et la patella.
+F Articulation portante qui permet surtout la flexion et l'extension.
+> 9.7
+
+@ anterior part of knee
+D Partie antérieure du genou, celle de la patella.
+S La patella est incluse dans le tendon du quadriceps.
+> 8.5
+
+@ leg
+D La jambe : en anatomie, la seule partie du membre inférieur entre le genou et la cheville.
+S Deux os : le tibia, qui porte le poids, et la fibula.
+> 1.7
+> 8.5
+
+@ anterior compartment of leg
+D Loge antérieure de la jambe.
+F Ses muscles relèvent surtout le pied (dorsiflexion) et étendent les orteils.
+> 11.7
+
+@ triceps surae
+D Triceps sural : le gastrocnémien et le soléaire, les muscles du mollet.
+S Ils se terminent ensemble sur le calcanéus par le tendon calcanéen.
+F Abaissent le pied (flexion plantaire), moteur essentiel de la marche.
+> 11.7
+U UBERON:0001665
+
+@ foot | segment of foot
+D Le pied, ou l'une de ses parties : tarse, métatarse et orteils.
+F Porte le poids du corps et s'adapte au sol grâce à ses arches.
+> 8.5
+
+@ dorsal part of foot
+D Dos du pied : sa face supérieure.
+> 8.5
+
+@ set of toes
+D Les orteils.
+S Le gros orteil a deux phalanges, les quatre autres en ont trois.
+> 8.5
+
+@ big toe
+D L'hallux, ou gros orteil, premier orteil.
+S Deux phalanges.
+> 8.5
+
+@ second toe
+D Deuxième orteil.
+S Trois phalanges : proximale, moyenne et distale.
+> 8.5
+
+@ third toe
+D Troisième orteil.
+S Trois phalanges : proximale, moyenne et distale.
+> 8.5
+
+@ fourth toe
+D Quatrième orteil.
+S Trois phalanges : proximale, moyenne et distale.
+> 8.5
+
+@ little toe
+D Petit orteil, cinquième orteil.
+S Trois phalanges : proximale, moyenne et distale.
+> 8.5
+
+@ set of lumbricals of foot
+D Muscles lombricaux du pied : quatre petits muscles de la plante.
+F Participent aux mouvements des orteils.
+> 11.7
+
+@ penis
+D Le pénis, organe de la copulation, traversé par l'urètre.
+S Fait de deux corps caverneux et d'un corps spongieux qui entoure l'urètre.
+> 27.1
+
+@ body of penis
+D Corps du pénis : sa partie libre, entre la racine et le gland.
+> 27.1
+
+@ scrotum
+D Scrotum : le sac de peau et de muscle qui contient les testicules.
+F Les maintient à une température un peu inférieure à celle du corps, favorable à la production des spermatozoïdes.
+> 27.1
+
+@ kidney
+D Les reins : la paire d'organes qui fabrique l'urine.
+F Filtrent le sang, règlent l'eau et les sels du corps et participent au contrôle de la pression artérielle.
+> 25.3
+
+@ lung
+D Les poumons : les deux organes des échanges gazeux.
+S Le droit a trois lobes, le gauche deux.
+F Le sang y prend de l'oxygène et y rejette du dioxyde de carbone.
+> 22.2
+
+@ artery
+D Artères : les vaisseaux qui emportent le sang hors du cœur.
+F Leur paroi épaisse et élastique supporte la pression des battements.
+> 20.1
+
+@ set of arteries
+D Ensemble des artères présentes sous ce nom dans le modèle.
+F Les artères emportent le sang hors du cœur.
+> 20.1
+
+@ vein
+D Veines : les vaisseaux qui ramènent le sang vers le cœur.
+F Leur paroi est plus mince que celle des artères ; beaucoup ont des valvules contre le reflux.
+> 20.1
+
+@ set of veins
+D Ensemble des veines présentes sous ce nom dans le modèle.
+F Les veines ramènent le sang vers le cœur.
+> 20.1
+
+@ cardiac vein
+D Veines du cœur : elles drainent le sang du muscle cardiaque, en grande partie vers le sinus coronaire.
+> 19.1
+
+@ anatomical valve
+D Valves : des replis qui imposent au sang un sens unique.
+S Le cœur en a quatre : tricuspide, mitrale, aortique et pulmonaire.
+> 19.1
+
+@ basal zone of heart
+D Base du cœur : sa partie haute et arrière, à l'opposé de la pointe.
+S Elle est formée surtout par l'oreillette gauche.
+> 19.1
+U UBERON:0035213
+
+@ outflow part of ventricle
+D Chambre de chasse du ventricule droit : la partie lisse qui mène le sang vers le tronc pulmonaire.
+S Elle se termine à la valve pulmonaire.
+> 19.1
+U UBERON:0005953
+
+@ muscle layer of colon
+D Musculeuse du côlon : la couche musculaire de sa paroi.
+F Ses contractions brassent et font avancer le contenu de l'intestin.
+> 23.5
+
+@ longitudinal muscle layer of colon
+D Couche longitudinale de la musculeuse du côlon.
+S Elle est rassemblée en trois bandelettes, les ténias.
+> 23.5
+
+@ subarachnoid space
+D Espace subarachnoïdien : l'espace entre l'arachnoïde et la pie-mère.
+F Il contient le liquide cérébrospinal, qui amortit les chocs autour du cerveau et de la moelle.
+> 13.3
+
+@ gray matter of neuraxis
+D Substance grise du système nerveux central : surtout des corps de neurones et leurs prolongements courts.
+F C'est là que les informations sont traitées.
+> 13.2
+U UBERON:0002020
+
+@ white matter of neuraxis
+D Substance blanche du système nerveux central : des axones entourés de myéline.
+F Relie entre elles les régions de substance grise.
+> 13.2
+
+@ limbic lobe
+D Lobe limbique : un anneau de cortex sur la face interne de l'hémisphère, autour du tronc cérébral.
+F Appartient au système limbique, lié à la mémoire et aux émotions.
+> 13.2
+U UBERON:0002600
+
+@ allocortex
+D Allocortex : la partie du cortex cérébral à l'organisation plus simple que le néocortex, comme l'hippocampe.
+U UBERON:0014734
+
+@ archicortex
+D Archicortex : partie ancienne du cortex, développée avec le système de l'olfaction ; l'hippocampe en fait partie.
+U UBERON:0002961
+
+@ septum of telencephalon
+D Septum : région de substance grise sur la ligne médiane, à l'avant du cerveau, avec les noyaux septaux.
+U UBERON:0000446
+
+@ internal capsule
+D Capsule interne : une épaisse lame de substance blanche entre les noyaux profonds du cerveau.
+F Elle laisse passer les fibres qui montent vers le cortex et qui en descendent.
+> 13.2
+
+@ metathalamus
+D Métathalamus : les corps géniculés latéral et médial, relais de la vision et de l'audition.
+U UBERON:0002704
+
+@ epithalamus
+D Épithalamus : la partie la plus dorsale du diencéphale, avec la glande pinéale et l'habénula.
+U UBERON:0001899
+
+@ intermediate hypothalamic region
+D Région intermédiaire de l'hypothalamus, autour de l'infundibulum, la tige de l'hypophyse.
+U UBERON:0002555
+
+@ hindbrain
+D Rhombencéphale : la partie arrière de l'encéphale, avec le pont, le cervelet et le bulbe rachidien.
+F Il règle des fonctions vitales et coordonne les mouvements.
+> 13.2
+
+@ metencephalon
+D Métencéphale : la partie du rhombencéphale qui comprend le pont et le cervelet.
+> 13.2
+
+@ roof of fourth ventricle
+D Toit du quatrième ventricule : sa paroi arrière, du côté du cervelet.
+> 13.3
+
+@ set of bony joints | articular system
+D Les articulations : les jonctions entre les os.
+F Elles permettent le mouvement ou, au contraire, soudent solidement les os selon leur type.
+> 9.2
+
+@ set of joints of free lower limb
+D Articulations du membre inférieur libre : hanche, genou, cheville et pied.
+> 9.7
+
+@ nonsynovial joint
+D Articulations sans cavité synoviale : les os y sont unis par du tissu fibreux ou du cartilage.
+F Elles sont peu ou pas mobiles.
+> 9.2
+
+@ fibrous joint
+D Articulations fibreuses : les os sont unis directement par du tissu conjonctif fibreux.
+S Trois sortes : sutures du crâne, syndesmoses et gomphoses (les dents dans leurs alvéoles).
+> 9.3
+
+@ syndesmosis
+D Syndesmose : articulation fibreuse où deux os parallèles sont unis par un ligament ou une membrane interosseuse.
+> 9.3
+
+@ radio-ulnar syndesmosis
+D Syndesmose radio-ulnaire : la membrane interosseuse tendue entre le radius et l'ulna.
+F Maintient les deux os ensemble tout en laissant l'avant-bras tourner.
+> 9.3
+
+@ tibiofibular joint
+D Articulations entre le tibia et la fibula.
+> 9.3
+U UBERON:0011112
+
+@ inferior tibiofibular joint
+D Articulation tibio-fibulaire inférieure, juste au-dessus de la cheville.
+S C'est une syndesmose : les deux os y sont tenus par des ligaments.
+> 9.3
+
+@ cartilaginous joint
+D Articulations cartilagineuses : les os sont unis par du cartilage.
+S Deux sortes : synchondroses (cartilage hyalin) et symphyses (fibrocartilage).
+> 9.4
+
+@ symphysis
+D Symphyses : articulations où les os sont unis par du fibrocartilage, comme la symphyse pubienne et les disques intervertébraux.
+F Elles amortissent et autorisent de petits mouvements.
+> 9.4
+
+@ intervertebral joint
+D Articulations entre les vertèbres voisines, par leurs corps et le disque qui les sépare.
+F Chacune bouge peu ; ensemble, elles donnent à la colonne sa souplesse.
+> 9.4
+
+@ intervertebral disk
+D Disques intervertébraux : des coussinets de fibrocartilage entre les corps des vertèbres.
+F Unissent les vertèbres et amortissent les chocs.
+> 7.4
+
+@ vertebra | set of thoracic vertebrae
+D Vertèbres : les os empilés de la colonne vertébrale.
+S Sept cervicales, douze thoraciques et cinq lombaires, puis le sacrum et le coccyx.
+F Portent la tête et le tronc et protègent la moelle épinière.
+> 7.4
+
+@ rib
+D Les côtes : douze paires d'os plats et courbes qui forment la cage thoracique.
+F Protègent les organes du thorax et participent à la respiration.
+> 7.5
+
+@ bony pelvis
+D Bassin osseux : les deux os coxaux, le sacrum et le coccyx.
+F Transmet le poids du tronc aux membres inférieurs et protège les organes du bassin.
+> 8.4
+
+@ pelvic girdle
+D Ceinture pelvienne : l'os coxal, qui rattache le membre inférieur au squelette axial.
+> 8.4
+
+@ pectoral girdle | bony pectoral girdle
+D Ceinture scapulaire : la clavicule et la scapula, qui rattachent le membre supérieur au tronc.
+F Elle donne à l'épaule sa grande liberté de mouvement.
+> 8.2
+
+@ scapular part of pectoral girdle
+D Partie de la ceinture de l'épaule située autour de la scapula, avec les muscles qui s'y attachent.
+> 8.2
+> 11.6
+
+@ deltoid part of pectoral girdle
+D Partie deltoïdienne de l'épaule : la région du muscle deltoïde, qui lui donne son galbe.
+F Le deltoïde écarte surtout le bras.
+> 11.6
+
+@ skeletal system of free upper limb | skeleton of upper limb
+D Squelette du membre supérieur : humérus, radius, ulna et os de la main.
+> 8.3
+
+@ skeletal system of free lower limb | skeleton of lower limb
+D Squelette du membre inférieur : fémur, patella, tibia, fibula et os du pied.
+> 8.5
+
+@ skeleton of foot
+D Squelette du pied : sept os du tarse, cinq métatarsiens et quatorze phalanges.
+> 8.5
+
+@ set of carpal bones
+D Os du carpe : huit petits os en deux rangées, à la base de la main.
+> 8.3
+
+@ set of metacarpal bones
+D Os métacarpiens : les cinq os de la paume, numérotés à partir du pouce.
+> 8.3
+
+@ set of tarsal bones
+D Os du tarse : sept os à l'arrière du pied, dont le talus et le calcanéus.
+> 8.5
+
+@ set of metatarsal bones
+D Os métatarsiens : les cinq os longs de l'avant-pied, numérotés à partir du gros orteil.
+> 8.5
+
+@ set of phalanges
+D Phalanges : les os des doigts et des orteils.
+S Deux au pouce et au gros orteil, trois ailleurs.
+> 8.3
+> 8.5
+
+@ long bone
+D Os longs : plus longs que larges, avec un corps et deux extrémités, comme le fémur ou l'humérus.
+F Ils servent surtout de leviers.
+> 6.3
+
+@ short bone
+D Os courts : à peu près aussi longs que larges, comme ceux du carpe et du tarse.
+F Ils apportent stabilité et soutien, avec peu de mouvement.
+> 6.3
+
+@ flat bone
+D Os plats : minces et souvent courbes, comme ceux du toit du crâne, la scapula ou le sternum.
+F Ils protègent des organes et offrent de larges surfaces aux muscles.
+> 6.3
+
+@ irregular bone
+D Os irréguliers : de forme complexe, comme les vertèbres et plusieurs os de la face.
+> 6.3
+
+@ sesamoid bone
+D Os sésamoïdes : de petits os arrondis inclus dans un tendon, comme la patella.
+F Ils protègent le tendon des forces de compression.
+> 6.3
+
+@ pneumatized bone
+D Os pneumatisés : des os creusés de cavités remplies d'air, comme le sphénoïde, l'ethmoïde ou le maxillaire.
+F Ces cavités allègent le crâne.
+> 7.3
+U UBERON:0008193
+
+@ set of ligaments
+D Ligaments : des bandes de tissu conjonctif dense qui unissent les os entre eux.
+F Ils stabilisent les articulations.
+> 9.2
+
+@ set of tarsal ligaments
+D Ligaments du tarse : ils unissent les os de l'arrière du pied.
+F Ils soutiennent les arches du pied.
+> 8.5
+
+@ set of plantar tarsal ligaments
+D Ligaments plantaires du tarse, du côté de la plante.
+F Ils soutiennent l'arche du pied sous le poids du corps.
+> 8.5
+
+@ interosseous membrane
+D Membranes interosseuses : de larges nappes fibreuses entre deux os parallèles, à l'avant-bras et à la jambe.
+F Elles maintiennent les os ensemble et donnent attache à des muscles.
+> 9.3
+
+@ fascia lata
+D Fascia lata : l'enveloppe fibreuse profonde de la cuisse.
+S Son épaississement latéral forme le tractus iliotibial.
+U UBERON:0003669
+> 11.7
+
+@ tendon
+D Tendons : des cordons de tissu conjonctif dense qui attachent les muscles aux os.
+F Ils transmettent la force du muscle.
+> 10.3
+
+@ aponeurosis
+D Aponévroses : des tendons larges et plats, en nappe.
+> 10.3
+
+@ fascicular architecture of muscle
+D Les éléments qui composent l'architecture des muscles : chefs, faisceaux, ventres et tendons.
+F La disposition des faisceaux détermine la force et l'amplitude d'un muscle.
+> 11.2
+
+@ head of muscle organ
+D Chefs musculaires : les parties distinctes d'un muscle qui ont chacune leur attache d'origine, comme les deux chefs du biceps.
+> 11.2
+
+@ muscle belly
+D Ventres musculaires : la partie charnue et contractile d'un muscle.
+S Certains muscles en ont deux, unis par un tendon, comme le digastrique.
+> 11.2
+
+@ rotator muscle | rotatores muscle group
+D Muscles rotateurs : les plus profonds des petits muscles qui unissent les vertèbres voisines.
+F Participent à la rotation et à la stabilité de la colonne.
+> 11.4
+
+@ spinalis
+D Muscle épineux : la colonne la plus médiale des érecteurs du rachis, le long des processus épineux.
+F Redresse la colonne.
+> 11.4
+
+@ longissimus
+D Muscle longissimus : la colonne intermédiaire des érecteurs du rachis.
+F Redresse et incline la colonne.
+> 11.4
+
+@ iliocostalis
+D Muscle ilio-costal : la colonne la plus latérale des érecteurs du rachis, vers les côtes.
+F Redresse et incline la colonne.
+> 11.4
+
+@ semispinalis
+D Muscle semi-épineux : des faisceaux obliques entre les vertèbres et, pour la partie haute, jusqu'à la tête.
+F Étend la tête et la colonne et participe à leur rotation.
+> 11.4
+
+@ external oblique
+D Oblique externe : le plus superficiel des trois muscles larges de la paroi latérale de l'abdomen.
+F Comprime l'abdomen, fléchit et tourne le tronc.
+> 11.5
+
+@ iliopsoas
+D Ilio-psoas : la réunion du grand psoas et de l'iliaque.
+F Le principal fléchisseur de la hanche.
+> 11.7
+U UBERON:0001999
+
+@ musculature of head
+D Muscles de la tête : ceux de la mimique, de la mastication, des yeux et de la langue.
+> 11.4
+
+@ musculature of neck
+D Muscles du cou.
+F Bougent la tête, stabilisent le cou et participent à la déglutition et à la parole.
+> 11.4
+
+@ musculature of thorax
+D Muscles du thorax : surtout ceux qui relient les côtes, et le diaphragme.
+F Ils assurent les mouvements de la respiration.
+> 11.5
+
+@ musculature of abdomen
+D Muscles de l'abdomen : les muscles larges de la paroi et les droits de l'abdomen.
+F Maintiennent les organes, font bouger le tronc et aident à expirer avec force.
+> 11.5
+
+@ musculature of back
+D Muscles du dos.
+F Redressent, inclinent et tournent la colonne.
+> 11.4
+
+@ musculature of perineum
+D Muscles du périnée.
+F Soutiennent les organes du bassin et entourent les orifices urogénitaux et anal.
+> 11.5
+
+@ muscle of anal triangle
+D Muscles du triangle anal, autour de l'anus.
+F Le sphincter externe de l'anus, volontaire, assure la continence.
+> 11.5
+
+@ muscle of upper limb
+D Muscles du membre supérieur : de l'épaule à la main.
+> 11.6
+
+@ muscle of lower limb | muscles of the lower limbs
+D Muscles du membre inférieur : de la hanche au pied.
+F Ce sont les muscles de la station debout et de la marche.
+> 11.7
+
+@ muscles of the knee
+D Muscles qui agissent sur le genou.
+F L'étendent ou le fléchissent.
+> 11.7
+
+@ muscles of the eye
+D Muscles de l'œil.
+F Six muscles par œil orientent le globe oculaire.
+> 14.1
+
+@ nerves of the eye
+D Nerfs de l'œil.
+S Le nerf optique porte la vue ; les nerfs crâniens III, IV et VI commandent les muscles qui bougent l'œil.
+> 14.1
+> 13.4
+
+@ palatine tonsils
+D Tonsilles palatines, ou amygdales : deux amas de tissu lymphoïde au fond de la bouche.
+F Participent à la défense contre les microbes avalés ou inhalés.
+> 21.1
+
+@ eye
+D L'œil : l'organe de la vue, avec le globe oculaire et ce qui l'entoure.
+F Capte la lumière et la transforme en signaux nerveux transmis au cerveau.
+> 14.1
+
+@ set of hairs
+D Les poils : des filaments de kératine nés de follicules dans la peau.
+F Ils participent à la protection et à la sensibilité.
+> 5.3
+
+@ pancreas
+D Pancréas : glande longue, placée derrière l'estomac.
+F Ses hormones, dont l'insuline et le glucagon, règlent le sucre du sang ; son suc digestif se déverse dans le duodénum.
+> 17.10

@@ -150,7 +150,7 @@ body:is(.lecturing, .projecting, .present, .quizzing) #review-pill { display: no
 #perf-result .hint { margin-top: 6px; }
 #perf-result button { margin-top: 10px; }
 #perf-pill { top: 68px; z-index: 9; }
-#gpu-pill { top: 68px; z-index: 5; font-size: 12px; padding: 5px 12px; border-color: #c8902f; }
+#gpu-pill { top: 68px; z-index: 3; font-size: 12px; padding: 5px 12px; border-color: #c8902f; }
 #gpu-help { max-width: min(480px, calc(100vw - 24px)); }
 #gpu-help ol { padding-left: 20px; margin: 10px 0; display: grid; gap: 8px; }
 #gpu-help code { overflow-wrap: anywhere; user-select: all; }
@@ -204,4 +204,74 @@ body.hide-names :is(#info, #studio-info, #labels, #lines, #s-labels, #s-lines, #
   #classe { right: 8px; left: 8px; width: auto; top: auto; bottom: 8px; max-height: 70vh; }
   #classe-student { bottom: 84px; max-height: 44vh; }
   body.asking :is(#view, #studio-view) { height: 54%; }
+}
+
+/* ---------- Atlas de coupes ---------- */
+#slices { top: 70px; left: 14px; bottom: 86px; width: min(600px, calc(50vw - 20px)); z-index: 6; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; overflow: auto; }
+#slices h3 { font: 500 19px var(--serif); margin: 0; }
+#slice-level { margin: 0; min-height: 1.4em; }
+#slice-canvas { flex: 1; min-height: 220px; width: 100%; border-radius: 10px; background: #05080c; cursor: crosshair; touch-action: manipulation; }
+:root[data-theme="clair"] #slice-canvas { background: #eef1f5; }
+#slice-hover { min-height: 1.45em; color: var(--accent); }
+#slice-move { display: flex; align-items: center; gap: 8px; }
+#slice-move button { width: 32px; flex: none; }
+.checks { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+.checks .zoom { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+.checks .zoom button { width: 32px; padding: 2px 0; }
+.checks label { display: flex; gap: 6px; align-items: center; }
+#slice-question { font-size: 14px; }
+#slice-question:empty { display: none; }
+#slice-note { margin: 0; }
+body.slicing :is(#systems, .compass, #views) { display: none; }
+body:is(.studio, .projecting, .quizzing) #slices { display: none; }
+@media (min-width: 861px) { body.slicing :is(#view, #lines, #labels) { left: min(600px, 50vw); width: calc(100% - min(600px, 50vw)); } }
+@media (max-width: 860px) {
+  #slices { left: 8px; right: 8px; top: 108px; bottom: 74px; width: auto; gap: 6px; }
+  #slice-note { font-size: 10px; }
+  body.slicing #info.open { z-index: 6; max-height: 30vh; }
+}
+
+/* ---------- Sonde de profondeur ---------- */
+#probe { top: 70px; left: 14px; max-height: calc((100% - 160px) / var(--zoom)); width: 360px; z-index: 6; padding: 14px 16px; overflow: auto; }
+#probe h3 { font: 500 19px var(--serif); margin: 0 30px 6px 0; }
+#probe-status { color: var(--muted); }
+#probe-core { position: relative; height: 34px; margin: 10px 0; border-radius: 7px; overflow: hidden; background: var(--field); }
+#probe-core:empty { display: none; }
+#probe-core button { position: absolute; top: 0; bottom: 0; padding: 0; border: 0; border-left: 1px solid rgba(0,0,0,.45); border-radius: 0; }
+#probe-core button:hover { filter: brightness(1.35); }
+#probe-head { display: grid; grid-template-columns: 58px 1fr 52px; gap: 8px; margin: 8px 0 4px; }
+#probe-head span:last-child { text-align: right; }
+#probe-list { list-style: none; margin: 0; padding: 0; }
+#probe-list button { display: grid; grid-template-columns: 50px 10px 1fr 52px; gap: 8px; align-items: center; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; padding: 6px 0; }
+#probe-list button:hover .what { color: var(--accent); }
+#probe-list i { width: 10px; height: 10px; border-radius: 2px; }
+#probe-list .depth, #probe-list small { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 12px; }
+#probe-list small { text-align: right; }
+body.probing :is(#systems, .compass) { display: none; }
+body:is(.studio, .projecting, .quizzing) #probe { display: none; }
+@media (max-width: 860px) {
+  #probe { left: 8px; right: 8px; top: auto; bottom: 74px; width: auto; max-height: 40vh; }
+  body.probing #info { display: none; }
+}
+
+/* ---------- Fiche imprimable ---------- */
+.card-tools { display: flex; gap: 14px; }
+#print-sheet { display: none; }
+@media print {
+  @page { margin: 14mm; }
+  :root { color-scheme: light !important; }
+  html, body { overflow: visible; height: auto; background: #fff !important; }
+  body > * { display: none !important; }
+  body > #print-sheet { display: block !important; color: #111; font: 11pt/1.45 var(--sans); }
+  #print-sheet h1 { font: 500 22pt var(--serif); margin: 0; }
+  #print-sheet .latin { font-style: italic; color: #555; margin: 0 0 8px; }
+  #print-sheet img { display: block; max-width: 100%; max-height: 95mm; margin: 0 auto 10px; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  #print-sheet h2 { font-size: 11pt; color: #333; margin: 12px 0 4px; }
+  #print-sheet ul { padding-left: 16px; }
+  #print-sheet dt { font-weight: 700; color: #111; margin-top: 6px; }
+  #print-sheet dd { margin: 0; color: #111; }
+  #print-sheet p { margin: 4px 0; }
+  #print-sheet :is(.meta, .source, .credit) { font-size: 8.5pt; color: #555 !important; }
+  #print-sheet a { color: #111; }
+  #print-sheet .credit { border-top: 1px solid #bbb; padding-top: 6px; margin-top: 14px; }
 }

@@ -132,3 +132,30 @@
   <input id="review-file" type="file" accept=".json,application/json" hidden>
   <div class="row end"><button id="review-stop">Quitter le mode relecture</button><button id="review-close" class="primary">Continuer</button></div>
 </dialog>
+
+<section id="slices" class="panel" hidden aria-label="Atlas de coupes">
+  <button id="slices-close" class="x" aria-label="Fermer">×</button>
+  <h3>Atlas de coupes</h3>
+  <div id="slice-planes" class="seg"><button data-plane="axial">Axiale</button><button data-plane="coronal">Coronale</button><button data-plane="sagittal">Sagittale</button></div>
+  <p id="slice-level" class="meta" role="status"></p>
+  <canvas id="slice-canvas" tabindex="0" aria-label="Tranche du modèle : molette ou flèches pour changer de niveau"></canvas>
+  <p id="slice-hover"></p>
+  <div id="slice-move"><button id="slice-down" aria-label="Niveau précédent">−</button><input id="slice-pos" type="range" min="0" max="1" step="0.001" aria-label="Niveau de la coupe"><button id="slice-up" aria-label="Niveau suivant">+</button></div>
+  <div class="checks"><label><input type="checkbox" id="slice-names" checked> Noms</label><label><input type="checkbox" id="slice-clip" checked> Couper aussi la vue 3D</label>
+    <span class="zoom">Loupe <button id="slice-zoom-out" aria-label="Réduire la tranche">−</button><button id="slice-zoom-in" aria-label="Agrandir la tranche">+</button></span></div>
+  <p id="slice-question" aria-live="polite"></p>
+  <div class="row"><button id="slice-quiz">M’exercer sur cette coupe</button><button id="slice-here" disabled>Aller à la structure choisie</button></div>
+  <p id="slice-note" class="meta">Section géométrique calculée sur le modèle 3D. Ce n’est ni un scanner ni une IRM : un espace vide signale ce que le modèle ne contient pas.</p>
+</section>
+
+<section id="probe" class="panel" hidden aria-label="Sonde de profondeur">
+  <button id="probe-close" class="x" aria-label="Fermer">×</button>
+  <h3>Sonde de profondeur</h3>
+  <p id="probe-status" role="status"></p>
+  <div id="probe-core"></div>
+  <p id="probe-head" class="meta" hidden><span>Profondeur</span><span>Structure traversée</span><span>Épaisseur</span></p>
+  <ol id="probe-list"></ol>
+  <p id="probe-note" class="meta">Trajet géométrique dans ce modèle, un seul sujet, sans graisse ni fascias détaillés. Il ne sert pas à préparer un geste.</p>
+</section>
+
+<article id="print-sheet" aria-hidden="true"></article>

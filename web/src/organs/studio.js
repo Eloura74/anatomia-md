@@ -15,6 +15,9 @@ const directionOf = id => new THREE.Vector3(...(DIRECTIONS[id] || [0.22, 0.12, 1
 export const CARD_KEYS = { coeur: 'heart', cerveau: 'brain', reins: 'kidney', foie: 'liver', poumons: 'lung', oeil: 'eyeball', pelvis: 'urinary bladder', digestif: 'small intestine', rate: 'spleen',
       uterus: 'female uterus', sein: 'female breast', placenta: 'female placenta', bassin: 'female pelvis' };
 
+// Ateliers sans fiche dans fiches_fr.txt : la fiche d'anatomie qui les presente.
+export const OVERVIEW = { oeil: 'eyeball', genou: 'knee', rachis: 'vertebra', rate: 'spleen' };
+
 export function createStudio({ catalog, cards, loadOrgan, toast, save, quiz, locked, onLocked, onViewer, extras = () => [] }) {
   let viewer = null, organ = null, token = 0;
   const state = { shell: 1, explode: 0, clip: { axis: 0, position: 0.5 }, labels: false, selection: new Set(), hidden: new Set() };
@@ -82,7 +85,11 @@ export function createStudio({ catalog, cards, loadOrgan, toast, save, quiz, loc
   function cardFor(id) {
     const key = CARD_KEYS[id];
     const text = key && (cards[key] || cards[`* ${key}`] || cards[`right ${key}`]);
-    if (!text) return [];
+    // Sans fiche d'organe propre, la fiche d'anatomie de l'ensemble en tient lieu.
+    if (!text) {
+      const general = OVERVIEW[id] && anatomyCard(OVERVIEW[id]);
+      return general ? anatomyNodes(general) : [];
+    }
     const list = document.createElement('ul'), source = document.createElement('p');
     source.className = 'meta';
     for (const line of text.split('\n')) {
@@ -180,7 +187,7 @@ export function createStudio({ catalog, cards, loadOrgan, toast, save, quiz, loc
     $('picked-name').textContent = state.selection.size > 1 ? `${state.selection.size} structures` : nameOf(part);
     $('picked-latin').textContent = state.selection.size > 1 ? '' : part.unverified
       ? `Le modèle source la nomme « ${part.origin} », ce que sa position contredit. Nom à faire valider.` : part.en;
-    const card = state.selection.size === 1 && !part.shell && !part.unverified ? anatomyCard(part.en) : null;
+    const card = state.selection.size === 1 ? anatomyCard(part.en) : null;
     $('picked-card').replaceChildren(...(card ? anatomyNodes(card) : []));
   }
 

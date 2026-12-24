@@ -12,10 +12,12 @@ import { addMeasurePoint, setMeasure } from './overlay.js';
 import { showStep } from './tours.js';
 import { toggleHolo } from '../features/render-mode.js';
 import { scalpel, cut } from '../features/dissection.js';
+import { probing, probeAt } from '../features/probe/panel.js';
 
 const lookFrom = name => app.viewer.flyTo(app.viewer.visibleBox(), new THREE.Vector3(...VIEWS[name]));
 
 function click(event) {
+  if (probing()) { probeAt(event.clientX, event.clientY); return; }
   const hit = app.viewer.pick(event.clientX, event.clientY);
   if (state.measure) { if (hit) addMeasurePoint(hit.point); return; }
   if (quiz.active) { if (hit && quiz.finding) quiz.picked(hit.index, label(conceptOfPart(hit.index))); return; }
@@ -49,7 +51,7 @@ function bindPointer(canvas) {
     down = null;
     const now = performance.now(), twice = now - last < 320;
     last = now;
-    if (twice && !state.measure && !quiz.active && !state.tour && !scalpel()) { isolate(); return; }
+    if (twice && !state.measure && !quiz.active && !state.tour && !scalpel() && !probing()) { isolate(); return; }
     click(e);
   });
   canvas.addEventListener('pointermove', e => {

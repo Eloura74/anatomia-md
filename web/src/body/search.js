@@ -1,7 +1,8 @@
 // Recherche par nom francais ou anglais.
 import { $, el } from '../core/dom.js';
 import { fold, label, score } from '../core/text.js';
-import { concepts } from './concepts.js';
+import { concepts, cardFor, muscleFor } from './concepts.js';
+import { anatomyCard, anatomyText } from './fiche.js';
 import { choose } from './selection.js';
 
 export function rank(query, limit = 40) {
@@ -15,9 +16,49 @@ export function rank(query, limit = 40) {
   return found.sort((a, b) => b[0] - a[0] || label(a[1]).length - label(b[1]).length).slice(0, limit).map(r => r[1]);
 }
 
-let ranked = [], cursor = 0;
+// ---- Recherche dans le texte des fiches : « quelle structure parle d'insuline ? »
+let texts = null;
+
+// Un texte par fiche, rattache a la premiere structure qui le porte (la plus precise : les noms sont tries ainsi).
+function index() {
+  if (texts) return texts;
+  const seen = new Set();
+  texts = [];
+  for (const c of concepts) {
+    const own = cardFor(c), anatomy = anatomyCard(c.en), muscle = muscleFor(c);
+    const lines = [
+      ...(anatomy ? anatomyText(anatomy).split('\n') : []),
+      ...(own && !own.of ? own.text.split('\n').filter(l => l.startsWith('•')).map(l => l.slice(1).trim()) : []),
+      ...(muscle ? ['origin', 'insertion', 'nerve', 'action', 'note'].map(k => muscle[k]).filter(Boolean) : []),
+    ];
+    const key = lines.join(' ');
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    texts.push({ concept: c, lines: lines.map(line => [line, ` ${fold(line).replace(/[^a-z0-9]+/g, ' ')}`]) });
+  }
+  return texts;
+}
+
+// Tous les mots, en debut de mot, dans la meme fiche ; la ligne montree est celle qui en reunit le plus.
+export function searchCards(query, skip = new Set(), limit = 8) {
+  const words = fold(query).split(/[^a-z0-9]+/).filter(w => w.length > 2);
+  if (!words.length || words.join('').length < 4) return [];
+  const found = [];
+  for (const { concept, lines } of index()) {
+    if (skip.has(concept.en) || !words.every(w => lines.some(([, folded]) => folded.includes(` ${w}`)))) continue;
+    const scored = lines.map(([line, folded]) => [words.filter(w => folded.includes(` ${w}`)).length, line]);
+    const [count, line] = scored.sort((a, b) => b[0] - a[0])[0];
+    found.push({ concept, line, count });
+  }
+  return found.sort((a, b) => b.count - a.count || a.concept.els.length - b.concept.els.length).slice(0, limit);
+}
+
+let ranked = [], snippets = [], cursor = 0;
 function search(query) {
-  ranked = rank(query);
+  const named = rank(query);
+  const inText = searchCards(query, new Set(named.map(c => c.en)));
+  ranked = [...named, ...inText.map(t => t.concept)];
+  snippets = [...named.map(() => null), ...inText.map(t => t.line)];
   cursor = 0;
   render(query.trim());
 }
@@ -28,11 +69,16 @@ function render(query) {
     const item = el('li', null, { onmousedown: e => { e.preventDefault(); pick(n); } });
     item.setAttribute('role', 'option');
     item.setAttribute('aria-selected', n === cursor);
-    item.append(el('span', label(c)), el('small', c.fr ? c.en : ''));
+    if (snippets[n]) {
+      item.className = 'in-card';
+      item.append(el('span', label(c)), el('small', snippets[n]));
+    } else item.append(el('span', label(c)), el('small', c.fr ? c.en : ''));
     return item;
   }));
-  if (query && !ranked.length) list.append(el('li', 'Aucune structure de ce nom dans ce modèle.'));
-  list.children[cursor]?.scrollIntoView({ block: 'nearest' });
+  const first = snippets.findIndex(Boolean);
+  if (first >= 0) list.children[first].before(el('li', 'Dans le texte des fiches', { className: 'head' }));
+  if (query && !ranked.length) list.append(el('li', 'Aucune structure ni fiche ne contient ces mots.'));
+  list.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
 }
 function pick(n) {
   const concept = ranked[n];

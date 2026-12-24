@@ -1,7 +1,7 @@
 // Fiche d'anatomie d'une structure et reperes mesures sur le modele 3D.
 import { app } from '../core/app.js';
 import { el } from '../core/dom.js';
-import { baseName } from '../core/text.js';
+import { baseName, label } from '../core/text.js';
 import { conceptOfPart } from './concepts.js';
 
 const BOOK = 'https://openstax.org/books/anatomy-and-physiology-2e/pages/';
@@ -68,6 +68,13 @@ const cm = metres => {
   return `${value.toLocaleString('fr-FR', { maximumFractionDigits: value < 10 ? 1 : 0 })} cm`;
 };
 
+// Vertebre en regard d'une hauteur, ou rien au-dessus et au-dessous de la colonne.
+export function levelAt(y) {
+  const column = spine();
+  if (!column.length || y > column.at(-1).y + 0.01 || y < column[0].y - 0.01) return null;
+  return column.reduce((best, v) => (Math.abs(v.y - y) < Math.abs(best.y - y) ? v : best)).level;
+}
+
 // En regard de quelles vertebres : seulement pour le cou et le tronc.
 function level(concept, box) {
   const column = spine();
@@ -97,9 +104,22 @@ export function neighbours(concept, kept = 8) {
   return [...found.values()];
 }
 
+const KINDS = [['élément de peau ou de poils', 'éléments de peau ou de poils'], ['muscle', 'muscles'], ['os, cartilage ou ligament', 'os, cartilages et ligaments'],
+  ['artère', 'artères'], ['veine', 'veines'], ['pièce du système nerveux', 'pièces du système nerveux'], ['pièce d’organe', 'pièces d’organes'], ['autre', 'autres']];
+
+// Ce que le modele range sous ce nom : un ensemble peut etre incomplet (le "genou" n'y compte que la patella).
+function content(concept) {
+  if (concept.els.length <= 4) return concept.els.map(i => label(app.meta.parts[i])).join(', ');
+  const count = KINDS.map(() => 0);
+  for (const i of concept.els) count[app.meta.parts[i].layer]++;
+  return `${concept.els.length} pièces : ${count.flatMap((n, layer) => (n ? [`${n} ${KINDS[layer][n > 1 ? 1 : 0]}`] : [])).join(', ')}`;
+}
+
 export function measures(concept) {
   const box = boxOf(concept.els), [width, height, depth] = box.size;
-  const rows = [[concept.els.length > 1 ? 'Étendue de l’ensemble' : 'Dimensions', `hauteur ${cm(height)}, largeur ${cm(width)}, profondeur ${cm(depth)}`]];
+  const own = concept.els.length === 1 && app.meta.parts[concept.els[0]].en === concept.en;
+  const rows = own ? [] : [['Dans ce modèle', content(concept)]];
+  rows.push([concept.els.length > 1 ? 'Étendue de l’ensemble' : 'Dimensions', `hauteur ${cm(height)}, largeur ${cm(width)}, profondeur ${cm(depth)}`]);
   const where = level(concept, box);
   if (where) rows.push(['Niveau vertébral', where]);
   return rows;

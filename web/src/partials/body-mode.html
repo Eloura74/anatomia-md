@@ -17,6 +17,11 @@
     <h2>Physiologie</h2>
     <div id="physio-list"></div>
     <div id="favorites-block" hidden><h2>Mes favoris et notes</h2><div id="favorites" class="chips"></div></div>
+    <h2>Outils</h2>
+    <div class="stack">
+      <button id="open-slices" class="wide">Atlas de coupes</button>
+      <button id="open-probe" class="wide">Sonde de profondeur</button>
+    </div>
     <h2>S'exercer</h2>
     <div class="stack">
       <button id="btn-revision" class="wide primary" hidden></button>
@@ -34,7 +39,7 @@
       <button id="act-focus">Centrer</button>
     </div>
     <button id="act-studio" class="primary wide" hidden>Voir l'organe en détail</button>
-    <button id="say-card" class="link" hidden>Écouter la fiche</button>
+    <div class="card-tools"><button id="say-card" class="link" hidden>Écouter la fiche</button><button id="print-card" class="link">Imprimer / PDF</button></div>
     <div id="card"></div>
     <div id="landmarks">
       <h2>Repères sur ce modèle</h2>
@@ -119,6 +124,8 @@
 <footer id="dock" class="panel">
   <button id="btn-systems" class="small-only"><svg><use href="#i-layers"/></svg><span>Systèmes</span></button>
   <button id="btn-clip"><svg><use href="#i-cut"/></svg><span>Coupe</span></button>
+  <button id="btn-slices" title="Atlas de coupes : le corps en tranches nommées"><svg><use href="#i-slices"/></svg><span>Tranches</span></button>
+  <button id="btn-probe" title="Sonde : ce qu’on traverse sous un point du corps"><svg><use href="#i-probe"/></svg><span>Sonde</span></button>
   <button id="btn-explode"><svg><use href="#i-explode"/></svg><span>Éclaté</span></button>
   <button id="btn-physio" title="Voir les fonctions en mouvement"><svg><use href="#i-pulse"/></svg><span>Physiologie</span></button>
   <button id="btn-dissect" title="Retirer les systèmes un à un"><svg><use href="#i-dissect"/></svg><span>Dissection</span></button>

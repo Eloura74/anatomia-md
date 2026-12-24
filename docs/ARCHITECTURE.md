@@ -53,6 +53,15 @@ sa fiche (`PART_SOURCES`, `body/sex.js`).
 - `scripts/lib/relations.mjs` : à la construction, voisins de chaque pièce (grille de 2,5 mm) → `meta.near`.
 - `web/src/body/fiche.js` : rendu de la fiche, dimensions, niveau vertébral, voisins. Sert au corps et aux organes.
 
+## Atlas de coupes, sonde, impression
+- `features/slices/section.js` : intersection d'un maillage avec un plan d'axe (contours), sans dépendance, testée
+  hors navigateur. `panel.js` calcule la tranche à la volée sur les pièces chargées, la dessine sur un canevas 2D
+  (côté droit du sujet à gauche de l'image), la nomme, la rend cliquable et cale la coupe 3D sur le même niveau.
+- `features/probe/path.js` : des impacts d'un rayon aux intervalles traversés (faces d'entrée et de sortie).
+  `panel.js` lance le rayon sur toutes les pièces non retirées à la main, visibles ou non.
+- `features/print.js` : la fiche affichée et la vue du moment, mises en page pour l'impression ou le PDF.
+- `body/search.js` cherche aussi dans le texte des fiches (index construit à la première recherche).
+
 ## Dissection
 
 `features/dissection.js` : curseur par systèmes, scalpel (la structure cliquée est masquée) et « couche visible »

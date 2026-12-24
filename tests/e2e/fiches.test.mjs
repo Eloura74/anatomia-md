@@ -32,9 +32,13 @@ test('toucher un voisin ouvre sa fiche', async () => {
   await t.page.click('#btn-reset');
 });
 
-test('un ensemble sans fiche dit ce qu il reunit', async () => {
+test('un ensemble a sa fiche et dit ce que le modele y range', async () => {
   await choose('hand');
-  assert.match(await t.page.textContent('#card'), /réunit \d+ pièces du modèle/);
+  assert.match(await t.page.textContent('#card'), /La main.*OpenStax/s);
+  assert.match(await t.page.textContent('#measures'), /Dans ce modèle.*\d+ pièces : /s);
+  await choose('knee');
+  assert.match(await t.page.textContent('#measures'), /Dans ce modèle.*[Pp]atella/s);
+  await t.page.click('#btn-reset');
 });
 
 test('dans l atelier, la structure choisie a sa fiche', async () => {

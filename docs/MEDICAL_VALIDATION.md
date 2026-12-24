@@ -49,6 +49,15 @@ Calculés sur les maillages : encombrement, vertèbres à la même hauteur (cou 
 passe à quelques millimètres. La segmentation, la simplification et, pour le corps féminin, l'assemblage de trois
 sources rendent ces mesures **approximatives** : deux structures peuvent être dites voisines à tort.
 
+## Atlas de coupes et sonde de profondeur
+- Les deux sont des **calculs géométriques sur les maillages** : ni scanner, ni IRM, ni données de patients.
+- La tranche et le trajet ne montrent que ce que le modèle contient ; les surfaces ouvertes de la source peuvent
+  donner un contour faux ou une épaisseur manquante. La peau de la source a des replis internes : la sonde ne garde
+  que sa traversée d'entrée et de sortie.
+- Un seul sujet, sans graisse ni fascias détaillés : **la sonde ne doit pas servir à préparer un geste**
+  (ponction, injection). Le corps féminin, sans la plupart des muscles, donne des listes incomplètes.
+- Aucun anatomiste n'a comparé ces tranches à des coupes de référence.
+
 ## Physiologie animée
 Illustration pédagogique : mouvements, durées, couleurs et tracés sont choisis pour la lisibilité. Ce n'est ni une
 simulation ni une mesure.

@@ -57,6 +57,9 @@ Dans un shader, ne jamais normaliser un vecteur qui peut être nul : un seul pix
 
 **Un thème** : `styles/themes.css`. **Un fond de scène** : `engine/stages.js`.
 
+**Vérifier qu'aucune structure n'est sans texte** : `tests/e2e/couverture.test.mjs` ouvre tous les noms et toutes les
+pièces d'organe.
+
 **Une fiche d'anatomie** : `content/lexique/anatomie_fr.txt` (format en tête de fichier), avec sa section OpenStax
 (`>`) ou son terme Uberon (`U`). Puis `npm test` et `npm run build`.
 

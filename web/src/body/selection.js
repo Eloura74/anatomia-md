@@ -26,17 +26,6 @@ function muscleBlock(muscle) {
   return nodes;
 }
 
-// Regions et ensembles sans fiche propre : ce qu'ils reunissent, compte sur le modele.
-const KINDS = [['peau et poils', 'peau et poils'], ['muscle', 'muscles'], ['os, cartilage ou ligament', 'os, cartilages et ligaments'],
-  ['artère', 'artères'], ['veine', 'veines'], ['pièce du système nerveux', 'pièces du système nerveux'], ['organe', 'pièces d’organes'], ['autre', 'autres']];
-
-function composition(concept) {
-  const count = KINDS.map(() => 0);
-  for (const i of concept.els) count[app.meta.parts[i].layer]++;
-  const parts = count.flatMap((n, layer) => (n ? [`${n} ${KINDS[layer][n > 1 ? 1 : 0]}`] : []));
-  return `Cet ensemble réunit ${concept.els.length} pièces du modèle : ${parts.join(', ')}. Touchez l'une d'elles, ci-dessous, pour lire sa fiche.`;
-}
-
 function showLandmarks(concept) {
   const list = $('measures');
   list.replaceChildren(...measures(concept).flatMap(([title, value]) => [el('dt', title), el('dd', value)]));
@@ -90,8 +79,6 @@ export function showSheet(concept) {
     }
     card.append(list, source, el('p', 'Fiche non relue par un professionnel de santé.', { className: 'meta' }));
     if (anatomy && completes && hasDetails(anatomy)) card.append(...anatomyNodes(anatomy, false));
-  } else if (!muscle && !anatomy) {
-    card.append(el('p', composition(concept)));
   }
   if (muscle) card.append(...(anatomy ? [el('h2', 'Le muscle')] : []), ...muscleBlock(muscle));
   const origins = [...new Set(concept.els.map(i => app.meta.parts[i].src))];
