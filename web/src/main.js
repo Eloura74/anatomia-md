@@ -32,6 +32,7 @@ import { bindAnnotate } from './features/annotate.js';
 import { bindLessons, receiveLink } from './features/lessons.js';
 import { bindNotes } from './features/notes.js';
 import { bindReview } from './features/review/panel.js';
+import { bindPerformance } from './features/performance/panel.js';
 import { bindRevision } from './features/revision.js';
 import { bindSpeech } from './features/speech.js';
 import { bindPhysiology, physiologyButton, startPhysiology } from './features/physiology/player.js';
@@ -85,6 +86,7 @@ function bindUi() {
   bindRevision();
   bindSpeech();
   bindPhysiology();
+  bindPerformance();
   $('btn-capture').onclick = capture;
   $('btn-help').onclick = () => $('help').showModal();
   $('btn-share').onclick = shareCurrentView;

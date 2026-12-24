@@ -141,3 +141,12 @@ body:is(.lecturing, .projecting, .present, .quizzing) #review-pill { display: no
   body.reviewing #studio-info { max-height: 40vh; }
   body.physiology #review-pill { display: none; }
 }
+
+/* Test de fluidite */
+#perf-run { margin-top: 8px; }
+#perf-result { margin-top: 10px; font-size: 12.5px; line-height: 1.45; color: var(--muted); overflow-wrap: anywhere; }
+#perf-result p + p { margin-top: 5px; }
+#perf-result .main { color: var(--text); font-size: 13.5px; }
+#perf-result .hint { margin-top: 6px; }
+#perf-result button { margin-top: 10px; }
+#perf-pill { top: 68px; z-index: 9; }
