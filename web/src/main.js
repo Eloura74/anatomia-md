@@ -38,9 +38,10 @@ import { bindPerformance } from './features/performance/panel.js';
 import { bindXR, startXR, xrSession } from './features/xr/session.js';
 import { bindRevision } from './features/revision.js';
 import { bindSpeech } from './features/speech.js';
-import { bindSlices } from './features/slices/panel.js';
+import { bindSlices, slicePoint, sliceState } from './features/slices/panel.js';
 import { bindProbe } from './features/probe/panel.js';
 import { bindPrint } from './features/print.js';
+import { bindEditor } from './features/exam/editor.js';
 import { bindPhysiology, physiologyButton, startPhysiology } from './features/physiology/player.js';
 
 function createViewer(meta) {
@@ -94,6 +95,7 @@ function bindUi() {
   bindSlices();
   bindProbe();
   bindPrint();
+  bindEditor();
   bindPhysiology();
   bindPerformance();
   $('btn-capture').onclick = capture;
@@ -170,7 +172,7 @@ async function main() {
 
   // Acces pour les essais automatises.
   window.atlas = {
-    state, viewer: app.viewer, concepts, choose, startTour, startQuiz, preset, PRESETS, refresh, isolate, reset,
+    state, viewer: app.viewer, concepts, choose, startTour, startQuiz, preset, PRESETS, refresh, isolate, reset, sliceState, slicePoint,
     studio: app.studio, setMode, quiz, account: app.account, prefs: app.prefs, startPhysiology, meta: app.meta, startXR, xrSession,
   };
 

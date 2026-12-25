@@ -1,8 +1,9 @@
-# État réel (24/12/2026)
+# État réel (25/12/2026)
 
 ## Version 3 (branche `v3`, à valider avant mise en ligne sur le site public)
 | Fonction | État |
 |---|---|
+| Examen noté : composer (5 types de question, en 3D et sur les coupes), essayer, passer en classe, noter, corriger à la main, publier la correction, exporter en CSV | Essayé avec deux navigateurs sur le même ordinateur (professeur 1440 px, un élève 390 px). **Jamais essayé avec une classe, sur un vrai Wi-Fi ni au doigt** ; export jamais ouvert dans Excel |
 | Physiologie animée : cœur, circulation, respiration, digestion | Essayée dans Chromium sans carte graphique. **Illustrative** : ni mesures ni proportions réelles, non relue |
 | Fiches de muscles (206 fiches, 416 des 439 pièces musculaires) | Relevées automatiquement d'un ouvrage de 1918 (domaine public) et traduites, **non relues** |
 | Fiches d'anatomie : chaque structure sélectionnable des deux corps (pièces **et ensembles**), chaque pièce et chaque atelier d'organe a un texte, vérifié par un essai qui les ouvre tous | **Rédigées par une IA** d'après OpenStax et Uberon, sources citées, **non relues**. Souvent brèves (une à quelques phrases). Essayées dans Chromium sans carte graphique |
@@ -26,6 +27,13 @@ Limites de la classe en direct : elle demande Node.js et ce dossier sur l'ordina
 allumé ; les élèves doivent être sur le même réseau (certains réseaux d'établissement isolent les appareils entre
 eux) ; la liaison n'est pas chiffrée (HTTP local) ; dessins, pointeur et notes ne sont pas transmis. Le site en
 ligne n'a pas de serveur de classe : la fonction n'y apparaît pas.
+
+Limites de l'examen : il se passe **sous surveillance**. L'application masque les noms et signale qu'un élève a quitté la
+page, mais ne verrouille pas l'appareil : un autre appareil, ou un élève qui sait lire les données de la page, peut
+tricher. Un élève qui rejoint avec un autre navigateur crée une seconde copie (visible par son nom). La correction
+des réponses écrites est automatique et imparfaite : le professeur peut changer chaque point. Les copies sont en
+mémoire sur l'ordinateur du professeur ; la dernière liste de notes est gardée dans son navigateur jusqu'à « Effacer ».
+Les noms des élèves sont des données personnelles : l'établissement reste responsable de leur usage.
 
 iPhone et iPad : Safari n'offre pas la réalité augmentée du Web ; les boutons n'y apparaissent pas.
 

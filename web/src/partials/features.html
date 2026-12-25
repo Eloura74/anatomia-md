@@ -10,6 +10,51 @@
   <input id="lesson-file" type="file" accept="application/json,.json" hidden>
 </aside>
 
+<aside id="exam-editor" class="panel" hidden aria-label="Préparer un examen">
+  <button id="exam-close-editor" class="x" aria-label="Fermer">×</button>
+  <h2>Examens</h2>
+  <div class="row lesson-head"><select id="exam-pick" aria-label="Choisir un examen"></select><button id="exam-new">Nouveau</button><button id="exam-delete">Supprimer</button></div>
+  <input id="exam-title" maxlength="120" aria-label="Titre de l’examen">
+  <label class="exam-inline">Durée en minutes <input id="exam-minutes" type="number" min="0" max="240" placeholder="libre"></label>
+  <p id="exam-summary" class="hint"></p>
+  <ol id="exam-questions"></ol>
+  <h2>Ajouter une question sur la structure choisie</h2>
+  <label class="exam-inline">Pour « nommer », les élèves
+    <select id="exam-mode"><option value="choices">choisissent parmi 4</option><option value="typed">écrivent le nom</option></select></label>
+  <div class="exam-add">
+    <button data-add="find3d">Localiser en 3D</button><button data-add="name3d">Nommer en 3D</button>
+    <button data-add="findslice">Localiser sur la coupe</button><button data-add="nameslice">Nommer sur la coupe</button>
+  </div>
+  <details>
+    <summary>Question libre à choix multiples</summary>
+    <form id="exam-free">
+      <textarea id="exam-free-text" rows="2" maxlength="300" placeholder="Votre question" aria-label="Question libre"></textarea>
+      <div class="exam-choices">
+        <div><input type="radio" name="exam-free-correct" aria-label="Réponse A juste"><input type="text" maxlength="80" placeholder="Réponse A" aria-label="Réponse A"></div>
+        <div><input type="radio" name="exam-free-correct" aria-label="Réponse B juste"><input type="text" maxlength="80" placeholder="Réponse B" aria-label="Réponse B"></div>
+        <div><input type="radio" name="exam-free-correct" aria-label="Réponse C juste"><input type="text" maxlength="80" placeholder="Réponse C (facultative)" aria-label="Réponse C"></div>
+        <div><input type="radio" name="exam-free-correct" aria-label="Réponse D juste"><input type="text" maxlength="80" placeholder="Réponse D (facultative)" aria-label="Réponse D"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="exam-free-view"> Montrer la vue actuelle avec la question</label>
+      <button class="wide">Ajouter la question</button>
+    </form>
+  </details>
+  <div class="row"><button id="exam-launch" class="primary">Lancer en classe</button><button id="exam-try">Essayer comme un élève</button></div>
+  <p class="hint">Tant que ce panneau est ouvert, les élèves ne voient pas votre écran.</p>
+  <p id="exam-launch-hint" class="hint">Pour le lancer devant des élèves : menu « Classe » de l’application Windows, puis revenez ici.</p>
+  <div class="row"><button id="exam-export">Exporter le sujet</button><button id="exam-import">Importer</button></div>
+  <input id="exam-file" type="file" accept="application/json,.json" hidden>
+  <div id="exam-saved" hidden>
+    <p id="exam-saved-about" class="hint"></p>
+    <div class="row"><button id="exam-saved-csv">Exporter ces notes</button><button id="exam-saved-forget">Effacer</button></div>
+  </div>
+</aside>
+
+<section id="exam-take" class="panel" hidden aria-label="Examen">
+  <header><h3 id="take-title"></h3><span id="take-time" role="timer" aria-label="Temps restant"></span><button id="take-quit" hidden>Quitter l’essai</button></header>
+  <div id="take-body"></div>
+</section>
+
 <div id="lecture" class="panel" hidden>
   <p class="eyebrow" id="lecture-count"></p>
   <h3 id="lecture-title"></h3>
@@ -84,8 +129,16 @@
       <button class="wide primary">Envoyer la question</button>
     </form>
   </details>
+  <div id="classe-exam" hidden><button id="classe-exam-open" class="wide">Examen noté</button></div>
+  <div id="exam-run" hidden>
+    <p id="exam-run-status" role="status"></p>
+    <p class="hint">Ne projetez pas cet écran : il affiche les noms et les notes.</p>
+    <div id="exam-table"></div>
+    <div class="row"><button id="exam-close">Clore la remise</button><button id="exam-release">Montrer la correction</button></div>
+    <div class="row"><button id="exam-csv" class="primary">Exporter les notes (CSV)</button><button id="exam-stop">Retirer l’examen</button></div>
+  </div>
   <button id="classe-end" class="wide">Terminer la séance</button>
-  <p class="hint">Aucun nom n’est demandé et rien n’est enregistré.</p>
+  <p class="hint">Questions en direct : aucun nom. Examen : noms et réponses restent sur cet ordinateur.</p>
 </section>
 <button id="classe-pill" class="pill" hidden></button>
 

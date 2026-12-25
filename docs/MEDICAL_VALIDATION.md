@@ -29,6 +29,7 @@ Aucune relecture anatomique ni validation spécialisée. Usage clinique exclu.
 | Corps féminin : pièces reconstruites du scanner (peau, crâne, côtes, membres, estomac, vaisseaux…) | non | non |
 | Corps féminin : muscles des jambes, leur placement ; seins aplatis, parties molles ramenées sous la peau | non | non |
 | Questions posées en classe en direct | à la charge du professeur | non |
+| Examens : énoncés, réponses attendues et propositions tirées des noms non relus | à la charge du professeur | non |
 
 ## Fiches de muscles : à vérifier en priorité
 - Elles ont été **relevées automatiquement** (un petit modèle d'extraction a lu les pages) puis **traduites**, sans
@@ -84,3 +85,6 @@ Contrôle visuel : position de chacune des 45 structures corticales, vue de prof
 Détail et motifs : `content/lexique/corrections_source.json`. Ces erreurs montrent que les noms des sources ne sont
 pas fiables sans relecture : d'autres peuvent subsister, en particulier parmi les structures profondes.
 Avant tout usage d'enseignement officiel, faire relire `docs/relecture_noms.csv` par un anatomiste.
+
+Un tableau de relecture classé par priorité (291 points, 25/12/2026) a été préparé à part pour l'auteur ; il ne contient
+aucun avis : rien n'est relu tant qu'un professionnel ne l'a pas rempli et que les corrections ne sont pas reportées ici.

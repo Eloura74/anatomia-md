@@ -1,7 +1,7 @@
 {
   "name": "anatomia-md-desktop",
   "productName": "Anatomia MD",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "description": "Atlas anatomique 3D en français",
   "author": "Anatomia MD",
   "private": true,
@@ -34,6 +34,10 @@
       {
         "from": "../server",
         "to": "site/server"
+      },
+      {
+        "from": "../shared",
+        "to": "site/shared"
       },
       {
         "from": "../scripts/classe-server.mjs",

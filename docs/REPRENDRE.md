@@ -25,6 +25,9 @@ Les essais de réalité virtuelle demandent en plus un casque simulé, sinon ils
 
 Sous Windows : double-clic sur « Classe en direct.cmd ». Tous les appareils sur le même réseau.
 
+L'examen noté s'appuie sur ce serveur : logique dans `shared/exam.mjs`, essai complet dans `tests/e2e/examen.test.mjs`
+(`CAPTURES=<dossier>` enregistre les écrans).
+
 ## Application Windows
 
     npm run build

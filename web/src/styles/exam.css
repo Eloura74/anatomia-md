@@ -1,0 +1,76 @@
+/* Examens : preparation, passage, notes. */
+#exam-editor { top: 70px; right: 14px; width: 340px; max-height: calc((100% - 130px) / var(--zoom)); overflow: auto; padding: 16px; z-index: 7; display: grid; gap: 8px; align-content: start; }
+#exam-editor h2 { margin: 6px 0 0; padding-right: 30px; }
+#exam-editor select { min-width: 0; padding: 6px 8px; border: 1px solid var(--line); border-radius: 9px; background: var(--solid); color: var(--ink); font: inherit; }
+#exam-pick { flex: 3 1 120px; }
+.exam-inline { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
+.exam-inline input { width: 90px !important; padding: 5px 8px !important; }
+#exam-questions { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+#exam-questions li { display: grid; gap: 5px; border-top: 1px solid var(--line); padding-top: 8px; }
+.exam-head { display: flex; align-items: center; gap: 6px; }
+.exam-head b { flex: 1; color: var(--accent); font-size: 12px; }
+.exam-points { width: 58px !important; padding: 3px 6px !important; }
+#exam-questions .row button { padding: 3px 8px; font-size: 12px; }
+.exam-choices div { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.exam-choices input[type="text"], .exam-choices input:not([type]) { flex: 1; min-width: 0; padding: 5px 8px !important; }
+#exam-questions input[type="radio"], #exam-free input[type="radio"] { width: auto; flex: none; }
+#exam-questions input, #exam-questions textarea { color: var(--ink); font-size: 13px; }
+.exam-add { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.exam-add button { font-size: 12px; padding: 7px 6px; }
+#exam-editor summary { cursor: pointer; font-size: 13px; }
+#exam-free textarea { margin: 8px 0; }
+#exam-free .check { display: flex; align-items: center; gap: 8px; font-size: 12px; margin: 6px 0; }
+body:has(#exam-editor:not([hidden])) #classe-pill { display: none; }
+@media (min-width: 861px) { body:has(#exam-editor:not([hidden])) #classe { right: 368px; } }
+
+/* Suivi par le professeur. */
+#classe.exam :is(#classe-live, #classe-identify, #classe-identify ~ details, #classe-exam, .check, #classe-qr) { display: none; }
+#exam-run-status { font-size: 13px; margin: 8px 0; }
+#exam-table { display: grid; gap: 4px; margin-bottom: 8px; }
+.exam-student { display: grid; grid-template-columns: 1fr auto 52px; gap: 8px; width: 100%; text-align: left; align-items: baseline; }
+.exam-student span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.exam-student small { color: var(--muted); font-size: 11px; }
+.exam-student b { text-align: right; font-variant-numeric: tabular-nums; }
+.exam-copy { list-style: none; margin: 4px 0 8px; padding: 0 0 0 4px; font-size: 12.5px; }
+.exam-copy li { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 4px 0; border-bottom: 1px solid var(--line); }
+.exam-copy small { grid-column: 1 / -1; color: var(--muted); }
+.exam-copy button { font-size: 11px; padding: 2px 8px; }
+.exam-copy .right, .take-result .right b { color: var(--accent); }
+.exam-copy .wrong, .take-result .wrong b { color: #d9665a; }
+#exam-run .row { margin-top: 6px; }
+
+/* Passage : aucun nom ni outil, la vue 3D et le sujet. */
+#exam-take { top: 14px; right: 14px; width: 340px; max-height: calc((100% - 28px) / var(--zoom)); overflow: auto; padding: 16px; z-index: 11; display: flex; flex-direction: column; gap: 10px; }
+#exam-take header { display: flex; align-items: center; gap: 10px; }
+#exam-take h3 { flex: 1; margin: 0; font: 500 19px var(--serif); }
+#take-time { font-variant-numeric: tabular-nums; font-size: 16px; font-weight: 600; }
+#take-time.soon { color: #d9665a; }
+#take-body, #take-body form { display: grid; gap: 10px; align-content: start; }
+#take-body > p, #take-body .hint, #take-body .meta { margin: 0; }
+.take-prompt { font: 400 17px/1.45 var(--serif); }
+.take-choices { display: grid; gap: 6px; }
+.take-dots { display: flex; flex-wrap: wrap; gap: 4px; }
+.take-dots button { min-width: 30px; padding: 3px 0; font-size: 12px; font-variant-numeric: tabular-nums; }
+.take-dots button.done { background: var(--tint); }
+.take-dots button.here { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.take-note { font: 500 34px var(--serif); margin: 0; }
+.take-result { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.take-result button { display: grid; gap: 2px; width: 100%; text-align: left; }
+.take-result small { color: var(--muted); }
+body.examining :is(#top, #systems, #info, #dock, #results, #tip, #labels, #lines, #gpu-pill, #classe-student, #classe-pill, #picked, #review-pill, #tour, #quiz, .pop, #lesson, #exam-editor, #probe, #classe) { display: none !important; }
+body.examining :is(#slices-close, #slice-planes, #slice-hover, #slice-move, #slice-question, #slices > .row, #slices .checks label) { display: none !important; }
+body.examining #slices { top: 14px; bottom: 14px; }
+@media (min-width: 861px) {
+  body.examining #view { left: 0; width: calc(100% - 368px); }
+  body.examining.slicing #view { left: min(600px, 45vw); width: calc(100% - min(600px, 45vw) - 368px); }
+  body.examining.slicing #slices { width: calc(min(600px, 45vw) - 20px); }
+  body.examining #views { right: 368px; left: auto; }
+}
+@media (max-width: 860px) {
+  #exam-editor { left: 8px; right: 8px; width: auto; top: auto; bottom: 74px; max-height: 52vh; }
+  body:has(#exam-editor:not([hidden])) #classe { display: none; }
+  #exam-take { top: auto; left: 0; right: 0; bottom: 0; width: auto; height: 46%; max-height: none; border-radius: 16px 16px 0 0; padding: 12px 14px; }
+  body.examining #view { height: 54%; }
+  body.examining #legal { display: none; }
+  body.examining #slices { top: 0; bottom: 46%; left: 0; right: 0; border-radius: 0; z-index: 10; }
+}

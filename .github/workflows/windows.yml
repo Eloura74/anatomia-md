@@ -4,7 +4,7 @@ name: Application Windows
 on:
   push:
     branches: [v3]
-    paths: ['desktop/**', 'web/**', 'assets/**', 'server/**', 'scripts/**', 'content/**', '.github/workflows/windows.yml']
+    paths: ['desktop/**', 'web/**', 'assets/**', 'server/**', 'shared/**', 'scripts/**', 'content/**', '.github/workflows/windows.yml']
   workflow_dispatch:
 
 permissions:

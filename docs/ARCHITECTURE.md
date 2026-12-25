@@ -29,6 +29,7 @@ Pas de cadriciel : modules JavaScript, three.js, esbuild. Le site est statique ;
 | `features/performance/` | test de fluidité | engine |
 | `features/xr/` | réalité virtuelle et augmentée (WebXR) | engine |
 | `features/classe/` | classe en direct, côté professeur et élève | view-link |
+| `features/exam/` | examen : préparation, passage, notes | view-link, classe, slices, `shared/exam.mjs` |
 | `partials/` | fragments HTML assemblés par `<!-- include: … -->` | |
 | `styles/` | une feuille par zone ; `index.css` fixe l'ordre | |
 | `pwa/` | installation et usage hors ligne | |
@@ -108,7 +109,9 @@ les lit dans `assets/anatomy/organs/`.
 | `anatomia.revision` | structures à revoir |
 | `anatomia.lessons` | cours composés |
 | `anatomia.review`, `anatomia.review.on` | avis de relecture et mode actif |
-| `anatomia.classe` (session) | identifiant tiré au hasard d'un élève, pour compter une seule réponse |
+| `anatomia.classe.CODE` | identifiant tiré au hasard d'un élève : une seule réponse, et sa copie d'examen retrouvée |
+| `anatomia.exams` | sujets d'examen du professeur, réponses comprises |
+| `anatomia.exam.resultats` | dernière liste de notes reçue (noms d'élèves), jusqu'à « Effacer » |
 
 Rien de tout cela n'est envoyé à un serveur. Un changement de navigateur ou d'appareil ne les emporte pas :
 les cours s'exportent en fichier.
@@ -118,6 +121,18 @@ La séance vit en mémoire dans le serveur du professeur. Le professeur envoie u
 liens de vue, plus les pièces masquées, le rendu, la phase de physiologie) ; chaque élève le reconstruit avec le code
 des liens de vue. Les ordres du professeur ne sont acceptés que depuis l'ordinateur serveur, avec la clé affichée au
 démarrage. Aucun nom, aucune trace.
+
+## Examen
+
+    shared/exam.mjs : forme du sujet, séance, correction, export CSV (aucune dépendance)
+        ├── server/classe.mjs  : séance réelle ; POST /classe/prof (ordres), POST /classe/copie (élèves)
+        └── features/exam/     : essai par le professeur, avec la même séance tenue dans le navigateur
+
+- L'élève ne reçoit ni les bonnes réponses ni les pièces à localiser (`publicQuestion`) ; la correction se fait sur
+  l'ordinateur du professeur. Les pièces « à nommer » sont transmises pour être montrées.
+- Tant qu'un examen existe, l'écran du professeur n'est plus transmis ; il ne l'est pas non plus pendant la préparation.
+- Une question garde la vue (couches, coupe, angle, ouverture de l'image) : un écran étroit recule la caméra.
+- `features/exam/mode.js` : pendant l'examen, les clics 3D vont au sujet et aucun nom n'est affiché.
 
 ## Réalité virtuelle et augmentée
 Le modèle n'est pas déplacé : c'est l'observateur (caméra et mains, dans un même groupe) qui est posé autour de lui

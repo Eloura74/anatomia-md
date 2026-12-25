@@ -13,10 +13,16 @@ import { showStep } from './tours.js';
 import { toggleHolo } from '../features/render-mode.js';
 import { scalpel, cut } from '../features/dissection.js';
 import { probing, probeAt } from '../features/probe/panel.js';
+import { examMode } from '../features/exam/mode.js';
 
 const lookFrom = name => app.viewer.flyTo(app.viewer.visibleBox(), new THREE.Vector3(...VIEWS[name]));
 
 function click(event) {
+  if (examMode.active) {
+    const hit = examMode.pick && app.viewer.pick(event.clientX, event.clientY);
+    if (hit) examMode.pick(hit.index);
+    return;
+  }
   if (probing()) { probeAt(event.clientX, event.clientY); return; }
   const hit = app.viewer.pick(event.clientX, event.clientY);
   if (state.measure) { if (hit) addMeasurePoint(hit.point); return; }
@@ -51,7 +57,7 @@ function bindPointer(canvas) {
     down = null;
     const now = performance.now(), twice = now - last < 320;
     last = now;
-    if (twice && !state.measure && !quiz.active && !state.tour && !scalpel() && !probing()) { isolate(); return; }
+    if (twice && !examMode.active && !state.measure && !quiz.active && !state.tour && !scalpel() && !probing()) { isolate(); return; }
     click(e);
   });
   canvas.addEventListener('pointermove', e => {
@@ -61,7 +67,7 @@ function bindPointer(canvas) {
     hoverAt = performance.now();
     const hit = viewer.pick(e.clientX, e.clientY);
     viewer.setHover(hit ? hit.index : null);
-    tip.hidden = !hit || quiz.active;
+    tip.hidden = !hit || quiz.active || examMode.active;
     if (hit) {
       tip.textContent = label(app.meta.parts[hit.index]);
       tip.style.left = `${Math.min(e.clientX + 16, window.innerWidth - tip.offsetWidth - 8)}px`;
@@ -105,7 +111,7 @@ function bindDock() {
 
 function bindKeyboard() {
   window.addEventListener('keydown', e => {
-    if (e.defaultPrevented || document.querySelector('dialog[open]')) return;
+    if (e.defaultPrevented || examMode.active || document.querySelector('dialog[open]')) return;
     const typing = e.target instanceof HTMLTextAreaElement || (e.target instanceof HTMLInputElement && e.target.type !== 'range');
     if (!typing && !e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === 'o') return toggleHolo();
     if (inStudio()) {

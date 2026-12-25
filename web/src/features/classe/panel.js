@@ -3,15 +3,18 @@ import { desktop } from '../../data/loader.js';
 import { app, state } from '../../core/app.js';
 import { $, el } from '../../core/dom.js';
 import { toast } from '../../core/toast.js';
-import { label, fold } from '../../core/text.js';
-import { concepts, conceptOfPart, muscleFor } from '../../body/concepts.js';
+import { conceptOfPart } from '../../body/concepts.js';
 import { inStudio } from '../../body/modes.js';
 import { drawQr } from '../share.js';
 import { screen, createFollower } from './common.js';
-import { identifyChoices, neighbours, percentages } from './quiz.js';
+import { percentages } from './quiz.js';
+import { fourChoices, bodyChoices } from './choices.js';
+import { classroom } from '../exam/editor.js';
+import { createResults } from '../exam/results.js';
+import { openExam, closeExam, taking } from '../exam/take.js';
 
 const LETTERS = 'ABCDEF';
-const post = (url, body, headers = {}) => fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(body) });
+const post = (url, body, headers = {}, keepalive = false) => fetch(url, { method: 'POST', keepalive, headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(body) });
 
 function listen(url, onState) {
   const source = new EventSource(url);
@@ -72,9 +75,10 @@ async function teach(token) {
   };
 
   // L'ecran est transmis des qu'il change, au plus trois fois par seconde.
-  let sent = '', sending = false;
+  let sent = '', sending = false, examining = false;
   setInterval(async () => {
-    if (sending || !$('classe-share').checked || app.viewer.loading) return;
+    // Ni pendant un examen, ni pendant sa preparation ou son essai : l'ecran montrerait les reponses.
+    if (sending || examining || taking() || !$('exam-editor').hidden || !$('classe-share').checked || app.viewer.loading) return;
     const now = screen();
     const text = now && JSON.stringify(now);
     if (!text || text === sent) return;
@@ -110,7 +114,24 @@ async function teach(token) {
     source.close();
   };
 
+  // Examen : lance depuis l'editeur, suivi dans ce panneau.
+  const results = createResults(order => send({ exam: order }));
+  let copies = 0;
+  classroom.launch = async definition => {
+    if (copies) return void toast('Un examen a déjà des copies : exportez les notes puis retirez-le avant d’en lancer un autre.');
+    const ok = await send({ exam: { start: definition } });
+    if (ok) { results.clear(); open(true); }
+    return ok;
+  };
+  $('classe-exam').hidden = false;
+
   const source = listen(`classe/events?prof=${encodeURIComponent(token)}`, s => {
+    examining = !!s.exam;
+    if (!examining) sent = ''; // l'ecran sera renvoye apres l'examen
+    $('exam-run').hidden = !examining;
+    panel.classList.toggle('exam', examining);
+    copies = s.exam?.students.length || 0;
+    if (examining) results.update(s.exam);
     const count = `${s.students} élève${s.students > 1 ? 's' : ''} connecté${s.students > 1 ? 's' : ''}`;
     $('classe-count').textContent = count;
     pill.textContent = `Classe · ${count}`;
@@ -124,36 +145,29 @@ async function teach(token) {
 
 // La structure selectionnee et trois de ses voisines.
 function identify() {
-  const make = (answer, candidates) => identifyChoices(answer, neighbours(answer, candidates, fold), fold);
   if (inStudio()) {
     const { studio } = app;
     const [first] = studio.state.selection;
     if (first === undefined) return null;
     const { parts } = studio.organ, here = studio.viewer.parts[first].center;
-    return make(studio.nameOfPart(first), parts.flatMap((p, i) => (p.shell || p.unverified ? []
+    return fourChoices(studio.nameOfPart(first), parts.flatMap((p, i) => (p.shell || p.unverified ? []
       : [{ name: studio.nameOfPart(i), distance: studio.viewer.parts[i].center.distanceTo(here) }])));
   }
   const [first] = state.selection;
-  if (first === undefined) return null;
-  const concept = state.concept || conceptOfPart(first);
-  const layer = app.meta.parts[first].layer, here = app.viewer.parts[first].center;
-  const near = c => Math.min(...c.els.map(i => app.viewer.parts[i]?.center.distanceTo(here) ?? Infinity));
-  // Meme systeme et meme nombre de pieces (une paire face a des paires) ; face a un muscle, rien que des muscles.
-  const muscle = muscleFor(concept);
-  return make(label(concept), concepts.filter(c => c.fr && c.els.length === concept.els.length && !c.els.includes(first)
-    && c.els.every(i => app.meta.parts[i].layer === layer) && (!muscle || muscleFor(c)))
-    .map(c => ({ name: label(c), distance: near(c) })));
+  return first === undefined ? null : bodyChoices(state.concept || conceptOfPart(first));
 }
 
 // ---- Eleve
 function learn(code) {
   const card = $('classe-student');
   const follow = createFollower();
+  // Garde sur l'appareil : un eleve qui rouvre la page retrouve sa copie.
+  const key = `anatomia.classe.${code}`;
   let id;
-  try { id = sessionStorage.getItem('anatomia.classe'); } catch { /* sans memoire */ }
+  try { id = localStorage.getItem(key); } catch { /* sans memoire */ }
   if (!id) {
     id = [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(36).padStart(2, '0')).join('');
-    try { sessionStorage.setItem('anatomia.classe', id); } catch { /* sans memoire */ }
+    try { localStorage.setItem(key, id); } catch { /* sans memoire */ }
   }
   let following = true, latest = null, asked = 0, chosen = null;
   card.hidden = false;
@@ -215,7 +229,27 @@ function learn(code) {
       : chosen === null ? 'Touchez votre réponse.' : 'Réponse envoyée, modifiable jusqu’à la correction.';
   }
 
+  // Examen : la fiche de classe laisse la place au sujet.
+  const sit = async message => {
+    try { return (await post('classe/copie', { code, id, ...message }, {}, true)).ok; } catch { return false; }
+  };
+  let paper = null;
+  function exam(view) {
+    if (view) {
+      card.hidden = true;
+      document.body.classList.remove('hide-names', 'asking');
+      if (!taking()) paper = openExam({ send: sit, seed: id });
+      paper.update(view);
+    } else if (taking()) {
+      closeExam();
+      card.hidden = false;
+      follow.forget();
+    }
+  }
+
   const source = listen(`classe/events?code=${encodeURIComponent(code)}&id=${id}`, s => {
+    exam(s.exam);
+    if (s.exam) return;
     current = s;
     latest = s.screen;
     render();

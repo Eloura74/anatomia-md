@@ -93,3 +93,24 @@ test('les pieges sont voisins et nommes de la meme facon', () => {
   ], s => s.toLowerCase(), 3);
   assert.deepEqual(near, ['Poplité', 'Plantaire', 'Tibial postérieur']);
 });
+
+test('examen : lancement, copies, ecran du professeur coupe, publication', () => {
+  const room = createRoom('ABCDEF');
+  const seen = { teacher: null, student: null };
+  room.join('teacher', 'prof', s => { seen.teacher = s; });
+  room.join('student', 'abcdefgh1234', s => { seen.student = s; });
+  room.teach({ screen: { view: 'm=c', render: 'classic' } });
+  assert.equal(room.teach({ exam: { start: { questions: [] } } }), false);
+  assert.equal(room.teach({ exam: { start: { title: 'T', questions: [{ type: 'qcm', prompt: 'x', choices: ['a', 'b'], correct: 1 }] } } }), true);
+  assert.equal(seen.student.screen, null);
+  assert.equal(seen.student.exam.title, 'T');
+  assert.equal(room.teach({ question: { text: 'y', choices: ['a', 'b'] } }), false);
+  assert.equal(room.sit({ id: 'abcdefgh1234', join: 'Ana' }), true);
+  assert.equal(room.sit({ id: 'abcdefgh1234', q: 0, answer: { choice: 1 } }), true);
+  assert.equal(seen.teacher.exam.students[0].note, 20);
+  assert.equal(JSON.stringify(seen.student).includes('"correct"'), false);
+  room.teach({ exam: { release: true } });
+  assert.equal(seen.student.exam.result.note, 20);
+  room.teach({ exam: { stop: true } });
+  assert.equal(seen.student.exam, null);
+});

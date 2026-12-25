@@ -1,6 +1,8 @@
 // Classe en direct : l'etat d'une seance, tenu en memoire et nulle part ailleurs.
-// Aucun nom, aucune adresse, aucun resultat conserve : tout disparait a la fermeture du serveur.
+// Questions en direct : aucun nom, aucune adresse. Examen : le nom que l'eleve saisit et ses reponses,
+// pour les notes du professeur. Rien n'est ecrit sur le disque : tout disparait a la fermeture du serveur.
 import { randomBytes } from 'node:crypto';
+import { createExam } from '../shared/exam.mjs';
 
 const LIMITS = { view: 8000, question: 200, choice: 80, students: 500 };
 const RENDERS = ['classic', 'holo', 'xray'];
@@ -12,6 +14,7 @@ const text = (value, max) => (typeof value === 'string' ? value.trim().slice(0, 
 
 export function createRoom(code = newCode()) {
   let screen = null, question = null, revealed = false, serial = 0, ended = false;
+  let exam = null, timeUp = null;
   const answers = new Map();   // identifiant tire au hasard par l'appareil -> choix
   const listeners = new Set(); // { role, id, send }
 
@@ -23,10 +26,18 @@ export function createRoom(code = newCode()) {
   // Plusieurs onglets ou une reconnexion d'un meme appareil ne comptent qu'une fois.
   const students = () => new Set([...listeners].filter(l => l.role === 'student').map(l => l.id)).size;
 
-  function view(role) {
+  function view(role, id) {
     const teacher = role === 'teacher';
+    // Pendant un examen, l'ecran du professeur n'est plus transmis : il montrerait les reponses.
+    if (exam) {
+      return {
+        screen: null, question: null, revealed: false, ended,
+        exam: teacher ? exam.teacherView() : exam.studentView(id),
+        ...(teacher && { students: students() }),
+      };
+    }
     return {
-      screen, revealed, ended,
+      screen, revealed, ended, exam: null,
       question: question && {
         id: question.id, text: question.text, choices: question.choices, hideNames: question.hideNames,
         ...((teacher || revealed) && { correct: question.correct }),
@@ -36,13 +47,63 @@ export function createRoom(code = newCode()) {
     };
   }
 
-  const publish = role => {
-    for (const l of listeners) if (!role || l.role === role) l.send(view(l.role));
+  const publish = (role, id) => {
+    for (const l of listeners) if ((!role || l.role === role) && (!id || l.id === id)) l.send(view(l.role, l.id));
   };
+
+  function stopExam() {
+    clearTimeout(timeUp);
+    exam = null;
+  }
+
+  // Ordres du professeur sur l'examen : lancer, clore, publier, corriger a la main, retirer.
+  function examine(order) {
+    if (!order || typeof order !== 'object') return false;
+    if (order.start !== undefined) {
+      const next = createExam(order.start);
+      if (!next) return false;
+      stopExam();
+      exam = next;
+      question = null;
+      answers.clear();
+      if (exam.deadline) {
+        timeUp = setTimeout(publish, exam.deadline - Date.now() + 3500);
+        timeUp.unref?.();
+      }
+      return true;
+    }
+    if (!exam) return false;
+    if (order.close === true) exam.close();
+    else if (order.release === true) exam.release();
+    else if (order.stop === true) stopExam();
+    else if (order.override) return exam.override(order.override.id, order.override.q, order.override.value);
+    else return false;
+    return true;
+  }
+
+  // Copie d'un eleve pendant l'examen.
+  function sit(message) {
+    const { id } = message || {};
+    if (!exam || typeof id !== 'string') return false;
+    const done = message.join !== undefined ? exam.join(id, message.join)
+      : message.submit === true ? exam.submit(id)
+        : message.away === true ? exam.away(id)
+          : exam.answer(id, message.q, message.answer);
+    if (!done) return false;
+    publish('teacher');
+    publish('student', id);
+    return true;
+  }
 
   // Ordre du professeur. Retourne false s'il est mal forme.
   function teach(message) {
     if (!message || typeof message !== 'object') return false;
+    if (message.exam !== undefined) {
+      if (!examine(message.exam)) return false;
+      publish(message.exam.override ? 'teacher' : undefined);
+      return true;
+    }
+    if (exam && message.end !== true) return message.screen !== undefined; // pas de question pendant un examen
     if (message.screen !== undefined) {
       const { view: hash, render, physio } = message.screen || {};
       if (typeof hash !== 'string' || hash.length > LIMITS.view || !/^[\w%&=.,+*|-]*$/.test(hash)) return false;
@@ -67,6 +128,7 @@ export function createRoom(code = newCode()) {
       revealed = true;
     } else if (message.end === true) {
       ended = true;
+      stopExam();
       question = null;
       answers.clear();
     } else return false;
@@ -88,7 +150,7 @@ export function createRoom(code = newCode()) {
   function join(role, id, send) {
     const listener = { role, id, send };
     listeners.add(listener);
-    send(view(role));
+    send(view(role, id));
     if (role === 'student') publish('teacher');
     return () => {
       listeners.delete(listener);
@@ -96,5 +158,5 @@ export function createRoom(code = newCode()) {
     };
   }
 
-  return { code, teach, answer, join, view, get size() { return students(); } };
+  return { code, teach, answer, sit, join, view, get size() { return students(); } };
 }

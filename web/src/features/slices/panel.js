@@ -25,6 +25,8 @@ const STEP = 0.005;
 let plane = 'axial', value = null, items = [], frame = 0, later = 0, previousClip = null, quiz = null;
 // Loupe : grossissement, et decalage du centre en pixels de l'image.
 const view = { zoom: 1, x: 0, y: 0 };
+// Question d'examen sur une coupe : niveau impose, aucun nom, pieces mises en evidence choisies par l'examen.
+let exam = null;
 
 const panel = () => $('slices');
 const open = () => !panel().hidden;
@@ -62,7 +64,7 @@ function compute() {
   items.sort((a, b) => b.size - a.size);
 }
 
-const chosen = i => (quiz?.answered ? quiz.target.els.has(i) : !quiz && state.selection.has(i));
+const chosen = i => (exam ? exam.mark.has(i) : quiz?.answered ? quiz.target.els.has(i) : !quiz && state.selection.has(i));
 
 function draw() {
   const canvas = $('slice-canvas'), context = canvas.getContext('2d'), ratio = Math.min(2, window.devicePixelRatio || 1);
@@ -106,7 +108,7 @@ function draw() {
   }
   context.globalAlpha = 1;
 
-  if ($('slice-names').checked && !quiz) drawNames(context, width, height);
+  if ($('slice-names').checked && !quiz && !exam) drawNames(context, width, height);
 
   context.font = '600 12px system-ui, sans-serif';
   context.fillStyle = muted;
@@ -222,6 +224,7 @@ function update(reframe) {
 }
 
 function move(to, reframe) {
+  if (exam) return;
   const [min, max] = bounds(PLANES[plane].axis);
   value = Math.min(max - 0.001, Math.max(min + 0.001, to));
   $('slice-pos').value = (value - min) / (max - min);
@@ -273,6 +276,7 @@ function answer(item) {
 }
 
 export async function openSlices() {
+  exam = null;
   if (inStudio()) await setMode('body');
   leaveModes();
   if (!open()) previousClip = { ...state.clip };
@@ -283,9 +287,67 @@ export async function openSlices() {
   move(value === null || state.selection.size ? defaultValue() : value, true);
 }
 
+function showPanel() {
+  panel().hidden = false;
+  document.body.classList.add('slicing');
+  app.viewer.resize();
+  for (const b of $('slice-planes').children) b.classList.toggle('on', b.dataset.plane === plane);
+}
+
+export function examSlice(at) {
+  if (!exam) previousClip = null;
+  plane = at.plane;
+  value = at.level;
+  exam = { mark: new Set(), onPick: at.onPick };
+  view.zoom = 1;
+  view.x = view.y = 0;
+  stopQuiz();
+  $('slice-hover').textContent = '';
+  showPanel();
+  const [min, max] = bounds(PLANES[plane].axis);
+  $('slice-pos').value = (value - min) / (max - min);
+  cancelAnimationFrame(frame);
+  frame = requestAnimationFrame(redraw);
+}
+// Refaite tant que le modele n'est pas complet.
+function redraw() {
+  if (!exam || !open()) return;
+  compute();
+  draw();
+  caption();
+  clearTimeout(later);
+  if (app.viewer.loading) later = setTimeout(redraw, 1500);
+}
+export function markSlice(els) {
+  if (!exam) return;
+  exam.mark = new Set(els);
+  if (items.length) draw();
+}
+export function endExamSlice() {
+  if (!exam) return;
+  exam = null;
+  panel().hidden = true;
+  document.body.classList.remove('slicing');
+  app.viewer.resize();
+}
+
+// Position a l'ecran d'une piece de la tranche (essais automatises).
+export function slicePoint(index) {
+  const item = items.find(it => it.i === index), box = $('slice-canvas').getBoundingClientRect();
+  return item?.at ? [box.left + item.at[0], box.top + item.at[1]] : null;
+}
+
+// Coupe affichee, pour qu'un examen puisse la reprendre.
+export const sliceState = () => (open() && !exam ? { plane, level: value, parts: items.map(item => item.i) } : null);
+export async function showSlice(at) {
+  await openSlices();
+  choosePlane(at.plane);
+  move(at.level, true);
+}
+
 // keepCamera : une autre activite cadre deja la vue.
 export function closeSlices(keepCamera) {
-  if (!open()) return;
+  if (!open() || exam) return;
   panel().hidden = true;
   document.body.classList.remove('slicing');
   stopQuiz();
@@ -343,18 +405,19 @@ export function bindSlices() {
   canvas.addEventListener('click', e => {
     if (dragged) return;
     const item = hit(e);
+    if (exam) return void (item && exam.onPick?.(item.i));
     if (quiz) return answer(item);
     if (item) { state.reveal = false; select([item.i], conceptOfPart(item.i)); }
   });
   canvas.addEventListener('pointermove', e => {
-    const item = !quiz && e.pointerType === 'mouse' && hit(e);
+    const item = !quiz && !exam && e.pointerType === 'mouse' && hit(e);
     $('slice-hover').textContent = item ? label(app.meta.parts[item.i]) : '';
   });
   canvas.addEventListener('pointerleave', () => { $('slice-hover').textContent = ''; });
   new ResizeObserver(() => { if (open()) draw(); }).observe(canvas);
   sheetExtensions.push(concept => {
     $('slice-here').disabled = !concept;
-    if (open()) requestAnimationFrame(draw);
+    if (open() && !exam) requestAnimationFrame(draw);
   });
   if (female) $('slice-note').textContent += ' Corps féminin composite : la plupart des muscles manquent.';
   // Une visite, une animation ou un exercice reprennent la vue entiere : la tranche et la sonde se retirent.

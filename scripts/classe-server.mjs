@@ -82,13 +82,18 @@ export function createClassServer({ room = createRoom(), token = randomBytes(18)
     }
     if (url.pathname === '/classe/prof' && req.method === 'POST') {
       if (!isTeacher(req, req.headers['x-prof'])) return json(res, 403, { error: 'professeur' });
-      const message = await body(req);
+      const message = await body(req, 400_000); // un sujet d'examen tient largement dessous
       return room.teach(message) ? json(res, 200, { ok: true }) : json(res, 400, { error: 'message' });
     }
     if (url.pathname === '/classe/rep' && req.method === 'POST') {
       const message = await body(req, 500);
       if (message?.code !== room.code) return json(res, 403, { error: 'code' });
       return room.answer(message) ? json(res, 200, { ok: true }) : json(res, 409, { error: 'reponse' });
+    }
+    if (url.pathname === '/classe/copie' && req.method === 'POST') {
+      const message = await body(req, 1500);
+      if (message?.code !== room.code) return json(res, 403, { error: 'code' });
+      return room.sit(message) ? json(res, 200, { ok: true }) : json(res, 409, { error: 'copie' });
     }
     json(res, 404, { error: 'introuvable' });
   }
@@ -120,7 +125,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       ? `Élèves, sur le même réseau   : http://${list[0]}:${port}/#classe=${room.code}  (le QR code s'affiche sur la page du professeur)`
       : 'Aucun réseau local détecté : connectez cet ordinateur au Wi-Fi de la salle.');
     console.log('\nSi Windows demande une autorisation réseau, acceptez pour les réseaux privés.');
-    console.log('Rien n’est enregistré. Fermez cette fenêtre pour terminer la séance.\n');
+    console.log('Rien n’est écrit sur le disque. Exportez les notes d’un examen avant de fermer cette fenêtre.\n');
     if (process.argv.includes('--ouvrir')) browse(`http://localhost:${port}/#prof=${token}`);
   });
 }
