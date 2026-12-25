@@ -49,6 +49,11 @@ export const CHECKS = {
   kenInfrahyoid: ['Kenhub, muscles infra-hyoïdiens', 'https://www.kenhub.com/en/library/anatomy/infrahyoid-muscles'],
   kenSphincter: ['Kenhub, sphincter externe de l’anus', 'https://www.kenhub.com/en/library/anatomy/external-anal-sphincter'],
   kenObturateur: ['Kenhub, obturateur externe', 'https://www.kenhub.com/en/library/anatomy/obturator-externus-muscle'],
+  kenLongCou: ['Kenhub, long du cou', 'https://www.kenhub.com/en/library/anatomy/longus-colli-muscle'],
+  radLongCou: ['Radiopaedia, long du cou', 'https://radiopaedia.org/articles/longus-colli-muscle?lang=us'],
+  teachScaleneAnt: ['TeachMeAnatomy, scalène antérieur', 'https://teachmeanatomy.info/encyclopaedia/a/anterior-scalene/'],
+  teachScalenePost: ['TeachMeAnatomy, scalène postérieur', 'https://teachmeanatomy.info/encyclopaedia/p/posterior-scalene/'],
+  kenPlantaire: ['Kenhub, plantaire', 'https://www.kenhub.com/en/library/anatomy/plantaris-muscle'],
 };
 
 // Atlas musculaire de l'Universite de Washington : une page par muscle (cle `uw:page`).

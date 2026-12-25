@@ -321,37 +321,42 @@ A Abaisse l'os hyoïde, le porte en arrière et de côté ; tend le fascia cervi
 @ longus colli
 = Muscle long du cou
 O Corps et tubercules antérieurs des vertèbres de C3 à T3 environ.
-T Arc antérieur de l’atlas et corps des premières vertèbres cervicales.
-N Rameaux des nerfs cervicaux C2 à C7.
-A Fléchit et tourne légèrement le rachis cervical.
+T Tubercule antérieur de l’atlas, corps des vertèbres C2 à C4 et tubercules antérieurs des processus transverses de C5 et C6.
+N Rameaux antérieurs des nerfs cervicaux C2 à C7 (C2 à C6 selon Kenhub).
+A Fléchit le rachis cervical et participe à son inclinaison et à sa rotation (le sens de rotation varie selon les sources).
 > the_anterior_vertebral_muscles
++ kenLongCou
++ radLongCou
 + ttu
 
 @ superior oblique part of longus colli
 = Long du cou, partie oblique supérieure
-O Processus transverses de C3 à C5.
-T Arc antérieur de l'atlas.
-N Rameaux des nerfs cervicaux C2 à C7.
-A Fléchit et tourne légèrement le rachis cervical.
+O Tubercules antérieurs des processus transverses de C3 à C5.
+T Tubercule antérieur de l’atlas.
+N Rameaux antérieurs des nerfs cervicaux C2 à C7 (C2 à C6 selon Kenhub).
+A Fléchit le rachis cervical et participe à son inclinaison et à sa rotation (le sens de rotation varie selon les sources).
 > the_anterior_vertebral_muscles
++ kenLongCou
 + ttu
 
 @ inferior oblique part of longus colli
 = Long du cou, partie oblique inférieure
 O Corps des deux ou trois premières vertèbres thoraciques.
-T Processus transverses de C5 et C6.
-N Rameaux des nerfs cervicaux C2 à C7.
-A Fléchit et tourne légèrement le rachis cervical.
+T Tubercules antérieurs des processus transverses de C5 et C6.
+N Rameaux antérieurs des nerfs cervicaux C2 à C7 (C2 à C6 selon Kenhub).
+A Fléchit le rachis cervical et participe à son inclinaison et à sa rotation (le sens de rotation varie selon les sources).
 > the_anterior_vertebral_muscles
++ kenLongCou
 + ttu
 
 @ vertical intermediate part of longus colli
 = Long du cou, partie verticale
 O Corps des trois premières thoraciques et des trois dernières cervicales.
 T Corps de C2 à C4.
-N Rameaux des nerfs cervicaux C2 à C7.
-A Fléchit et tourne légèrement le rachis cervical.
+N Rameaux antérieurs des nerfs cervicaux C2 à C7 (C2 à C6 selon Kenhub).
+A Fléchit le rachis cervical et participe à son inclinaison et à sa rotation (le sens de rotation varie selon les sources).
 > the_anterior_vertebral_muscles
++ kenLongCou
 + ttu
 
 @ longus capitis
@@ -386,8 +391,9 @@ A Incline la tête de son côté.
 O Processus transverses de C3 à C6.
 T Tubercule du scalène, sur la première côte.
 N Rameaux antérieurs des nerfs cervicaux C5 à C7 (les niveaux varient selon les auteurs).
-A Avec les autres scalènes : élève les deux premières côtes (inspiration) ou incline le rachis.
+A Élève la 1re côte ; incline le cou de son côté ; des deux côtés, participe à sa flexion.
 > the_lateral_vertebral_muscles
++ teachScaleneAnt
 + ttu
 
 @ scalenus medius
@@ -403,9 +409,10 @@ A Élève la 1re côte ; fléchit et incline le cou de son côté.
 = Muscle scalène postérieur
 O Processus transverses des deux ou trois dernières cervicales.
 T Face externe de la deuxième côte.
-N Rameaux antérieurs des nerfs cervicaux C7 et C8 (les niveaux varient selon les auteurs).
-A Avec les autres scalènes : élève les deux premières côtes (inspiration) ou incline le rachis.
+N Rameaux antérieurs des nerfs cervicaux C7 et C8 (C6 à C8 selon TeachMeAnatomy).
+A Élève la 2e côte ; incline le cou de son côté.
 > the_lateral_vertebral_muscles
++ teachScalenePost
 + ttu
 
 ; ---- Nuque et dos profond
@@ -1762,8 +1769,9 @@ A Flexion plantaire ; stabilise la jambe en station debout.
 O Partie basse de la ligne supra-condylaire latérale du fémur et ligament poplité oblique.
 T Face postérieure du calcanéus, en dedans du tendon calcanéen.
 N Nerf tibial (L5, S1, S2).
-A Accessoire du gastrocnémien.
+A Participe faiblement à la flexion plantaire de la cheville et à la flexion du genou.
 > the_muscles_and_fasciae_of_the_leg
++ kenPlantaire
 + uw:plantaris
 
 @ popliteus

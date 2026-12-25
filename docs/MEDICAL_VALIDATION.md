@@ -39,7 +39,8 @@ Aucune relecture anatomique ni validation spécialisée. Usage clinique exclu.
   une édition imprimée ou numérisée de *Gray's Anatomy* (1918) lors de la relecture.
 
 ## Pré-contrôle par IA du 25/12/2026 (ce n'est pas une validation)
-Déclenché par deux critiques du contenu (rédigées par un autre assistant), dont les points ont été vérifiés avant d'agir.
+Déclenché par des critiques successives du contenu (rédigées par un autre assistant), dont les points ont été vérifiés
+avant d'agir. La dernière portait sur le long du cou, les scalènes antérieur et postérieur et le plantaire.
 
 - **Muscles** : les 206 fiches ont été comparées à des sources modernes (tables de Texas Tech, atlas musculaire de
   l'Université de Washington, Radiopaedia, StatPearls, Elsevier, Kenhub, deux articles), lues sous forme de résumés ou
