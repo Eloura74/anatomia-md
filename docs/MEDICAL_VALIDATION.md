@@ -41,10 +41,14 @@ Aucune relecture anatomique ni validation spécialisée. Usage clinique exclu.
 ## Pré-contrôle par IA du 25/12/2026 (ce n'est pas une validation)
 Déclenché par deux critiques du contenu (rédigées par un autre assistant), dont les points ont été vérifiés avant d'agir.
 
-- **Muscles** : 132 fiches sur 206 comparées à des sources modernes (tables de Texas Tech, atlas musculaire de
-  l'Université de Washington, Radiopaedia, StatPearls, Elsevier, Kenhub, deux articles), lues sous forme de résumés par
-  un outil, pas mot à mot. Une grande partie a été corrigée ou complétée ; certaines sont inchangées. Chacune cite sa
-  source (ligne `+` dans `muscles_fr.txt`, liste dans `scripts/lib/content.mjs`).
+- **Muscles** : les 206 fiches ont été comparées à des sources modernes (tables de Texas Tech, atlas musculaire de
+  l'Université de Washington, Radiopaedia, StatPearls, Elsevier, Kenhub, deux articles), lues sous forme de résumés ou
+  d'extraits par un outil. Une grande partie a été corrigée ou complétée ; les autres sont inchangées. Chacune cite ses
+  sources (lignes `+` dans `muscles_fr.txt`, liste dans `scripts/lib/content.mjs`). « Comparée » ne veut pas dire que
+  chaque propriété a été confirmée : plusieurs sources ne donnent que le muscle d'ensemble (colonnes des érecteurs du
+  rachis, transversaires épineux).
+- **Désaccords entre sources** écrits sur la fiche plutôt que tranchés : innervation des intertransversaires lombaires
+  médiaux (postérieurs ou antérieurs), niveaux du splénius, de l'iliaque et du piriforme.
 - **Niveaux radiculaires** : toutes les fiches qui en affichent citent désormais une source moderne. Les auteurs ne
   s'accordent pas toujours ; les divergences notables sont écrites sur la fiche (long de la tête, droits antérieur et
   latéral, grand psoas, coccygien, subscapulaire, grand rond, tibial postérieur, long fléchisseurs des orteils).
@@ -57,8 +61,10 @@ Déclenché par deux critiques du contenu (rédigées par un autre assistant), d
   le court fléchisseur du pouce.
 - **Textes** : déglutition, côlon sigmoïde, vitamines produites par les bactéries, soutiens de l'utérus, conduits
   lactifères, placenta, rapports du pancréas avec le péritoine.
+- **Seconde passe sur les muscles (25/12)** : origine et terminaison du ventre frontal inversées par rapport à l'usage
+  actuel, niveaux du carré des lombes et du piriforme, étages du multifide, rameaux du nerf facial non précisés.
 - **Non fait** : origines et terminaisons comparées seulement dans les grandes lignes, sauf les champs corrigés ;
-  relations, variations et correspondance avec la forme 3D non vérifiées ; 74 fiches de muscles sans source moderne ;
+  relations, variations et correspondance avec la forme 3D non vérifiées ;
   fiches d'anatomie (664) et noms français non recontrôlés ; modèles 3D non contrôlés.
 
 ## Fiches d'anatomie

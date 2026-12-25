@@ -42,6 +42,13 @@ export const CHECKS = {
   obliqueInterne: ['Kenhub, oblique interne', 'https://www.kenhub.com/en/library/anatomy/internal-abdominal-oblique-muscle'],
   transverse: ['Kenhub, transverse de l’abdomen', 'https://www.kenhub.com/en/library/anatomy/transversus-abdominis-muscle'],
   paroiNerfs: ['StatPearls, paroi abdominale', 'https://ncbi.nlm.nih.gov/sites/books/NBK556034/'],
+  ttuDos: ['Tables du dos, Texas Tech', `${TTUHSC}muscles_back.html`],
+  statDos: ['StatPearls, muscles du dos', 'https://www.ncbi.nlm.nih.gov/sites/books/NBK537074/'],
+  statThorax: ['StatPearls, muscles du thorax', 'https://www.ncbi.nlm.nih.gov/books/NBK538321/'],
+  statIliaque: ['StatPearls, ilio-psoas', 'https://www.ncbi.nlm.nih.gov/sites/books/NBK531508/'],
+  kenInfrahyoid: ['Kenhub, muscles infra-hyoïdiens', 'https://www.kenhub.com/en/library/anatomy/infrahyoid-muscles'],
+  kenSphincter: ['Kenhub, sphincter externe de l’anus', 'https://www.kenhub.com/en/library/anatomy/external-anal-sphincter'],
+  kenObturateur: ['Kenhub, obturateur externe', 'https://www.kenhub.com/en/library/anatomy/obturator-externus-muscle'],
 };
 
 // Atlas musculaire de l'Universite de Washington : une page par muscle (cle `uw:page`).
@@ -52,7 +59,9 @@ for (const page of `abductor-pollicis-brevis abductor-pollicis-longus anconeus b
   flexor-digitorum-superficialis flexor-hallucis-longus flexor-pollicis-longus gastrocnemius gluteus-maximus gluteus-medius infraspinatus
   latissimus-dorsi levator-scapulae opponens-pollicis pectoralis-minor peroneus-brevis peroneus-longus plantaris popliteus
   pronator-quadratus pronator-teres psoas rhomboid-major-and-minor serratus-anterior soleus subscapularis supinator supraspinatus
-  teres-major teres-minor tibialis-anterior tibialis-posterior trapezius triceps-brachii`.split(/\s+/)) {
+  teres-major teres-minor tibialis-anterior tibialis-posterior trapezius triceps-brachii
+  pectoralis-major iliacus tensor-fascia-lata sartorius rectus-femoris vastus-lateralis vastus-medialis vastus-intermedius
+  gracilis pectineus gluteus-minimus piriformis obturator-externus adductor-brevis adductor-longus adductor-magnus`.split(/\s+/)) {
   CHECKS[`uw:${page}`] = ['Atlas musculaire, Université de Washington', `https://rad.uw.edu/muscle-atlas/${page}`];
 }
 

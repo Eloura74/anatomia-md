@@ -1,14 +1,14 @@
 ; Fiches des muscles : origine (O), terminaison (T), innervation (N), action (A), remarque (R).
 ; Source de base : Henry Gray, Anatomy of the Human Body, 20e edition, 1918 (domaine public),
 ; relevee le 24/12/2026 sur theodora.com par un outil de lecture automatique, puis traduite et resumee.
-; Le 25/12/2026, une IA a compare une partie des fiches a des sources modernes (tables de Texas Tech,
+; Le 25/12/2026, une IA a compare les fiches a des sources modernes (tables de Texas Tech,
 ; atlas musculaire de l'Universite de Washington et pages citees dans scripts/lib/content.mjs, lues
 ; sous forme de resumes) et les a corrigees ou completees. Ces fiches portent une ligne "+ source".
-; Les niveaux radiculaires varient selon les auteurs. Les origines et terminaisons n'ont en general
-; ete comparees que dans les grandes lignes. Ce n'est PAS une validation par un professionnel.
+; Les niveaux radiculaires varient selon les auteurs. Les origines et terminaisons n'ont ete
+; comparees que dans les grandes lignes. Ce n'est PAS une validation par un professionnel.
 ; NON RELUES par un professionnel de sante, et non confrontees mot a mot au livre imprime.
 ; Un champ absent n'est pas invente : il n'est pas affiche.
-; + source moderne ayant servi a corriger la fiche
+; + source moderne a laquelle la fiche a ete comparee
 ; Vocabulaire de 1918 transpose : "extension du pied" = flexion plantaire ; nerfs "volaire", "peronier"
 ; = palmaire / interosseux anterieur, fibulaire. Sans ligne "+", les niveaux radiculaires sont ceux de 1918.
 ;
@@ -31,39 +31,44 @@ T Galéa aponévrotique.
 N Rameau auriculaire postérieur du nerf facial.
 A Tire le cuir chevelu en arrière.
 > the_muscles_of_the_scalp
++ ttu
 
 @ frontalis
 = Ventre frontal
-O Pas d'attache osseuse : ses fibres se mêlent à celles du procérus, du corrugateur et de l'orbiculaire de l'œil.
-T Galéa aponévrotique, sous la suture coronale.
+O Galéa aponévrotique, sous la suture coronale.
+T Peau des sourcils et de la racine du nez ; ses fibres se mêlent à celles du procérus, du corrugateur et de l'orbiculaire de l'œil (pas d'attache osseuse).
 N Rameaux temporaux du nerf facial.
 A Élève les sourcils et la peau de la racine du nez, tire le cuir chevelu en avant, plisse le front.
 > the_muscles_of_the_scalp
++ ttu
 
 @ orbicularis oculi | orbital part of orbicularis oculi | palpebral part of orbicularis oculi
 = Muscle orbiculaire de l'œil
 O Partie nasale de l'os frontal, processus frontal du maxillaire et ligament palpébral médial.
-T Partie palpébrale : raphé palpébral latéral. Partie lacrymale : tarses, en dedans des points lacrymaux.
-N Nerf facial.
+T Raphé palpébral latéral et peau de la joue latérale. Partie lacrymale : tarses, en dedans des points lacrymaux.
+N Nerf facial (rameaux temporaux et zygomatiques).
 A Sphincter des paupières : la partie palpébrale les ferme doucement, la partie orbitaire, volontaire, les ferme fortement.
 > the_muscles_of_the_eyelid
++ ttu
 
 @ corrugator supercilii
 = Muscle corrugateur du sourcil
 O Extrémité médiale de l'arcade sourcilière.
 T Face profonde de la peau au-dessus du milieu de l'arcade orbitaire.
-N Nerf facial.
+N Nerf facial (rameau temporal).
 A Abaisse le sourcil et le rapproche de la ligne médiane (rides verticales du front).
 > the_muscles_of_the_eyelid
++ ttu
 
 ; ---- Nez et bouche
 @ procerus
 = Muscle procérus
 O Fascia couvrant la partie basse de l'os nasal et la partie haute du cartilage nasal latéral.
 T Peau du bas du front, entre les sourcils.
-N Nerf facial.
+N Nerf facial (rameau temporal).
 A Abaisse l'angle médial des sourcils, plisse la racine du nez.
 > the_muscles_of_the_nose
++ ttu
 
 @ nasalis
 = Muscle nasal
@@ -87,33 +92,37 @@ A Abaisse la cloison nasale et l’extrémité du nez. Son effet sur la narine (
 = Muscle élévateur de la lèvre supérieure et de l'aile du nez
 O Processus frontal du maxillaire (« chef angulaire » du carré de la lèvre supérieure chez Gray).
 T Grand cartilage alaire, peau du nez et lèvre supérieure.
-N Nerf facial.
+N Nerf facial (rameau buccal).
 A Élève la lèvre supérieure et dilate la narine.
 > the_muscles_of_the_mouth
++ ttu
 
 @ levator labii superioris
 = Muscle élévateur de la lèvre supérieure
 O Bord inférieur de l'orbite, au-dessus du foramen infra-orbitaire.
 T Lèvre supérieure.
-N Nerf facial.
+N Nerf facial (rameau buccal).
 A Élève la lèvre supérieure et contribue au sillon naso-labial.
 > the_muscles_of_the_mouth
++ ttu
 
 @ zygomaticus minor
 = Muscle petit zygomatique
 O Face malaire de l'os zygomatique.
 T Lèvre supérieure.
-N Nerf facial.
+N Nerf facial (rameau buccal).
 A Élève la lèvre supérieure et contribue au sillon naso-labial.
 > the_muscles_of_the_mouth
++ ttu
 
 @ zygomaticus major
 = Muscle grand zygomatique
 O Os zygomatique, en avant de la suture zygomatico-temporale.
 T Angle de la bouche.
-N Nerf facial.
+N Nerf facial (rameaux zygomatiques et buccaux).
 A Tire l'angle de la bouche en arrière et en haut, comme dans le rire.
 > the_muscles_of_the_mouth
++ ttu
 
 @ levator anguli oris
 = Muscle élévateur de l'angle de la bouche
@@ -128,66 +137,74 @@ A Élève l’angle de la bouche et contribue au sillon naso-labial.
 = Muscle mentonnier
 O Fosse incisive de la mandibule.
 T Peau du menton.
-N Nerf facial.
+N Nerf facial (rameau marginal de la mandibule).
 A Élève et avance la lèvre inférieure, plisse la peau du menton.
 > the_muscles_of_the_mouth
++ ttu
 
 @ depressor labii inferioris
 = Muscle abaisseur de la lèvre inférieure
 O Ligne oblique de la mandibule, entre la symphyse et le foramen mentonnier.
 T Peau de la lèvre inférieure.
-N Nerf facial.
+N Nerf facial (rameau marginal de la mandibule).
 A Abaisse la lèvre inférieure et la porte un peu en dehors.
 > the_muscles_of_the_mouth
++ ttu
 
 @ depressor anguli oris
 = Muscle abaisseur de l'angle de la bouche
 O Ligne oblique de la mandibule.
 T Angle de la bouche.
-N Nerf facial.
+N Nerf facial (rameaux marginal de la mandibule et buccaux).
 A Abaisse la commissure des lèvres.
 > the_muscles_of_the_mouth
++ ttu
 
 @ buccinator
 = Muscle buccinateur
 O Procès alvéolaires du maxillaire et de la mandibule en regard des molaires, et raphé ptérygo-mandibulaire.
 T Angle de la bouche, ses fibres se poursuivant dans les lèvres.
-N Nerf facial.
+N Nerf facial (rameaux buccaux).
 A Comprime la joue contre les dents pendant la mastication ; chasse l'air des joues gonflées.
 > the_muscles_of_the_mouth
++ ttu
 
 @ orbicularis oris
 = Muscle orbiculaire de la bouche
 O Fibres venues surtout des muscles voisins (buccinateur, zygomatique, élévateurs et abaisseurs), avec de petits faisceaux sur le maxillaire et la mandibule.
 T Peau et muqueuse des lèvres.
-N Nerf facial.
+N Nerf facial (rameaux buccaux).
 A Ferme les lèvres, les presse contre les arcades et les projette en avant.
 > the_muscles_of_the_mouth
++ ttu
 
 @ risorius
 = Muscle risorius
 O Fascia recouvrant le masséter.
 T Peau de l'angle de la bouche.
-N Nerf facial.
+N Nerf facial (rameaux buccaux).
 A Étire la commissure des lèvres.
 > the_muscles_of_the_mouth
++ ttu
 
 ; ---- Mastication
 @ masseter | superficial part of masseter | deep part of masseter
 = Muscle masséter
 O Partie superficielle : processus zygomatique du maxillaire et deux tiers antérieurs du bord inférieur de l'arcade zygomatique. Partie profonde : tiers postérieur et face médiale de l'arcade.
 T Partie superficielle : angle et moitié inférieure de la face latérale de la branche mandibulaire. Partie profonde : moitié supérieure de la branche et processus coronoïde.
-N Nerf mandibulaire (V3).
+N Nerf massétérique, branche du nerf mandibulaire (V3).
 A Élève la mandibule.
 > the_muscles_of_mastication
++ ttu
 
 @ temporalis
 = Muscle temporal
 O Fosse temporale et face profonde du fascia temporal.
 T Processus coronoïde et bord antérieur de la branche de la mandibule.
-N Nerf mandibulaire (V3).
+N Nerfs temporaux profonds, branches du nerf mandibulaire (V3).
 A Élève la mandibule ; ses fibres postérieures la ramènent en arrière.
 > the_muscles_of_mastication
++ ttu
 
 @ lateral pterygoid | upper head of lateral pterygoid | lower head of lateral pterygoid
 = Muscle ptérygoïdien latéral
@@ -196,6 +213,7 @@ T Col de la mandibule et disque de l'articulation temporo-mandibulaire.
 N Nerf mandibulaire (V3).
 A Tire le condyle et le disque en avant (propulsion), aide à ouvrir la bouche et aux mouvements de latéralité.
 > the_muscles_of_mastication
++ ttu
 
 @ medial pterygoid
 = Muscle ptérygoïdien médial
@@ -204,6 +222,7 @@ T Face médiale de la branche et de l'angle de la mandibule.
 N Nerf mandibulaire (V3).
 A Élève la mandibule, aide à la propulser et la porte du côté opposé.
 > the_muscles_of_mastication
++ ttu
 
 ; ---- Cou
 @ platysma
@@ -213,6 +232,7 @@ T Mandibule et peau de la partie basse du visage.
 N Rameau cervical du nerf facial.
 A Plisse la peau du cou, abaisse la mandibule, la lèvre inférieure et la commissure.
 > the_superficial_cervical_muscle
++ ttu
 
 @ sternocleidomastoid
 = Muscle sterno-cléido-mastoïdien
@@ -230,6 +250,7 @@ T Tendon intermédiaire, tenu à l'os hyoïde par une boucle fibreuse.
 N Ventre antérieur : nerf mylo-hyoïdien (du nerf alvéolaire inférieur). Ventre postérieur : nerf facial.
 A Élève l'os hyoïde lors de la déglutition ; abaisse la mandibule quand l'hyoïde est fixé.
 > the_supra_and_infrahyoid_muscles
++ ttu
 
 @ stylohyoid
 = Muscle stylo-hyoïdien
@@ -238,14 +259,16 @@ T Corps de l'os hyoïde, à la jonction avec la grande corne.
 N Nerf facial.
 A Élève et recule l'os hyoïde lors de la déglutition.
 > the_supra_and_infrahyoid_muscles
++ ttu
 
 @ mylohyoid
 = Muscle mylo-hyoïdien
 O Toute la ligne mylo-hyoïdienne de la mandibule.
 T Corps de l'os hyoïde et raphé médian.
 N Nerf mylo-hyoïdien (du nerf alvéolaire inférieur).
-A Élève l'os hyoïde et la langue au début de la déglutition.
+A Élève l'os hyoïde et la langue au début de la déglutition ; abaisse la mandibule quand l'hyoïde est fixé.
 > the_supra_and_infrahyoid_muscles
++ ttu
 
 @ geniohyoid
 = Muscle génio-hyoïdien
@@ -260,17 +283,21 @@ A Porte l'os hyoïde en haut et en avant au début de la déglutition.
 = Muscle sterno-hyoïdien
 O Extrémité médiale de la clavicule, ligament sterno-claviculaire postérieur et manubrium.
 T Bord inférieur du corps de l'os hyoïde.
-N Rameaux des trois premiers nerfs cervicaux (anse cervicale).
+N Anse cervicale (C1 à C3).
 A Abaisse le larynx et l'os hyoïde après la déglutition.
 > the_supra_and_infrahyoid_muscles
++ ttu
++ kenInfrahyoid
 
 @ sternothyroid
 = Muscle sterno-thyroïdien
 O Face postérieure du manubrium et cartilage de la première côte.
 T Ligne oblique du cartilage thyroïde.
-N Rameaux des trois premiers nerfs cervicaux (anse cervicale).
-A Abaisse le cartilage thyroïde.
+N Anse cervicale (C1 à C3).
+A Abaisse le larynx (cartilage thyroïde) et, avec lui, l'os hyoïde.
 > the_supra_and_infrahyoid_muscles
++ ttu
++ kenInfrahyoid
 
 @ thyrohyoid
 = Muscle thyro-hyoïdien
@@ -285,9 +312,11 @@ A Abaisse l'os hyoïde ou élève le cartilage thyroïde.
 = Muscle omo-hyoïdien
 O Bord supérieur de la scapula.
 T Bord inférieur du corps de l'os hyoïde (deux ventres réunis par un tendon).
-N Rameaux des trois premiers nerfs cervicaux (anse cervicale).
+N Anse cervicale (C1 à C3).
 A Abaisse l'os hyoïde, le porte en arrière et de côté ; tend le fascia cervical.
 > the_supra_and_infrahyoid_muscles
++ ttu
++ kenInfrahyoid
 
 @ longus colli
 = Muscle long du cou
@@ -393,17 +422,21 @@ A Des deux côtés : étendent la tête. D'un côté : l'inclinent et la tournen
 = Muscle splénius de la tête
 O Moitié inférieure du ligament nuchal, processus épineux de C7 et des trois ou quatre premières thoraciques.
 T Processus mastoïde et occipital, sous le tiers latéral de la ligne nuchale supérieure.
-N Branches latérales des rameaux postérieurs des nerfs cervicaux moyens et inférieurs.
+N Rameaux postérieurs des nerfs cervicaux (C2-C3 selon StatPearls ; C2 à C6 selon les tables de Texas Tech).
 A Des deux côtés : étend la tête. D'un côté : l'incline et tourne la face du même côté.
 > the_deep_muscles_of_the_back
++ ttuDos
++ statDos
 
 @ splenius cervicis
 = Muscle splénius du cou
 O Processus épineux de T3 à T6.
 T Processus transverses des deux ou trois premières cervicales.
-N Branches latérales des rameaux postérieurs des nerfs cervicaux moyens et inférieurs.
+N Rameaux postérieurs des nerfs cervicaux inférieurs (C2 à C6 selon les tables de Texas Tech).
 A Des deux côtés : étend le cou et la tête. D'un côté : les incline et les tourne du même côté.
 > the_deep_muscles_of_the_back
++ ttuDos
++ statDos
 
 @ iliocostalis lumborum
 = Muscle ilio-costal des lombes
@@ -427,97 +460,121 @@ A Étend le tronc et l’incline de son côté.
 = Muscle ilio-costal du cou
 O Angles des 3e à 6e côtes.
 T Processus transverses de C4 à C6.
-N Rameaux postérieurs des nerfs spinaux (énoncé pour les muscles profonds du dos).
+N Rameaux postérieurs des nerfs spinaux.
 A Étend ou incline le cou ; peut élever les côtes.
 > the_deep_muscles_of_the_back
++ ttuDos
++ statDos
 
 @ longissimus thoracis
 = Muscle longissimus du thorax
 O Processus transverses et accessoires des lombaires, fascia thoraco-lombaire.
 T Processus transverses de toutes les thoraciques et neuf ou dix dernières côtes.
-N Rameaux postérieurs des nerfs spinaux (énoncé pour les muscles profonds du dos).
-A D'un côté : incline le thorax et le rachis de son côté.
+N Rameaux postérieurs des nerfs spinaux.
+A Des deux côtés : étend le rachis. D'un côté : incline le thorax et le rachis de son côté.
 > the_deep_muscles_of_the_back
++ ttuDos
++ statDos
 
 @ longissimus cervicis
 = Muscle longissimus du cou
 O Processus transverses des quatre ou cinq premières thoraciques.
 T Processus transverses de C2 à C6.
-N Rameaux postérieurs des nerfs spinaux (énoncé pour les muscles profonds du dos).
-A Des deux côtés : étend le cou.
+N Rameaux postérieurs des nerfs spinaux.
+A Des deux côtés : étend le cou. D'un côté : l'incline de son côté.
 > the_deep_muscles_of_the_back
++ ttuDos
++ statDos
 
 @ longissimus capitis
 = Muscle longissimus de la tête
 O Processus transverses des quatre ou cinq premières thoraciques et processus articulaires des dernières cervicales.
 T Bord postérieur du processus mastoïde.
-N Rameaux postérieurs des nerfs spinaux (énoncé pour les muscles profonds du dos).
+N Rameaux postérieurs des nerfs spinaux.
 A Des deux côtés : étend la tête. D'un côté : l'incline et tourne la face du même côté.
 > the_deep_muscles_of_the_back
++ ttuDos
++ statDos
 
 @ spinalis thoracis
 = Muscle épineux du thorax
 O Processus épineux des deux premières lombaires et des deux dernières thoraciques.
 T Processus épineux des thoraciques supérieures.
-N Rameaux postérieurs des nerfs spinaux (énoncé pour les muscles profonds du dos).
-A Étend le rachis.
+N Rameaux postérieurs des nerfs spinaux.
+A Étend le rachis ; d'un côté, l'incline.
 > the_deep_muscles_of_the_back
++ ttuDos
++ statDos
 
 @ spinalis cervicis
 = Muscle épineux du cou
 O Bas du ligament nuchal et processus épineux de C7 (parfois T1 et T2).
-T Processus épineux de l'axis.
-N Rameaux postérieurs des nerfs spinaux (énoncé pour les muscles profonds du dos).
+T Processus épineux de l'axis (parfois aussi C3 et C4).
+N Rameaux postérieurs des nerfs spinaux.
 A Étend le rachis.
+R Muscle inconstant et mal individualisé.
 > the_deep_muscles_of_the_back
++ ttuDos
++ statDos
 
 @ semispinalis thoracis
 = Muscle semi-épineux du thorax
 O Processus transverses de T6 à T10.
 T Processus épineux des quatre premières thoraciques et des deux dernières cervicales.
-N Rameaux postérieurs des nerfs spinaux (énoncé pour les muscles profonds du dos).
-A Étend le rachis ; d'un côté, le tourne vers le côté opposé.
+N Rameaux postérieurs des nerfs spinaux.
+A Étend le rachis, l'incline et le tourne vers le côté opposé.
 > the_deep_muscles_of_the_back
++ ttuDos
++ statDos
 
 @ semispinalis cervicis
 = Muscle semi-épineux du cou
 O Processus transverses des cinq ou six premières thoraciques.
 T Processus épineux cervicaux, de l'axis à C5.
-N Rameaux postérieurs des nerfs spinaux (énoncé pour les muscles profonds du dos).
-A Étend le rachis ; d'un côté, le tourne vers le côté opposé.
+N Rameaux postérieurs des nerfs spinaux.
+A Étend le rachis, l'incline et le tourne vers le côté opposé.
 > the_deep_muscles_of_the_back
++ ttuDos
++ statDos
 
 @ semispinalis capitis
 = Muscle semi-épineux de la tête
 O Processus transverses des six ou sept premières thoraciques et de C7, processus articulaires de trois cervicales.
 T Occipital, entre les lignes nuchales supérieure et inférieure.
-N Rameaux postérieurs des nerfs spinaux (énoncé pour les muscles profonds du dos).
+N Rameaux postérieurs des nerfs spinaux.
 A Des deux côtés : étend la tête. D'un côté : l'incline et tourne la face du côté opposé.
 > the_deep_muscles_of_the_back
++ ttuDos
++ statDos
 
 @ multifidus
 = Muscle multifide
 O Sacrum, épine iliaque postéro-supérieure et processus vertébraux de la région lombaire à la région cervicale.
-T Processus épineux d'une vertèbre située un à quatre étages plus haut.
-N Rameaux postérieurs des nerfs spinaux (énoncé pour les muscles profonds du dos).
-A Tourne le rachis, le devant du tronc allant vers le côté opposé.
+T Processus épineux d'une vertèbre située deux à quatre étages plus haut.
+N Rameaux postérieurs des nerfs spinaux.
+A Étend et incline le rachis, le tourne vers le côté opposé et le stabilise.
 > the_deep_muscles_of_the_back
++ ttuDos
++ statDos
 
 @ thoracic rotator
 = Muscles rotateurs thoraciques
 O Partie supérieure et postérieure d'un processus transverse.
-T Lame de la vertèbre sus-jacente, jusqu'à la racine de son processus épineux.
-N Rameaux postérieurs des nerfs spinaux (énoncé pour les muscles profonds du dos).
+T Rotateurs courts : lame et base du processus épineux de la vertèbre sus-jacente. Rotateurs longs : deux vertèbres plus haut.
+N Rameaux postérieurs des nerfs spinaux.
 A Aident le multifide à tourner le rachis vers le côté opposé.
 > the_deep_muscles_of_the_back
++ ttuDos
++ statDos
 
 @ set of interspinales cervicis | set of interspinales thoracis | set of interspinales lumborum | set of interspinales
 = Muscles interépineux
 O Sommet d'un processus épineux.
 T Sommet du processus épineux voisin.
-N Rameaux postérieurs des nerfs spinaux (énoncé pour les muscles profonds du dos).
+N Rameaux postérieurs des nerfs spinaux.
 A Aident à étendre le rachis.
 > the_deep_muscles_of_the_back
++ ttuDos
 
 @ set of anterior cervical intertransversarii | set of lateral lumbar intertransversarius muscles
 = Muscles intertransversaires (cervicaux antérieurs et lombaires latéraux)
@@ -526,6 +583,8 @@ T Processus transverses de vertèbres voisines.
 N Rameaux antérieurs des nerfs spinaux.
 A Aident à incliner le rachis de leur côté.
 > the_deep_muscles_of_the_back
++ ttuDos
++ intertransversaires
 
 @ set of posterior cervical intertransversarii
 = Muscles intertransversaires cervicaux postérieurs
@@ -540,9 +599,11 @@ A Aident à incliner le rachis de leur côté.
 = Muscles intertransversaires lombaires médiaux
 O Processus accessoire d'une vertèbre lombaire.
 T Processus mamillaire de la vertèbre sous-jacente.
-N Rameaux postérieurs des nerfs spinaux.
+N Rameaux postérieurs des nerfs spinaux (Gray, Texas Tech) ; Radiopaedia les dit innervés par les rameaux antérieurs.
 A Aident à incliner le rachis de leur côté.
 > the_deep_muscles_of_the_back
++ ttuDos
++ intertransversaires
 
 ; ---- Sous-occipitaux
 @ rectus capitis posterior major
@@ -586,9 +647,11 @@ A Étend la tête et l'incline de son côté.
 = Muscles intercostaux externes
 O Bord inférieur d'une côte.
 T Bord supérieur de la côte sous-jacente.
-N Nerfs intercostaux.
-A Gray (1918) leur attribue surtout un rôle de soutien élastique des espaces intercostaux ; les manuels actuels les décrivent comme inspirateurs.
+N Nerfs intercostaux (T1 à T11).
+A Élèvent les côtes à l'inspiration et rigidifient les espaces intercostaux.
 > the_muscles_of_the_thorax
++ ttu
++ statThorax
 
 @ internal intercostal muscle
 = Muscles intercostaux internes
@@ -603,9 +666,10 @@ A Partie interosseuse (entre les côtes) : surtout expiratrice en respiration fo
 = Muscle transverse du thorax
 O Tiers inférieur de la face postérieure du sternum, processus xiphoïde et derniers cartilages des vraies côtes.
 T Cartilages costaux des 2e à 6e côtes.
-N Nerfs intercostaux.
+N Nerfs intercostaux (2e à 6e).
 A Abaisse les cartilages costaux (expiration).
 > the_muscles_of_the_thorax
++ ttu
 
 @ set of levatores costarum breves | set of levatores costarum longi | set of levatores costarum
 = Muscles élévateurs des côtes
@@ -691,17 +755,19 @@ A Fléchit le rachis et abaisse le thorax ; thorax fixé, fléchit le bassin sur
 = Muscle pyramidal
 O Face antérieure du pubis et ligament pubien antérieur.
 T Ligne blanche, à mi-distance entre l'ombilic et le pubis.
-N Le plus souvent le 12e nerf thoracique.
+N Le plus souvent le nerf subcostal (T12).
 A Tend la ligne blanche.
 > the_muscles_and_fasciae_of_the_abdomen
++ ttu
 
 @ quadratus lumborum
 = Muscle carré des lombes
 O Ligament ilio-lombaire et crête iliaque voisine.
 T Bord inférieur de la 12e côte et processus transverses des quatre premières lombaires.
-N 12e nerf thoracique, 1er et 2e nerfs lombaires.
+N Nerf subcostal (T12) et rameaux antérieurs des nerfs lombaires L1 à L4 (L1-L2 seulement chez Gray, 1918).
 A Abaisse la 12e côte (aide l'inspiration) ou élève le bassin de son côté ; des deux côtés, participe aux mouvements du tronc.
 > the_muscles_and_fasciae_of_the_abdomen
++ ttu
 
 ; ---- Plancher pelvien
 @ levator ani | tendinous arch of levator ani
@@ -756,9 +822,11 @@ A Ramène et soutient le coccyx ; ferme l'arrière du détroit inférieur avec l
 = Sphincter externe de l'anus
 O Raphé ano-coccygien.
 T Centre tendineux du périnée.
-N 4e nerf sacral et nerf rectal inférieur (du nerf pudendal).
+N Nerf rectal inférieur, branche du nerf pudendal (S2 à S4) ; Gray (1918) cite aussi le 4e nerf sacral.
 A Maintient le canal anal fermé ; contraction volontaire renforcée.
 > the_muscles_and_fasciae_of_the_perineum
++ ttu
++ kenSphincter
 
 ; ---- Ceinture scapulaire
 @ trapezius | ascending part of trapezius | descending part of trapezius | transverse part of trapezius
@@ -809,10 +877,12 @@ A Élève l'angle supérieur de la scapula ; épaule fixée, incline et tourne l
 @ pectoralis major | sternocostal part of pectoralis major | clavicular part of pectoralis major | abdominal part of pectoralis major
 = Muscle grand pectoral
 O Moitié sternale de la clavicule, sternum, cartilages des vraies côtes et aponévrose de l'oblique externe.
-T Crête du tubercule majeur de l'humérus.
-N Nerfs pectoraux médial et latéral.
-A Adduction, antépulsion et rotation médiale du bras ; abaisse le bras élevé avec le grand dorsal et le grand rond.
+T Lèvre latérale du sillon intertuberculaire (crête du tubercule majeur) de l'humérus.
+N Nerfs pectoraux latéral et médial (chef claviculaire : C5, C6 ; chef sterno-costal : C7 à T1).
+A Adduction et rotation médiale du bras. Le chef claviculaire le fléchit ; le chef sterno-costal l'étend depuis la flexion.
 > the_muscles_connecting_the_upper_extremity_to_the_anterior_and_l
++ uw:pectoralis-major
++ ttu
 
 @ pectoralis minor
 = Muscle petit pectoral
@@ -1379,25 +1449,30 @@ A Fléchit la cuisse sur le bassin ; fémur fixé, fléchit et incline le rachis
 = Muscle iliaque
 O Deux tiers supérieurs de la fosse iliaque, aile du sacrum.
 T Tendon du grand psoas et fémur près du petit trochanter.
-N Rameaux des 2e et 3e nerfs lombaires, par le nerf fémoral.
+N Nerf fémoral (L2, L3 ; L2 à L4 selon StatPearls).
 A Avec le grand psoas, fléchit la cuisse et incline le bassin en avant.
 > the_muscles_and_fasciae_of_the_iliac_region
++ uw:iliacus
++ ttu
++ statIliaque
 
 @ tensor fasciae latae
 = Muscle tenseur du fascia lata
 O Crête iliaque antérieure et épine iliaque antéro-supérieure.
 T Entre les lames du tractus ilio-tibial.
-N Nerf glutéal supérieur.
+N Nerf glutéal supérieur (L4, L5, S1).
 A Tend le fascia lata, abducteur et rotateur médial de la cuisse, stabilise le genou.
 > the_muscles_and_fasciae_of_the_thigh
++ uw:tensor-fascia-lata
 
 @ sartorius
 = Muscle sartorius
 O Épine iliaque antéro-supérieure.
-T Face médiale du haut du tibia.
+T Haut de la face médiale du tibia, près de la tubérosité tibiale.
 N Nerf fémoral.
 A Fléchit la jambe puis la cuisse, abducteur et rotateur latéral de la cuisse.
 > the_muscles_and_fasciae_of_the_thigh
++ uw:sartorius
 
 @ rectus femoris
 = Muscle droit fémoral
@@ -1406,30 +1481,34 @@ T Base de la patella.
 N Nerf fémoral.
 A Étend la jambe ; aide à fléchir la cuisse.
 > the_muscles_and_fasciae_of_the_thigh
++ uw:rectus-femoris
 
 @ vastus lateralis
 = Muscle vaste latéral
-O Ligne intertrochantérique, grand trochanter et ligne âpre.
-T Bord latéral de la patella.
+O Ligne intertrochantérique, grand trochanter, lèvre latérale de la ligne âpre et tubérosité glutéale.
+T Base et bord latéral de la patella (tendon du quadriceps).
 N Nerf fémoral.
 A Étend la jambe.
 > the_muscles_and_fasciae_of_the_thigh
++ uw:vastus-lateralis
 
 @ vastus medialis
 = Muscle vaste médial
-O Ligne intertrochantérique, ligne âpre et ligne supra-condylaire médiale.
+O Ligne intertrochantérique (partie basse), ligne spirale, lèvre médiale de la ligne âpre et ligne supra-condylaire médiale.
 T Bord médial de la patella et tendon du quadriceps.
 N Nerf fémoral.
 A Étend la jambe ; tire la patella en dedans.
 > the_muscles_and_fasciae_of_the_thigh
++ uw:vastus-medialis
 
 @ vastus intermedius
 = Muscle vaste intermédiaire
-O Faces antérieure et latérale du corps du fémur.
+O Deux tiers supérieurs des faces antérieure et latérale du fémur.
 T Partie profonde du tendon du quadriceps.
 N Nerf fémoral.
 A Étend la jambe.
 > the_muscles_and_fasciae_of_the_thigh
++ uw:vastus-intermedius
 
 @ quadriceps femoris
 = Muscle quadriceps fémoral
@@ -1443,47 +1522,54 @@ A Étend la jambe.
 
 @ gracilis
 = Muscle gracile
-O Symphyse et arcade pubiennes.
-T Face médiale du haut du tibia.
-N Nerf obturateur.
+O Bord inférieur de la symphyse pubienne, branche inférieure du pubis et branche de l'ischium.
+T Face médiale du haut du tibia, en arrière du sartorius (patte d'oie).
+N Nerf obturateur (branche antérieure).
 A Adducteur de la cuisse ; aide à fléchir la jambe et à la tourner en dedans.
 > the_muscles_and_fasciae_of_the_thigh
++ uw:gracilis
++ ttu
 
 @ pectineus
 = Muscle pectiné
 O Pecten du pubis.
-T Ligne allant du petit trochanter à la ligne âpre.
-N Nerf fémoral (et obturateur accessoire s'il existe).
+T Ligne pectinée du fémur, sous le petit trochanter.
+N Nerf fémoral, parfois aussi nerf obturateur.
 A Adducteur ; aide à fléchir la cuisse.
 > the_muscles_and_fasciae_of_the_thigh
++ uw:pectineus
++ ttu
 
 @ adductor longus
 = Muscle long adducteur
-O Face antérieure du pubis.
-T Ligne âpre.
+O Face antérieure du corps du pubis, près de la symphyse.
+T Tiers moyen de la ligne âpre.
 N Nerf obturateur.
 A Adducteur et fléchisseur de la cuisse ; son rôle rotateur est discuté (médial ou latéral selon les auteurs).
 > the_muscles_and_fasciae_of_the_thigh
++ uw:adductor-longus
 + ttu
 + adducteurs
 
 @ adductor brevis
 = Muscle court adducteur
-O Branches du pubis.
-T Haut de la ligne âpre.
+O Face antérieure de la branche inférieure du pubis.
+T Ligne pectinée et partie haute de la ligne âpre.
 N Nerf obturateur.
 A Adducteur et fléchisseur de la cuisse ; son rôle rotateur est discuté (médial ou latéral selon les auteurs).
 > the_muscles_and_fasciae_of_the_thigh
++ uw:adductor-brevis
 + ttu
 + adducteurs
 
 @ adductor magnus | adductor minimus
 = Muscle grand adducteur
 O Branches du pubis et de l'ischium, tubérosité ischiatique.
-T Ligne âpre et tubercule de l'adducteur (condyle médial).
+T Tubérosité glutéale, ligne âpre, ligne supra-condylaire médiale et tubercule de l'adducteur (condyle médial).
 N Nerf obturateur ; la partie ischio-condylaire reçoit la portion tibiale du nerf sciatique.
 A Puissant adducteur de la cuisse ; sa partie ischio-condylaire étend aussi la hanche.
 > the_muscles_and_fasciae_of_the_thigh
++ uw:adductor-magnus
 + ttu
 
 @ gluteus maximus
@@ -1506,19 +1592,23 @@ A Abducteur de la cuisse, soutient le bassin en appui sur une jambe ; les fibres
 
 @ gluteus minimus
 = Muscle petit fessier
-O Face externe de l'ilium.
-T Bord antérieur du grand trochanter.
-N Nerf glutéal supérieur.
+O Face externe de l'ilium, entre les lignes glutéales antérieure et inférieure.
+T Face antérieure du grand trochanter.
+N Nerf glutéal supérieur (L4, L5, S1).
 A Abducteur et rotateur médial ; soutient le bassin en appui sur une jambe.
 > the_muscles_and_fasciae_of_the_thigh
++ uw:gluteus-minimus
++ ttu
 
 @ piriformis
 = Muscle piriforme
 O Face antérieure du sacrum.
 T Bord supérieur du grand trochanter.
-N 1er et 2e nerfs sacraux.
-A Rotation latérale de la cuisse.
+N Nerf du piriforme (S1, S2 ; L5 à S2 selon l'atlas de l'Université de Washington).
+A Rotation latérale de la cuisse ; abduction quand la hanche est fléchie.
 > the_muscles_and_fasciae_of_the_thigh
++ uw:piriformis
++ ttu
 
 @ obturator internus
 = Muscle obturateur interne
@@ -1560,9 +1650,12 @@ A Rotation latérale de la cuisse.
 = Muscle obturateur externe
 O Pourtour externe du foramen obturé et membrane obturatrice.
 T Fosse trochantérique du fémur.
-N 3e et 4e nerfs lombaires, par le nerf obturateur.
-A Rotation latérale de la cuisse.
+N Nerf obturateur, branche postérieure (L3, L4).
+A Rotation latérale de la cuisse ; stabilise la tête du fémur.
 > the_muscles_and_fasciae_of_the_thigh
++ uw:obturator-externus
++ ttu
++ kenObturateur
 
 @ biceps femoris
 = Muscle biceps fémoral
@@ -1612,7 +1705,7 @@ A Étend la cuisse et fléchit la jambe ; la tourne un peu en dedans.
 ; ---- Jambe
 @ tibialis anterior
 = Muscle tibial antérieur
-O Haut de la face latérale du tibia et membrane interosseuse.
+O Condyle latéral et partie haute de la face latérale du tibia, membrane interosseuse.
 T Cunéiforme médial et base du 1er métatarsien.
 N Nerf fibulaire profond (L4, L5, S1).
 A Flexion dorsale du pied ; avec le tibial postérieur, inversion.
@@ -1666,8 +1759,8 @@ A Flexion plantaire ; stabilise la jambe en station debout.
 
 @ plantaris
 = Muscle plantaire
-O Bas de la ligne âpre et ligament poplité oblique.
-T Calcanéus, avec le tendon calcanéen.
+O Partie basse de la ligne supra-condylaire latérale du fémur et ligament poplité oblique.
+T Face postérieure du calcanéus, en dedans du tendon calcanéen.
 N Nerf tibial (L5, S1, S2).
 A Accessoire du gastrocnémien.
 > the_muscles_and_fasciae_of_the_leg
@@ -1736,6 +1829,7 @@ T Phalange proximale de l'hallux et tendons du long extenseur (orteils 2 à 4).
 N Nerf fibulaire profond.
 A Étend les orteils.
 > the_muscles_and_fasciae_of_the_foot
++ ttu
 
 @ abductor hallucis
 = Muscle abducteur de l'hallux
@@ -1744,6 +1838,7 @@ T Bord médial de la phalange proximale de l'hallux.
 N Nerf plantaire médial.
 A Écarte et fléchit le gros orteil.
 > the_muscles_and_fasciae_of_the_foot
++ ttu
 
 @ flexor digitorum brevis
 = Muscle court fléchisseur des orteils
@@ -1752,6 +1847,7 @@ T Côtés des phalanges moyennes des orteils 2 à 5.
 N Nerf plantaire médial.
 A Fléchit les orteils.
 > the_muscles_and_fasciae_of_the_foot
++ ttu
 
 @ abductor digiti minimi of foot
 = Muscle abducteur du petit orteil
@@ -1760,6 +1856,7 @@ T Bord latéral de la phalange proximale du 5e orteil.
 N Nerf plantaire latéral.
 A Écarte et fléchit le 5e orteil.
 > the_muscles_and_fasciae_of_the_foot
++ ttu
 
 @ flexor accessorius
 = Muscle carré plantaire
@@ -1768,6 +1865,7 @@ T Tendon du long fléchisseur des orteils.
 N Nerf plantaire latéral.
 A Aide le long fléchisseur et redresse sa traction.
 > the_muscles_and_fasciae_of_the_foot
++ ttu
 
 @ first lumbrical of foot
 = Premier lombrical du pied
@@ -1776,6 +1874,7 @@ T Expansion du long extenseur, sur la phalange proximale.
 N Nerf plantaire médial.
 A Fléchit la phalange proximale et aide à étendre les autres.
 > the_muscles_and_fasciae_of_the_foot
++ ttu
 
 @ second lumbrical of foot | third lumbrical of foot | fourth lumbrical of foot
 = Lombricaux du pied (2e à 4e)
@@ -1784,6 +1883,7 @@ T Expansions du long extenseur, sur les phalanges proximales.
 N Nerf plantaire latéral.
 A Fléchissent les phalanges proximales et aident à étendre les autres.
 > the_muscles_and_fasciae_of_the_foot
++ ttu
 
 @ flexor hallucis brevis | medial head of flexor hallucis brevis | lateral head of flexor hallucis brevis
 = Muscle court fléchisseur de l'hallux
@@ -1792,30 +1892,34 @@ T Les deux côtés de la base de la phalange proximale de l'hallux, avec deux os
 N Nerf plantaire médial.
 A Fléchit la phalange proximale du gros orteil.
 > the_muscles_and_fasciae_of_the_foot
++ ttu
 
 @ adductor hallucis
 = Muscle adducteur de l'hallux
 O Chef oblique : bases des métatarsiens 2 à 4. Chef transverse : ligaments métatarso-phalangiens des orteils 3 à 5.
 T Bord latéral de la base de la phalange proximale de l'hallux.
-N Nerf plantaire latéral.
+N Nerf plantaire latéral (rameau profond).
 A Rapproche le gros orteil du 2e ; renforce l'arche transverse.
 > the_muscles_and_fasciae_of_the_foot
++ ttu
 
 @ oblique head of adductor hallucis
 = Adducteur de l'hallux, chef oblique
 O Bases des métatarsiens 2 à 4 et gaine du long fibulaire.
 T Bord latéral de la base de la phalange proximale de l'hallux.
-N Nerf plantaire latéral.
+N Nerf plantaire latéral (rameau profond).
 A Rapproche le gros orteil du 2e et aide à le fléchir.
 > the_muscles_and_fasciae_of_the_foot
++ ttu
 
 @ transverse head of adductor hallucis
 = Adducteur de l'hallux, chef transverse
 O Ligaments plantaires des articulations métatarso-phalangiennes (orteils 3 à 5).
 T Bord latéral de la base de la phalange proximale de l'hallux.
-N Nerf plantaire latéral.
+N Nerf plantaire latéral (rameau profond).
 A Rapproche les orteils et accentue l'arche transverse.
 > the_muscles_and_fasciae_of_the_foot
++ ttu
 
 @ flexor digiti minimi brevis of foot
 = Muscle court fléchisseur du petit orteil
@@ -1824,6 +1928,7 @@ T Bord latéral de la base de la phalange proximale du 5e orteil.
 N Nerf plantaire latéral.
 A Fléchit le 5e orteil.
 > the_muscles_and_fasciae_of_the_foot
++ ttu
 
 @ set of dorsal interossei of foot
 = Muscles interosseux dorsaux du pied
@@ -1832,6 +1937,7 @@ T Base des phalanges proximales et aponévrose du long extenseur.
 N Nerf plantaire latéral.
 A Écartent les orteils 2 à 4 de l'axe du 2e.
 > the_muscles_and_fasciae_of_the_foot
++ ttu
 
 @ first plantar interosseous of foot | second plantar interosseous of foot | third plantar interosseous of foot | set of plantar interossei of foot
 = Muscles interosseux plantaires
@@ -1840,3 +1946,4 @@ T Bord médial de la base des phalanges proximales des orteils 3 à 5.
 N Nerf plantaire latéral.
 A Rapprochent les orteils 3 à 5 du 2e.
 > the_muscles_and_fasciae_of_the_foot
++ ttu
