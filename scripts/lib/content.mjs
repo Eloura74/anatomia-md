@@ -196,6 +196,24 @@ export async function physiology() {
   return out;
 }
 
+// Parcours d'apprentissage : une liste de structures et d'animations. La construction echoue si un nom n'existe pas.
+export async function paths(names, animations) {
+  const out = [];
+  for (const line of await lines('parcours_fr.txt')) {
+    if (line.startsWith('@')) {
+      const [id, title] = line.slice(1).split('|').map(p => p.trim());
+      out.push({ id, title, goal: '', animations: [], structures: [] });
+    } else if (line.startsWith('=')) out.at(-1).goal = line.slice(1).trim();
+    else if (line.startsWith('*')) out.at(-1).animations = line.slice(1).split(';').map(p => p.trim());
+    else if (line.trim()) out.at(-1).structures.push(line.trim());
+  }
+  for (const p of out) {
+    const wrong = [...p.structures.filter(n => !names.has(n)), ...p.animations.filter(a => !animations.has(a))];
+    if (wrong.length) throw new Error(`parcours_fr.txt, ${p.id} : inconnus : ${wrong.join(' ; ')}`);
+  }
+  return out;
+}
+
 // Applique content/lexique/corrections_source.json aux noms du corps et des organes.
 export async function correct(meta, catalog, female) {
   const rules = JSON.parse(await readFile(path.join(PATHS.lexique, 'corrections_source.json'), 'utf8'));

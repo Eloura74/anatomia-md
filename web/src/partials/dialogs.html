@@ -74,3 +74,13 @@
   <input id="palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" autocomplete="off" placeholder="Que voulez-vous faire ou trouver ?">
   <ul id="palette-list" role="listbox"></ul>
 </dialog>
+
+<dialog id="learn" aria-labelledby="learn-title">
+  <h3 id="learn-title">Apprendre</h3>
+  <p id="learn-summary"></p>
+  <button id="learn-review" class="primary" hidden></button>
+  <ul id="learn-paths"></ul>
+  <div id="learn-mistakes-block" hidden><h4>Erreurs fréquentes</h4><div id="learn-mistakes" class="chips"></div></div>
+  <p class="meta">Questions et textes tirés des fiches, non relues par un professionnel de santé.</p>
+  <form method="dialog"><button type="button" id="learn-forget" class="link" hidden>Effacer ma progression</button><button>Fermer</button></form>
+</dialog>

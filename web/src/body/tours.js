@@ -6,7 +6,7 @@ import { conceptByName } from './concepts.js';
 import { refresh } from './visibility.js';
 import { showSheet } from './selection.js';
 import { leaveModes, syncClip, onLeave } from './modes.js';
-import { narrate, hush, soundOn, setSound, canSpeak, onVoices } from '../features/speech.js';
+import { narrate, nameItems, hush, soundOn, setSound, canSpeak, onVoices } from '../features/speech.js';
 
 export function startTour(tour) {
   leaveModes();
@@ -32,11 +32,16 @@ export function showStep(n) {
   tour.current = new Set(step.els);
   tour.clock = performance.now();
   $('tour-title').textContent = `${tour.title} · étape ${tour.step + 1} sur ${tour.steps.length}`;
-  $('tour-text').textContent = step.text;
+  $('tour-text').replaceChildren(...(step.lines
+    ? [el('strong', step.heading), ...step.lines.map(([title, text]) => { const p = el('span', null); p.append(title ? el('b', `${title} : `) : '', el('span', text)); return p; })]
+    : [step.text]));
+  $('tour-text').classList.toggle('lines', !!step.lines);
   $('tour-source').textContent = (step.note ? step.note + ' · ' : '') + tour.source + ' · non relue';
   $('tour-bar').style.width = `${(tour.step + 1) / tour.steps.length * 100}%`;
   $('tour-prev').disabled = tour.step === 0;
-  $('tour-next').disabled = tour.step === tour.steps.length - 1;
+  const last = tour.step === tour.steps.length - 1;
+  $('tour-next').disabled = last && !tour.onEnd;
+  $('tour-next').textContent = last && tour.onEnd ? 'Terminer' : 'Suivant';
   if (tour.step === tour.steps.length - 1) tour.playing = false;
   $('tour-play').classList.toggle('on', tour.playing);
   speak();
@@ -55,7 +60,8 @@ async function speak() {
   tour.speaking = false;
   if (!soundOn() || !canSpeak()) return;
   tour.speaking = true;
-  const finished = await narrate([{ text: tour.steps[step].text, node: $('tour-text') }]);
+  const { lines, text } = tour.steps[step], spans = [...$('tour-text').children];
+  const finished = await narrate(lines ? [...nameItems(spans[0]), ...lines.map(([, line], i) => ({ text: line, node: spans[i + 1] }))] : [{ text, node: $('tour-text') }]);
   if (state.tour !== tour || tour.step !== step) return;
   tour.speaking = false;
   if (finished) tour.clock = performance.now() - 4800; // une courte pause avant la suite
@@ -68,7 +74,12 @@ export function bindTours() {
     return button;
   }));
   $('tour-prev').onclick = () => showStep(state.tour.step - 1);
-  $('tour-next').onclick = () => showStep(state.tour.step + 1);
+  $('tour-next').onclick = () => {
+    const tour = state.tour;
+    if (tour.step < tour.steps.length - 1 || !tour.onEnd) return showStep(tour.step + 1);
+    $('tour-quit').click();
+    tour.onEnd();
+  };
   const sound = () => {
     $('tour-sound').hidden = !canSpeak();
     $('tour-sound').classList.toggle('on', soundOn());

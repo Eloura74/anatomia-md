@@ -21,7 +21,8 @@ const altered = viewer => run(where => {
 }, viewer);
 
 test('le corps propose douze animations, chacune avec sa source', async () => {
-  assert.equal(await s.page.locator('#physio-list button').count(), 12);
+  assert.equal(await s.page.locator('#physio-list button').count(), 5);
+  assert.equal(await s.page.locator('#motion-list button').count(), 7);
   const sources = await run(() => window.atlas.meta.physiology.map(p => p.source));
   assert.ok(sources.every(source => /OpenStax/.test(source)));
 });

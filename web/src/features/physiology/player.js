@@ -29,6 +29,8 @@ const info = id => scenarios().find(s => s.id === id);
 let watcher = null;
 // Prevenu a chaque phase affichee (et a la fermeture).
 export const onPhase = fn => { watcher = fn; };
+const endings = [];
+export const onPhysiologyEnd = fn => endings.push(fn);
 // La phase affichee, sous la forme "coeur/2" (vide quand l'animation est fermee).
 export const physiologyState = () => (run ? `${run.text.id}/${run.phase}` : '');
 const smooth = x => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
@@ -72,7 +74,15 @@ function listMuscles(joint, viewer, parts) {
   $('physio-muscles').querySelector('summary').textContent = `Muscles en jeu (${found.size})`;
   $('physio-muscles').querySelector('ul').replaceChildren(...[...found.values()].map(({ concept }) => {
     const item = el('li'), muscle = muscleFor(concept);
-    item.append(el('b', label(concept)), muscle?.action ? ` : ${muscle.action}` : '');
+    const button = el('button', label(concept), { className: 'link', title: 'Montrer seulement ce muscle' });
+    button.setAttribute('aria-pressed', 'false');
+    button.onclick = () => {
+      const same = run.only === concept;
+      run.only = same ? null : concept;
+      for (const b of item.parentNode.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b === button && !same));
+      showScene();
+    };
+    item.append(button, muscle?.action ? ` : ${muscle.action}` : '');
     return item;
   }));
 }
@@ -108,7 +118,8 @@ export async function startPhysiology(id, at = 0) {
     breathing: scenario.breathing && viewer.parts.map((item, i) => item && target(parts[i], item, [...scenario.base, ...scenario.breathing])),
   };
   listMuscles(scenario.motion, viewer, parts);
-  $('physio-scrub-box').hidden = !run.motion;
+  $('physio-scrub-box').hidden = $('physio-focus').hidden = !run.motion;
+  $('physio-focus').setAttribute('aria-pressed', 'false');
   for (const name of ['physio-prev', 'physio-next']) $(name).hidden = text.phases.length < 2;
   if (!viewer.physiologyHook) { viewer.physiologyHook = true; viewer.onFrame.push(now => frame(viewer, now)); }
   document.body.classList.add('physiology');
@@ -124,13 +135,19 @@ export async function startPhysiology(id, at = 0) {
   $('physio-source').textContent = `${text.source} · non relu`;
   showPhase(at);
   window.dispatchEvent(new Event('resize'));
+  aim();
+}
+
+// Cadre les pieces de l'animation.
+function aim() {
+  const { scenario, viewer, parts } = run;
   const frameBox = scenario.frame ? viewer.visibleBox(i => scenario.frame(parts[i])) : viewer.visibleBox();
   if (!frameBox.isEmpty()) viewer.flyTo(frameBox.expandByScalar(scenario.organ ? 0 : 0.04), new THREE.Vector3(...(scenario.view || [0.12, 0.05, 1])));
 }
 
 export function stopPhysiology() {
   if (!run) return;
-  const { viewer, scenario, motion } = run;
+  const { viewer, scenario, motion, text } = run;
   run = null;
   hush();
   motion?.restore();
@@ -140,6 +157,7 @@ export function stopPhysiology() {
   watcher?.(null);
   window.dispatchEvent(new Event('resize'));
   if (!scenario.organ) { state.scene = null; refresh(); }
+  for (const fn of endings) fn(text.id);
 }
 
 function showPhase(n) {
@@ -154,17 +172,22 @@ function showPhase(n) {
   speak();
   [...$('physio-steps').children].length === count || $('physio-steps').replaceChildren(...run.text.phases.map(() => el('i')));
   [...$('physio-steps').children].forEach((dot, i) => dot.classList.toggle('on', i <= run.phase));
-  if (!run.scenario.organ) {
-    const current = run.targets[run.phase], { show } = run.scenario;
-    state.scene = i => {
-      const how = show(run?.parts[i] || app.meta.parts[i]);
-      const solid = current[i]?.solid;
-      return { shown: !!how || !!solid, ghost: how === 'ghost' && !solid, selected: false };
-    };
-    refresh();
-  }
+  showScene();
   apply(run.playing ? 0 : 1);
   watcher?.({ scenario: run.text.id, id: phase.id, text: phase.text });
+}
+
+// Pieces visibles. Dans un mouvement, on peut n'en garder que le membre, ou qu'un seul muscle.
+function showScene() {
+  if (run.scenario.organ) return;
+  const current = run.targets[run.phase], { show, motion } = run.scenario;
+  state.scene = i => {
+    const part = run?.parts[i] || app.meta.parts[i], how = show(part), solid = current[i]?.solid;
+    const muscle = motion && muscleOf(motion, part);
+    const away = (run?.focus && motion && !muscle && !run.motion.near(i)) || (run?.only && muscle && !run.only.set.has(i));
+    return { shown: (!!how || !!solid) && !away, ghost: how === 'ghost' && !solid, selected: false };
+  };
+  refresh();
 }
 
 // La phase est lue a voix haute ; l'animation attend la fin de la phrase pour continuer.
@@ -263,7 +286,9 @@ export function bindPhysiology() {
     button.append(el('span', s.title), where ? el('small', kind) : '');
     return button;
   });
-  $('physio-list').replaceChildren(...buttons(true));
+  const isMotion = b => !!SCENARIOS[b.dataset.physio].motion;
+  $('physio-list').replaceChildren(...buttons(true).filter(b => !isMotion(b)));
+  $('motion-list').replaceChildren(...buttons(false).filter(isMotion));
   $('pop-physio-list').replaceChildren(...buttons(false));
   $('btn-physio').onclick = () => popover('pop-physio');
   $('physio-prev').onclick = () => { run.playing = false; showPhase(run.phase - 1); };
@@ -273,6 +298,20 @@ export function bindPhysiology() {
     run.last = performance.now();
     $('physio-play').textContent = run.playing ? 'Pause' : 'Lecture';
     if (!run.playing) { hush(); run.speaking = false; if (!run.scenario.live && !run.motion) apply(1); } else { run.elapsed = 0; speak(); }
+  };
+  $('physio-reset').onclick = () => {
+    run.only = null;
+    run.focus = false;
+    run.playing = !calm.matches;
+    $('physio-focus').setAttribute('aria-pressed', 'false');
+    for (const b of $('physio-muscles').querySelectorAll('button')) b.setAttribute('aria-pressed', 'false');
+    showPhase(0);
+    aim();
+  };
+  $('physio-focus').onclick = () => {
+    run.focus = !run.focus;
+    $('physio-focus').setAttribute('aria-pressed', String(run.focus));
+    showScene();
   };
   $('physio-scrub').oninput = e => {
     if (!run?.motion) return;

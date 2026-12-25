@@ -94,10 +94,20 @@ Illustration pédagogique : mouvements, durées, couleurs et tracés sont choisi
 simulation ni une mesure.
 
 ## Mouvements articulaires (non validés)
-Coude, genou, cheville. L'axe est calculé sur le maillage (largeur de l'extrémité basse de l'humérus ou du fémur,
-ligne des malléoles) ; les muscles sont déformés par calcul. À faire vérifier par un anatomiste : position des axes,
+Épaule, coude, avant-bras, poignet, hanche, genou, cheville. L'axe est calculé sur le maillage (extrémité ou tête des
+os, ligne des malléoles) ; à l'épaule, la scapula reste immobile, ce qui est faux dans la réalité ; les muscles sont déformés par calcul. À faire vérifier par un anatomiste : position des axes,
 trajet des muscles en fin de course, liste des muscles montrés comme agissant et opposés, texte de chaque phase.
 Les textes reprennent les actions des fiches musculaires et le chapitre 11 d'OpenStax.
+
+## Relations et questions (non validées)
+Les liens (attaches, nerfs) sont reconnus dans le texte des fiches musculaires par `scripts/lib/muscle-links.mjs`, puis
+servent aux questions « Comprendre ». Une erreur de fiche devient donc une erreur de relation et de question.
+
+## Organes, circulation, respiration : comparaison à StatPearls (25/12/2026, par une IA, extraits lus par recherche)
+Corrigés : lobes du foie et volume de bile, dimensions du rein et nombre de néphrons, anneaux de la trachée, longueur de
+l'intestin grêle, capacité de la vessie. Sans changement : cœur, aorte, thymus, vésicule, diaphragme, cycle cardiaque, circulation,
+respiration. **Non comparés** : digestion, visites « aliments » et « air », encéphale, estomac, œsophage, langue, poumon,
+fémur, bassin.
 
 ## Mode relecture
 Il permet à un anatomiste de noter « Exact », « À corriger » ou « Je doute » sur chaque nom et chaque texte et

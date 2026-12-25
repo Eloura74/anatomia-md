@@ -14,3 +14,9 @@ export function voiceKey(text) {
   b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
   return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36);
 }
+
+// Un nom se lit en deux morceaux, le cote a part : "Muscle brachial" puis "gauche". Deux fois moins d'enregistrements.
+export function nameParts(name) {
+  const [, base, side] = spoken(name).match(/^(.+?) (droite?s?|gauches?)$/) || [];
+  return base ? [base, side] : [spoken(name)];
+}

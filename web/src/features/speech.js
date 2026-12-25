@@ -4,7 +4,7 @@
 import { $, el } from '../core/dom.js';
 import { read, write } from '../core/store.js';
 import { sheetExtensions } from '../body/selection.js';
-import { voiceKey, spoken } from '../../../shared/voice-key.mjs';
+import { nameParts, voiceKey, spoken } from '../../../shared/voice-key.mjs';
 
 const KEY = 'anatomia.voix';
 const RATES = [1, 1.25, 1.5, 0.85];
@@ -30,6 +30,14 @@ function highlight(node) {
   if (!node) return;
   node.classList.add('reading');
   node.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+
+// Suspend ou reprend la lecture en cours. Renvoie vrai si elle est suspendue.
+export { nameItems };
+export function pause() {
+  if (audio) { if (audio.paused) audio.play().catch(() => {}); else audio.pause(); return audio.paused; }
+  if (synth?.speaking) { if (synth.paused) synth.resume(); else synth.pause(); return !!synth.paused; }
+  return false;
 }
 
 export function hush() {
@@ -103,7 +111,8 @@ export function narrate(items) {
   });
 }
 
-const cardItems = () => [$('name'), ...$('card').querySelectorAll('.lead, dt, dd, li')].map(node => ({ text: node.textContent, node }));
+const nameItems = node => nameParts(node.textContent).map(text => ({ text, node }));
+const cardItems = () => [...nameItems($('name')), ...[...$('card').querySelectorAll('.lead, dt, dd, li')].map(node => ({ text: node.textContent, node }))];
 
 export function bindSpeech() {
   const buttons = [['say-name', 'name'], ['say-picked', 'picked-name']];
@@ -124,12 +133,16 @@ export function bindSpeech() {
   $('say-card').onclick = async () => {
     if ($('say-card').classList.contains('on')) return hush();
     $('say-card').classList.add('on');
+    $('say-pause').hidden = false;
+    $('say-pause').textContent = 'Pause';
     $('say-card').textContent = 'Arrêter la lecture';
     await narrate(cardItems());
     $('say-card').classList.remove('on');
+    $('say-pause').hidden = true;
     $('say-card').textContent = 'Écouter la fiche';
   };
-  for (const [id, source] of buttons) $(id).onclick = () => narrate([$(source).textContent]);
+  $('say-pause').onclick = () => { $('say-pause').textContent = pause() ? 'Reprendre' : 'Pause'; };
+  for (const [id, source] of buttons) $(id).onclick = () => narrate(nameItems($(source)));
   sheetExtensions.push(() => { hush(); update(); });
   synth?.addEventListener?.('voiceschanged', update);
   update();

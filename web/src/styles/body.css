@@ -95,3 +95,8 @@ body.scalpel #view { cursor: crosshair; }
 .mark.big { width: 56px; height: 56px; }
 .mark.big::before { top: 10px; bottom: 10px; }
 .mark.big::after { left: 14px; right: 14px; }
+/* Sur un ecran moyen, la barre d'outils passe sous le panneau : il s'arrete au-dessus d'elle. */
+@media (min-width: 861px) and (max-width: 1560px) { #info { max-height: calc((100% - 190px) / var(--zoom)); } }
+#relation-name { margin: 4px 0 6px; font: 400 22px/1.2 var(--serif); }
+#relation-text { margin-bottom: 12px; }
+#relation .wide { margin-top: 12px; }

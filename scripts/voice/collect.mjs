@@ -3,7 +3,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { PATHS } from '../lib/paths.mjs';
-import { spoken, voiceKey } from '../../shared/voice-key.mjs';
+import { nameParts, spoken, voiceKey } from '../../shared/voice-key.mjs';
 
 const json = async name => JSON.parse(await readFile(path.join(PATHS.public, 'data', name), 'utf8'));
 const out = new Map();
@@ -22,11 +22,19 @@ const [male, female, organs] = await Promise.all(['atlas.json', 'atlas_f.json', 
 // Les textes guides d'abord : ce sont eux que le depot garde (assets/voice).
 add('guide', male.tours.flatMap(t => t.steps.map(s => s.text)), male.physiology.flatMap(p => p.phases.map(s => s.text)));
 add('guide', Object.values(male.cards).flatMap(card => card.split('\n').filter(l => l.startsWith('•')).map(l => l.slice(1))));
+// Les parcours : noms et textes de leurs structures (memes choix que essentials(), features/learn/panel.js).
+const bare = en => en.replace(/\b(left|right)\b\s*/g, '').trim();
+for (const en of male.paths.flatMap(p => p.structures)) {
+  add('guide', nameParts(cap([...male.groups, ...male.parts].find(p => p.en === en).fr)));
+  const muscle = male.muscles.list[male.muscles.index[bare(en)]], card = male.anatomy.list[male.anatomy.index[bare(en)]];
+  if (muscle) add('guide', muscle.origin, muscle.insertion, muscle.action);
+  else if (card) add('guide', card.what.join(' '), card.role || []);
+}
 add('muscles', 'Origine', 'Terminaison', 'Innervation', 'Action', 'À noter');
 add('muscles', male.muscles.list.flatMap(m => [m.origin, m.insertion, m.nerve, m.action, m.note]));
 add('fiches', 'Situation', 'Rôle', 'À repérer', 'En clinique');
 add('fiches', male.anatomy.list.flatMap(c => [c.what.join(' '), c.where || [], c.role || [], c.marks || [], c.clinic || []].flat()));
-for (const set of [male.parts, male.groups, female.parts, female.groups, ...organs.organs.map(o => o.parts)]) add('noms', set.map(p => cap(p.fr)));
+for (const set of [male.parts, male.groups, female.parts, female.groups, ...organs.organs.map(o => o.parts)]) add('noms', set.flatMap(p => (p.fr ? nameParts(cap(p.fr)) : [])));
 add('noms', organs.organs.map(o => o.fr));
 
 const list = [...out.values()];

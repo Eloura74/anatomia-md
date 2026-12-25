@@ -315,8 +315,13 @@ export function createMotion(viewer, parts, id) {
     geometry.boundsTree = null; // reconstruit au prochain clic
   }
 
+  // Os du mouvement et leurs supports : le reste du squelette peut etre masque.
+  const close = new Set();
+  viewer.parts.forEach((item, i) => { if (item && (mobile(parts[i], item) || joint.fixed?.test(parts[i].en) || joint.frame.test(parts[i].en) || joint.patella?.test(parts[i].en))) close.add(i); });
+
   let current = 0;
   return {
+    near: i => close.has(i),
     pivot, axis,
     get angle() { return current; },
     set(angle) {

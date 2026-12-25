@@ -12,23 +12,35 @@
   <div id="welcome">
     <h2>Explorer</h2>
     <p>Cliquez une structure, ou cherchez son nom. Double-cliquez pour l'isoler.</p>
-    <h2>Visites guidées</h2>
-    <div id="tour-list"></div>
-    <h2>Physiologie</h2>
-    <div id="physio-list"></div>
-    <div id="favorites-block" hidden><h2>Mes favoris et notes</h2><div id="favorites" class="chips"></div></div>
-    <h2>Outils</h2>
+    <h2>Apprendre</h2>
     <div class="stack">
-      <button id="open-slices" class="wide">Atlas de coupes</button>
-      <button id="open-probe" class="wide">Sonde de profondeur</button>
-    </div>
-    <h2>S'exercer</h2>
-    <div class="stack">
-      <button id="btn-revision" class="wide primary" hidden></button>
+      <button id="btn-learn" class="wide primary">Parcours et progression</button>
+      <button id="btn-revision" class="wide" hidden></button>
       <button id="btn-quiz-find" class="wide">Localiser une structure</button>
       <button id="btn-quiz-name" class="wide">Nommer la structure montrée</button>
       <button id="open-exam" class="wide">Préparer un examen noté</button>
     </div>
+    <h2 class="male-only">Anatomie fonctionnelle</h2>
+    <div id="motion-list"></div>
+    <select id="nerve-pick" class="wide" aria-label="Montrer les muscles d’un nerf" hidden></select>
+    <h2>Physiologie</h2>
+    <div id="physio-list"></div>
+    <h2>Visites guidées</h2>
+    <div id="tour-list"></div>
+    <div id="favorites-block" hidden><h2>Mes favoris et notes</h2><div id="favorites" class="chips"></div></div>
+    <h2>Coupes et sonde</h2>
+    <div class="stack">
+      <button id="open-slices" class="wide">Atlas de coupes</button>
+      <button id="open-probe" class="wide">Sonde de profondeur</button>
+    </div>
+  </div>
+  <div id="relation" hidden>
+    <h2>Relations</h2>
+    <h3 id="relation-name"></h3>
+    <p id="relation-text"></p>
+    <div id="relation-list" class="chips"></div>
+    <button id="relation-close" class="wide">Revenir au corps entier</button>
+    <p class="meta">Liens tirés du texte des fiches musculaires, non relus par un professionnel.</p>
   </div>
   <div id="sheet" hidden>
     <div class="title-row"><h3 id="name"></h3><button id="say-name" class="icon" title="Écouter le nom" aria-label="Écouter le nom" hidden><svg><use href="#i-sound"/></svg></button></div>
@@ -40,8 +52,13 @@
       <button id="act-focus">Centrer</button>
     </div>
     <button id="act-studio" class="primary wide" hidden>Voir l'organe en détail</button>
-    <div class="card-tools"><button id="act-motion" class="link" hidden>Voir en mouvement</button><button id="say-card" class="link" hidden>Écouter la fiche</button><button id="print-card" class="link">Imprimer / PDF</button></div>
+    <div class="card-tools"><button id="act-motion" class="link" hidden>Voir en mouvement</button><button id="say-card" class="link" hidden>Écouter la fiche</button><button id="say-pause" class="link" hidden>Pause</button><button id="print-card" class="link">Imprimer / PDF</button></div>
     <div id="card"></div>
+    <div id="relations" hidden>
+      <h2>Relations</h2>
+      <div id="relations-list"></div>
+      <p class="meta">Tirées du texte des fiches musculaires : un lien absent n’est pas cité, il peut exister.</p>
+    </div>
     <div id="landmarks">
       <h2>Repères sur ce modèle</h2>
       <dl id="measures" class="fiche"></dl>

@@ -1,0 +1,74 @@
+; Parcours d'apprentissage. Aucun fait nouveau ici : les textes montres viennent des fiches des structures citees.
+; @ identifiant | titre     = objectif     * animations (physiologie_fr.txt)     puis une structure par ligne (nom du modele)
+@epaule | Épaule et bras
+= Reconnaître les os et les principaux muscles de l'épaule et du bras, et savoir ce qui plie et étend le coude.
+* epaule ; coude
+right clavicle
+right scapula
+right humerus
+right supraspinatus
+right infraspinatus muscle
+acromial part of right deltoid
+long head of right biceps brachii
+right brachialis
+lateral head of right triceps brachii
+@avantbras | Avant-bras et poignet
+= Distinguer radius et ulna, et les muscles qui tournent l'avant-bras ou bougent le poignet.
+* avantbras ; poignet
+right radius
+right ulna
+right scaphoid
+right lunate
+humeral head of right pronator teres
+right pronator quadratus
+right supinator
+right flexor carpi radialis
+right extensor carpi radialis longus
+@cuisse | Hanche et cuisse
+= Situer le bassin, le fémur et les groupes musculaires qui fléchissent et étendent la hanche et le genou.
+* hanche ; genou
+right hip bone
+right femur
+right patella
+right iliacus
+right gluteus maximus
+right rectus femoris
+right vastus lateralis
+long head of right biceps femoris
+right semitendinosus
+right gracilis
+@jambe | Jambe et pied
+= Nommer les os de la jambe et de l'arrière-pied, et relier les muscles de la jambe à la cheville.
+* cheville
+right tibia
+right fibula
+right talus
+right calcaneus
+right tibialis anterior
+medial head of right gastrocnemius
+right soleus
+right fibularis longus
+right calcaneal tendon
+@thorax | Cœur, vaisseaux et respiration
+= Suivre le sang et l'air dans le thorax, et repérer ce qui bouge quand on respire.
+* vivant ; circulation ; respiration
+trachea
+upper lobe of right lung
+lower lobe of left lung
+wall of heart
+aorta
+superior vena cava
+inferior vena cava
+diaphragm
+@digestif | Appareil digestif
+= Remettre les organes de la digestion dans l'ordre et savoir ce que fait chacun.
+* digestion
+esophagus
+stomach
+duodenum
+liver
+gallbladder
+pancreas
+jejunum
+colon
+rectum

@@ -1,6 +1,6 @@
 ; Visites guidees redigees a partir des sources citees. NON RELUES par un professionnel de sante.
 @Trajet du sang
-=Source : OpenStax, Anatomy and Physiology 2e, §19.1
+=Source : OpenStax, Anatomy and Physiology 2e, §19.1 ; comparé par une IA à StatPearls, NBK553078
 superior vena cava;inferior vena cava | Le sang pauvre en oxygène revient du corps par les veines caves supérieure et inférieure.
 right atrium | Il arrive dans l'atrium droit.
 tricuspid valve | Il franchit la valve tricuspide, entre l'atrium et le ventricule droits.

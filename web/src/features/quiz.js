@@ -30,14 +30,16 @@ function createQuiz() {
     window.dispatchEvent(new Event('resize'));
   }
 
-  const listeners = [];
+  const listeners = [], endings = [];
+  const NAMES = { find: 'Localiser', name: 'Nommer', know: 'Comprendre' };
+  const answerOf = target => target.answer || target.name;
   function start(hooks, kind) {
     bind();
     stop();
     const pool = hooks.pool(kind);
     // Une revision peut porter sur une seule structure : les autres propositions viennent d'ailleurs.
     if (pool.length < (hooks.others ? 1 : 4)) return false;
-    const questions = shuffle(pool.slice()).filter((q, i, all) => all.findIndex(o => o.name === q.name) === i).slice(0, length);
+    const questions = shuffle(pool.slice()).filter((q, i, all) => all.findIndex(o => (o.question || o.name) === (q.question || q.name)) === i).slice(0, length);
     session = { hooks, kind, pool, questions, index: -1, score: 0, missed: [], answered: true };
     document.body.classList.add('quizzing');
     $('quiz').hidden = false;
@@ -54,9 +56,9 @@ function createQuiz() {
     const target = session.questions[session.index];
     session.answered = false;
     $('quiz-recap').replaceChildren();
-    $('quiz-kind').textContent = `${session.kind === 'find' ? 'Localiser' : 'Nommer'} · question ${session.index + 1} sur ${session.questions.length}`;
-    $('quiz-text').textContent = session.kind === 'find' ? `Cliquez sur : ${target.name}` : 'Quelle est la structure en surbrillance ?';
-    const choices = session.kind === 'name' ? shuffle([target, ...distractors(target, session.hooks.others?.() || session.pool)]) : [];
+    $('quiz-kind').textContent = `${NAMES[session.kind]} · question ${session.index + 1} sur ${session.questions.length}`;
+    $('quiz-text').textContent = target.question || (session.kind === 'find' ? `Cliquez sur : ${target.name}` : 'Quelle est la structure en surbrillance ?');
+    const choices = target.options ? target.options.map(name => ({ name })) : session.kind === 'name' ? shuffle([target, ...distractors(target, session.hooks.others?.() || session.pool)]) : [];
     $('quiz-choices').replaceChildren(...choices.map(c => node('button', c.name, { onclick: e => choose(c, e.currentTarget) })));
     $('quiz-next').textContent = 'Passer';
     $('quiz-next').hidden = false;
@@ -83,13 +85,13 @@ function createQuiz() {
   function choose(choice, button) {
     if (!session || session.answered) return;
     const target = session.questions[session.index];
-    const right = choice.name === target.name;
+    const right = choice.name === answerOf(target);
     for (const b of $('quiz-choices').children) {
       b.disabled = true;
-      if (b.textContent === target.name) b.classList.add('right');
+      if (b.textContent === answerOf(target)) b.classList.add('right');
     }
     if (!right) button.classList.add('wrong');
-    settle(right, right ? `Exact : ${target.name}.` : `La réponse était : ${target.name}.`);
+    settle(right, right ? `Exact : ${answerOf(target)}.` : `La réponse était : ${answerOf(target)}.`);
     session.hooks.reveal(target, right);
   }
 
@@ -105,13 +107,14 @@ function createQuiz() {
   function recap() {
     const { score, questions, missed, hooks, kind } = session;
     session.answered = true;
+    for (const listener of endings) listener(kind);
     hooks.clear();
     $('quiz-kind').textContent = 'Bilan';
     $('quiz-text').textContent = `${score} bonne${score > 1 ? 's' : ''} réponse${score > 1 ? 's' : ''} sur ${questions.length}.`;
     $('quiz-choices').replaceChildren();
     $('quiz-score').textContent = missed.length ? 'À revoir (cliquez pour afficher) :' : 'Aucune erreur.';
     const chips = node('div', null, { className: 'chips' });
-    chips.append(...missed.map(m => node('button', m.name, { onclick: () => { stop(); hooks.review(m); } })));
+    chips.append(...missed.filter((m, i) => missed.findIndex(o => o.name === m.name) === i).map(m => node('button', m.name, { onclick: () => { stop(); hooks.review(m); } })));
     $('quiz-recap').replaceChildren(chips);
     $('quiz-bar').style.width = '100%';
     const again = node('button', 'Recommencer', { className: 'wide', onclick: () => start(hooks, kind) });
@@ -142,6 +145,7 @@ function createQuiz() {
   return {
     start, stop, picked,
     onResult: listener => listeners.push(listener),
+    onEnd: listener => endings.push(listener),
     get active() { return !!session; },
     get finding() { return !!session && session.kind === 'find'; },
     get answered() { return session?.answered; },

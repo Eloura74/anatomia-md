@@ -32,17 +32,31 @@ const fingerprint = () => run(() => window.atlas.viewer.parts.reduce((total, ite
 for (const [id, bone, check] of [
   ['coude', 'right radius', (from, to) => to[2] > from[2] + 0.05 && to[1] > from[1] + 0.05],
   ['genou', 'right tibia', (from, to) => to[2] < from[2] - 0.05],
-  ['cheville', 'first metatarsal bone of right foot', (from, to) => to[1] < from[1] - 0.02],
+  ['cheville', '', (from, to) => to[1] < from[1] - 0.02],
+  ['epaule', 'right radius', (from, to) => to[0] < from[0] - 0.1 && to[1] > from[1] + 0.1],
+  ['hanche', 'right tibia', (from, to) => to[2] > from[2] + 0.2],
+  ['poignet', 'right third metacarpal bone', (from, to) => to[2] > from[2] + 0.02],
+  // Pronation : le pouce, lateral, passe en dedans.
+  ['avantbras', 'distal phalanx of right thumb', (from, to) => to[0] > from[0] + 0.05],
 ]) {
   test(`${id} : l os mobile bouge dans le bon sens, le cote gauche ne bouge pas, puis tout revient`, async () => {
     const name = id === 'cheville' ? await run(() => window.atlas.meta.parts.find(p => /metatarsal/.test(p.en) && p.mesh.max[0] < 0).en) : bone;
     const start = await fingerprint(), from = await centre(name);
-    const left = id === 'coude' ? 'left radius' : 'left tibia', still = await centre(left);
+    const left = ['genou', 'cheville', 'hanche'].includes(id) ? 'left tibia' : 'left radius', still = await centre(left);
     await open(id);
     await scrub(1000);
     assert.ok(check(from, await centre(name)), `${name} : ${from} puis ${await centre(name)}`);
     assert.deepEqual(await centre(left), still);
     assert.ok(await s.page.locator('#physio-muscles li').count() >= 4);
+    // Le seul membre, un seul muscle, puis tout revient par « Reinitialiser ».
+    const shown = () => run(() => window.atlas.viewer.parts.filter(p => p && p.mesh.visible).length);
+    const every = await shown();
+    await s.page.click('#physio-focus');
+    assert.ok(await shown() < every);
+    await run(() => document.querySelector('#physio-muscles li button').click());
+    assert.equal(await run(() => document.querySelectorAll('#physio-muscles [aria-pressed=true]').length), 1);
+    await s.page.click('#physio-reset');
+    assert.equal(await shown(), every);
     await quit();
     assert.equal(await fingerprint(), start);
   });

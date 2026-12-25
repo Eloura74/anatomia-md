@@ -1,0 +1,46 @@
+# Prononciation des termes que la phonetisation automatique lit mal. Seulement pour l'oreille : rien ne change a l'ecran.
+# expression reguliere (sans casse)	ce que la voix doit lire
+\bbrachio	brakio
+\bbrachia	brakia
+\bischio	iskio
+\bischion	iskion
+\bischia	iskia
+\bischium	iskiome
+\bchiasma	kiasma
+\bchorde\b	corde
+\bxipho	ksifo
+\bcholédo	kolédo
+cholin	kolin
+\bchoroï	koroï
+\barchicortex	arkicortex
+chondr	kondr
+\bbroncho-	bronko-
+\bnuchal	nukal
+trochanter	trokantère
+trochantér	trokantér
+\béchograph	ékograph
+buccinat	buksinat
+\bcœliaque	céliaque
+\bfœt	fét
+\bcæcum	cécome
+\bostium	ostiome
+\bmagnum	magnome
+\bcinereum	cinéréome
+\btriqu[eé]trum	trikétrome
+\bplexus	plexusse
+\baxis\b	axisse
+\btalus	talusse
+\bpallidus	pallidusse
+\blacertus fibrosus	lacertusse fibrozusse
+\bfundus	fondusse
+cunéus	cunéusse
+calcanéus	calcanéusse
+\baccumbens	accumbinsse
+\brachis\b	rachisse
+\bpsoas	psoasse
+\brythme	ritme
+\b1re\b	première
+\b1er\b	premier
+\b(\d+)(?:e|es)\b	\1ième
+\b([CTLS]\d+)\s*[-–]\s*([CTLS]\d+)\b	\1 à \2
+\s*§\s*	 paragraphe 
