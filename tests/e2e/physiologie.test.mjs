@@ -99,7 +99,7 @@ test('fiche musculaire : quatre rubriques, source citee, et fiche commune pour u
   // Une fiche corrigee cite la source moderne qui a servi.
   await run(() => window.atlas.choose(window.atlas.concepts.find(c => c.en === 'left fibularis brevis')));
   assert.match(await s.page.textContent('#card'), /éversion/);
-  assert.match(await s.page.textContent('#card'), /Corrigé le 25\/12\/2026/);
+  assert.match(await s.page.textContent('#card'), /Comparé par une IA, le 25\/12\/2026/);
 });
 
 test('aucune erreur dans la console', () => assert.deepEqual(s.errors, []));

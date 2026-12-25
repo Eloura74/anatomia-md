@@ -39,21 +39,27 @@ Aucune relecture anatomique ni validation spécialisée. Usage clinique exclu.
   une édition imprimée ou numérisée de *Gray's Anatomy* (1918) lors de la relecture.
 
 ## Pré-contrôle par IA du 25/12/2026 (ce n'est pas une validation)
-Déclenché par une critique du contenu (rédigée par un autre assistant), dont les points ont été vérifiés avant d'agir.
+Déclenché par deux critiques du contenu (rédigées par un autre assistant), dont les points ont été vérifiés avant d'agir.
 
-- **Muscles** : innervation et action comparées aux tables d'anatomie de Texas Tech (lues sous forme de résumé par un
-  outil, pas mot à mot) et, pour certains points, à Radiopaedia, StatPearls et Elsevier. 54 fiches sur 206 corrigées ;
-  chacune cite sa source moderne (ligne `+` dans `muscles_fr.txt`, liste dans `scripts/lib/content.mjs`).
-  Erreurs de fond trouvées : éversion absente du court fibulaire, extension de hanche absente des ischio-jambiers,
-  niveaux C6-C7 au lieu de C8-T1 pour les muscles de la main innervés par le médian, chef profond du court
-  fléchisseur du pouce, élévateurs des côtes (nerfs et action), nerfs des obturateur interne, jumeaux et carré fémoral.
-- **Textes** : déglutition (seul le temps buccal est volontaire), côlon sigmoïde dans la visite, vitamines produites par
-  les bactéries, soutiens de l'utérus, conduits lactifères (les sources divergent, les deux sont citées), placenta.
-- **Non fait** : origines et terminaisons comparées seulement dans les grandes lignes ; niveaux radiculaires repris de
-  Gray non vérifiés hors des corrections ; fiches d'anatomie (664) et noms français non recontrôlés ; modèles 3D non
-  contrôlés.
-- **Restent à trancher** (sources divergentes, fiche inchangée) : niveaux du coccygien, du grand psoas, du long de la
-  tête et des droits antérieur et latéral de la tête.
+- **Muscles** : 132 fiches sur 206 comparées à des sources modernes (tables de Texas Tech, atlas musculaire de
+  l'Université de Washington, Radiopaedia, StatPearls, Elsevier, Kenhub, deux articles), lues sous forme de résumés par
+  un outil, pas mot à mot. Une grande partie a été corrigée ou complétée ; certaines sont inchangées. Chacune cite sa
+  source (ligne `+` dans `muscles_fr.txt`, liste dans `scripts/lib/content.mjs`).
+- **Niveaux radiculaires** : toutes les fiches qui en affichent citent désormais une source moderne. Les auteurs ne
+  s'accordent pas toujours ; les divergences notables sont écrites sur la fiche (long de la tête, droits antérieur et
+  latéral, grand psoas, coccygien, subscapulaire, grand rond, tibial postérieur, long fléchisseurs des orteils).
+  D'autres sources donnent des intervalles différents de ceux retenus ailleurs.
+- **Erreurs de fond trouvées** : éversion absente du court fibulaire, extension de hanche absente des ischio-jambiers,
+  niveaux C6-C7 au lieu de C8-T1 pour les muscles de la main innervés par le médian, rond pronateur et fléchisseur
+  radial du carpe en C6 seul, rotation du tronc absente des obliques, partie inspiratrice des intercostaux internes,
+  chef profond du court fléchisseur du pouce, élévateurs des côtes, plusieurs champs vides.
+- **Sources mal ciblées, remplacées** : court abducteur du pouce, opposant du pouce et lombricaux citaient une page sur
+  le court fléchisseur du pouce.
+- **Textes** : déglutition, côlon sigmoïde, vitamines produites par les bactéries, soutiens de l'utérus, conduits
+  lactifères, placenta, rapports du pancréas avec le péritoine.
+- **Non fait** : origines et terminaisons comparées seulement dans les grandes lignes, sauf les champs corrigés ;
+  relations, variations et correspondance avec la forme 3D non vérifiées ; 74 fiches de muscles sans source moderne ;
+  fiches d'anatomie (664) et noms français non recontrôlés ; modèles 3D non contrôlés.
 
 ## Fiches d'anatomie
 - Rédigées **par une IA** à partir des passages du manuel OpenStax et des définitions Uberon cités sur chaque fiche.

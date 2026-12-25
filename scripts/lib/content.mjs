@@ -19,7 +19,7 @@ export async function cards() {
   return Object.fromEntries([...out].map(([k, v]) => [k, v.join('\n')]));
 }
 
-// Sources modernes ayant servi a corriger des fiches de muscles (ligne `+ cle`).
+// Sources modernes auxquelles des fiches de muscles ont ete comparees (ligne `+ cle`).
 const ELSEVIER = 'https://www.elsevier.com/resources/anatomy/muscular-system/';
 const TTUHSC = 'https://anatomy.ttuhscep.edu/anatomytables/';
 export const CHECKS = {
@@ -31,10 +31,30 @@ export const CHECKS = {
   diaphragme: ['StatPearls, diaphragme', 'https://www.ncbi.nlm.nih.gov/books/NBK519558/'],
   longpalmaire: ['Elsevier, long palmaire', 'https://elsevier.com/resources/anatomy/muscular-system/muscles-of-upper-limb/palmaris-longus-muscle/20264'],
   courtflechisseur: ['Radiopaedia, court fléchisseur du pouce', 'https://radiopaedia.org/articles/flexor-pollicis-brevis-muscle'],
-  thenar: ['Elsevier, niveaux du nerf médian', `${ELSEVIER}muscles-of-upper-limb/flexor-pollicis-brevis/22001`],
+  thenar: ['Elsevier, court fléchisseur du pouce', `${ELSEVIER}muscles-of-upper-limb/flexor-pollicis-brevis/22001`],
   ulnaire: ['StatPearls, nerf ulnaire', 'https://www.ncbi.nlm.nih.gov/books/NBK499892/'],
   adducteurs: ['Rotation par les adducteurs : désaccord entre auteurs', 'https://informahealthcare.com/doi/abs/10.1080/09593980600927385'],
+  lombricaux: ['Radiopaedia, lombricaux de la main', 'https://radiopaedia.org/articles/34470'],
+  fibulaire3: ['Elsevier, troisième fibulaire', `${ELSEVIER}muscles-of-lower-limb/fibularis-tertius-muscle/24675`],
+  parasternaux: ['The Journal of Physiology, intercostaux parasternaux', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2342592'],
+  dentelesPost: ['Clinical Anatomy 2001, dentelés postérieurs', 'https://pubmed.ncbi.nlm.nih.gov/11424195/'],
+  obliqueExterne: ['Kenhub, oblique externe', 'https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle'],
+  obliqueInterne: ['Kenhub, oblique interne', 'https://www.kenhub.com/en/library/anatomy/internal-abdominal-oblique-muscle'],
+  transverse: ['Kenhub, transverse de l’abdomen', 'https://www.kenhub.com/en/library/anatomy/transversus-abdominis-muscle'],
+  paroiNerfs: ['StatPearls, paroi abdominale', 'https://ncbi.nlm.nih.gov/sites/books/NBK556034/'],
 };
+
+// Atlas musculaire de l'Universite de Washington : une page par muscle (cle `uw:page`).
+for (const page of `abductor-pollicis-brevis abductor-pollicis-longus anconeus biceps-brachii brachialis brachioradialis
+  coracobrachialis deltoid extensor-carpi-radialis-brevis extensor-carpi-radialis-longus extensor-carpi-ulnaris extensor-digiti-minimi
+  extensor-digitorum extensor-digitorum-longus extensor-hallucis-longus extensor-indicis extensor-pollicis-brevis extensor-pollicis-longus
+  flexor-carpi-radialis flexor-carpi-ulnaris flexor-digiti-minimi-brevis flexor-digitorum-longus flexor-digitorum-profundus
+  flexor-digitorum-superficialis flexor-hallucis-longus flexor-pollicis-longus gastrocnemius gluteus-maximus gluteus-medius infraspinatus
+  latissimus-dorsi levator-scapulae opponens-pollicis pectoralis-minor peroneus-brevis peroneus-longus plantaris popliteus
+  pronator-quadratus pronator-teres psoas rhomboid-major-and-minor serratus-anterior soleus subscapularis supinator supraspinatus
+  teres-major teres-minor tibialis-anterior tibialis-posterior trapezius triceps-brachii`.split(/\s+/)) {
+  CHECKS[`uw:${page}`] = ['Atlas musculaire, Université de Washington', `https://rad.uw.edu/muscle-atlas/${page}`];
+}
 
 // Fiches des muscles : une entree par muscle, rattachee aux noms anglais des pieces (sans left / right).
 const FIELDS = { O: 'origin', T: 'insertion', N: 'nerve', A: 'action', R: 'note' };

@@ -32,11 +32,14 @@ https://openstax.org/books/anatomy-and-physiology/pages/22-2-the-lungs
 Source : OpenStax, Anatomy and Physiology, §23.6
 https://openstax.org/books/anatomy-and-physiology/pages/23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder
 @pancreas
-• Glande allongée placée en travers, derrière l'estomac, en arrière du péritoine.
+• Glande allongée placée en travers, derrière l'estomac.
+• Elle est en grande partie rétropéritonéale ; sa queue, dans le ligament spléno-rénal, est intrapéritonéale.
 • Double fonction : exocrine (enzymes digestives) et endocrine (hormones libérées dans le sang).
 
 Source : OpenStax, Anatomy and Physiology, §23.6
 https://openstax.org/books/anatomy-and-physiology/pages/23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder
+Source : Radiopaedia, pancréas
+https://radiopaedia.org/articles/5717
 @gallbladder
 • Sac musculaire qui stocke, concentre et libère la bile.
 • Il la propulse vers le duodénum par le conduit cholédoque.
@@ -153,7 +156,8 @@ https://www.ncbi.nlm.nih.gov/books/NBK557575/
 @female breast
 • Organe annexe de l'appareil reproducteur, dont la fonction est la lactation.
 • La glande mammaire est une glande sudoripare modifiée, organisée en lobes.
-• Le lait arrive au mamelon par les conduits lactifères. Le manuel OpenStax en décrit 15 à 20, précédés d'un sinus lactifère ; une échographie de femmes allaitantes (Ramsay, 2005) en trouve environ 9, sans sinus typiques.
+• Le lait arrive au mamelon par les conduits lactifères : une étude échographique de femmes allaitantes (Ramsay, 2005) en compte environ 9, sans sinus lactifère typique.
+• Les descriptions classiques, reprises par le manuel OpenStax, en donnent 15 à 20, avec un sinus lactifère avant le mamelon.
 • L'aréole est la zone pigmentée qui entoure le mamelon.
 • Le tissu adipeux autour des lobes détermine la taille du sein, sans effet sur la quantité de lait produite.
 • Des ligaments suspenseurs relient le tissu mammaire au derme.

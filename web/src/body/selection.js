@@ -23,7 +23,7 @@ function muscleBlock(muscle) {
   source.append(' · ', el('a', 'voir la page', { href: muscle.url, target: '_blank', rel: 'noopener' }));
   const nodes = [list, source];
   if (muscle.checks) {
-    const fixed = el('p', 'Corrigé le 25/12/2026 par comparaison avec : ', { className: 'source' });
+    const fixed = el('p', 'Comparé par une IA, le 25/12/2026, à : ', { className: 'source' });
     muscle.checks.forEach(([title, url], i) => fixed.append(i ? ' ; ' : '', el('a', title, { href: url, target: '_blank', rel: 'noopener' })));
     nodes.push(fixed);
   }
