@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.6.0 (25/12/2026, branche `v3`)
+**Ajouts**
+- Rendu « Lumière » : enveloppe de verre bleu, cœur incandescent, vaisseaux et organes lumineux. Automatique pendant les
+  animations du corps entier (bouton « Lumière » pour le couper), et au choix dans Apparence.
+- « Voyage dans le corps » : un film en sept plans, de la peau au cerveau.
+- Le pouls (onde partie du cœur), le cerveau en action (six fonctions), le trajet de l'ovocyte (corps féminin).
+- Corps féminin : neuf animations au lieu de deux.
+
+**Corrections**
+- Corps féminin : nouvelle enveloppe, modelée, avec visage, seins, mains et pieds reconnaissables. Bras, mains et pieds
+  articulés pour la suivre ; seins non aplatis.
+- Qualité économique : le corps restait invisible en hologramme et rayons X.
+
 ## 3.5.0 (25/12/2026, branche `v3`)
 **Ajouts**
 - Tutoriel interactif au premier démarrage : 9 chapitres, 31 étapes faites dans la vraie application, avec « Montrez-moi »

@@ -5,7 +5,7 @@ import { toast } from '../core/toast.js';
 import { createCompass } from '../engine/compass.js';
 import { inStudio } from '../body/modes.js';
 
-export const RENDERS = { classic: 'Classique', holo: 'Hologramme', xray: 'Rayons X' };
+export const RENDERS = { classic: 'Classique', holo: 'Hologramme', lumiere: 'Lumière', xray: 'Rayons X' };
 
 export const viewers = () => [app.viewer, app.studio?.viewer].filter(Boolean);
 export const activeViewer = () => (inStudio() ? app.studio.viewer : app.viewer);

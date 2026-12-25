@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { app, state } from '../../core/app.js';
 import { female } from '../../body/sex.js';
 import { $, el } from '../../core/dom.js';
+import { read, write } from '../../core/store.js';
 import { toast } from '../../core/toast.js';
 import { refresh } from '../../body/visibility.js';
 import { conceptOfPart, muscleFor } from '../../body/concepts.js';
@@ -21,11 +22,19 @@ const SECONDS = 5; // duree de lecture d'une phase, sans rapport avec la duree r
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 let run = null;
 
-// Le corps feminin garde les animations d'organes et la digestion, sans la bouche (il n'a pas de dents). Les
-// autres animations du corps entier s'appuient sur des pieces qu'il n'a pas.
-const scenarios = () => (!female ? app.meta.physiology : app.meta.physiology
-  .filter(s => SCENARIOS[s.id]?.organ || s.id === 'digestion')
-  .map(s => (s.id === 'digestion' ? { ...s, phases: s.phases.filter(p => p.id !== 'bouche') } : s)));
+// Le corps feminin n'a ni dents, ni diaphragme, ni uretre : les phases et animations qui en dependent n'y sont pas proposees.
+const FEMALE = new Set(['voyage', 'vivant', 'circulation', 'pouls', 'digestion', 'urine', 'cerveau', 'ovocyte']), ABSENT = { digestion: 'bouche', urine: 'miction' };
+const scenarios = () => app.meta.physiology
+  .filter(s => SCENARIOS[s.id] && (female ? SCENARIOS[s.id].organ || FEMALE.has(s.id) : s.id !== 'ovocyte'))
+  .map(s => (female && ABSENT[s.id] ? { ...s, phases: s.phases.filter(p => p.id !== ABSENT[s.id]) } : s));
+// Rendu « Lumiere » pendant les animations du corps entier, au choix.
+const LIGHT = 'anatomia.lumiere', lightOn = () => read(LIGHT, 1) === 1;
+function dress() {
+  const { scenario, viewer } = run, light = !scenario.organ && !scenario.motion;
+  $('physio-light').hidden = !light;
+  $('physio-light').setAttribute('aria-pressed', String(lightOn()));
+  viewer.setStyle(light && lightOn() ? 'lumiere' : app.prefs.get().render);
+}
 const info = id => scenarios().find(s => s.id === id);
 let watcher = null;
 // Prevenu a chaque phase affichee (et a la fermeture).
@@ -137,18 +146,24 @@ export async function startPhysiology(id, at = 0) {
     return item;
   }));
   $('physio-source').textContent = `${text.source} · non relu`;
+  dress();
   showPhase(at);
   window.dispatchEvent(new Event('resize'));
   aim();
 }
 
-// Cadre les pieces de l'animation.
-function aim() {
-  const { scenario, viewer, parts } = run;
-  const frameBox = scenario.frame ? viewer.visibleBox(i => scenario.frame(parts[i])) : viewer.visibleBox();
+// Le plan d'un film, ou les reglages de l'animation.
+const shot = () => run.scenario.shots?.[run.text.phases[run.phase].id] || run.scenario;
+
+// Cadre les pieces de l'animation, visibles ou non (un plan peut viser une region dont il cache une partie).
+function aim(length) {
+  const { scenario, viewer, parts } = run, { frame, view } = shot();
+  const frameBox = !frame ? viewer.visibleBox() : scenario.shots
+    ? viewer.parts.reduce((box, item, i) => (item && frame(parts[i]) ? box.union(item.box) : box), new THREE.Box3())
+    : viewer.visibleBox(i => frame(parts[i]));
   // Place pour le mouvement : le cadre est pris sur la position de depart.
   if (scenario.space && !frameBox.isEmpty()) { frameBox.min.add(new THREE.Vector3(...scenario.space[0])); frameBox.max.add(new THREE.Vector3(...scenario.space[1])); }
-  if (!frameBox.isEmpty()) viewer.flyTo(frameBox.expandByScalar(scenario.organ ? 0 : 0.04), new THREE.Vector3(...(scenario.view || [0.12, 0.05, 1])));
+  if (!frameBox.isEmpty()) viewer.flyTo(frameBox.expandByScalar(scenario.organ ? 0 : 0.04), new THREE.Vector3(...(view || [0.12, 0.05, 1])), false, length);
 }
 
 export function stopPhysiology() {
@@ -158,7 +173,9 @@ export function stopPhysiology() {
   hush();
   motion?.restore();
   viewer.flow?.clear();
+  wave.uLive.value = 0;
   clearEffects(viewer);
+  viewer.setStyle(app.prefs.get().render);
   document.body.classList.remove('physiology');
   $('physio').hidden = true;
   watcher?.(null);
@@ -182,6 +199,7 @@ function showPhase(n) {
   showScene();
   startFlow();
   apply(run.playing ? 0 : 1);
+  if (run.scenario.shots) { run.held = false; aim(1900); }
   watcher?.({ scenario: run.text.id, id: phase.id, text: phase.text });
 }
 
@@ -191,6 +209,7 @@ function flowStart(from, { box }) {
   if (Array.isArray(from)) return new THREE.Vector3(...from);
   if (from === 'top') middle.y = box.max.y;
   else if (from === 'front') middle.z = box.max.z;
+  else if (from === 'outer') middle.x = Math.abs(box.min.x) > Math.abs(box.max.x) ? box.min.x : box.max.x;
   else if (from === 'inner') middle.x = Math.abs(box.min.x) < Math.abs(box.max.x) ? box.min.x : box.max.x;
   else return wave.uFlowOrigin.value;
   return middle;
@@ -218,11 +237,13 @@ function drift(dt) {
 // Pieces visibles. Dans un mouvement, on peut n'en garder que le membre, ou qu'un seul muscle.
 function showScene() {
   if (run.scenario.organ) return;
-  const current = run.targets[run.phase], { show, motion } = run.scenario;
+  const current = run.targets[run.phase], { motion } = run.scenario, { show } = shot(), light = run.viewer.style === 'lumiere';
   state.scene = i => {
     const part = run?.parts[i] || app.meta.parts[i], how = show(part), solid = current[i]?.solid;
     const muscle = motion && muscleOf(motion, part);
     const away = (run?.focus && motion && !muscle && !run.motion.near(i)) || (run?.only && muscle && !run.only.set.has(i));
+    // En lumiere, l'enveloppe de verre reste autour de tout.
+    if (light && !how && !solid && /^(skin|ear)$/.test(part.en)) return { shown: true, ghost: true, selected: false };
     return { shown: (!!how || !!solid) && !away, ghost: how === 'ghost' && !solid, selected: false };
   };
   refresh();
@@ -242,10 +263,14 @@ async function speak() {
 
 // Corps vivant : le souffle et le battement se superposent a l'etat de base.
 const BREATH = 4.6, BEAT = 0.95; // secondes, choisies pour la lecture
+// Contraction du coeur, de 0 a 1.
+function heartbeat() {
+  return calm.matches ? 0 : Math.exp(-((((run.clock % BEAT) / BEAT - 0.14) / 0.09) ** 2));
+}
 function live() {
   const { viewer, targets, breathing, parts, scenario, clock } = run;
   const air = calm.matches ? 0 : 0.5 - 0.5 * Math.cos(clock / BREATH * Math.PI * 2);
-  const at = (clock % BEAT) / BEAT, beat = calm.matches ? 0 : Math.exp(-(((at - 0.14) / 0.09) ** 2));
+  const beat = heartbeat();
   viewer.parts.forEach((item, i) => {
     if (!item) return;
     const now = targets[0][i], full = breathing[i];
@@ -279,7 +304,7 @@ function apply(progress) {
       glow: b.glow.map((value, k) => mix(a.glow[k], value, light)),
       flow: b.flow,
       alpha: mix(a.alpha, b.alpha, light),
-      scale: a.scale.clone().lerp(b.scale, move).multiplyScalar(1 + b.pulse * beat),
+      scale: a.scale.clone().lerp(b.scale, move).multiplyScalar((1 + b.pulse * beat) * (run.scenario.beating?.(run.parts[i]) ? 1 - 0.075 * heartbeat() : 1)),
       shift: a.shift.clone().lerp(b.shift, move),
     });
   });
@@ -297,6 +322,8 @@ function frame(viewer, now) {
     run.elapsed += dt * run.speed;
     run.clock += dt * run.speed;
     wave.uFlowTime.value += dt * run.speed;
+    wave.uLive.value = run.scenario.beating && !calm.matches ? 1 : 0;
+    wave.uBeat.value = (run.clock + BEAT * 0.86) % BEAT;
     viewer.flow?.step(dt * run.speed);
     drift(dt);
     if (run.elapsed >= SECONDS && !run.speaking && !run.scenario.live) return showPhase(run.phase + 1);
@@ -348,6 +375,8 @@ export function bindPhysiology() {
     showPhase(0);
     aim();
   };
+  $('physio-light').onclick = () => { write(LIGHT, lightOn() ? 0 : 1); dress(); showScene(); apply(run.playing ? Math.min(1, run.elapsed / SECONDS) : 1); };
+  $('btn-voyage').onclick = () => startPhysiology('voyage');
   $('physio-focus').onclick = () => {
     run.focus = !run.focus;
     $('physio-focus').setAttribute('aria-pressed', String(run.focus));

@@ -15,7 +15,7 @@ import { STEPS } from './steps.js';
 
 const KEY = 'anatomia.tutoriel';
 // Etapes sans objet sur le corps feminin, partiel : ni mouvements ni parcours.
-const MALE_ONLY = new Set(['relations', 'mouvement', 'curseur', 'vivant', 'parcours']);
+const MALE_ONLY = new Set(['relations', 'mouvement', 'curseur', 'parcours']);
 const chapters = () => app.meta.tutorial.map(c => ({ ...c, steps: c.steps.filter(s => !female || !MALE_ONLY.has(s.id)) }));
 const all = () => chapters().flatMap((chapter, c) => chapter.steps.map((step, i) => ({ ...step, ...STEPS[step.id], chapter, c, i })));
 export const finishedChapters = () => read(KEY, {}).chapitres || [];

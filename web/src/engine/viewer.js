@@ -17,6 +17,7 @@ import { createProjector, holoBackdrop } from './holo/projector.js';
 import { createPyramid, createAnaglyph } from './projection.js';
 import { isSoftware, rendererName } from './gpu.js';
 import { Still } from './still.js';
+import { lumenBackdrop, lumenMaterial, skinVeil } from './lumen.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -170,6 +171,7 @@ export class Viewer {
     if (mode === 'auto' && this.software) mode = 'eco';
     this.auto = mode === 'auto';
     this.quality = mode !== 'eco';
+    if (!this.quality) { this.scan = null; this.shared.uReveal.value = 100; }
     this.ratio = mode === 'eco' ? 1 : Math.min(2, Math.max(device, this.minRatio || 1));
     this.slow = 0;
     this.resize();
@@ -227,13 +229,25 @@ export class Viewer {
   // Materiau translucide partage par couche.
   glassFor(index) {
     const layer = this.meta.parts[index].layer;
-    return this.glass[layer] ||= glassMaterial(layer, { planes: this.planes, fade: this.fade, lift: this.lift });
+    return this.glass[layer] ||= glassMaterial(layer, { planes: this.planes, fade: this.fade, lift: this.lift, skin: this.meta.sex === 'f' ? 2.2 : 0.55 });
+  }
+
+  // Ordre de dessin : pieces pleines, verre, puis la peau du rendu « Lumiere ».
+  order(item, index) {
+    const skin = this.style === 'lumiere' && this.meta.parts[index].cat === 0 && this.meta.parts[index].layer === 0;
+    if (skin) skinVeil(item, this.planes);
+    if (item.veil) item.veil.visible = skin;
+    item.mesh.renderOrder = skin ? 9 : item.ghost ? 2 : 0;
   }
 
   // Materiau d'une piece selon le rendu choisi.
   materialFor(index, ghost) {
     const item = this.parts[index];
     if (this.style === 'classic') return ghost ? this.glassFor(index) : item.solid;
+    if (this.style === 'lumiere') {
+      item.holo ||= {};
+      return item.holo[ghost ? 'aura' : 'lumen'] ||= lumenMaterial(item, this.meta.parts[index].cat, { ghost, shared: this.shared, planes: this.planes, fade: this.fade, crowd: this.crowd ||= { value: 1 } });
+    }
     const chosen = item.solid.userData.uniforms.uSelected.value > 0;
     const kind = ghost ? 'glass' : this.style === 'xray' && !chosen ? 'xray' : 'surface';
     item.holo ||= {};
@@ -245,19 +259,19 @@ export class Viewer {
 
   // ---- Rendus holographique et rayons X
   setStyle(name) {
-    if (!['classic', 'holo', 'xray'].includes(name) || name === this.style) return;
+    if (!['classic', 'holo', 'xray', 'lumiere'].includes(name) || name === this.style) return;
     this.style = name;
-    const night = name !== 'classic';
-    if (night && !this.projector) {
+    const night = name !== 'classic', light = name === 'lumiere';
+    if (night && !light && !this.projector) {
       this.projector = createProjector(this.shared);
       this.backdropTexture = holoBackdrop();
       this.scene.add(this.projector);
     }
-    this.scene.background = night ? this.backdropTexture : null;
-    this.renderer.toneMapping = night ? THREE.NoToneMapping : THREE.AgXToneMapping;
-    if (this.projector) this.projector.visible = night;
+    this.scene.background = light ? this.lumenTexture ||= lumenBackdrop() : night ? this.backdropTexture : null;
+    this.renderer.toneMapping = light ? THREE.ACESFilmicToneMapping : night ? THREE.NoToneMapping : THREE.AgXToneMapping;
+    if (this.projector) this.projector.visible = night && !light;
     this.floor.visible = !night && !this.noFloor;
-    this.parts.forEach((item, i) => { if (item) item.mesh.material = this.materialFor(i, item.ghost); });
+    this.parts.forEach((item, i) => { if (item) { item.mesh.material = this.materialFor(i, item.ghost); this.order(item, i); } });
     this.refit();
     if (night) this.materialize();
     else this.shared.uReveal.value = 100;
@@ -275,12 +289,15 @@ export class Viewer {
     // Plus il y a de pieces superposees, plus chaque contour additif doit etre discret.
     const count = this.parts.filter(p => p && p.mesh.visible).length;
     this.strength.value = Math.max(0.16, Math.min(0.9, 9 / Math.sqrt(count + 1) * 0.55));
+    // Verre superpose : l'eclat de chaque piece baisse avec leur nombre.
+    if (this.crowd) this.crowd.value = Math.max(0.35, Math.min(1, 5 / Math.sqrt(count + 1)));
     this.projector?.fit(box);
   }
 
   // Le modele apparait de bas en haut, derriere une ligne de lumiere.
   materialize() {
-    if (this.style === 'classic' || calm.matches || !this.extent) { this.shared.uReveal.value = 100; return; }
+    // Sans animation (qualite economique, mouvement reduit), rien ne ferait monter la ligne : tout est montre d'emblee.
+    if (!this.animated || !this.extent) { this.shared.uReveal.value = 100; return; }
     this.scan = { start: performance.now(), length: 1500 };
     this.shared.uReveal.value = this.extent.min;
     this.invalidate();
@@ -331,6 +348,8 @@ export class Viewer {
       this.glow.setPixelRatio(this.ratio);
       this.glow.setSize(size.x, size.y);
     }
+    const light = this.style === 'lumiere';
+    Object.assign(this.bloom, light ? { strength: 0.62, radius: 0.72, threshold: 0.3 } : { strength: 0.42, radius: 0.45, threshold: 0.42 });
     // Le halo coute cher : il est coupe en qualite economique.
     if (this.quality) this.glow.render();
     else this.renderer.render(this.scene, this.camera);
@@ -346,7 +365,7 @@ export class Viewer {
       item.ghost = s.ghost;
       item.solid.userData.uniforms.uSelected.value = s.selected ? 1 : 0;
       item.mesh.material = this.materialFor(i, s.ghost);
-      item.mesh.renderOrder = s.ghost ? 2 : 0;
+      this.order(item, i);
       ghosts ||= s.shown && s.ghost;
       chosen ||= s.shown && s.selected;
     });
@@ -376,7 +395,7 @@ export class Viewer {
   }
 
   // Vol de camera vers une boite, en conservant ou imposant une direction.
-  flyTo(box, direction, instant) {
+  flyTo(box, direction, instant, length = 650) {
     if (box.isEmpty()) return;
     const center = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3());
     const dir = direction ? direction.clone().normalize()
@@ -388,7 +407,7 @@ export class Viewer {
     const goal = center.clone().addScaledVector(dir, distance);
     if (instant) { this.camera.position.copy(goal); this.controls.target.copy(center); this.invalidate(); return; }
     this.flight = {
-      start: performance.now(), length: 650,
+      start: performance.now(), length,
       from: this.camera.position.clone().sub(this.controls.target), to: goal.clone().sub(center),
       fromTarget: this.controls.target.clone(), toTarget: center,
     };

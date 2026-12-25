@@ -29,9 +29,11 @@ const css = color => `rgb(${color.map(v => Math.round(255 * v ** (1 / 2.2))).joi
 const walls = part => atria(part) || ventricles(part);
 
 // ---- Circulation, respiration, digestion (corps entier)
-const heart = en(/^wall of heart$|^pulmonary valve$/);
-const lungs = en(/lobe of .*lung$|^middle lobe of lung$/);
-const airways = en(/^trachea$|^bronchus$/);
+// Le corps feminin decoupe le coeur, les poumons et les bronches en pieces plus fines : la categorie les reunit.
+const cat = (...wanted) => part => wanted.includes(part.cat);
+const heart = female ? cat(9) : en(/^wall of heart$|^pulmonary valve$/);
+const lungs = female ? cat(11) : en(/lobe of .*lung$|^middle lobe of lung$/);
+const airways = female ? both(layer(6), both(en(/trache|bronch/), not(cat(11)))) : en(/^trachea$|^bronchus$/);
 const organs = both(layer(6), not(part => heart(part) || lungs(part) || airways(part)));
 const arteries = both(layer(3), not(en(/pulmonary/))), veins = both(layer(4), not(en(/pulmonary/)));
 const pulmonaryArtery = both(layer(3), en(/pulmonary/)), pulmonaryVein = both(layer(4), en(/pulmonary/));
@@ -42,7 +44,7 @@ const air = direction => ({ flow: direction, alpha: 0.45, from: 'top', ...glow(A
 const CAECUM = [-0.08, 0.87, 0.12]; // jonction de l'ileon et du colon, dans ce modele
 
 const diaphragm = en(/^diaphragm$/), intercostals = en(/intercostal muscle$/);
-const ribs = en(/ rib$|costal cartilage$/), sternum = en(/sternum$|xiphoid|manubrium/);
+const ribs = en(/ rib( \d+)?$|costal cartilages?$/), sternum = en(/sternum$|xiphoid|manubrium/);
 // Les cotes s'ecartent de l'axe du thorax.
 const spreadRibs = center => [center.x * 0.07, 0.008, Math.max(0, center.z + 0.02) * 0.09];
 const inhaled = [
@@ -60,9 +62,10 @@ const smallBowel = en(/^jejunum$|^ileum( terminal)?$/), colon = en(female ? /col
 const tract = part => [teeth, esophagus, stomach, duodenum, glands, smallBowel, colon, rectum].some(test => test(part));
 const lit = (test, extra = {}) => [test, { alpha: 1, ...glow(LIT, 1.6), ...extra }];
 
+const EGG = [1, 0.62, 0.12];
 const URINE = [1, 0.72, 0.08], SIGNAL = [0.2, 1, 0.75];
-const kidneys = en(/^(left|right) kidney$/), renalArteries = en(/renal artery$/), renalVeins = en(/renal vein$/), ureters = en(/ureter$/);
-const bladder = en(/^urinary bladder$/), urethra = en(/^urethra$/), greatVessels = en(/^descending aorta$|^inferior vena cava$/);
+const kidneys = female ? cat(12) : en(/^(left|right) kidney$/), renalArteries = en(/renal artery$/), renalVeins = en(/renal vein$/), ureters = en(/ureter$/);
+const bladder = en(female ? /urinary bladder/ : /^urinary bladder$/), urethra = en(/^urethra$/), greatVessels = en(/^descending aorta|^inferior vena cava/);
 const eyes = en(/^eyeball$/), opticNerves = en(/optic nerve$/), chiasm = en(/^optic chiasm$/), opticTracts = en(/optic tract$/);
 const geniculate = en(/lateral geniculate body$/), occipital = en(/occipital lobe$/);
 
@@ -84,8 +87,40 @@ function movement(id) {
   };
 }
 
+const skin = en(/^skin$/), brain = part => part.layer === 5 && !hollow(part);
+const skeleton = part => (part.layer === 2 ? 'solid' : false);
+// Cavites et enveloppes : pleines, elles cacheraient le reste.
+const hollow = both(layer(5), en(/ventricle$|aqueduct|central canal|interventricular foramen|interpeduncular fossa|dura mater|optic nerve$/));
+const area = (test, extra = {}) => [test, { alpha: 1, ...glow(ACTIVE, 1.8), ...extra }];
+const genital = both(layer(6), en(/ovar|\buter|fallopian|cervix|cervicovaginal|vagina|mesovarium|fibria/));
+const inGenital = re => both(genital, en(re));
+
 // show : 'solid' | 'ghost' | false, pour le corps entier.
 export const SCENARIOS = {
+  // Un film : un systeme apres l'autre, dans l'enveloppe du corps. Chaque plan a ses pieces et son cadre.
+  voyage: {
+    film: true,
+    beating: heart,
+    show: skeleton,
+    wave: { around: heart, frequency: 75 },
+    base: [],
+    legend: [[css(RED), 'artères'], [css(BLUE), 'veines']],
+    shots: {
+      enveloppe: { show: () => false, frame: skin, view: [0.5, 0.06, 1] },
+      squelette: { show: skeleton, frame: part => part.layer === 2, view: [-0.75, 0.12, 1] },
+      coeur: { show: part => (heart(part) || part.layer === 3 || part.layer === 4 ? 'solid' : ribs(part) || sternum(part) ? 'ghost' : false), frame: part => heart(part) || lungs(part), view: [0.35, 0.05, 1] },
+      souffle: { show: part => (lungs(part) || airways(part) || heart(part) ? 'solid' : ribs(part) || sternum(part) ? 'ghost' : false), frame: lungs, view: [-0.5, 0.12, 1] },
+      digestion: { show: part => (tract(part) && !teeth(part) ? 'solid' : part.layer === 2 ? 'ghost' : false), frame: part => tract(part) && !teeth(part) && !esophagus(part), view: [0.4, 0.1, 1] },
+      cerveau: { show: part => (brain(part) ? 'solid' : /skull|cranium|frontal bone|parietal bone|occipital bone|temporal bone/.test(part.en) ? 'ghost' : false), frame: brain, view: [-0.9, 0.25, 0.7] },
+      ensemble: { show: part => (skin(part) ? false : [3, 4, 5, 6].includes(part.layer) && !hollow(part) ? 'solid' : part.layer === 2 ? 'ghost' : false), frame: part => brain(part) || tract(part) || heart(part), view: [0.25, 0.04, 1] },
+    },
+    phases: {
+      coeur: [[arteries, { flow: 1 }], [veins, { flow: -1 }], [pulmonaryArtery, { flow: 1, ...glow(BLUE, 1) }], [pulmonaryVein, { flow: -1, ...glow(RED, 1) }]],
+      souffle: [[airways, air(1)], [lungs, { scale: [1.04, 1.05, 1.06] }]],
+      digestion: [[esophagus, { flow: 1, from: 'top' }]],
+      ensemble: [[arteries, { flow: 1 }], [veins, { flow: -1 }], [pulmonaryArtery, { flow: 1, ...glow(BLUE, 1) }], [pulmonaryVein, { flow: -1, ...glow(RED, 1) }]],
+    },
+  },
   coeur: {
     organ: 'coeur',
     wave: { around: id(/_valve$/), frequency: 260 },
@@ -104,7 +139,7 @@ export const SCENARIOS = {
     // Les organes en verre s'additionnaient en une masse opaque : seul le squelette sert de repere.
     show: part => (heart(part) || part.layer === 3 || part.layer === 4 ? 'solid' : part.layer === 2 ? 'ghost' : false),
     legend: [[css(RED), 'sang riche en oxygène'], [css(BLUE), 'sang pauvre en oxygène']],
-    wave: { around: en(/^wall of heart$/), frequency: 75 },
+    wave: { around: heart, frequency: 75 },
     // Dans les poumons les couleurs s'inversent : l'artere pulmonaire porte le sang pauvre en oxygene.
     base: [[pulmonaryArtery, { alpha: 0.2, ...glow(BLUE, 1.6) }], [pulmonaryVein, { alpha: 0.2, ...glow(RED, 1.6) }]],
     phases: {
@@ -115,6 +150,51 @@ export const SCENARIOS = {
       retour: [[pulmonaryVein, { flow: -1, alpha: 0.55, ...glow(RED, 1.4) }], [heart, glow(RED, 0.5)], [lungs, { solid: true, alpha: 0.2 }], [part => arteries(part) || veins(part), { alpha: 0.15 }]],
     },
     frame: part => heart(part) || part.layer === 3 || part.layer === 4,
+  },
+  // Onde de pouls : le front lumineux va bien plus lentement que dans la realite, sinon on ne le verrait pas.
+  pouls: {
+    beating: heart,
+    show: part => (heart(part) || arteries(part) ? 'solid' : part.layer === 2 ? 'ghost' : false),
+    base: [],
+    wave: { around: heart, frequency: 75 },
+    phases: {
+      ejection: [[heart, glow(RED, 0.6)]],
+      onde: [[arteries, { flow: 1 }]],
+      retour: [[arteries, glow(RED, 0.35)]],
+    },
+    view: [0.35, 0.05, 1],
+    frame: part => heart(part) || arteries(part),
+  },
+  // Aires du cerveau : une fonction principale par region, tres simplifie.
+  cerveau: {
+    show: part => (brain(part) ? 'solid' : false),
+    base: [],
+    legend: [[css(ACTIVE), 'région décrite']],
+    phases: {
+      mouvement: [area(en(/precentral gyrus$/))],
+      toucher: [area(en(/postcentral gyrus$/))],
+      vue: [area(en(/occipital lobe$|occipital pole|cuneus$|lingual gyrus|occipital gyrus$/))],
+      ouie: [area(en(/superior temporal gyrus$|transverse temporal/))],
+      memoire: [[brain, { alpha: 0.12 }], area(en(/hippocampus$/))],
+      equilibre: [area(en(/cerebell(um|ar vermis)/))],
+    },
+    view: [-1, 0.3, 0.35],
+    frame: brain,
+  },
+  // Corps feminin : trajet de l'ovocyte. Les deux cotes s'animent ensemble, alors qu'un seul ovaire ovule d'ordinaire.
+  ovocyte: {
+    show: part => (genital(part) ? 'solid' : /pubis|ilium|ischium|^sacrum$|^coccyx$/.test(part.en) ? 'ghost' : false),
+    base: [[genital, { alpha: 0.5 }], [inGenital(/ ovary$/), glow(EGG, 0.3)]],
+    legend: [[css(EGG), 'ovocyte']],
+    phases: {
+      ovaire: [lit(inGenital(/ ovary$/), { ...glow(EGG, 1.5), pulse: 0.05 })],
+      capture: [[inGenital(/ ovary$/), glow(EGG, 0.5)], [inGenital(/fibria|infundibulum/), { alpha: 1, flow: 1, from: 'outer', ...glow(EGG, 1.4) }]],
+      ampoule: [[inGenital(/ampulla/), { alpha: 0.9, flow: 1, from: 'outer', ...glow(EGG, 1.3) }]],
+      trajet: [[inGenital(/ampulla/), { alpha: 0.7, flow: 1, from: 'outer', ...glow(EGG, 0.6) }], [inGenital(/isthmus of fallopian/), { alpha: 0.9, flow: 1, from: 'outer', ...glow(EGG, 1.3) }]],
+      uterus: [[inGenital(/of uterus$|uterine segment/), { alpha: 0.9, ...glow(EGG, 0.9) }]],
+    },
+    view: [0.25, 0.25, 1],
+    frame: genital,
   },
   respiration: {
     show: part => ([diaphragm, intercostals, ribs, sternum, lungs, airways].some(test => test(part)) ? 'solid' : part.layer === 2 ? 'ghost' : false),
@@ -148,12 +228,12 @@ export const SCENARIOS = {
     breathing: inhaled,
     beating: heart,
     legend: [[css(RED), 'sang riche en oxygène'], [css(BLUE), 'sang pauvre en oxygène']],
-    wave: { around: en(/^wall of heart$/), frequency: 75 },
+    wave: { around: heart, frequency: 75 },
     phases: {
       ensemble: [[arteries, { flow: 1, alpha: 0.5, ...glow(RED, 0.8) }], [veins, { flow: -1, alpha: 0.5, ...glow(BLUE, 0.8) }],
         [pulmonaryArtery, { flow: 1, alpha: 0.45, ...glow(BLUE, 1) }], [pulmonaryVein, { flow: -1, alpha: 0.45, ...glow(RED, 1) }], [heart, glow(RED, 0.45)]],
     },
-    frame: part => lungs(part) || diaphragm(part) || heart(part),
+    frame: part => lungs(part) || diaphragm(part) || heart(part) || ribs(part),
   },
   // Appareil urinaire : le modele n'a ni nephron ni bassinet, l'urine n'est suivie qu'a partir des ureteres.
   urine: {

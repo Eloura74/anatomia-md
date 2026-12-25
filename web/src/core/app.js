@@ -7,20 +7,21 @@ export const LAYERS = [
   { id: 6, name: 'Organes', color: '#cf8a70' }, { id: 7, name: 'Non classé', color: '#8c7468' },
 ];
 // Etats par couche : 0 visible, 1 translucide, 2 masque.
+// Corps feminin : la peau de verre dessine toujours la silhouette (les muscles du haut du corps y manquent).
+const SKIN = female ? 1 : 2;
 export const PRESETS = [
-  { name: 'Écorché', layers: [2, 0, 0, 0, 0, 0, 0, 0] },
-  { name: 'Squelette', layers: [2, 2, 0, 2, 2, 2, 2, 2] },
-  { name: 'Organes', layers: [2, 2, 1, 2, 2, 2, 0, 2] },
-  { name: 'Vaisseaux', layers: [2, 2, 1, 0, 0, 2, 2, 2] },
-  { name: 'Nerveux', layers: [2, 2, 1, 2, 2, 0, 2, 2] },
+  { name: female ? 'Transparence' : 'Écorché', layers: [SKIN, 0, 0, 0, 0, 0, 0, 0] },
+  { name: 'Squelette', layers: [SKIN, 2, 0, 2, 2, 2, 2, 2] },
+  { name: 'Organes', layers: [SKIN, 2, 1, 2, 2, 2, 0, 2] },
+  { name: 'Vaisseaux', layers: [SKIN, 2, 1, 0, 0, 2, 2, 2] },
+  { name: 'Nerveux', layers: [SKIN, 2, 1, 2, 2, 0, 2, 2] },
   { name: 'Radiographie', layers: [1, 2, 0, 1, 1, 2, 1, 2] },
   { name: 'Silhouette', layers: [0, 0, 0, 0, 0, 0, 0, 0] },
 ];
 export const VIEWS = { front: [0, 0, 1], back: [0, 0, -1], right: [-1, 0, 0], left: [1, 0, 0], top: [0, 1, 0.001] };
 
 export const initialState = () => ({
-  // Corps feminin : la peau translucide donne la silhouette, les muscles y manquant.
-  layers: female ? [1, ...PRESETS[0].layers.slice(1)] : PRESETS[0].layers.slice(), hidden: new Set(), isolated: null, selection: new Set(), concept: null,
+  layers: PRESETS[0].layers.slice(), hidden: new Set(), isolated: null, selection: new Set(), concept: null,
   context: false, reveal: false, isolatedQuiet: false, explode: 0, clip: { axis: 0, position: 0.5, tilt: 0.5, flip: false },
   labels: false, measure: null, tour: null, scene: null, history: [],
 });

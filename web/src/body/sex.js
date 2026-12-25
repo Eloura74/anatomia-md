@@ -13,7 +13,7 @@ export const BODY_SOURCE = female ? 'Human Reference Atlas 2.0' : 'BodyParts3D 3
 export const PART_SOURCES = {
   ct: ['The Every Body Exhibit 0.4', 'Reconstruction automatique à partir d’un scanner, non vérifiée.'],
   and: ['Andreassen et coll. 2023', 'Muscle segmenté par une équipe de recherche, puis placé automatiquement sur ce corps : position approchée, à quelques centimètres près.'],
-  fit: ['Human Reference Atlas 2.0, retouché', 'Forme aplatie pour tenir dans la peau du scanner.'],
+  pos: ['The Every Body Exhibit 0.4, replacé', 'Reconstruit automatiquement d’un scanner, puis articulé pour suivre la pose de la peau : forme et position approchées, non vérifiées.'],
 };
 export const BODY_CREDIT = female
   ? 'Human Reference Atlas (HuBMAP), The Every Body Exhibit (Solara Frequency Foundation), Andreassen et al. 2023, Visible Human Project (NLM), CC BY 4.0'

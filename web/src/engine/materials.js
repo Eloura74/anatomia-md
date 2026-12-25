@@ -20,6 +20,7 @@ const LOOKS = [
   { color: '#5f2338', rough: 0.40 },              // rate
   { color: '#bb7c66', rough: 0.44 },              // digestif et autres organes
   { color: '#8c7468', rough: 0.50 },              // non classe
+  { color: '#a5695c', rough: 0.58 },              // areole, mamelon (corps feminin)
 ];
 
 const SURFACE_PARS = /* glsl */`
@@ -112,11 +113,11 @@ export function decorate(material, look, axis, extra) {
 }
 
 // Contours denses, centre clair (aspect radiographique) : un materiau par couche.
-export function glassMaterial(layer, { planes, fade, lift }) {
+export function glassMaterial(layer, { planes, fade, lift, skin = 0.55 }) {
   const tints = ['#d9b7a4', '#c4766c', '#cfd9e6', '#d9605a', '#6d8fe0', '#e0c566', '#c99b93', '#b9a69c'];
   return new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, side: THREE.FrontSide, clipping: true, clippingPlanes: planes,
-    uniforms: { uColor: { value: new THREE.Color(tints[layer]) }, uStrength: { value: layer === 1 || layer === 0 ? 0.55 : 0.85 }, uFade: fade, uLift: lift },
+    uniforms: { uColor: { value: new THREE.Color(tints[layer]) }, uStrength: { value: layer === 0 ? skin : layer === 1 ? 0.55 : 0.85 }, uFade: fade, uLift: lift },
     vertexShader: /* glsl */`
       #include <clipping_planes_pars_vertex>
       varying vec3 vNormalView; varying vec3 vView;

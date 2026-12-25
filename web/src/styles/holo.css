@@ -2,7 +2,7 @@
 @font-face { font-family: "Chakra Petch"; font-weight: 500; font-display: swap; src: url("fonts/chakra-500.woff2") format("woff2"); }
 @font-face { font-family: "Chakra Petch"; font-weight: 600; font-display: swap; src: url("fonts/chakra-600.woff2") format("woff2"); }
 
-:root[data-render="holo"], :root[data-render="xray"] {
+:root[data-render="holo"], :root[data-render="xray"], :root[data-render="lumiere"] {
   --ink: #e2f5ff; --muted: #93b9d2; --faint: #688fab;
   --accent: #45d4ff; --accent-ink: #00131f; --tint: rgba(69,212,255,.13); --pick: #ffa23f;
   --glass: rgba(3,17,32,.62); --solid: #041322; --line: rgba(80,185,255,.20); --line-strong: rgba(120,215,255,.55);

@@ -1,7 +1,7 @@
 // Corps feminin, assemble de trois sources issues de la meme femme (Visible Human Female), au meme format que
 // le corps masculin (atlas.json + un fichier par couche) :
-//   - Human Reference Atlas feminin v2.0 (HuBMAP, CC BY 4.0) : organes, bassin, colonne, jambes ;
-//   - The Every Body Exhibit v0.4 (Solara Frequency Foundation, CC BY 4.0) : peau, crane, cage thoracique,
+//   - Human Reference Atlas feminin v2.0 (HuBMAP, CC BY 4.0) : peau, organes, bassin, colonne, jambes ;
+//   - The Every Body Exhibit v0.4 (Solara Frequency Foundation, CC BY 4.0) : crane, cage thoracique,
 //     membres superieurs, pieds et quelques organes, reconstruits automatiquement du scanner et NON VERIFIES ;
 //   - Andreassen et al. 2023 (CC BY 4.0) : muscles des membres inferieurs, pris dans slorksmo/human-atlas.
 // usage : node build_female.mjs <3d-vh-f-united.glb> <every_body_female.glb> <human-atlas/public/models>
@@ -9,7 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { readGlb, readNames, splitName, pack, MeshoptSimplifier, MeshoptEncoder } from './hra.mjs';
-import { ctParts, donorParts, legFit, fitSkin } from './female_extra.mjs';
+import { ctParts, donorParts, fitSkin } from './female_extra.mjs';
 
 const [glbFile, ctFile, donorDir, namesFile, outDir, budgetArg] = process.argv.slice(2);
 const budget = Number(budgetArg || 2_200_000);
@@ -18,10 +18,9 @@ await MeshoptEncoder.ready;
 fs.mkdirSync(outDir, { recursive: true });
 
 // Le placenta est un organe de reference a part : ce corps n'est pas celui d'une femme enceinte.
-// La peau de ce modele a les bras ecartes, a l'inverse du squelette : celle du scanner la remplace.
-const EXCLUDED = new Set(['VH_F_placenta', 'VH_F_skin']);
+const EXCLUDED = new Set(['VH_F_placenta']);
 // Part de triangles conservee, selon la richesse du maillage d'origine.
-const WEIGHT = { ct_skin: 0.45, ct_bone: 0.55, ct_organ: 0.5, donor: 0.9, VH_F_mammary_gland: 0.22, VH_F_eyes: 0.14, VH_F_nerves_of_eye: 0.3, VH_F_muscles_of_eye: 0.3,
+const WEIGHT = { VH_F_skin: 1.2, ct_bone: 0.55, ct_organ: 0.5, donor: 0.9, VH_F_mammary_gland: 0.22, VH_F_eyes: 0.14, VH_F_nerves_of_eye: 0.3, VH_F_muscles_of_eye: 0.3,
   Allen_brain: 1.2, VH_F_vertebrae: 0.9, VH_F_tracheobronchial_tree: 0.6, Yao_lymph_node: 0.12 };
 
 // Groupes du fichier source -> nom (anglais technique, francais), dans l'ordre d'affichage.
@@ -54,7 +53,7 @@ const EXTRA_GROUPS = {
 
 // Couches : 0 peau, 1 muscles, 2 squelette, 3 arteres, 4 veines, 5 nerfs et encephale, 6 organes.
 function layerOf(group, name) {
-  if (group === 'VH_F_skin' || /_fat_[LR]$/.test(name)) return 0;
+  if (group === 'VH_F_skin' || /_fat_[LR]$|nipple|areol/.test(name)) return 0;
   if (group.startsWith('VH_F_muscles')) return 1;
   if (['VH_F_pelvis', 'VH_F_lower_limb', 'VH_F_vertebrae'].includes(group)) return 2;
   if (group === 'VH_F_blood_vasculature') return /vein|vena|venous|sinus/.test(name) ? 4 : 3;
@@ -64,7 +63,7 @@ function layerOf(group, name) {
 
 // Categorie de materiau (couleur et aspect), dans l'ordre de web/src/engine/materials.js.
 function categoryOf(group, name, layer) {
-  if (/nipple|areol/.test(name)) return 0;
+  if (/nipple|areol/.test(name)) return 16;
   if (/menisc|cartilag|cornea|lens/.test(name)) return 3;
   if (/ligament|tendon|dura_mater|enthesis|sclera/.test(name)) return 4;
   if (layer < 5) return [0, 1, 2, 5, 6][layer];
@@ -79,24 +78,19 @@ const items = hra.found.filter(f => f.name.length && !EXCLUDED.has(f.group) && !
   .map(f => ({ ...f, geometry: hra.geometry(f.node) }));
 const missing = new Set();
 
-// Les jambes du scanner n'ont pas la pose de celles de l'atlas : les pieces des jambes les suivent.
-const legs = legFit(hra, ct);
-for (const item of items) {
-  const side = item.name.match(/_([LR])(?:_|$)/)?.[1] || { left: 'L', right: 'R' }[item.name.match(/_(left|right)_/)?.[1]];
-  if (side && ['VH_F_lower_limb', 'VH_F_muscles_of_knee'].includes(item.group)) legs[side](item.geometry.positions);
-}
-const extra = [...ctParts(ct), ...donorParts(donorDir, legs)];
+const extra = [...ctParts(ct), ...donorParts(donorDir)];
+const skin = items.find(i => i.name === 'VH_F_skin'), tibia = side => items.find(i => i.name === `VH_F_tibia_${side}`).geometry;
+fitSkin({ skin: skin.geometry, tibias: { L: tibia('L'), R: tibia('R') }, extra, breast: items.filter(i => i.group === 'VH_F_mammary_gland') });
 
 // Repere commun : pieds au sol (y = 0), corps centre. +x est la gauche du sujet, +z l'avant.
 const box = { min: [Infinity, Infinity, Infinity], max: [-Infinity, -Infinity, -Infinity] };
-for (const item of extra) if (item.weight === 'ct_skin') for (let v = 0; v < item.geometry.positions.length; v++) {
-  box.min[v % 3] = Math.min(box.min[v % 3], item.geometry.positions[v]);
-  box.max[v % 3] = Math.max(box.max[v % 3], item.geometry.positions[v]);
+for (let v = 0; v < skin.geometry.positions.length; v++) {
+  box.min[v % 3] = Math.min(box.min[v % 3], skin.geometry.positions[v]);
+  box.max[v % 3] = Math.max(box.max[v % 3], skin.geometry.positions[v]);
 }
 const offset = [-(box.min[0] + box.max[0]) / 2, -box.min[1], -(box.min[2] + box.max[2]) / 2];
 const all = [...items, ...extra];
 for (const item of all) for (let v = 0; v < item.geometry.positions.length; v++) item.geometry.positions[v] += offset[v % 3];
-fitSkin(items, extra);
 
 const wanted = all.map(item => item.geometry.indices.length / 3 * (WEIGHT[item.weight || item.group] ?? 1));
 const ratio = budget / wanted.reduce((a, b) => a + b, 0);
@@ -118,7 +112,7 @@ all.forEach((item, at) => {
   const { positions, indices } = item.geometry;
   source += indices.length / 3;
   const target = Math.min(indices.length / 3, Math.max(300, Math.round(wanted[at] * ratio)));
-  const [simple] = MeshoptSimplifier.simplify(indices, positions, 3, target * 3, 0.0015, ['ErrorAbsolute']);
+  const [simple] = MeshoptSimplifier.simplify(indices, positions, 3, target * 3, item.name === 'VH_F_skin' ? 0.00025 : 0.0015, ['ErrorAbsolute']);
   const tris = new Uint32Array(simple);
   if (tris.length < 30) return;
   const layer = item.layer ?? layerOf(item.group, item.name);

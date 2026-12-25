@@ -7,6 +7,9 @@ export const wave = {
   uFlowOrigin: { value: new THREE.Vector3() },
   uFlowTime: { value: 0 },
   uFlowFreq: { value: 60 }, // ondes par metre (x 2 pi)
+  uLive: { value: 0 },       // 1 : le coeur bat
+  uBeat: { value: 0 },       // secondes depuis le battement
+  uBeatSpeed: { value: 1.7 },// metres par seconde, ralenti pour etre visible
 };
 
 export const partUniforms = () => ({
@@ -17,7 +20,7 @@ export const partUniforms = () => ({
 
 export const EFFECT_PARS = /* glsl */`
 uniform vec4 uGlow; uniform float uFlow; uniform float uAlpha;
-uniform vec3 uFlowOrigin; uniform float uFlowTime; uniform float uFlowFreq;
+uniform vec3 uFlowOrigin; uniform float uFlowTime; uniform float uFlowFreq; uniform float uLive; uniform float uBeat; uniform float uBeatSpeed;
 float flowWave(vec3 at) {
   if (uFlow == 0.0) return 0.0;
   float phase = distance(at, uFlowOrigin) * uFlowFreq - uFlowTime * 7.0 * sign(uFlow);
@@ -38,6 +41,7 @@ export function setEffect(item, effect) {
   // L'agrandissement se fait autour du centre de la piece, pas de l'origine du monde.
   mesh.position.copy(center).multiply(WHITE.clone().sub(effect.scale)).add(offset).add(effect.shift);
   const see = effect.alpha < 0.999, material = mesh.material;
+  if (material.userData.keep) return;
   if (material.userData.seeThrough !== see && (see || material.userData.seeThrough)) {
     material.userData.seeThrough = see;
     material.transparent = see;
@@ -63,7 +67,7 @@ export function clearEffects(viewer) {
       if (!material.isShaderMaterial) material.opacity = 1;
       material.needsUpdate = true;
     }
-    item.mesh.renderOrder = item.ghost ? 2 : 0;
+    if (viewer.order) viewer.order(item, item.index); else item.mesh.renderOrder = item.ghost ? 2 : 0;
   }
   viewer.invalidate();
 }

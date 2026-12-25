@@ -20,6 +20,7 @@ Pas de cadriciel : modules JavaScript, three.js, esbuild. Le site est statique ;
 | `core/` | état partagé, DOM, textes, stockage, messages | rien |
 | `data/` | chargement (réseau ou données intégrées au fichier hors ligne) | core |
 | `engine/` | 3D : vue, matériaux, caméra, étiquettes, boussole, projections | three |
+| `engine/lumen.js` | rendu « Lumière » : verre additif, pièces incandescentes, onde de pouls, voile de profondeur de la peau | three, engine/effects |
 | `engine/holo/` | rendus holographique et rayons X (shaders, projecteur) | three |
 | `body/` | mode « corps entier » : visibilité, sélection, recherche, visites, exercices | core, engine |
 | `organs/` | mode « organes en détail » | core, engine |
@@ -44,11 +45,12 @@ Pas de cadriciel : modules JavaScript, three.js, esbuild. Le site est statique ;
 
 Deux jeux de données au même format : `data/atlas.json` + `layer*.bin` et `data/atlas_f.json` + `f_layer*.bin`.
 `body/sex.js` choisit, mémorise et **recharge la page** au changement : rien n'est à remettre à zéro. Les liens de
-vue portent `f=1`. Le corps féminin n'a ni visites guidées, ni animations de la circulation et de la respiration ;
-sa digestion commence à l'œsophage (`features/physiology/`).
+vue portent `f=1`. Le corps féminin n'a pas de visites guidées. Ses animations sont celles que ses pièces permettent
+(`FEMALE` et `ABSENT`, `features/physiology/player.js`) : pas de respiration ni de mouvements, digestion dès l'œsophage.
 
 Il est assemblé par `scripts/data/build_female.mjs` (atlas HRA, raccords) et `female_extra.mjs` (pièces du scanner,
-muscles des jambes, peau). Chaque pièce venue d'ailleurs que l'atlas porte `src` (`ct`, `and`, `fit`), affiché dans
+muscles des jambes). `female_pose.mjs` articule clavicules, scapulas, bras, mains et pieds du scanner pour suivre
+la peau de l'atlas. Chaque pièce venue d'ailleurs que l'atlas porte `src` (`ct`, `and`, `pos`), affiché dans
 sa fiche (`PART_SOURCES`, `body/sex.js`).
 
 ## Fiches et repères
@@ -113,6 +115,7 @@ les lit dans `assets/anatomy/organs/`.
 | `anatomia.revision` | structures à revoir |
 | `anatomia.tutoriel` | tutoriel déjà proposé, chapitres faits |
 | `anatomia.progression` | réponses par structure, étapes de parcours |
+| `anatomia.lumiere` | rendu « Lumière » pendant les animations, activé ou non |
 | `anatomia.voix` | vitesse de la voix, voix coupée ou non |
 | `anatomia.lessons` | cours composés |
 | `anatomia.review`, `anatomia.review.on` | avis de relecture et mode actif |

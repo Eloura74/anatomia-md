@@ -28,7 +28,7 @@ test('le bouton Femme recharge le corps feminin et dit ce qui lui manque', async
   assert.equal(state.tours, 0);
   for (const name of ['uterus', 'left ovary', 'right nipple', 'skin', 'skull', 'left rib 4', 'right humerus', 'stomach', 'left vastus lateralis']) assert.ok(state.names.includes(name), name);
   assert.ok(await t.page.isVisible('#female-note'));
-  assert.equal(await t.page.locator('#physio-list button').count(), 2, 'le coeur et la digestion');
+  assert.equal(await t.page.locator('#physio-list button').count(), 9, 'animations possibles avec les pieces de ce corps');
   assert.match(await t.page.textContent('#legal'), /Every Body.*Andreassen/);
 });
 
@@ -48,7 +48,7 @@ test('chaque piece dit d ou elle vient', async () => {
   };
   assert.match(await sheet('skull'), /scanner, non vérifiée.*Every Body/s);
   assert.match(await sheet('left vastus lateralis'), /Origine.*position approchée.*Andreassen/s);
-  assert.match(await sheet('left nipple'), /aplatie.*retouché/s);
+  assert.match(await sheet('left humerus'), /articulé pour suivre la pose.*replacé/s);
 });
 
 test('digestion du corps feminin : elle commence a l oesophage', async () => {

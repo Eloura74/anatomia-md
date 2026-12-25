@@ -46,6 +46,7 @@ export const STEPS = {
     target: '#physio-scrub-box', keep: true, before: async s => { if (!playing() || $('physio-scrub-box').hidden) await startPhysiology('coude'); s.moved = false; $('physio-scrub').addEventListener('input', () => { s.moved = true; }, { once: true }); },
     done: s => s.moved, show: () => { $('physio-scrub').value = 700; $('physio-scrub').dispatchEvent(new Event('input')); },
   },
+  voyage: { target: '#btn-voyage', before: home, done: playing, show: () => startPhysiology('voyage') },
   vivant: { target: '#physio', before: () => startPhysiology('vivant') },
   physiologie: { target: '#btn-physio', done: shown('pop-physio'), show: click('btn-physio') },
   atelier: { target: '#mode-studio', done: inStudio, show: () => setMode('studio') },

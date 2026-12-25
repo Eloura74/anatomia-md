@@ -51,7 +51,7 @@ test('bilan, element suivant et export tableur', async () => {
   assert.match(csv, /muscle:pectoralis major;.*;À corriger;à préciser;Relecteur d essai/);
   await s.page.selectOption('#review-kind', 'physio');
   await s.page.click('#review-next');
-  await s.page.waitForSelector('#review-phase fieldset[data-key^="physio:coeur/"]');
+  await s.page.waitForSelector('#review-phase fieldset[data-key^="physio:voyage/"]');
   await s.page.click('#physio-quit');
 });
 

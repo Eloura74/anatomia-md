@@ -1,5 +1,15 @@
 ; Animations de physiologie : textes rediges a partir des sources citees. NON RELUS par un professionnel de sante.
 ; @ identifiant | titre     = source     > adresse     puis une ligne par phase : identifiant | titre | texte
+@voyage | Voyage dans le corps
+= OpenStax, Anatomy and Physiology 2e, §1.2 ; lobes et fonctions du cerveau : StatPearls, NBK549789
+> https://openstax.org/books/anatomy-and-physiology-2e/pages/1-2-structural-organization-of-the-human-body
+enveloppe | L'enveloppe | La peau entoure et protège tout ce que nous allons traverser. Ici, elle est rendue transparente.
+squelette | La charpente | Le squelette soutient le corps, protège les organes et donne prise aux muscles.
+coeur | Le cœur et les vaisseaux | Le cœur pousse le sang dans les artères ; les veines le ramènent. Sa moitié droite l'envoie aux poumons, sa moitié gauche au reste du corps.
+souffle | Le souffle | L'air descend par la trachée et les bronches jusqu'aux alvéoles, où le sang prend l'oxygène et rend le dioxyde de carbone.
+digestion | La digestion | De l'estomac au côlon, les aliments sont fragmentés, puis les nutriments et l'eau passent dans le sang et la lymphe.
+cerveau | Le cerveau | Il reçoit les informations des sens, commande les mouvements, et porte le langage, la mémoire et les émotions.
+ensemble | Tout ensemble | Aucun de ces systèmes ne fonctionne seul : chacun dépend des autres.
 @coeur | Cycle cardiaque
 = OpenStax, Anatomy and Physiology 2e, §19.3 ; comparé par une IA à StatPearls, NBK459327
 > https://openstax.org/books/anatomy-and-physiology-2e/pages/19-3-cardiac-cycle
@@ -102,3 +112,26 @@ oeil | Nerf optique | La rétine transforme la lumière en signaux nerveux, qui 
 chiasma | Chiasma optique | Les fibres venues de la moitié nasale de chaque rétine croisent vers l'autre côté ; celles de la moitié temporale restent du même côté.
 relais | Relais dans le thalamus | Les tractus optiques conduisent la plupart des fibres au corps géniculé latéral, relais situé dans le thalamus.
 cortex | Cortex visuel | Les radiations optiques, absentes de ce modèle, mènent les signaux au cortex visuel, dans le lobe occipital.
+@pouls | L'onde de pouls
+= StatPearls, Clinical Methods, Pulse (NBK278) ; OpenStax, Anatomy and Physiology 2e, §20.2
+> https://www.ncbi.nlm.nih.gov/books/NBK278/
+ejection | Éjection | Le ventricule gauche se contracte et chasse le sang dans l'aorte, dont la paroi élastique se distend.
+onde | Propagation | Cette distension court le long des artères : c'est le pouls. L'onde va beaucoup plus vite que le sang lui-même ; elle est ralentie ici pour rester visible.
+retour | Retour élastique | Entre deux battements, la paroi des grosses artères revient sur elle-même et continue de pousser le sang.
+@cerveau | Les aires du cerveau
+= StatPearls, Cerebral Cortex Functions (NBK538496), Cerebral Hemisphere (NBK549789) et Brain (NBK551718)
+> https://www.ncbi.nlm.nih.gov/books/NBK538496/
+mouvement | Mouvement volontaire | Le gyrus précentral, à l'arrière du lobe frontal, contient le cortex moteur primaire. Chaque côté commande surtout la moitié opposée du corps.
+toucher | Sensibilité du corps | Juste derrière, le gyrus postcentral reçoit les informations de la peau, des muscles et des articulations.
+vue | Vision | Le lobe occipital, à l'arrière, traite les informations visuelles.
+ouie | Audition | Le cortex auditif primaire se trouve dans le haut du lobe temporal. Ici, tout le gyrus temporal supérieur est allumé.
+memoire | Mémoire | L'hippocampe, caché dans le lobe temporal, participe à la formation des souvenirs.
+equilibre | Équilibre et coordination | Le cervelet ajuste la coordination des mouvements, la posture et l'équilibre.
+@ovocyte | Le trajet de l'ovocyte
+= StatPearls, Ovulation (NBK441996), Fallopian Tube (NBK547660), Fertilization (NBK542186) et Embryology, Week 1 (NBK554562)
+> https://www.ncbi.nlm.nih.gov/books/NBK441996/
+ovaire | Ovulation | Le follicule dominant se rompt et libère un ovocyte. Les deux ovaires sont allumés ici, mais un seul ovocyte est libéré en général.
+capture | Capture | Les franges de la trompe utérine, les fimbriae, recueillent l'ovocyte.
+ampoule | Ampoule | C'est habituellement dans l'ampoule de la trompe que la fécondation peut avoir lieu, dans les 24 heures environ qui suivent l'ovulation.
+trajet | Transport | Les cils de la muqueuse et les contractions de la trompe font avancer l'ovocyte vers l'utérus.
+uterus | Utérus | Fécondé, il peut s'implanter dans la muqueuse de l'utérus. Sinon, cette muqueuse est éliminée pendant les règles.

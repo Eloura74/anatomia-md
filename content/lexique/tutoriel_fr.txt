@@ -20,6 +20,7 @@ dissequer | Disséquez | Le curseur retire les systèmes l'un après l'autre. Le
 @animer | Voir le corps bouger
 mouvement | Lancez un mouvement | Dix mouvements montrent les muscles qui agissent, en orange, et leurs opposés, en bleu. Essayez le coude.
 curseur | Prenez la main | Déplacez ce curseur pour placer l'articulation où vous voulez. « Membre seul » masque le reste.
+voyage | Voyagez dans le corps | Sept plans traversent le corps, de la peau au cerveau, dans une enveloppe de verre. Le bouton « Lumière » revient au rendu habituel.
 vivant | Le corps vivant | Le cœur bat, les poumons se remplissent et le sang circule, représenté par des particules. C'est une illustration, pas une mesure.
 physiologie | Les autres animations | Digestion, trajet de l'urine, voie visuelle, cycle du cœur : elles se lancent d'ici ou depuis l'accueil.
 @organes | Les organes en détail
