@@ -24,7 +24,7 @@ Pas de cadriciel : modules JavaScript, three.js, esbuild. Le site est statique ;
 | `body/` | mode « corps entier » : visibilité, sélection, recherche, visites, exercices | core, engine |
 | `organs/` | mode « organes en détail » | core, engine |
 | `features/` | fonctions transversales, une par fichier | body, organs |
-| `features/physiology/` | animations illustratives et leur lecteur | engine/effects |
+| `features/physiology/` | animations illustratives et leur lecteur ; `motion.js` déforme les maillages des articulations | engine/effects, speech |
 | `features/review/` | mode relecture | body, organs |
 | `features/performance/` | test de fluidité | engine |
 | `features/xr/` | réalité virtuelle et augmentée (WebXR) | engine |

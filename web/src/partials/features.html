@@ -81,6 +81,8 @@
   <div id="physio-steps" aria-hidden="true"></div>
   <p id="physio-phase"></p>
   <p id="physio-text"></p>
+  <label id="physio-scrub-box" hidden>Position de l’articulation<input id="physio-scrub" type="range" min="0" max="1000" value="0"></label>
+  <details id="physio-muscles" hidden><summary>Muscles en jeu</summary><ul></ul></details>
   <div id="physio-legend"></div>
   <div id="review-phase"></div>
   <div id="physio-trace-box">
@@ -93,6 +95,7 @@
     <button id="physio-play" class="primary">Pause</button>
     <button id="physio-next">Suivant</button>
     <select id="physio-speed" aria-label="Vitesse"><option value="0.5">× 0,5</option><option value="1" selected>× 1</option><option value="2">× 2</option></select>
+    <button id="physio-sound" aria-pressed="true" hidden>Voix activée</button>
     <button id="physio-quit">Quitter</button>
   </div>
 </div>

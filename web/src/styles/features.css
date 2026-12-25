@@ -92,6 +92,14 @@ body.physiology :is(#info, #studio-info) { display: none !important; }
 #physio-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0 2px; font-size: 12px; color: var(--muted); }
 #physio-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
 #physio select { flex: none; padding: 6px 8px; border: 1px solid var(--line); border-radius: 9px; background: var(--solid); color: var(--ink); font: inherit; }
+#physio-scrub-box { display: flex; flex-direction: column; gap: 4px; margin: 8px 0 4px; font-size: 12px; color: var(--muted); }
+#physio-scrub-box[hidden], #physio-muscles[hidden] { display: none; }
+#physio-scrub { width: 100%; accent-color: var(--accent); }
+#physio-muscles { margin: 6px 0; font-size: 12.5px; }
+#physio-muscles summary { cursor: pointer; color: var(--accent); }
+#physio-muscles ul { margin: 6px 0 0; padding-left: 16px; }
+#physio-muscles li { margin: 0 0 5px; line-height: 1.4; }
+.reading { background: color-mix(in srgb, var(--accent) 14%, transparent); border-radius: 5px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent); }
 body.physiology :is(#dock, #studio-dock, #legal, #systems) { display: none !important; }
 #physio-list { display: flex; flex-direction: column; gap: 6px; }
 #physio-list button { display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left; }
@@ -104,7 +112,8 @@ body.studio #pop-physio { display: none; }
   #physio-text { font-size: 12.5px; min-height: 0; }
   #physio-phase { font-size: 16px; }
   #physio-trace { height: 38px; }
-  #physio .row { flex-wrap: nowrap; }
+  #physio .row { flex-wrap: wrap; }
+  #physio .row button { padding-inline: 8px; }
   #physio .row button { padding: 6px 7px; font-size: 12px; }
   #physio-legend { font-size: 11px; }
   /* Le modele se loge au-dessus du lecteur. */
@@ -255,7 +264,8 @@ body:is(.studio, .projecting, .quizzing) #probe { display: none; }
 }
 
 /* ---------- Fiche imprimable ---------- */
-.card-tools { display: flex; gap: 14px; }
+.card-tools { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.card-tools button { white-space: nowrap; }
 #print-sheet { display: none; }
 @media print {
   @page { margin: 14mm; }

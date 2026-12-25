@@ -74,3 +74,13 @@ Contrairement à l'application Unreal, la version web **redistribue** des modèl
 Conséquence commerciale : les modèles sont sous licences libres. BodyParts3D impose le partage à l'identique.
 L'offre payante ne peut pas revendiquer d'exclusivité sur les modèles ; elle vend le service (logiciel, exercices,
 accompagnement). À faire confirmer par un juriste.
+
+## Voix enregistrées (`assets/voice/`, `dist/voice/`)
+| Élément | Provenance | Licence |
+|---|---|---|
+| Modèle de synthèse Kokoro-82M (ONNX, `kokoro-v1.0.onnx`, SHA-256 `7d5df8ec…`) | https://huggingface.co/hexgrad/Kokoro-82M, fichiers pris sur github.com/thewh1teagle/kokoro-onnx (version `model-files-v1.0`) | Apache 2.0 |
+| Voix `ff_siwis` | entraînée sur la base SIWIS (Université d'Édimbourg), https://datashare.is.ed.ac.uk/handle/10283/2353 | CC BY 4.0 |
+
+Seuls les fichiers son sont distribués. Le modèle et espeak-ng (GPL, pour la phonétisation) ne servent qu'à
+l'enregistrement et ne sont pas dans l'application. Voix écartées : `tom` de Piper (données AGPL), et les autres voix
+françaises de Piper (affinées à partir d'une voix anglaise dont les données sont réservées à la recherche, à vérifier).

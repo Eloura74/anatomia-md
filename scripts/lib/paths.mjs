@@ -14,6 +14,8 @@ export const PATHS = {
   female: at('assets', 'anatomy', 'female'),
   plans: at('server', 'plans.json'),
   public: at('public'),
+  voice: at('assets', 'voice'),
+  voiceFull: at('dist', 'voice'),
   offline: at('dist', 'offline'),
   modules: at('node_modules'),
 };

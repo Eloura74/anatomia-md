@@ -5,8 +5,12 @@ import { female } from '../../body/sex.js';
 import { $, el } from '../../core/dom.js';
 import { toast } from '../../core/toast.js';
 import { refresh } from '../../body/visibility.js';
+import { conceptOfPart, muscleFor } from '../../body/concepts.js';
+import { label } from '../../core/text.js';
 import { setMode, leaveModes, onLeave, closePopovers, popover, inStudio, syncClip } from '../../body/modes.js';
-import { showSheet } from '../../body/selection.js';
+import { showSheet, sheetExtensions } from '../../body/selection.js';
+import { narrate, hush, soundOn, setSound, canSpeak, onVoices } from '../speech.js';
+import { createMotion, muscleOf, jointsOf, JOINTS } from './motion.js';
 import { clearEffects, rest, setEffect, wave } from '../../engine/effects.js';
 import { addCommands } from '../commands.js';
 import { SCENARIOS } from './scenarios.js';
@@ -55,6 +59,24 @@ function prepare(scenario, text, viewer, parts) {
   return targets;
 }
 
+// Muscles d'un mouvement, avec leur action d'apres la fiche musculaire.
+function listMuscles(joint, viewer, parts) {
+  const found = new Map();
+  if (joint) viewer.parts.forEach((item, i) => {
+    const role = item && muscleOf(joint, parts[i])?.role;
+    if (!role || role === 'none') return;
+    const concept = conceptOfPart(i);
+    found.set(concept.en, { concept, role });
+  });
+  $('physio-muscles').hidden = !found.size;
+  $('physio-muscles').querySelector('summary').textContent = `Muscles en jeu (${found.size})`;
+  $('physio-muscles').querySelector('ul').replaceChildren(...[...found.values()].map(({ concept }) => {
+    const item = el('li'), muscle = muscleFor(concept);
+    item.append(el('b', label(concept)), muscle?.action ? ` : ${muscle.action}` : '');
+    return item;
+  }));
+}
+
 export async function startPhysiology(id, at = 0) {
   const scenario = SCENARIOS[id], text = info(id);
   if (!scenario || !text) return;
@@ -80,9 +102,14 @@ export async function startPhysiology(id, at = 0) {
   const viewer = scenario.organ ? app.studio.viewer : app.viewer;
   const parts = scenario.organ ? app.studio.organ.parts : app.meta.parts;
   run = {
-    scenario, text, viewer, parts, phase: 0, elapsed: 0, playing: !calm.matches, speed: 1, last: performance.now(), drawn: 0,
+    scenario, text, viewer, parts, phase: 0, elapsed: 0, clock: 0, speaking: false, playing: !calm.matches, speed: 1, last: performance.now(),
     targets: prepare(scenario, text, viewer, parts),
+    motion: scenario.motion ? createMotion(viewer, parts, scenario.motion) : null,
+    breathing: scenario.breathing && viewer.parts.map((item, i) => item && target(parts[i], item, [...scenario.base, ...scenario.breathing])),
   };
+  listMuscles(scenario.motion, viewer, parts);
+  $('physio-scrub-box').hidden = !run.motion;
+  for (const name of ['physio-prev', 'physio-next']) $(name).hidden = text.phases.length < 2;
   if (!viewer.physiologyHook) { viewer.physiologyHook = true; viewer.onFrame.push(now => frame(viewer, now)); }
   document.body.classList.add('physiology');
   $('physio').hidden = false;
@@ -98,13 +125,15 @@ export async function startPhysiology(id, at = 0) {
   showPhase(at);
   window.dispatchEvent(new Event('resize'));
   const frameBox = scenario.frame ? viewer.visibleBox(i => scenario.frame(parts[i])) : viewer.visibleBox();
-  if (!frameBox.isEmpty()) viewer.flyTo(frameBox.expandByScalar(scenario.organ ? 0 : 0.04), new THREE.Vector3(0.12, 0.05, 1));
+  if (!frameBox.isEmpty()) viewer.flyTo(frameBox.expandByScalar(scenario.organ ? 0 : 0.04), new THREE.Vector3(...(scenario.view || [0.12, 0.05, 1])));
 }
 
 export function stopPhysiology() {
   if (!run) return;
-  const { viewer, scenario } = run;
+  const { viewer, scenario, motion } = run;
   run = null;
+  hush();
+  motion?.restore();
   clearEffects(viewer);
   document.body.classList.remove('physiology');
   $('physio').hidden = true;
@@ -122,6 +151,7 @@ function showPhase(n) {
   $('physio-phase').textContent = phase.title;
   $('physio-text').textContent = phase.text;
   $('physio-play').textContent = run.playing ? 'Pause' : 'Lecture';
+  speak();
   [...$('physio-steps').children].length === count || $('physio-steps').replaceChildren(...run.text.phases.map(() => el('i')));
   [...$('physio-steps').children].forEach((dot, i) => dot.classList.toggle('on', i <= run.phase));
   if (!run.scenario.organ) {
@@ -137,9 +167,46 @@ function showPhase(n) {
   watcher?.({ scenario: run.text.id, id: phase.id, text: phase.text });
 }
 
+// La phase est lue a voix haute ; l'animation attend la fin de la phrase pour continuer.
+async function speak() {
+  const mine = run;
+  hush();
+  mine.speaking = false;
+  if (!soundOn() || !canSpeak()) return;
+  const phase = mine.phase;
+  mine.speaking = true;
+  await narrate([{ text: mine.text.phases[phase].text, node: $('physio-text') }]);
+  if (run === mine && mine.phase === phase) mine.speaking = false;
+}
+
+// Corps vivant : le souffle et le battement se superposent a l'etat de base.
+const BREATH = 4.6, BEAT = 0.95; // secondes, choisies pour la lecture
+function live() {
+  const { viewer, targets, breathing, parts, scenario, clock } = run;
+  const air = calm.matches ? 0 : 0.5 - 0.5 * Math.cos(clock / BREATH * Math.PI * 2);
+  const at = (clock % BEAT) / BEAT, beat = calm.matches ? 0 : Math.exp(-(((at - 0.14) / 0.09) ** 2));
+  viewer.parts.forEach((item, i) => {
+    if (!item) return;
+    const now = targets[0][i], full = breathing[i];
+    const scale = now.scale.clone().lerp(full.scale, air);
+    if (scenario.beating(parts[i])) scale.multiplyScalar(1 - 0.075 * beat);
+    setEffect(item, { glow: now.glow, flow: now.flow, alpha: now.alpha, scale, shift: now.shift.clone().lerp(full.shift, air) });
+  });
+  viewer.invalidate();
+}
+
+// Position de l'articulation dans la phase, de 0 a 1.
+function pose(fraction) {
+  const [from, to] = JOINTS[run.scenario.motion].phases[run.text.phases[run.phase].id];
+  run.motion.set(from + (to - from) * fraction);
+  $('physio-scrub').value = Math.round(fraction * 1000);
+}
+
 // progress : avancement dans la phase, de 0 (depart de la precedente) a 1 (objectif atteint).
 function apply(progress) {
+  if (run.scenario.live) return live();
   const { viewer, targets, phase } = run;
+  if (run.motion) pose(calm.matches ? 1 : smooth((progress - 0.06) / 0.7));
   const previous = targets[(phase + targets.length - 1) % targets.length], current = targets[phase];
   const move = calm.matches ? 1 : smooth(progress / 0.65), light = calm.matches ? 1 : smooth(progress * 5);
   const beat = run.playing && !calm.matches ? Math.sin(performance.now() / 220) : 0;
@@ -167,13 +234,14 @@ function frame(viewer, now) {
   run.last = now;
   if (run.playing) {
     run.elapsed += dt * run.speed;
+    run.clock += dt * run.speed;
     wave.uFlowTime.value += dt * run.speed;
-    if (run.elapsed >= SECONDS) return showPhase(run.phase + 1);
-    apply(run.elapsed / SECONDS);
+    if (run.elapsed >= SECONDS && !run.speaking && !run.scenario.live) return showPhase(run.phase + 1);
+    apply(Math.min(1, run.elapsed / SECONDS));
   }
   if (run.scenario.trace) {
     const [from, to] = run.scenario.trace[run.text.phases[run.phase].id];
-    drawTrace($('physio-trace'), from + (to - from) * (run.playing ? run.elapsed / SECONDS : 1));
+    drawTrace($('physio-trace'), from + (to - from) * (run.playing ? Math.min(1, run.elapsed / SECONDS) : 1));
   }
 }
 
@@ -191,7 +259,8 @@ export function bindPhysiology() {
   const buttons = where => scenarios().map(s => {
     const button = el('button', null, { onclick: () => startPhysiology(s.id) });
     button.dataset.physio = s.id;
-    button.append(el('span', s.title), where ? el('small', `${s.phases.length} phases`) : '');
+    const kind = SCENARIOS[s.id]?.motion ? 'mouvement' : SCENARIOS[s.id]?.live ? 'en continu' : `${s.phases.length} phases`;
+    button.append(el('span', s.title), where ? el('small', kind) : '');
     return button;
   });
   $('physio-list').replaceChildren(...buttons(true));
@@ -203,8 +272,32 @@ export function bindPhysiology() {
     run.playing = !run.playing;
     run.last = performance.now();
     $('physio-play').textContent = run.playing ? 'Pause' : 'Lecture';
-    if (!run.playing) apply(1); else run.elapsed = 0;
+    if (!run.playing) { hush(); run.speaking = false; if (!run.scenario.live && !run.motion) apply(1); } else { run.elapsed = 0; speak(); }
   };
+  $('physio-scrub').oninput = e => {
+    if (!run?.motion) return;
+    if (run.playing) { run.playing = false; $('physio-play').textContent = 'Lecture'; hush(); run.speaking = false; }
+    const value = Number(e.target.value) / 1000;
+    apply(1); // les couleurs de la phase
+    pose(value);
+    run.viewer.invalidate();
+  };
+  const sound = () => {
+    $('physio-sound').hidden = !canSpeak();
+    $('physio-sound').classList.toggle('on', soundOn());
+    $('physio-sound').setAttribute('aria-pressed', String(soundOn()));
+    $('physio-sound').textContent = soundOn() ? 'Voix activée' : 'Voix coupée';
+  };
+  $('physio-sound').onclick = () => { setSound(!soundOn()); sound(); if (run) { run.speaking = false; if (soundOn()) speak(); } };
+  onVoices(sound);
+  sound();
+  // Depuis la fiche d'un muscle : le voir agir.
+  sheetExtensions.push(concept => {
+    const sides = !female && concept ? concept.els.slice(0, 12).map(i => app.meta.parts[i].en.replace(/\bleft\b/, 'right')) : [];
+    const [joint] = sides.flatMap(jointsOf);
+    $('act-motion').hidden = !joint;
+    $('act-motion').onclick = () => startPhysiology(joint);
+  });
   $('physio-speed').onchange = e => { if (run) run.speed = Number(e.target.value); };
   $('physio-quit').onclick = () => {
     const viewer = run?.viewer;

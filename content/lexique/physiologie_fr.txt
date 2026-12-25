@@ -32,3 +32,42 @@ duodenum | Duodénum, foie et pancréas | La bile produite par le foie émulsion
 grele | Intestin grêle | La digestion s'y achève et la plupart des nutriments y sont absorbés. La segmentation brasse le contenu.
 colon | Côlon | Les résidus y sont concentrés et stockés temporairement.
 rectum | Élimination | La défécation élimine les matières non digérées.
+@vivant | Corps vivant : cœur et respiration
+= OpenStax, Anatomy and Physiology 2e, §19.3 et §22.3
+> https://openstax.org/books/anatomy-and-physiology-2e/pages/19-3-cardiac-cycle
+ensemble | Cœur et poumons ensemble | Le cœur se contracte et chasse le sang pendant que le diaphragme et les côtes font entrer puis sortir l'air. Les deux rythmes sont distincts : le cœur bat plusieurs fois pendant une seule respiration.
+@coude | Mouvement du coude
+= OpenStax, Anatomy and Physiology 2e, chapitre 11 (muscles du membre supérieur), et fiches musculaires
+> https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-muscles-of-the-pectoral-girdle-and-upper-limbs
+flexion | Flexion | Le brachial et le biceps brachial fléchissent l'avant-bras sur le bras, et le brachio-radial y participe. En se raccourcissant, ils s'épaississent.
+extension | Extension | Le triceps brachial, principal extenseur du coude, aidé par l'anconé, ramène l'avant-bras dans le prolongement du bras.
+@genou | Mouvement du genou
+= OpenStax, Anatomy and Physiology 2e, chapitre 11 (muscles du membre inférieur), et fiches musculaires
+> https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs
+flexion | Flexion | Les ischio-jambiers, c'est-à-dire le biceps fémoral, le semi-tendineux et le semi-membraneux, fléchissent la jambe. Le sartorius, le gracile, le poplité et le gastrocnémien y participent.
+extension | Extension | Le quadriceps fémoral, formé du droit fémoral et des trois vastes, étend la jambe. Il agit sur le tibia par la patella et le ligament patellaire.
+@cheville | Mouvement de la cheville
+= OpenStax, Anatomy and Physiology 2e, chapitre 11 (muscles du membre inférieur), et fiches musculaires
+> https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs
+plantaire | Flexion plantaire | Le gastrocnémien et le soléaire tirent sur le calcanéus par le tendon calcanéen : la pointe du pied s'abaisse, comme pour se mettre sur la pointe des pieds.
+dorsale | Flexion dorsale | Le tibial antérieur relève le dos du pied vers la jambe.
+@epaule | Mouvement de l'épaule
+= OpenStax, Anatomy and Physiology 2e, chapitre 11 (muscles du membre supérieur), et fiches musculaires
+> https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-muscles-of-the-pectoral-girdle-and-upper-limbs
+abduction | Abduction | Le deltoïde élève le bras sur le côté, aidé par le supra-épineux, qui maintient aussi la tête de l'humérus dans la cavité glénoïdale. Dans la réalité, la scapula tourne en même temps ; ici, elle reste immobile.
+adduction | Adduction | Le grand dorsal, le grand rond et le grand pectoral ramènent le bras élevé vers le tronc.
+@avantbras | Pronation et supination
+= OpenStax, Anatomy and Physiology 2e, chapitre 11 (muscles du membre supérieur), et fiches musculaires
+> https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-muscles-of-the-pectoral-girdle-and-upper-limbs
+pronation | Pronation | Le rond pronateur et le carré pronateur font tourner le radius autour de l'ulna : la paume se tourne vers l'arrière.
+supination | Supination | Le supinateur et le biceps brachial ramènent le radius à côté de l'ulna : la paume regarde de nouveau vers l'avant.
+@poignet | Mouvement du poignet
+= OpenStax, Anatomy and Physiology 2e, chapitre 11 (muscles du membre supérieur), et fiches musculaires
+> https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-muscles-of-the-pectoral-girdle-and-upper-limbs
+flexion | Flexion | Le fléchisseur radial du carpe, le long palmaire et le fléchisseur ulnaire du carpe portent la paume vers l'avant-bras.
+extension | Extension | Les extenseurs radiaux du carpe, long et court, et l'extenseur ulnaire du carpe portent le dos de la main vers l'avant-bras.
+@hanche | Mouvement de la hanche
+= OpenStax, Anatomy and Physiology 2e, chapitre 11 (muscles du membre inférieur), et fiches musculaires
+> https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs
+flexion | Flexion | Le grand psoas et l'iliaque fléchissent la cuisse sur le bassin ; le droit fémoral et le sartorius y aident.
+extension | Extension | Le grand fessier étend la cuisse, avec les ischio-jambiers : chef long du biceps fémoral, semi-tendineux et semi-membraneux.

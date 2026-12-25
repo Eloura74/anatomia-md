@@ -12,7 +12,7 @@ const config = JSON.parse(await readFile(path.join(ROOT, 'vercel.json'), 'utf8')
 const HEADERS = Object.fromEntries(config.headers[0].headers.map(h => [h.key, h.value]));
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
-  '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.jpg': 'image/jpeg',
+  '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.opus': 'audio/ogg', '.jpg': 'image/jpeg',
   '.bin': 'application/octet-stream', '.txt': 'text/plain; charset=utf-8',
 };
 

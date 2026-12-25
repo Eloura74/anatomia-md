@@ -3,6 +3,7 @@
 // Tout est illustratif : durees, amplitudes et trajets sont simplifies.
 
 import { female } from '../../body/sex.js';
+import { JOINTS, shownDuring, acting, framing } from './motion.js';
 
 const en = re => part => re.test(part.en);
 const id = re => part => re.test(part.id);
@@ -53,6 +54,24 @@ const duodenum = en(/^duodenum( |$)/), glands = en(female ? /liver|gallbladder|p
 const smallBowel = en(/^jejunum$|^ileum( terminal)?$/), colon = en(female ? /colon|caecum|appendix/ : /^colon$/), rectum = en(/^rectum$/);
 const tract = part => [teeth, esophagus, stomach, duodenum, glands, smallBowel, colon, rectum].some(test => test(part));
 const lit = (test, extra = {}) => [test, { alpha: 1, ...glow(LIT, 1.6), ...extra }];
+
+// ---- Mouvements articulaires : le muscle qui agit s'allume, son antagoniste passe au bleu.
+const RELAXED = [0.03, 0.2, 0.9];
+function movement(id) {
+  const joint = JOINTS[id], working = acting(id, 'flexor'), opposite = acting(id, 'extensor');
+  const [first, second] = Object.keys(joint.phases);
+  const lit = (test, strength = 0.9) => [test, glow(ACTIVE, strength)];
+  const dim = test => [test, glow(RELAXED, 0.55)];
+  return {
+    motion: id,
+    show: shownDuring(id),
+    frame: framing(id),
+    view: joint.view,
+    base: [],
+    legend: [[css(ACTIVE), 'muscle qui agit'], [css(RELAXED), 'muscle opposé']],
+    phases: { [first]: [lit(working), dim(opposite)], [second]: [lit(opposite), dim(working)] },
+  };
+}
 
 // show : 'solid' | 'ghost' | false, pour le corps entier.
 export const SCENARIOS = {
@@ -107,4 +126,22 @@ export const SCENARIOS = {
     },
     frame: tract,
   },
+  // Coeur et respiration ensemble, en continu. Rythmes choisis pour la lecture, pas mesures.
+  vivant: {
+    live: true,
+    show: part => (heart(part) || [diaphragm, intercostals, ribs, sternum, lungs, airways].some(test => test(part))
+      || part.layer === 3 || part.layer === 4 ? 'solid' : part.layer === 2 ? 'ghost' : false),
+    base: [[intercostals, { alpha: 0.08 }], [ribs, { alpha: 0.22 }], [sternum, { alpha: 0.22 }], [lungs, { alpha: 0.16 }], [diaphragm, { alpha: 0.5 }]],
+    view: [0.42, 0.06, 1],
+    breathing: inhaled,
+    beating: heart,
+    legend: [[css(RED), 'sang riche en oxygène'], [css(BLUE), 'sang pauvre en oxygène']],
+    wave: { around: en(/^wall of heart$/), frequency: 75 },
+    phases: {
+      ensemble: [[arteries, { flow: 1, ...glow(RED, 0.8) }], [veins, { flow: -1, ...glow(BLUE, 0.8) }],
+        [pulmonaryArtery, { flow: 1, ...glow(BLUE, 1) }], [pulmonaryVein, { flow: -1, ...glow(RED, 1) }], [heart, glow(RED, 0.45)]],
+    },
+    frame: part => lungs(part) || diaphragm(part) || heart(part),
+  },
+  ...Object.fromEntries(Object.keys(JOINTS).map(id => [id, movement(id)])),
 };

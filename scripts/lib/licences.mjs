@@ -32,6 +32,11 @@ const MODELS = [
   '  (ouvrage sous licence CC BY-NC-SA 4.0 ; aucun texte ni image recopie) ;',
   '- Uberon, ontologie anatomique, https://uberon.org, licence CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/) :',
   '  definitions reformulees en francais, identifiant du terme cite sur chaque fiche.',
+  '',
+  'Voix : textes enregistres a l avance avec une synthese vocale (aucune voix en direct, aucun envoi).',
+  'Modele Kokoro-82M (hexgrad), licence Apache 2.0, https://huggingface.co/hexgrad/Kokoro-82M',
+  'Voix francaise ff_siwis, entrainee sur la base SIWIS (Universite d Edimbourg), CC BY 4.0,',
+  'https://datashare.is.ed.ac.uk/handle/10283/2353',
 ];
 const LIBRARIES = [['three', 'LICENSE'], ['three-mesh-bvh', 'LICENSE'], ['meshoptimizer', 'LICENSE.md'], ['qrcode-generator', 'LICENSE'], ['@fontsource/chakra-petch', 'LICENSE']];
 

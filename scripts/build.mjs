@@ -119,6 +119,17 @@ export async function build({ offline = true } = {}) {
   await writeFile(out('sw.js'), (await text(source('pwa/sw.js'))).replaceAll('__BUILD__', version));
   await cp(source('static'), PATHS.public, { recursive: true });
   await writeFile(out('licences.txt'), notices);
+  // Textes enregistres : ceux du depot (visites, animations, organes), plus le jeu complet s'il a ete produit ici.
+  await mkdir(out('voice'), { recursive: true });
+  const clips = new Set();
+  for (const folder of [PATHS.voice, PATHS.voiceFull]) {
+    if (!await exists(folder)) continue;
+    for (const name of (await readdir(folder)).filter(n => n.endsWith('.opus'))) {
+      await cp(path.join(folder, name), out('voice', name));
+      clips.add(name.slice(0, -5));
+    }
+  }
+  await writeFile(out('voice', 'index.json'), JSON.stringify({ keys: [...clips].sort() }));
   await mkdir(out('fonts'), { recursive: true });
   for (const [name, file] of Object.entries(FONTS)) await cp(file, out('fonts', name));
 

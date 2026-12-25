@@ -93,6 +93,12 @@ sources rendent ces mesures **approximatives** : deux structures peuvent être d
 Illustration pédagogique : mouvements, durées, couleurs et tracés sont choisis pour la lisibilité. Ce n'est ni une
 simulation ni une mesure.
 
+## Mouvements articulaires (non validés)
+Coude, genou, cheville. L'axe est calculé sur le maillage (largeur de l'extrémité basse de l'humérus ou du fémur,
+ligne des malléoles) ; les muscles sont déformés par calcul. À faire vérifier par un anatomiste : position des axes,
+trajet des muscles en fin de course, liste des muscles montrés comme agissant et opposés, texte de chaque phase.
+Les textes reprennent les actions des fiches musculaires et le chapitre 11 d'OpenStax.
+
 ## Mode relecture
 Il permet à un anatomiste de noter « Exact », « À corriger » ou « Je doute » sur chaque nom et chaque texte et
 d'exporter ses remarques. **Aucun avis donné dans l'application ne change le statut « non validé »** : les

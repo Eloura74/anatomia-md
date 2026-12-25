@@ -69,6 +69,12 @@ pièces d'organe.
 **Un texte, un nom ou une visite** : modifier `content/lexique/`, puis `npm run sync:unreal` et `npm test`.
 Citer la source ; ne rien présenter comme relu tant qu'un professionnel ne l'a pas fait.
 
+**La voix** : après avoir changé un texte lu (visite, animation, fiche), refaire les enregistrements (commandes en tête
+de `scripts/voice/record.py`). `npm test` signale une phase d'animation sans son.
+
+**Un mouvement articulaire** : `features/physiology/motion.js` (`JOINTS` : axe, os mobiles, muscles et leur rôle) et
+son texte dans `content/lexique/physiologie_fr.txt`.
+
 **Une route serveur** : `server/app.mjs`, la logique dans `server/lib/`, un essai dans `tests/unit/`.
 
 **Les modèles 3D** (rarement) :

@@ -1,0 +1,35 @@
+// Liste des textes que l'application peut lire a voix haute, a partir du site construit (public/data).
+// usage : node scripts/voice/collect.mjs liste.json
+import { readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { PATHS } from '../lib/paths.mjs';
+import { spoken, voiceKey } from '../../shared/voice-key.mjs';
+
+const json = async name => JSON.parse(await readFile(path.join(PATHS.public, 'data', name), 'utf8'));
+const out = new Map();
+function add(group, ...texts) {
+  for (const raw of texts.flat()) {
+    const text = spoken(raw);
+    if (!text) continue;
+    const key = voiceKey(text), known = out.get(key);
+    if (known && known.text !== text) throw new Error(`Deux textes ont la meme empreinte : ${known.text} / ${text}`);
+    if (!known) out.set(key, { key, group, text });
+  }
+}
+const cap = s => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
+
+const [male, female, organs] = await Promise.all(['atlas.json', 'atlas_f.json', 'organs.json'].map(json));
+// Les textes guides d'abord : ce sont eux que le depot garde (assets/voice).
+add('guide', male.tours.flatMap(t => t.steps.map(s => s.text)), male.physiology.flatMap(p => p.phases.map(s => s.text)));
+add('guide', Object.values(male.cards).flatMap(card => card.split('\n').filter(l => l.startsWith('•')).map(l => l.slice(1))));
+add('muscles', 'Origine', 'Terminaison', 'Innervation', 'Action', 'À noter');
+add('muscles', male.muscles.list.flatMap(m => [m.origin, m.insertion, m.nerve, m.action, m.note]));
+add('fiches', 'Situation', 'Rôle', 'À repérer', 'En clinique');
+add('fiches', male.anatomy.list.flatMap(c => [c.what.join(' '), c.where || [], c.role || [], c.marks || [], c.clinic || []].flat()));
+for (const set of [male.parts, male.groups, female.parts, female.groups, ...organs.organs.map(o => o.parts)]) add('noms', set.map(p => cap(p.fr)));
+add('noms', organs.organs.map(o => o.fr));
+
+const list = [...out.values()];
+await writeFile(process.argv[2] || 'textes-voix.json', JSON.stringify(list, null, 1));
+const count = list.reduce((sum, item) => ({ ...sum, [item.group]: (sum[item.group] || 0) + 1 }), {});
+console.log(list.length, 'textes', JSON.stringify(count));
