@@ -38,6 +38,23 @@ Aucune relecture anatomique ni validation spécialisée. Usage clinique exclu.
 - Les pages lues (theodora.com) ne mentionnent pas toutes l'auteur ni l'édition sur la page elle-même : comparer à
   une édition imprimée ou numérisée de *Gray's Anatomy* (1918) lors de la relecture.
 
+## Pré-contrôle par IA du 25/12/2026 (ce n'est pas une validation)
+Déclenché par une critique du contenu (rédigée par un autre assistant), dont les points ont été vérifiés avant d'agir.
+
+- **Muscles** : innervation et action comparées aux tables d'anatomie de Texas Tech (lues sous forme de résumé par un
+  outil, pas mot à mot) et, pour certains points, à Radiopaedia, StatPearls et Elsevier. 54 fiches sur 206 corrigées ;
+  chacune cite sa source moderne (ligne `+` dans `muscles_fr.txt`, liste dans `scripts/lib/content.mjs`).
+  Erreurs de fond trouvées : éversion absente du court fibulaire, extension de hanche absente des ischio-jambiers,
+  niveaux C6-C7 au lieu de C8-T1 pour les muscles de la main innervés par le médian, chef profond du court
+  fléchisseur du pouce, élévateurs des côtes (nerfs et action), nerfs des obturateur interne, jumeaux et carré fémoral.
+- **Textes** : déglutition (seul le temps buccal est volontaire), côlon sigmoïde dans la visite, vitamines produites par
+  les bactéries, soutiens de l'utérus, conduits lactifères (les sources divergent, les deux sont citées), placenta.
+- **Non fait** : origines et terminaisons comparées seulement dans les grandes lignes ; niveaux radiculaires repris de
+  Gray non vérifiés hors des corrections ; fiches d'anatomie (664) et noms français non recontrôlés ; modèles 3D non
+  contrôlés.
+- **Restent à trancher** (sources divergentes, fiche inchangée) : niveaux du coccygien, du grand psoas, du long de la
+  tête et des droits antérieur et latéral de la tête.
+
 ## Fiches d'anatomie
 - Rédigées **par une IA** à partir des passages du manuel OpenStax et des définitions Uberon cités sur chaque fiche.
   Des erreurs de lecture, de résumé ou de traduction sont possibles ; certaines précisions (rattachement d'une petite
@@ -86,5 +103,5 @@ Détail et motifs : `content/lexique/corrections_source.json`. Ces erreurs montr
 pas fiables sans relecture : d'autres peuvent subsister, en particulier parmi les structures profondes.
 Avant tout usage d'enseignement officiel, faire relire `docs/relecture_noms.csv` par un anatomiste.
 
-Un tableau de relecture classé par priorité (291 points, 25/12/2026) a été préparé à part pour l'auteur ; il ne contient
-aucun avis : rien n'est relu tant qu'un professionnel ne l'a pas rempli et que les corrections ne sont pas reportées ici.
+Un tableau de relecture classé par priorité (291 points, 25/12/2026) a été préparé à part pour l'auteur, avec une colonne
+« Pré-contrôle IA » ; ses colonnes « Avis » sont vides : rien n'est relu tant qu'un professionnel ne l'a pas rempli et que les corrections ne sont pas reportées ici.

@@ -99,7 +99,8 @@ https://openstax.org/books/anatomy-and-physiology/pages/23-3-the-mouth-pharynx-a
 Source : OpenStax, Anatomy and Physiology, §23.5
 https://openstax.org/books/anatomy-and-physiology/pages/23-5-the-small-and-large-intestines
 @large intestine
-• Termine l'absorption de l'eau et des nutriments, synthétise certaines vitamines, forme et élimine les selles.
+• Termine l'absorption de l'eau et des nutriments, forme et élimine les selles.
+• Les bactéries qu'il héberge synthétisent certaines vitamines.
 • Diamètre d'environ 7,5 cm.
 • Quatre régions : cæcum, côlon (ascendant, transverse, descendant, sigmoïde), rectum et canal anal.
 
@@ -141,32 +142,38 @@ https://openstax.org/books/anatomy-and-physiology-2e/pages/20-5-circulatory-path
 • Utérus : organe musculaire qui accueille et nourrit l'embryon ; environ 7 cm de long sur 5 cm de large hors grossesse.
 • Trois régions : le fond, au-dessus de l'abouchement des trompes, le corps, et le col qui fait saillie dans le vagin.
 • Paroi en trois couches : périmétrium, myomètre (muscle lisse) et endomètre, qui s'épaissit à chaque cycle.
-• Maintenu notamment par les ligaments larges, ronds et utéro-sacrés.
+• Soutenu d'abord par le plancher pelvien, puis par les ligaments cardinaux (paracervix) et utéro-sacrés ; les ligaments larges et ronds jouent un rôle secondaire.
 • Ovaires : deux glandes de 2 à 3 cm, qui produisent les ovocytes et des hormones.
 • Trompes utérines : isthme, ampoule (lieu habituel de la fécondation) et infundibulum bordé de franges.
 
 Source : OpenStax, Anatomy and Physiology 2e, §27.2
 https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system
+Source : StatPearls, anatomie de l’utérus
+https://www.ncbi.nlm.nih.gov/books/NBK557575/
 @female breast
 • Organe annexe de l'appareil reproducteur, dont la fonction est la lactation.
 • La glande mammaire est une glande sudoripare modifiée, organisée en lobes.
-• Le lait quitte le sein par le mamelon, grâce à 15 à 20 conduits lactifères précédés chacun d'un sinus lactifère.
+• Le lait arrive au mamelon par les conduits lactifères. Le manuel OpenStax en décrit 15 à 20, précédés d'un sinus lactifère ; une échographie de femmes allaitantes (Ramsay, 2005) en trouve environ 9, sans sinus typiques.
 • L'aréole est la zone pigmentée qui entoure le mamelon.
 • Le tissu adipeux autour des lobes détermine la taille du sein, sans effet sur la quantité de lait produite.
 • Des ligaments suspenseurs relient le tissu mammaire au derme.
 
 Source : OpenStax, Anatomy and Physiology 2e, §27.2
 https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system
+Source : Ramsay et al., J Anat 2005
+https://pubmed.ncbi.nlm.nih.gov/15960763/
 @female placenta
 • Organe temporaire de la grossesse, formé de tissus de l'embryon et de tissus maternels.
 • Sa mise en place est achevée entre la 14e et la 16e semaine.
 • Il assure les échanges nutritifs et respiratoires, l'élimination des déchets et une fonction hormonale.
 • Le cordon ombilical contient deux artères, qui portent le sang du fœtus au placenta, et une veine, qui ramène le sang oxygéné.
-• Les sangs maternel et fœtal échangent des substances sans échange de cellules sanguines.
+• Les sangs maternel et fœtal ne se mélangent normalement pas : les échanges se font à travers la barrière placentaire, que de petits nombres de cellules franchissent néanmoins.
 • Il laisse passer des substances nocives, comme l'alcool, la nicotine et certains agents infectieux.
 
 Source : OpenStax, Anatomy and Physiology 2e, §28.2
 https://openstax.org/books/anatomy-and-physiology-2e/pages/28-2-embryonic-development
+Source : Trafic de cellules entre mère et fœtus, revue
+https://pmc.ncbi.nlm.nih.gov/articles/PMC10072000
 @female pelvis
 • Le bassin réunit les deux os coxaux, le sacrum et le coccyx.
 • Chaque os coxal résulte de la fusion de trois os : l'ilium, l'ischium et le pubis.

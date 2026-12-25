@@ -26,7 +26,7 @@ expiration | Expiration | Au repos elle est passive : les muscles se relâchent 
 = OpenStax, Anatomy and Physiology 2e, §23.2
 > https://openstax.org/books/anatomy-and-physiology-2e/pages/23-2-digestive-system-processes-and-regulation
 bouche | Bouche | La mastication fragmente les aliments et les mêle à la salive, dont les enzymes commencent la digestion chimique.
-oesophage | Œsophage | La déglutition, volontaire, pousse le bol alimentaire. Le péristaltisme, involontaire, le fait ensuite progresser par des ondes de contraction.
+oesophage | Œsophage | La déglutition commence par un temps buccal volontaire ; les temps pharyngien et œsophagien sont réflexes. Dans l'œsophage, les ondes du péristaltisme font progresser le bol alimentaire.
 estomac | Estomac | Il brasse les aliments avec les sucs gastriques et forme le chyme, libéré peu à peu dans le duodénum.
 duodenum | Duodénum, foie et pancréas | La bile produite par le foie émulsionne les graisses. Le suc pancréatique, riche en bicarbonates, neutralise l'acidité du chyme.
 grele | Intestin grêle | La digestion s'y achève et la plupart des nutriments y sont absorbés. La segmentation brasse le contenu.

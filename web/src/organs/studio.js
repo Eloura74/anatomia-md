@@ -92,10 +92,12 @@ export function createStudio({ catalog, cards, loadOrgan, toast, save, quiz, loc
     }
     const list = document.createElement('ul'), source = document.createElement('p');
     source.className = 'meta';
+    const names = [];
     for (const line of text.split('\n')) {
       if (line.startsWith('•')) list.append(Object.assign(document.createElement('li'), { textContent: line.slice(1).trim() }));
-      else if (line.startsWith('Source')) source.textContent = `${line} · non relue`;
+      else if (line.startsWith('Source')) names.push(line);
     }
+    source.textContent = `${names.join(' · ')} · non relue`;
     return [list, source];
   }
 

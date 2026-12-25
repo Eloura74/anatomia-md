@@ -19,6 +19,23 @@ export async function cards() {
   return Object.fromEntries([...out].map(([k, v]) => [k, v.join('\n')]));
 }
 
+// Sources modernes ayant servi a corriger des fiches de muscles (ligne `+ cle`).
+const ELSEVIER = 'https://www.elsevier.com/resources/anatomy/muscular-system/';
+const TTUHSC = 'https://anatomy.ttuhscep.edu/anatomytables/';
+export const CHECKS = {
+  ttu: ['Tables anatomiques, Texas Tech', `${TTUHSC}muscles_alpha.html`],
+  ttuMembreSup: ['Tables du membre supérieur, Texas Tech', `${TTUHSC}muscles_upperlimb.html`],
+  nasal: ['Elsevier, muscle nasal', `${ELSEVIER}muscles-of-head/nasalis-muscle/21380`],
+  elevateurs: ['Radiopaedia, élévateurs des côtes', 'https://www.radiopaedia.org/articles/levator-costarum-muscle?lang=us'],
+  intertransversaires: ['Radiopaedia, intertransversaires', 'https://www.radiopaedia.org/articles/intertransversarii-muscle-group?lang=us'],
+  diaphragme: ['StatPearls, diaphragme', 'https://www.ncbi.nlm.nih.gov/books/NBK519558/'],
+  longpalmaire: ['Elsevier, long palmaire', 'https://elsevier.com/resources/anatomy/muscular-system/muscles-of-upper-limb/palmaris-longus-muscle/20264'],
+  courtflechisseur: ['Radiopaedia, court fléchisseur du pouce', 'https://radiopaedia.org/articles/flexor-pollicis-brevis-muscle'],
+  thenar: ['Elsevier, niveaux du nerf médian', `${ELSEVIER}muscles-of-upper-limb/flexor-pollicis-brevis/22001`],
+  ulnaire: ['StatPearls, nerf ulnaire', 'https://www.ncbi.nlm.nih.gov/books/NBK499892/'],
+  adducteurs: ['Rotation par les adducteurs : désaccord entre auteurs', 'https://informahealthcare.com/doi/abs/10.1080/09593980600927385'],
+};
+
 // Fiches des muscles : une entree par muscle, rattachee aux noms anglais des pieces (sans left / right).
 const FIELDS = { O: 'origin', T: 'insertion', N: 'nerve', A: 'action', R: 'note' };
 export async function muscles() {
@@ -34,7 +51,11 @@ export async function muscles() {
       }
     } else if (line.startsWith('=')) current.title = line.slice(1).trim();
     else if (line.startsWith('>')) current.url = `https://theodora.com/anatomy/${line.slice(1).trim()}.html`;
-    else if (line.trim()) {
+    else if (line.startsWith('+')) {
+      const source = CHECKS[line.slice(1).trim()];
+      assert.ok(current && source, `source de muscle inconnue : ${line}`);
+      (current.checks ||= []).push(source);
+    } else if (line.trim()) {
       const field = FIELDS[line[0]];
       assert.ok(current && field && line[1] === ' ', `ligne de muscle illisible : ${line}`);
       current[field] = line.slice(2).trim();

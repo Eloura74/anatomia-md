@@ -26,8 +26,8 @@ ileum | L'iléon est le dernier segment de l'intestin grêle.
 cecum | Le cæcum reçoit le contenu de l'iléon et poursuit l'absorption de l'eau et des sels.
 ascending colon | Le côlon monte du côté droit : côlon ascendant.
 transverse colon | Il traverse l'abdomen : côlon transverse.
-descending colon | Puis il redescend du côté gauche : côlon descendant.
-rectum | Le rectum précède le canal anal.
+descending colon | Puis il redescend du côté gauche : côlon descendant, prolongé par le côlon sigmoïde, en forme de S.
+rectum | Le côlon sigmoïde rejoint le rectum, qui précède le canal anal.
 @Trajet de l'air
 =Source : OpenStax, Anatomy and Physiology 2e, §22.1 ; Anatomy and Physiology, §22.2
 nose | L'air entre par le nez, qui le réchauffe, l'humidifie et le filtre.

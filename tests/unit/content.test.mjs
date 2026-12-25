@@ -42,7 +42,14 @@ test('fiches des muscles : chaque nom existe dans le modele et chaque entree est
   for (const muscle of list) {
     assert.ok(muscle.title && muscle.url?.startsWith('https://theodora.com/anatomy/'), `sans titre ou sans source : ${muscle.name}`);
     assert.ok(muscle.origin || muscle.nerve || muscle.note, `entree vide : ${muscle.name}`);
+    for (const [title, url] of muscle.checks || []) assert.ok(title && url.startsWith('https://'), `source de correction : ${muscle.name}`);
   }
+  // Erreurs de 1918 corrigees : elles ne doivent pas revenir.
+  const card = name => list[index[name]];
+  assert.match(card('fibularis brevis').action, /éversion/);
+  assert.match(card('diaphragm').nerve, /C3 à C5/);
+  assert.match(card('abductor pollicis brevis').nerve, /C8, T1/);
+  assert.ok(card('fibularis brevis').checks.length);
 });
 
 test('corps feminin : chaque piece a un nom francais, gauche et droite sont du bon cote', async () => {

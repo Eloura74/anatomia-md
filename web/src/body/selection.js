@@ -21,7 +21,13 @@ function muscleBlock(muscle) {
   for (const [field, title] of MUSCLE_FIELDS) if (muscle[field]) list.append(el('dt', title), el('dd', muscle[field]));
   const source = el('p', 'D’après H. Gray, Anatomy of the Human Body, 1918 (domaine public)', { className: 'source' });
   source.append(' · ', el('a', 'voir la page', { href: muscle.url, target: '_blank', rel: 'noopener' }));
-  const nodes = [list, source, el('p', 'Relevé et traduit automatiquement d’un ouvrage ancien, non relu par un professionnel de santé.', { className: 'meta' })];
+  const nodes = [list, source];
+  if (muscle.checks) {
+    const fixed = el('p', 'Corrigé le 25/12/2026 par comparaison avec : ', { className: 'source' });
+    muscle.checks.forEach(([title, url], i) => fixed.append(i ? ' ; ' : '', el('a', title, { href: url, target: '_blank', rel: 'noopener' })));
+    nodes.push(fixed);
+  }
+  nodes.push(el('p', 'Relevé et traduit automatiquement d’un ouvrage ancien, non relu par un professionnel de santé.', { className: 'meta' }));
   if (muscle.shared) nodes.unshift(el('p', `Fiche commune : ${muscle.title}`, { className: 'meta' }));
   return nodes;
 }
@@ -75,7 +81,7 @@ export function showSheet(concept) {
     for (const line of found.text.split('\n')) {
       if (line.startsWith('•')) list.append(el('li', line.slice(1).trim()));
       else if (line.startsWith('http')) source.append(' · ', el('a', 'voir la page', { href: line, target: '_blank', rel: 'noopener' }));
-      else if (line.startsWith('Source')) source.append(line);
+      else if (line.startsWith('Source')) source.append(source.hasChildNodes() ? ' · ' : '', line);
     }
     card.append(list, source, el('p', 'Fiche non relue par un professionnel de santé.', { className: 'meta' }));
     if (anatomy && completes && hasDetails(anatomy)) card.append(...anatomyNodes(anatomy, false));

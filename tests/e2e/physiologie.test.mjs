@@ -96,6 +96,10 @@ test('fiche musculaire : quatre rubriques, source citee, et fiche commune pour u
   assert.match(await s.page.textContent('#card'), /non relu/);
   await run(() => window.atlas.choose(window.atlas.concepts.find(c => c.en === 'clavicular part of left pectoralis major')));
   assert.match(await s.page.textContent('#card'), /Fiche commune : Muscle grand pectoral/);
+  // Une fiche corrigee cite la source moderne qui a servi.
+  await run(() => window.atlas.choose(window.atlas.concepts.find(c => c.en === 'left fibularis brevis')));
+  assert.match(await s.page.textContent('#card'), /éversion/);
+  assert.match(await s.page.textContent('#card'), /Corrigé le 25\/12\/2026/);
 });
 
 test('aucune erreur dans la console', () => assert.deepEqual(s.errors, []));
