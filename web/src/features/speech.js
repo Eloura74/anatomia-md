@@ -42,7 +42,13 @@ export function pause() {
 
 export function hush() {
   turn++;
-  audio?.pause();
+  if (audio) {
+    // Le son lache son fichier avant que l'adresse disparaisse, sinon un chargement en cours echoue.
+    audio.onended = audio.onerror = null;
+    audio.pause();
+    audio.removeAttribute('src');
+    audio.load();
+  }
   audio = null;
   if (url) URL.revokeObjectURL(url);
   url = null;

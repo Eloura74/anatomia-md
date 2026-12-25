@@ -2,6 +2,7 @@
 // qui croisent l'articulation se raccourcissent (et s'epaississent, a volume constant) ou se plient autour d'elle.
 // Rien n'est simule : ni ligaments, ni glissement des surfaces, ni force ; les amplitudes sont choisies pour la lecture.
 import * as THREE from 'three';
+import { ARM, createRig } from './rig.js';
 
 const smooth = (from, to, x) => { const t = Math.min(1, Math.max(0, (x - from) / (to - from))); return t * t * (3 - 2 * t); };
 const named = re => part => re.test(part.en);
@@ -12,8 +13,8 @@ const named = re => part => re.test(part.en);
 // mobile, a partir de laquelle un muscle "chord" tourne avec l'os. 'skin' : chaque point suit l'os dont il est le plus
 // proche, fixe ou mobile, avec un passage progressif (muscles larges ou courts, attaches multiples).
 const HAND = /^right (scaphoid|lunate|triquetral|pisiform|trapezium|trapezoid|capitate|hamate)$|metacarpal bone$|phalanx of right (thumb|.* finger)$/;
-const TRUNK = /^right scapula$|^right clavicle$|\brib$|sternum$|manubrium|vertebra$|^sacrum$|^right hip bone$/;
 const skin = (re, role) => ({ re, mode: 'skin', role });
+const rig = (re, role) => ({ re, mode: 'rig', role });
 export const JOINTS = {
   coude: {
     axis: ['right humerus', 0.03],
@@ -63,16 +64,59 @@ export const JOINTS = {
     ],
   },
   epaule: {
-    axis: 'humeral head',
-    bones: part => (HAND.test(part.en) && /right/.test(part.en)) || /^right (humerus|radius|ulna)$/.test(part.en),
-    fixed: TRUNK,
+    chain: true,
     view: [-0.3, 0.08, 1],
     frame: /^right (humerus|scapula|clavicle|radius)$|^left clavicle$/,
-    phases: { abduction: [0, -1.35], adduction: [-1.35, 0] },
-    flexing: 'abduction',
+    space: [[-0.28, 0, 0], [0, 0.25, 0]],
+    phases: { abduction: [[0], [-2]], adduction: [[-2], [0]] },
     muscles: [
-      skin(/^right supraspinatus$|^(clavicular|acromial|spinal) part of right deltoid$/, 'flexor'),
-      skin(/^right (latissimus dorsi|teres major)$|^(sternocostal|abdominal) part of right pectoralis major$/, 'extensor'),
+      rig(/^right supraspinatus$|^(clavicular|acromial|spinal) part of right deltoid$|^right serratus anterior$|^(descending|ascending) part of right trapezius$/, 'flexor'),
+      rig(/^right (latissimus dorsi|teres major)$|^(sternocostal|abdominal) part of right pectoralis major$/, 'extensor'),
+    ],
+  },
+  main: {
+    chain: true,
+    view: [-0.5, 0.05, 1],
+    frame: /^right .*metacarpal bone$|phalanx of right (thumb|.* finger)$/,
+    phases: { flexion: [[-0.1], [1]], extension: [[1], [-0.1]] },
+    muscles: [
+      rig(/^(humeroulnar|radial) head of right flexor digitorum superficialis$|^right flexor (digitorum profundus|pollicis longus)$/, 'flexor'),
+      rig(/^right extensor (digitorum|digiti minimi|indicis|pollicis longus|pollicis brevis)$/, 'extensor'),
+    ],
+  },
+  cou: {
+    chain: true,
+    view: [-1, 0.05, 0.75],
+    frame: /cervical vertebra$|^mandible$|^occipital bone$|^frontal bone$|clavicle$/,
+    space: [[0, 0, -0.03], [0, 0.02, 0.08]],
+    phases: { flexion: [[0, -1.05], [0.75, 0]], extension: [[0.75, 0], [-0.6, 0]], rotation: [[-0.6, 0], [0, -1.05]] },
+    // Selon la phase, le meme muscle agit ou s'oppose.
+    acting: {
+      flexion: [/sternocleidomastoid$|longus capitis$/, /splenius capitis$|semispinalis capitis$/],
+      extension: [/splenius capitis$|semispinalis capitis$/, /sternocleidomastoid$|longus capitis$/],
+      rotation: [/^left sternocleidomastoid$|^right splenius capitis$/, /^right sternocleidomastoid$|^left splenius capitis$/],
+    },
+    muscles: [
+      rig(/^(left|right) (sternocleidomastoid|longus capitis)$/, 'flexor'),
+      rig(/^(left|right) (splenius|semispinalis) capitis$/, 'extensor'),
+    ],
+  },
+  tronc: {
+    chain: true,
+    hide: ARM,
+    view: [-1, 0.06, 0.6],
+    frame: /lumbar vertebra$|\brib$|hip bone$|^sacrum$/,
+    space: [[-0.1, 0, 0], [0, 0.2, 0.4]],
+    phases: { flexion: [[0, 0.5], [0.95, 0]], extension: [[0.95, 0], [-0.4, 0]], inclinaison: [[-0.4, 0], [0, 0.5]] },
+    acting: {
+      flexion: [/rectus abdominis$|external oblique$/, /iliocostalis|longissimus/],
+      extension: [/iliocostalis|longissimus/, /rectus abdominis$|external oblique$/],
+      inclinaison: [/^right (external oblique|iliocostalis.*|longissimus.*|quadratus lumborum)$/, /^left (external oblique|iliocostalis.*|longissimus.*|quadratus lumborum)$/],
+    },
+    muscles: [
+      rig(/^(left|right) (rectus abdominis|external oblique)$/, 'flexor'),
+      rig(/^(left|right) (iliocostalis (lumborum|thoracis)|longissimus thoracis)$/, 'extensor'),
+      rig(/^(left|right) quadratus lumborum$|^linea alba$/, 'none'),
     ],
   },
   avantbras: {
@@ -213,6 +257,10 @@ function skinWeights(rest, index, fixed, moving) {
 // parts : descriptions des pieces ; renvoie { set(angle), restore() }.
 export function createMotion(viewer, parts, id) {
   const joint = JOINTS[id];
+  if (joint.chain) {
+    const chain = createRig(viewer, parts, id, part => !!muscleOf(id, part));
+    return { ...chain, near: i => chain.near(i) || joint.frame.test(parts[i].en) };
+  }
   const positionsOf = en => {
     const item = viewer.parts[parts.findIndex((p, i) => p.en === en && viewer.parts[i])];
     if (!item) throw new Error(`piece absente : ${en}`);
@@ -345,6 +393,12 @@ export function createMotion(viewer, parts, id) {
 }
 
 // Pieces montrees pendant un mouvement : le squelette et les muscles concernes.
-export const shownDuring = id => part => (muscleOf(id, part) || part.layer === 2 ? 'solid' : false);
-export const acting = (id, role) => part => muscleOf(id, part)?.role === role;
+export const shownDuring = id => part => (!JOINTS[id].hide?.test(part.en) && (muscleOf(id, part) || part.layer === 2) ? 'solid' : false);
+// Muscles qui agissent et muscles opposes pendant une phase.
+export function acting(id, phase) {
+  const { acting: roles, phases } = JOINTS[id];
+  if (roles) return roles[phase].map(re => part => !!muscleOf(id, part) && re.test(part.en));
+  const role = wanted => part => muscleOf(id, part)?.role === wanted, both = [role('flexor'), role('extensor')];
+  return Object.keys(phases)[0] === phase ? both : both.reverse();
+}
 export const framing = id => named(JOINTS[id].frame);

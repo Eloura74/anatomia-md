@@ -16,6 +16,7 @@ import { holoMaterial } from './holo/materials.js';
 import { createProjector, holoBackdrop } from './holo/projector.js';
 import { createPyramid, createAnaglyph } from './projection.js';
 import { isSoftware, rendererName } from './gpu.js';
+import { Still } from './still.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -58,7 +59,8 @@ export class Viewer {
     const key = new THREE.DirectionalLight('#fff1e2', 2.3); key.position.set(-1.2, 1.3, 1.4);
     const fill = new THREE.DirectionalLight('#cfe0ff', 0.7); fill.position.set(1.6, 0.1, 0.8);
     const back = new THREE.DirectionalLight('#9fc9ff', 1.6); back.position.set(0.9, 0.9, -1.6);
-    for (const light of [key, fill, back]) { this.camera.add(light); this.camera.add(light.target); light.target.position.set(0, 0, -1); }
+    this.lamps = [key, fill, back];
+    for (const light of this.lamps) { this.camera.add(light); this.camera.add(light.target); light.target.position.set(0, 0, -1); }
     this.scene.add(this.camera);
 
     this.controls = new OrbitControls(this.camera, canvas);
@@ -311,6 +313,10 @@ export class Viewer {
     this.invalidate();
   }
 
+  // "Studio photo" : l'image s'affine a l'arret. Seulement en rendu classique, en qualite non economique.
+  setStill(on) { this.photo = on; this.invalidate(); }
+  get refining() { return this.photo && this.quality && !(this.auto && this.weak) && this.style === 'classic' && !this.flat; }
+
   backdrop() { return this.style === 'classic' ? this.stage : NIGHT; }
 
   holoRender(sharp) {
@@ -492,6 +498,13 @@ export class Viewer {
   render(sharp) {
     if (this.flat) return this.flat.render(this.projection === 'pyramid' ? [this.floor, this.projector].filter(o => o?.visible) : []);
     if (this.style !== 'classic') return this.holoRender(sharp);
+    if (sharp && this.refining) {
+      // Demande d'image finie (capture, impression) : toutes les passes d'un coup.
+      this.still ||= new Still(this);
+      this.still.reset();
+      while (this.still.step());
+      return this.still.present();
+    }
     // L'occlusion ambiante ne s'applique qu'aux vues sans transparence.
     if (sharp && this.quality && !this.hasGhosts) this.composer.render();
     else this.renderer.render(this.scene, this.camera);
@@ -535,9 +548,21 @@ export class Viewer {
       this.tick(now);
       if (this.dirty) {
         this.dirty = false;
+        this.still?.reset();
         this.watch(now);
         this.render(false);
         this.sharpPending = this.quality && this.style === 'classic' && !this.flat;
+      } else if (this.sharpPending && this.refining && now - this.lastChange > 200) {
+        this.still ||= new Still(this);
+        const more = this.still.step();
+        this.still.present();
+        // Un appareil trop lent s'en tient a quelques passes : la page doit rester vive.
+        if (this.still.count > 3) this.lag = Math.max(this.lag * 0.8, now - this.stillAt);
+        else this.lag = 0;
+        this.stillAt = now;
+        this.sharpPending = more && !(this.still.count >= 12 && this.lag > 160);
+        // En qualite automatique, un appareil sans vraie carte graphique y renonce : la page passe avant l'image.
+        if (this.auto && this.still.count === 6 && this.lag > 90) { this.weak = true; this.sharpPending = true; }
       } else if (this.sharpPending && now - this.lastChange > 260) {
         // Image au repos : occlusion ambiante pour detacher les reliefs.
         this.sharpPending = false;

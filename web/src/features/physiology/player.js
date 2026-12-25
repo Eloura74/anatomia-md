@@ -11,6 +11,7 @@ import { setMode, leaveModes, onLeave, closePopovers, popover, inStudio, syncCli
 import { showSheet, sheetExtensions } from '../../body/selection.js';
 import { narrate, hush, soundOn, setSound, canSpeak, onVoices } from '../speech.js';
 import { createMotion, muscleOf, jointsOf, JOINTS } from './motion.js';
+import { Flow } from '../../engine/flow.js';
 import { clearEffects, rest, setEffect, wave } from '../../engine/effects.js';
 import { addCommands } from '../commands.js';
 import { SCENARIOS } from './scenarios.js';
@@ -121,7 +122,10 @@ export async function startPhysiology(id, at = 0) {
   $('physio-scrub-box').hidden = $('physio-focus').hidden = !run.motion;
   $('physio-focus').setAttribute('aria-pressed', 'false');
   for (const name of ['physio-prev', 'physio-next']) $(name).hidden = text.phases.length < 2;
-  if (!viewer.physiologyHook) { viewer.physiologyHook = true; viewer.onFrame.push(now => frame(viewer, now)); }
+  if (!viewer.physiologyHook) { viewer.physiologyHook = true;
+    viewer.onFrame.push(now => frame(viewer, now));
+    for (const event of ['pointerdown', 'wheel']) viewer.canvas.addEventListener(event, () => { if (run) run.held = true; }, { passive: true });
+  }
   document.body.classList.add('physiology');
   $('physio').hidden = false;
   $('physio-trace-box').hidden = !scenario.trace;
@@ -142,6 +146,8 @@ export async function startPhysiology(id, at = 0) {
 function aim() {
   const { scenario, viewer, parts } = run;
   const frameBox = scenario.frame ? viewer.visibleBox(i => scenario.frame(parts[i])) : viewer.visibleBox();
+  // Place pour le mouvement : le cadre est pris sur la position de depart.
+  if (scenario.space && !frameBox.isEmpty()) { frameBox.min.add(new THREE.Vector3(...scenario.space[0])); frameBox.max.add(new THREE.Vector3(...scenario.space[1])); }
   if (!frameBox.isEmpty()) viewer.flyTo(frameBox.expandByScalar(scenario.organ ? 0 : 0.04), new THREE.Vector3(...(scenario.view || [0.12, 0.05, 1])));
 }
 
@@ -151,6 +157,7 @@ export function stopPhysiology() {
   run = null;
   hush();
   motion?.restore();
+  viewer.flow?.clear();
   clearEffects(viewer);
   document.body.classList.remove('physiology');
   $('physio').hidden = true;
@@ -173,8 +180,39 @@ function showPhase(n) {
   [...$('physio-steps').children].length === count || $('physio-steps').replaceChildren(...run.text.phases.map(() => el('i')));
   [...$('physio-steps').children].forEach((dot, i) => dot.classList.toggle('on', i <= run.phase));
   showScene();
+  startFlow();
   apply(run.playing ? 0 : 1);
   watcher?.({ scenario: run.text.id, id: phase.id, text: phase.text });
+}
+
+// Point de depart d'un flux : un repere du modele, ou l'origine de l'onde.
+function flowStart(from, { box }) {
+  const middle = box.getCenter(new THREE.Vector3());
+  if (Array.isArray(from)) return new THREE.Vector3(...from);
+  if (from === 'top') middle.y = box.max.y;
+  else if (from === 'front') middle.z = box.max.z;
+  else if (from === 'inner') middle.x = Math.abs(box.min.x) < Math.abs(box.max.x) ? box.min.x : box.max.x;
+  else return wave.uFlowOrigin.value;
+  return middle;
+}
+function startFlow() {
+  const { viewer, targets, phase } = run;
+  const streams = viewer.parts.flatMap((item, i) => {
+    const effect = item && targets[phase][i];
+    return effect?.flow ? [{ item, direction: Math.sign(effect.flow), color: effect.glow[3] ? effect.glow.slice(0, 3) : [1, 0.25, 0.2], from: flowStart(effect.from, item) }] : [];
+  });
+  if (!viewer.flow && !streams.length) return;
+  viewer.flow ||= new Flow(viewer);
+  viewer.flow.set(streams);
+}
+
+// Travelling lent, tant que personne n'a pris la main sur la vue.
+const SPIN = new THREE.Vector3(0, 1, 0);
+function drift(dt) {
+  const { viewer } = run;
+  if (run.held || calm.matches || viewer.flight || viewer.renderer.xr.isPresenting) return;
+  run.drift = (run.drift || 0) + dt;
+  viewer.camera.position.sub(viewer.controls.target).applyAxisAngle(SPIN, Math.cos(run.drift * 0.4) * 0.07 * dt).add(viewer.controls.target);
 }
 
 // Pieces visibles. Dans un mouvement, on peut n'en garder que le membre, ou qu'un seul muscle.
@@ -220,8 +258,8 @@ function live() {
 
 // Position de l'articulation dans la phase, de 0 a 1.
 function pose(fraction) {
-  const [from, to] = JOINTS[run.scenario.motion].phases[run.text.phases[run.phase].id];
-  run.motion.set(from + (to - from) * fraction);
+  const [from, to] = JOINTS[run.scenario.motion].phases[run.text.phases[run.phase].id], mix = (a, b) => a + (b - a) * fraction;
+  run.motion.set(Array.isArray(from) ? from.map((a, i) => mix(a, to[i])) : mix(from, to));
   $('physio-scrub').value = Math.round(fraction * 1000);
 }
 
@@ -259,6 +297,8 @@ function frame(viewer, now) {
     run.elapsed += dt * run.speed;
     run.clock += dt * run.speed;
     wave.uFlowTime.value += dt * run.speed;
+    viewer.flow?.step(dt * run.speed);
+    drift(dt);
     if (run.elapsed >= SECONDS && !run.speaking && !run.scenario.live) return showPhase(run.phase + 1);
     apply(Math.min(1, run.elapsed / SECONDS));
   }

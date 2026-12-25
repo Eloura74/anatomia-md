@@ -36,13 +36,16 @@ for (const [id, bone, check] of [
   ['epaule', 'right radius', (from, to) => to[0] < from[0] - 0.1 && to[1] > from[1] + 0.1],
   ['hanche', 'right tibia', (from, to) => to[2] > from[2] + 0.2],
   ['poignet', 'right third metacarpal bone', (from, to) => to[2] > from[2] + 0.02],
+  ['main', 'distal phalanx of right middle finger', (from, to) => to[1] > from[1] + 0.03],
+  ['cou', 'mandible', (from, to) => to[1] < from[1] - 0.02 && to[2] > from[2] - 0.05],
+  ['tronc', 'body of sternum', (from, to) => to[2] > from[2] + 0.12 && to[1] < from[1] - 0.05],
   // Pronation : le pouce, lateral, passe en dedans.
   ['avantbras', 'distal phalanx of right thumb', (from, to) => to[0] > from[0] + 0.05],
 ]) {
   test(`${id} : l os mobile bouge dans le bon sens, le cote gauche ne bouge pas, puis tout revient`, async () => {
     const name = id === 'cheville' ? await run(() => window.atlas.meta.parts.find(p => /metatarsal/.test(p.en) && p.mesh.max[0] < 0).en) : bone;
     const start = await fingerprint(), from = await centre(name);
-    const left = ['genou', 'cheville', 'hanche'].includes(id) ? 'left tibia' : 'left radius', still = await centre(left);
+    const left = !['coude', 'epaule', 'poignet', 'avantbras', 'main'].includes(id) ? 'left tibia' : 'left radius', still = await centre(left);
     await open(id);
     await scrub(1000);
     assert.ok(check(from, await centre(name)), `${name} : ${from} puis ${await centre(name)}`);
@@ -82,6 +85,44 @@ test('corps vivant : les poumons respirent, puis tout revient', async () => {
   assert.ok(seen.size > 2, [...seen].join(' '));
   await quit();
   assert.equal(await lung(), 1);
+});
+
+test('epaule : la scapula tourne avec le bras ; cou : la rotation porte le menton a droite', async () => {
+  const scapula = await centre('right scapula');
+  await open('epaule');
+  await scrub(1000);
+  const moved = await centre('right scapula');
+  assert.ok(Math.hypot(...moved.map((x, i) => x - scapula[i])) > 0.01);
+  await quit();
+  await run(() => window.atlas.startPhysiology('cou', 2));
+  const chin = await centre('mandible');
+  await scrub(1000);
+  assert.ok((await centre('mandible'))[0] < Math.min(chin[0], 0) - 0.02);
+  await quit();
+});
+
+test('particules : elles restent dans les conduits, avancent, puis disparaissent', async () => {
+  for (const [id, phase] of [['circulation', 0], ['urine', 1], ['vision', 1]]) {
+    await run(x => window.atlas.startPhysiology(...x), [id, phase]);
+    const read = () => run(() => { const { flow } = window.atlas.viewer; return { n: flow.particles.length, shown: flow.points.visible, at: [...flow.points.geometry.attributes.position.array.slice(0, 60)] }; });
+    const first = await read();
+    assert.ok(first.n > 100 && first.shown, `${id} : ${first.n}`);
+    assert.ok(first.at.every(Number.isFinite));
+    await s.page.waitForTimeout(1500);
+    assert.notDeepEqual((await read()).at, first.at);
+    await quit();
+    assert.equal(await run(() => window.atlas.viewer.flow.points.visible), false);
+  }
+});
+
+test('studio photo : l image s affine a l arret, puis repart de zero des que la vue bouge', async () => {
+  await run(() => window.atlas.prefs.set('quality', 'haute'));
+  await s.page.waitForFunction(() => window.atlas.viewer.still?.count >= 6);
+  // Rien ne doit etre laisse derriere : lumieres et cadrage d'origine.
+  const after = await run(() => { const v = window.atlas.viewer; return [v.still.sun.visible, v.lamps[0].intensity, v.scene.environmentIntensity, !!v.camera.view?.enabled]; });
+  assert.deepEqual(after, [false, 2.3, 0.42, false]);
+  await run(() => window.atlas.prefs.set('quality', 'eco'));
+  assert.equal(await run(() => window.atlas.viewer.refining), false);
 });
 
 test('narration : le texte enregistre est charge et surligne, et la voix se coupe', async () => {

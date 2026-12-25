@@ -196,6 +196,17 @@ export async function physiology() {
   return out;
 }
 
+// Tutoriel : chapitres et etapes (textes seulement).
+export async function tutorial() {
+  const out = [];
+  for (const line of await lines('tutoriel_fr.txt')) {
+    const parts = line.replace(/^@/, '').split('|').map(p => p.trim());
+    if (line.startsWith('@')) out.push({ id: parts[0], title: parts[1], steps: [] });
+    else if (parts.length === 3) out.at(-1).steps.push({ id: parts[0], title: parts[1], text: parts[2] });
+  }
+  return out;
+}
+
 // Parcours d'apprentissage : une liste de structures et d'animations. La construction echoue si un nom n'existe pas.
 export async function paths(names, animations) {
   const out = [];

@@ -308,3 +308,21 @@ body:is(.studio, .projecting, .quizzing) #probe { display: none; }
   #print-sheet a { color: #111; }
   #print-sheet .credit { border-top: 1px solid #bbb; padding-top: 6px; margin-top: 14px; }
 }
+
+/* ---------- Tutoriel ---------- */
+#tuto { position: fixed; left: 0; top: 0; z-index: 60; width: min(380px, calc(100vw - 16px)); padding: 14px 16px 16px; background: var(--solid); color: var(--ink); border: 1px solid var(--accent); border-radius: 14px; box-shadow: 0 18px 50px rgb(0 0 0 / .45); transition: transform .28s cubic-bezier(.2, .8, .2, 1); }
+#tuto h3 { margin: 10px 0 4px; font: 400 21px/1.2 var(--serif); }
+#tuto p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink); }
+#tuto #tuto-state { min-height: 1.5em; margin: 6px 0 8px; font-size: 13px; color: var(--accent); }
+#tuto .row { margin-top: 12px; }
+#tuto [aria-pressed="false"] { color: var(--faint); }
+.tuto-head { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+.tuto-head select { flex: 1; min-width: 0; padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--solid); color: var(--accent); font: inherit; font-weight: 600; }
+#tuto-ring { position: fixed; z-index: 59; pointer-events: none; border: 2px solid var(--accent); border-radius: 12px; box-shadow: 0 0 0 200vmax rgb(4 8 14 / .5); transition: left .28s, top .28s, width .28s, height .28s, box-shadow .4s; }
+#tuto-ring.clear { box-shadow: 0 0 0 200vmax rgb(4 8 14 / 0); }
+@keyframes tuto-ok { 40% { box-shadow: 0 0 0 5px var(--tint), 0 18px 50px rgb(0 0 0 / .45); } }
+#tuto.ok { animation: tuto-ok .6s; }
+.lead-door { border-color: var(--accent) !important; background: var(--tint) !important; }
+body.tutoring #gpu-pill { display: none; }
+@media (max-width: 860px) { #tuto { padding: 10px 12px 12px; } #tuto h3 { font-size: 18px; margin-top: 6px; } #tuto p { font-size: 13px; } #tuto .row { margin-top: 8px; } #tuto .row button { padding-inline: 8px; } }
+@media (prefers-reduced-motion: reduce) { #tuto, #tuto-ring { transition: none; } #tuto.ok { animation: none; } }

@@ -15,7 +15,7 @@ left ventricle | Le ventricule gauche l'éjecte vers tout le corps.
 aortic valve | Il passe la valve aortique.
 aorta | L'aorte le distribue à la circulation générale.
 @Trajet des aliments
-=Source : OpenStax, Anatomy and Physiology, §23.5 et §23.6 ; Anatomy and Physiology 2e, §23.1
+=Source : OpenStax, Anatomy and Physiology, §23.5 et §23.6 ; Anatomy and Physiology 2e, §23.1 ; comparé par une IA à StatPearls, NBK537103
 mouth | La digestion commence dans la bouche : les dents et la langue broient, les glandes salivaires amorcent la digestion chimique.
 esophagus | L'œsophage conduit les aliments vers l'estomac.
 stomach | L'estomac les brasse.
@@ -29,7 +29,7 @@ transverse colon | Il traverse l'abdomen : côlon transverse.
 descending colon | Puis il redescend du côté gauche : côlon descendant, prolongé par le côlon sigmoïde, en forme de S.
 rectum | Le côlon sigmoïde rejoint le rectum, qui précède le canal anal.
 @Trajet de l'air
-=Source : OpenStax, Anatomy and Physiology 2e, §22.1 ; Anatomy and Physiology, §22.2
+=Source : OpenStax, Anatomy and Physiology 2e, §22.1 ; Anatomy and Physiology, §22.2 ; comparé par une IA à StatPearls, NBK534789
 nose | L'air entre par le nez, qui le réchauffe, l'humidifie et le filtre.
 trachea | Après le pharynx et le larynx, il descend par la trachée.
 right main bronchus;left main bronchus | La trachée se divise en deux bronches principales, une par poumon.

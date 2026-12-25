@@ -95,9 +95,14 @@ simulation ni une mesure.
 
 ## Mouvements articulaires (non validés)
 Épaule, coude, avant-bras, poignet, hanche, genou, cheville. L'axe est calculé sur le maillage (extrémité ou tête des
-os, ligne des malléoles) ; à l'épaule, la scapula reste immobile, ce qui est faux dans la réalité ; les muscles sont déformés par calcul. À faire vérifier par un anatomiste : position des axes,
+os, ligne des malléoles) ; à l'épaule, la scapula suit un rapport moyen de 1 pour 2 ; les muscles sont déformés par calcul. À faire vérifier par un anatomiste : position des axes,
 trajet des muscles en fin de course, liste des muscles montrés comme agissant et opposés, texte de chaque phase.
 Les textes reprennent les actions des fiches musculaires et le chapitre 11 d'OpenStax.
+
+Doigts, cou, tronc et épaule sont des chaînes d'articulations (`rig.js`) dont la répartition des angles est simplifiée : cou,
+moitié de la flexion au crâne et à l'atlas, moitié de la rotation entre atlas et axis (StatPearls NBK557516) ; tronc, angles
+égaux sur les vertèbres lombaires et thorax rigide. Les particules suivent la ligne centrale des conduits du modèle : ni
+vitesse, ni débit, ni taille à l'échelle ; en digestion, le sens dans le grêle est choisi d'après la position du cæcum.
 
 ## Relations et questions (non validées)
 Les liens (attaches, nerfs) sont reconnus dans le texte des fiches musculaires par `scripts/lib/muscle-links.mjs`, puis
@@ -106,8 +111,9 @@ servent aux questions « Comprendre ». Une erreur de fiche devient donc une err
 ## Organes, circulation, respiration : comparaison à StatPearls (25/12/2026, par une IA, extraits lus par recherche)
 Corrigés : lobes du foie et volume de bile, dimensions du rein et nombre de néphrons, anneaux de la trachée, longueur de
 l'intestin grêle, capacité de la vessie. Sans changement : cœur, aorte, thymus, vésicule, diaphragme, cycle cardiaque, circulation,
-respiration. **Non comparés** : digestion, visites « aliments » et « air », encéphale, estomac, œsophage, langue, poumon,
-fémur, bassin.
+respiration, digestion, visites « aliments » et « air », encéphale, œsophage, langue, poumon, fémur, bassin. Nuancé : capacité de
+l'estomac (2 à 3 litres ; OpenStax donne jusqu'à 4). Semi-épineux de la tête : les sources divergent sur le sens de la
+rotation, la fiche le dit.
 
 ## Mode relecture
 Il permet à un anatomiste de noter « Exact », « À corriger » ou « Je doute » sur chaque nom et chaque texte et

@@ -8,10 +8,11 @@ import { startQuiz } from '../body/exercise.js';
 export function welcome() {
   // Sans memoire locale, l'accueil ne doit pas revenir a chaque visite.
   let seen = '1';
-  try { seen = localStorage.getItem('anatomia.intro'); } catch { /* stockage indisponible */ }
+  // Le tutoriel est propose une fois, meme a qui connaissait une version anterieure.
+  try { seen = localStorage.getItem('anatomia.intro') && localStorage.getItem('anatomia.tutoriel'); } catch { /* stockage indisponible */ }
   if (seen) return;
   const dialog = $('intro');
-  dialog.addEventListener('close', () => write('anatomia.intro', read('anatomia.intro', 1)));
+  dialog.addEventListener('close', () => { write('anatomia.intro', 1); write('anatomia.tutoriel', read('anatomia.tutoriel', { vu: 1 })); });
   for (const door of dialog.querySelectorAll('[data-door]')) door.onclick = () => {
     dialog.close();
     if (door.dataset.door === 'organs') setMode('studio');

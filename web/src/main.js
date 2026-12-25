@@ -40,6 +40,7 @@ import { bindRevision } from './features/revision.js';
 import { bindSpeech } from './features/speech.js';
 import { bindRelations, showNerve } from './features/relations.js';
 import { bindLearn } from './features/learn/panel.js';
+import { bindTutorial, startTutorial } from './features/tutorial/player.js';
 import { bindSlices, slicePoint, sliceState } from './features/slices/panel.js';
 import { bindProbe } from './features/probe/panel.js';
 import { bindPrint } from './features/print.js';
@@ -70,6 +71,7 @@ function setupPrefs() {
 function applyLook(viewer, prefs, changed) {
   if (!changed || changed === 'stage') viewer.setStage(prefs.stage);
   if (!changed || changed === 'quality') viewer.setQuality(prefs.quality);
+  if (!changed || changed === 'still') viewer.setStill(prefs.still === 'photo');
   if (!changed || changed === 'render') applyRender(prefs.render, [viewer]);
 }
 
@@ -101,6 +103,7 @@ function bindUi() {
   bindPhysiology();
   bindRelations();
   bindLearn();
+  bindTutorial();
   bindPerformance();
   $('btn-capture').onclick = capture;
   $('btn-help').onclick = () => $('help').showModal();
@@ -177,7 +180,7 @@ async function main() {
   // Acces pour les essais automatises.
   window.atlas = {
     state, viewer: app.viewer, concepts, choose, startTour, startQuiz, preset, PRESETS, refresh, isolate, reset, sliceState, slicePoint,
-    studio: app.studio, setMode, quiz, account: app.account, prefs: app.prefs, startPhysiology, showNerve, meta: app.meta, startXR, xrSession,
+    studio: app.studio, setMode, quiz, account: app.account, prefs: app.prefs, startPhysiology, showNerve, startTutorial, meta: app.meta, startXR, xrSession,
   };
 
   const inClass = bindClasse(); // seulement avec une adresse de classe

@@ -1,5 +1,20 @@
 # Changelog
 
+## 3.5.0 (25/12/2026, branche `v3`)
+**Ajouts**
+- Tutoriel interactif au premier démarrage : 9 chapitres, 31 étapes faites dans la vraie application, avec « Montrez-moi »
+  et la voix. Il se relance depuis l'accueil, l'aide ou Ctrl + K, chapitre par chapitre.
+- Mouvements : doigts, cou (flexion, extension, rotation), tronc (flexion, extension, inclinaison).
+- Physiologie : trajet de l'urine, de l'œil au cortex.
+- Particules qui suivent la ligne centrale des vaisseaux, des bronches, du tube digestif, des uretères et des nerfs optiques.
+- « Studio photo » : ombres douces et contours lissés dès que la vue s'arrête (Apparence, « Image à l'arrêt »).
+- Travelling lent pendant les animations, jusqu'à ce que vous preniez la vue en main.
+
+**Corrections**
+- Épaule : la scapula et la clavicule bougent avec le bras.
+- Les 29 derniers textes de physiologie, de visites et de fiches générales sont comparés à StatPearls ; capacité de l'estomac
+  nuancée ; semi-épineux de la tête : divergence des sources signalée.
+
 ## 3.4.0 (25/12/2026, branche `v3`)
 **Ajouts**
 - Sept mouvements animés : épaule, coude, avant-bras, poignet, hanche, genou, cheville. Curseur de position, vitesse,

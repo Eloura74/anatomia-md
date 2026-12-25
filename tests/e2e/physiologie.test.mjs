@@ -20,11 +20,11 @@ const altered = viewer => run(where => {
   }).length;
 }, viewer);
 
-test('le corps propose douze animations, chacune avec sa source', async () => {
-  assert.equal(await s.page.locator('#physio-list button').count(), 5);
-  assert.equal(await s.page.locator('#motion-list button').count(), 7);
+test('le corps propose dix-sept animations, chacune avec sa source', async () => {
+  assert.equal(await s.page.locator('#physio-list button').count(), 7);
+  assert.equal(await s.page.locator('#motion-list button').count(), 10);
   const sources = await run(() => window.atlas.meta.physiology.map(p => p.source));
-  assert.ok(sources.every(source => /OpenStax/.test(source)));
+  assert.ok(sources.every(source => /OpenStax|StatPearls/.test(source)));
 });
 
 test('respiration : pieces isolees, avance phase par phase, puis tout revient', async () => {

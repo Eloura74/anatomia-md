@@ -36,6 +36,11 @@ const organs = both(layer(6), not(part => heart(part) || lungs(part) || airways(
 const arteries = both(layer(3), not(en(/pulmonary/))), veins = both(layer(4), not(en(/pulmonary/)));
 const pulmonaryArtery = both(layer(3), en(/pulmonary/)), pulmonaryVein = both(layer(4), en(/pulmonary/));
 
+// Air dans les voies respiratoires : du haut de la trachee vers les bronches, ou l'inverse.
+const AIR = [0.25, 0.8, 1];
+const air = direction => ({ flow: direction, alpha: 0.45, from: 'top', ...glow(AIR, 0.7) });
+const CAECUM = [-0.08, 0.87, 0.12]; // jonction de l'ileon et du colon, dans ce modele
+
 const diaphragm = en(/^diaphragm$/), intercostals = en(/intercostal muscle$/);
 const ribs = en(/ rib$|costal cartilage$/), sternum = en(/sternum$|xiphoid|manubrium/);
 // Les cotes s'ecartent de l'axe du thorax.
@@ -55,11 +60,16 @@ const smallBowel = en(/^jejunum$|^ileum( terminal)?$/), colon = en(female ? /col
 const tract = part => [teeth, esophagus, stomach, duodenum, glands, smallBowel, colon, rectum].some(test => test(part));
 const lit = (test, extra = {}) => [test, { alpha: 1, ...glow(LIT, 1.6), ...extra }];
 
+const URINE = [1, 0.72, 0.08], SIGNAL = [0.2, 1, 0.75];
+const kidneys = en(/^(left|right) kidney$/), renalArteries = en(/renal artery$/), renalVeins = en(/renal vein$/), ureters = en(/ureter$/);
+const bladder = en(/^urinary bladder$/), urethra = en(/^urethra$/), greatVessels = en(/^descending aorta$|^inferior vena cava$/);
+const eyes = en(/^eyeball$/), opticNerves = en(/optic nerve$/), chiasm = en(/^optic chiasm$/), opticTracts = en(/optic tract$/);
+const geniculate = en(/lateral geniculate body$/), occipital = en(/occipital lobe$/);
+
 // ---- Mouvements articulaires : le muscle qui agit s'allume, son antagoniste passe au bleu.
 const RELAXED = [0.03, 0.2, 0.9];
 function movement(id) {
-  const joint = JOINTS[id], working = acting(id, 'flexor'), opposite = acting(id, 'extensor');
-  const [first, second] = Object.keys(joint.phases);
+  const joint = JOINTS[id];
   const lit = (test, strength = 0.9) => [test, glow(ACTIVE, strength)];
   const dim = test => [test, glow(RELAXED, 0.55)];
   return {
@@ -67,9 +77,10 @@ function movement(id) {
     show: shownDuring(id),
     frame: framing(id),
     view: joint.view,
+    space: joint.space,
     base: [],
     legend: [[css(ACTIVE), 'muscle qui agit'], [css(RELAXED), 'muscle opposé']],
-    phases: { [first]: [lit(working), dim(opposite)], [second]: [lit(opposite), dim(working)] },
+    phases: Object.fromEntries(Object.keys(joint.phases).map(phase => { const [working, opposite] = acting(id, phase); return [phase, [lit(working), dim(opposite)]]; })),
   };
 }
 
@@ -97,18 +108,19 @@ export const SCENARIOS = {
     // Dans les poumons les couleurs s'inversent : l'artere pulmonaire porte le sang pauvre en oxygene.
     base: [[pulmonaryArtery, { alpha: 0.2, ...glow(BLUE, 1.6) }], [pulmonaryVein, { alpha: 0.2, ...glow(RED, 1.6) }]],
     phases: {
-      arteres: [[heart, glow(RED, 0.6)], [arteries, { flow: 1, ...glow(RED, 1.1) }], [veins, { alpha: 0.18 }]],
-      tissus: [[arteries, { flow: 1, ...glow(RED, 0.7) }], [veins, { flow: -1, ...glow(BLUE, 0.7) }], [organs, { solid: true, alpha: 0.13, ...glow(ACTIVE, 0.25) }]],
-      veines: [[heart, glow(BLUE, 0.6)], [veins, { flow: -1, ...glow(BLUE, 1.1) }], [arteries, { alpha: 0.18 }]],
-      aller: [[pulmonaryArtery, { flow: 1, alpha: 1, ...glow(BLUE, 1.8) }], [heart, glow(BLUE, 0.5)], [lungs, { solid: true, alpha: 0.2 }], [part => arteries(part) || veins(part), { alpha: 0.15 }]],
-      retour: [[pulmonaryVein, { flow: -1, alpha: 1, ...glow(RED, 1.8) }], [heart, glow(RED, 0.5)], [lungs, { solid: true, alpha: 0.2 }], [part => arteries(part) || veins(part), { alpha: 0.15 }]],
+      arteres: [[heart, glow(RED, 0.6)], [arteries, { flow: 1, alpha: 0.5, ...glow(RED, 0.9) }], [veins, { alpha: 0.18 }]],
+      tissus: [[arteries, { flow: 1, alpha: 0.5, ...glow(RED, 0.7) }], [veins, { flow: -1, alpha: 0.5, ...glow(BLUE, 0.7) }], [organs, { solid: true, alpha: 0.13, ...glow(ACTIVE, 0.25) }]],
+      veines: [[heart, glow(BLUE, 0.6)], [veins, { flow: -1, alpha: 0.5, ...glow(BLUE, 0.9) }], [arteries, { alpha: 0.18 }]],
+      aller: [[pulmonaryArtery, { flow: 1, alpha: 0.55, ...glow(BLUE, 1.4) }], [heart, glow(BLUE, 0.5)], [lungs, { solid: true, alpha: 0.2 }], [part => arteries(part) || veins(part), { alpha: 0.15 }]],
+      retour: [[pulmonaryVein, { flow: -1, alpha: 0.55, ...glow(RED, 1.4) }], [heart, glow(RED, 0.5)], [lungs, { solid: true, alpha: 0.2 }], [part => arteries(part) || veins(part), { alpha: 0.15 }]],
     },
     frame: part => heart(part) || part.layer === 3 || part.layer === 4,
   },
   respiration: {
     show: part => ([diaphragm, intercostals, ribs, sternum, lungs, airways].some(test => test(part)) ? 'solid' : part.layer === 2 ? 'ghost' : false),
-    base: [[intercostals, { alpha: 0.4 }], [ribs, { alpha: 0.6 }], [lungs, { alpha: 0.8 }]],
-    phases: { inspiration: inhaled, suivi: inhaled, expiration: [] },
+    base: [[intercostals, { alpha: 0.12 }], [ribs, { alpha: 0.28 }], [sternum, { alpha: 0.28 }], [lungs, { alpha: 0.2 }], [diaphragm, { alpha: 0.7 }]],
+    legend: [[css(AIR), 'air']],
+    phases: { inspiration: [...inhaled, [airways, air(1)]], suivi: [...inhaled, [airways, air(1)]], expiration: [[airways, air(-1)]] },
     frame: part => lungs(part) || diaphragm(part) || airways(part),
   },
   digestion: {
@@ -117,11 +129,11 @@ export const SCENARIOS = {
     base: [[tract, { alpha: 0.2 }]],
     phases: {
       bouche: [lit(teeth)],
-      oesophage: [lit(esophagus, { flow: 1 })],
+      oesophage: [lit(esophagus, { flow: 1, alpha: 0.5, from: 'top' })],
       estomac: [lit(stomach, { pulse: 0.035 })],
-      duodenum: [lit(duodenum, { flow: 1 }), [glands, { alpha: 0.6, ...glow(BILE, 0.8) }]],
-      grele: [lit(smallBowel, { flow: 1, pulse: 0.012 })],
-      colon: [lit(colon, { flow: 1 })],
+      duodenum: [lit(duodenum, { flow: 1, alpha: 0.5, from: 'top' }), [glands, { alpha: 0.6, ...glow(BILE, 0.8) }]],
+      grele: [lit(en(/^jejunum$/), { flow: 1, alpha: 0.5, pulse: 0.012, from: 'top' }), lit(en(/^ileum/), { flow: -1, alpha: 0.5, pulse: 0.012, from: CAECUM })],
+      colon: [lit(colon, { flow: 1, alpha: 0.5, from: CAECUM })],
       rectum: [lit(rectum)],
     },
     frame: tract,
@@ -138,10 +150,37 @@ export const SCENARIOS = {
     legend: [[css(RED), 'sang riche en oxygène'], [css(BLUE), 'sang pauvre en oxygène']],
     wave: { around: en(/^wall of heart$/), frequency: 75 },
     phases: {
-      ensemble: [[arteries, { flow: 1, ...glow(RED, 0.8) }], [veins, { flow: -1, ...glow(BLUE, 0.8) }],
-        [pulmonaryArtery, { flow: 1, ...glow(BLUE, 1) }], [pulmonaryVein, { flow: -1, ...glow(RED, 1) }], [heart, glow(RED, 0.45)]],
+      ensemble: [[arteries, { flow: 1, alpha: 0.5, ...glow(RED, 0.8) }], [veins, { flow: -1, alpha: 0.5, ...glow(BLUE, 0.8) }],
+        [pulmonaryArtery, { flow: 1, alpha: 0.45, ...glow(BLUE, 1) }], [pulmonaryVein, { flow: -1, alpha: 0.45, ...glow(RED, 1) }], [heart, glow(RED, 0.45)]],
     },
     frame: part => lungs(part) || diaphragm(part) || heart(part),
+  },
+  // Appareil urinaire : le modele n'a ni nephron ni bassinet, l'urine n'est suivie qu'a partir des ureteres.
+  urine: {
+    show: part => ([kidneys, renalArteries, renalVeins, ureters, bladder, urethra, greatVessels].some(test => test(part)) ? 'solid' : part.layer === 2 ? 'ghost' : false),
+    base: [[part => [renalArteries, renalVeins, greatVessels].some(test => test(part)), { alpha: 0.16 }], [part => ureters(part) || bladder(part) || urethra(part), { alpha: 0.4 }], [kidneys, { alpha: 0.75 }]],
+    legend: [[css(URINE), 'urine'], [css(RED), 'sang vers le rein'], [css(BLUE), 'sang qui en repart']],
+    phases: {
+      filtration: [[renalArteries, { flow: 1, alpha: 0.5, from: 'inner', ...glow(RED, 1) }], [renalVeins, { flow: -1, alpha: 0.5, from: 'inner', ...glow(BLUE, 1) }], [kidneys, { alpha: 0.8, ...glow(ACTIVE, 0.5) }]],
+      ureteres: [[kidneys, { alpha: 0.8 }], [ureters, { flow: 1, alpha: 0.5, from: 'top', ...glow(URINE, 0.9) }]],
+      stockage: [[ureters, { flow: 1, alpha: 0.45, from: 'top', ...glow(URINE, 0.6) }], [bladder, { alpha: 0.75, scale: [1.18, 1.3, 1.18], ...glow(URINE, 0.8) }]],
+      miction: [[bladder, { alpha: 0.75, scale: [0.86, 0.72, 0.86], ...glow(ACTIVE, 0.7) }], [urethra, { flow: 1, alpha: 0.5, from: 'top', ...glow(URINE, 1.1) }]],
+    },
+    frame: part => kidneys(part) || bladder(part) || ureters(part),
+  },
+  // Voie visuelle : l'une des rares voies nerveuses completes du modele (sans les radiations optiques).
+  vision: {
+    show: part => ([eyes, opticNerves, chiasm, opticTracts, geniculate, occipital].some(test => test(part)) ? 'solid' : part.layer === 5 && !female ? 'ghost' : false),
+    base: [[part => [eyes, opticNerves, chiasm, opticTracts, geniculate, occipital].some(test => test(part)), { alpha: 0.35 }]],
+    legend: [[css(SIGNAL), 'signal nerveux']],
+    phases: {
+      oeil: [[eyes, { alpha: 0.9, ...glow(SIGNAL, 0.7) }], [opticNerves, { flow: 1, alpha: 0.6, from: 'front', ...glow(SIGNAL, 1) }]],
+      chiasma: [[chiasm, { alpha: 1, ...glow(SIGNAL, 1.6) }], [opticNerves, { flow: 1, alpha: 0.5, from: 'front', ...glow(SIGNAL, 0.7) }], [opticTracts, { flow: 1, alpha: 0.6, from: 'front', ...glow(SIGNAL, 1) }]],
+      relais: [[opticTracts, { flow: 1, alpha: 0.6, from: 'front', ...glow(SIGNAL, 0.8) }], [geniculate, { alpha: 1, ...glow(SIGNAL, 1.6) }]],
+      cortex: [[geniculate, { alpha: 1, ...glow(SIGNAL, 0.8) }], [occipital, { alpha: 1, ...glow(SIGNAL, 0.9) }]],
+    },
+    view: [-0.75, 0.75, 0.6],
+    frame: part => eyes(part) || occipital(part),
   },
   ...Object.fromEntries(Object.keys(JOINTS).map(id => [id, movement(id)])),
 };

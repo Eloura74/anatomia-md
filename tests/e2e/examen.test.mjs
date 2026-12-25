@@ -109,6 +109,8 @@ test('lancement : l eleve s identifie, ne voit aucun nom et repond a tout', asyn
     }
     const q = exam.questions[at];
     await pupil.waitForTimeout(1200);
+    // Le point a toucher se calcule camera arretee.
+    await pupil.waitForFunction(() => !window.atlas.viewer.flight && !window.atlas.viewer.loading);
     await shot(pupil, `eleve-${q.type}-${q.mode || ''}`);
     if (q.type === 'find3d') {
       const point = await pupil.evaluate(els => {

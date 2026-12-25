@@ -24,8 +24,10 @@ Pas de cadriciel : modules JavaScript, three.js, esbuild. Le site est statique ;
 | `body/` | mode « corps entier » : visibilité, sélection, recherche, visites, exercices | core, engine |
 | `organs/` | mode « organes en détail » | core, engine |
 | `features/` | fonctions transversales, une par fichier | body, organs |
-| `features/physiology/` | animations illustratives et leur lecteur ; `motion.js` déforme les maillages des articulations | engine/effects, speech |
+| `features/physiology/` | animations illustratives et leur lecteur ; `motion.js` (une articulation) et `rig.js` (chaînes) déforment les maillages | engine/effects, speech |
 | `features/relations.js` | relations d'une structure (`meta.links`, extrait des fiches par `scripts/lib/muscle-links.mjs`) | body, physiology |
+| `features/tutorial/` | tutoriel interactif : `steps.js` (cible, geste attendu, démonstration), `player.js` (bulle) ; textes dans `content/lexique/tutoriel_fr.txt` | tout |
+| `engine/flow.js`, `engine/still.js` | particules dans les conduits ; image affinée à l'arrêt (« Studio photo ») | three |
 | `features/learn/` | parcours, questions de compréhension, progression | body, quiz, relations |
 | `features/review/` | mode relecture | body, organs |
 | `features/performance/` | test de fluidité | engine |
@@ -109,6 +111,7 @@ les lit dans `assets/anatomy/organs/`.
 | `anatomia.session` | session de compte (si les comptes sont activés) |
 | `anatomia.notes` | notes et favoris |
 | `anatomia.revision` | structures à revoir |
+| `anatomia.tutoriel` | tutoriel déjà proposé, chapitres faits |
 | `anatomia.progression` | réponses par structure, étapes de parcours |
 | `anatomia.voix` | vitesse de la voix, voix coupée ou non |
 | `anatomia.lessons` | cours composés |

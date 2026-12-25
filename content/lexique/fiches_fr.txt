@@ -19,6 +19,8 @@ https://www.ncbi.nlm.nih.gov/books/NBK470256/
 
 Source : OpenStax, Anatomy and Physiology, §22.2
 https://openstax.org/books/anatomy-and-physiology/pages/22-2-the-lungs
+Source : comparé par une IA à StatPearls, poumons
+https://www.ncbi.nlm.nih.gov/books/NBK470197/
 @diaphragm
 • Muscle en forme de dôme situé à la base des poumons et de la cavité thoracique.
 
@@ -73,14 +75,18 @@ https://www.ncbi.nlm.nih.gov/books/NBK482385/
 
 Source : OpenStax, Anatomy and Physiology 2e, §13.2
 https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system
+Source : comparé par une IA à StatPearls, système nerveux central
+https://www.ncbi.nlm.nih.gov/books/NBK542179/
 @stomach
 • Relie l'œsophage à la première partie de l'intestin grêle, le duodénum.
 • Quatre régions : cardia, fundus, corps et pylore.
-• Vide, il a à peu près la taille du poing ; il peut se distendre jusqu'à environ 4 litres.
+• Vide, il a à peu près la taille du poing ; il se distend au cours du repas jusqu'à environ 2 à 3 litres (OpenStax donne jusqu'à 4 litres).
 • La sécrétion du suc gastrique est contrôlée par des nerfs et des hormones.
 
 Source : Anatomy & Physiology 2e (adaptation d'OpenStax, Oregon State University), §23.4
 https://open.oregonstate.education/anatomy2e/chapter/stomach/
+Source : comparé par une IA à StatPearls, estomac
+https://www.ncbi.nlm.nih.gov/books/NBK482334/
 @trachea
 • Conduit qui va du larynx vers les poumons ; l'œsophage le borde en arrière.
 • Soutenu par 16 à 20 anneaux de cartilage en forme de C (18 à 22 selon d'autres auteurs), qui l'empêchent de s'affaisser.
@@ -99,6 +105,8 @@ https://www.ncbi.nlm.nih.gov/books/NBK556044/
 
 Source : OpenStax, Anatomy and Physiology, §23.3
 https://openstax.org/books/anatomy-and-physiology/pages/23-3-the-mouth-pharynx-and-esophagus
+Source : comparé par une IA à StatPearls, sphincter inférieur de l’œsophage
+https://www.ncbi.nlm.nih.gov/books/NBK557452/
 @tongue
 • Organe musculaire du plancher de la bouche, rattaché notamment à la mandibule et à l'os hyoïde.
 • Des muscles intrinsèques changent sa forme ; des muscles extrinsèques, venus de l'extérieur, s'y insèrent.
@@ -106,6 +114,8 @@ https://openstax.org/books/anatomy-and-physiology/pages/23-3-the-mouth-pharynx-a
 
 Source : OpenStax, Anatomy and Physiology, §23.3
 https://openstax.org/books/anatomy-and-physiology/pages/23-3-the-mouth-pharynx-and-esophagus
+Source : comparé par une IA à StatPearls, langue
+https://www.ncbi.nlm.nih.gov/books/NBK507782/
 @small intestine
 • Principal organe de la digestion ; presque toute l'absorption y a lieu.
 • Environ 2,5 cm de diamètre ; sa longueur varie beaucoup selon les personnes et la méthode de mesure : 3 à 5 m en moyenne.
@@ -151,6 +161,8 @@ https://www.ncbi.nlm.nih.gov/books/NBK539748/
 
 Source : OpenStax, Anatomy and Physiology, §8.4
 https://openstax.org/books/anatomy-and-physiology/pages/8-4-bones-of-the-lower-limb
+Source : comparé par une IA à StatPearls, fémur
+https://www.ncbi.nlm.nih.gov/books/NBK532982/
 @aorta
 • La plus grosse artère du corps ; elle naît du ventricule gauche.
 • Quatre segments : aorte ascendante, arc aortique, aorte thoracique et aorte abdominale.
@@ -207,3 +219,5 @@ https://pmc.ncbi.nlm.nih.gov/articles/PMC10072000
 
 Source : OpenStax, Anatomy and Physiology 2e, §8.3
 https://openstax.org/books/anatomy-and-physiology-2e/pages/8-3-the-pelvic-girdle-and-pelvis
+Source : comparé par une IA à StatPearls, os du bassin
+https://www.ncbi.nlm.nih.gov/books/NBK551580/

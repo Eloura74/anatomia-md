@@ -1,0 +1,42 @@
+; Tutoriel interactif : @ identifiant | chapitre     puis une etape par ligne : identifiant | titre | texte
+; Ce que chaque etape montre et attend est decrit dans web/src/features/tutorial/steps.js.
+@bouger | Se déplacer
+tourner | Tournez autour du corps | Glissez sur le corps avec la souris ou un doigt pour le faire tourner.
+zoomer | Approchez-vous | Tournez la molette, ou écartez deux doigts : le zoom suit votre curseur.
+choisir | Choisissez une structure | Cliquez sur un muscle ou un os. Sa fiche s'ouvre à côté.
+@fiche | Lire une fiche
+fiche | La fiche | Origine, terminaison, innervation, action, ou rôle et situation : chaque fiche cite ses sources. Rien n'a encore été relu par un professionnel de santé.
+ecouter | Écoutez-la | Cliquez sur « Écouter la fiche ». Le passage lu est surligné, et la voix fonctionne sans Internet.
+relations | Suivez les relations | Os d'attache, nerf, mouvement : cliquez sur un lien pour passer d'une structure à l'autre.
+isoler | Isolez-la | « Isoler » ne garde que la structure choisie. Un double clic sur le corps fait la même chose.
+chercher | Cherchez par le nom | Écrivez un nom en français ou en anglais, par exemple « fémur ». La recherche regarde aussi dans le texte des fiches.
+@interieur | Voir à l'intérieur
+systemes | Changez de système | Squelette, organes, vaisseaux : choisissez une vue toute faite, ou réglez chaque système dans la liste.
+couper | Coupez le corps | Ouvrez « Coupe », choisissez un plan, puis déplacez et inclinez la coupe.
+tranches | Parcourez les tranches | L'atlas de coupes dessine une tranche nommée et place le même plan sur le corps.
+sonde | Sondez en profondeur | La sonde liste tout ce que l'on traverse sous un point du corps, avec la profondeur.
+eclater | Écartez les pièces | « Éclaté » sépare les systèmes, ou les pièces de ce que vous avez isolé.
+dissequer | Disséquez | Le curseur retire les systèmes l'un après l'autre. Le scalpel retire la structure que vous cliquez.
+@animer | Voir le corps bouger
+mouvement | Lancez un mouvement | Dix mouvements montrent les muscles qui agissent, en orange, et leurs opposés, en bleu. Essayez le coude.
+curseur | Prenez la main | Déplacez ce curseur pour placer l'articulation où vous voulez. « Membre seul » masque le reste.
+vivant | Le corps vivant | Le cœur bat, les poumons se remplissent et le sang circule, représenté par des particules. C'est une illustration, pas une mesure.
+physiologie | Les autres animations | Digestion, trajet de l'urine, voie visuelle, cycle du cœur : elles se lancent d'ici ou depuis l'accueil.
+@organes | Les organes en détail
+atelier | Ouvrez l'atelier | Quinze ensembles d'organes, bien plus fins que dans le corps entier.
+atelier-outils | Les outils de l'atelier | Rendez les enveloppes transparentes, coupez, écartez les pièces, et cliquez sur chacune pour la nommer.
+@apprendre | Apprendre
+parcours | Suivez un parcours | Six parcours en quatre étapes : découvrir, voir bouger, reconnaître, comprendre. Votre progression reste sur cet appareil.
+exercice | Exercez-vous | Localisez ou nommez dix structures. Vos erreurs reviennent plus tard, de moins en moins souvent.
+@rendu | Changer de rendu
+hologramme | Passez en hologramme | Ce bouton, ou la touche O, change tout le rendu.
+apparence | Réglez l'image | Rayons X, fond, thème clair, taille du texte pour un amphithéâtre. « Studio photo » ajoute des ombres douces dès que la vue s'arrête.
+@partager | Enseigner et partager
+cours | Composez un cours | Enregistrez des vues, commentez-les, puis présentez-les l'une après l'autre.
+partager | Partagez une vue | Un lien ou un QR code rouvre exactement ce que vous voyez.
+image | Gardez une image | Enregistrez l'image affichée. Une fiche peut aussi s'imprimer ou devenir un PDF.
+examen | Préparez un examen | Composez un sujet, puis lancez-le en classe : les élèves rejoignent avec un QR code, sur le même réseau.
+@plus | Aller plus loin
+corps | L'autre corps | « Femme » affiche un corps féminin, partiel et composite. La page se recharge : essayez-le après le tutoriel.
+commandes | Tout retrouver au clavier | Ctrl + K ouvre la liste de toutes les commandes. Écrivez ce que vous cherchez.
+aide | Revenir ici | L'aide rappelle les commandes et les sources, et relance ce tutoriel quand vous voulez.

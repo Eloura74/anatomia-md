@@ -549,7 +549,7 @@ A Étend le rachis, l'incline et le tourne vers le côté opposé.
 O Processus transverses des six ou sept premières thoraciques et de C7, processus articulaires de trois cervicales.
 T Occipital, entre les lignes nuchales supérieure et inférieure.
 N Rameaux postérieurs des nerfs spinaux.
-A Des deux côtés : étend la tête. D'un côté : l'incline et tourne la face du côté opposé.
+A Des deux côtés : étend la tête. D'un côté : l'incline ; le sens de la rotation varie selon les sources (côté opposé ou même côté).
 > the_deep_muscles_of_the_back
 + ttuDos
 + statDos

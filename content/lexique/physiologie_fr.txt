@@ -23,7 +23,7 @@ inspiration | Inspiration | Le diaphragme se contracte et s'abaisse, les muscles
 suivi | Les poumons suivent | Les poumons ne se gonflent pas d'eux-mêmes : le liquide pleural les rend solidaires de la paroi du thorax, qui les étire en s'agrandissant.
 expiration | Expiration | Au repos elle est passive : les muscles se relâchent et l'élasticité des poumons les ramène à leur volume. La pression dans les alvéoles dépasse la pression atmosphérique et l'air sort.
 @digestion | Trajet et digestion
-= OpenStax, Anatomy and Physiology 2e, §23.2
+= OpenStax, Anatomy and Physiology 2e, §23.2 ; comparé par une IA à StatPearls, NBK544242
 > https://openstax.org/books/anatomy-and-physiology-2e/pages/23-2-digestive-system-processes-and-regulation
 bouche | Bouche | La mastication fragmente les aliments et les mêle à la salive, dont les enzymes commencent la digestion chimique.
 oesophage | Œsophage | La déglutition commence par un temps buccal volontaire ; les temps pharyngien et œsophagien sont réflexes. Dans l'œsophage, les ondes du péristaltisme font progresser le bol alimentaire.
@@ -54,8 +54,8 @@ dorsale | Flexion dorsale | Le tibial antérieur relève le dos du pied vers la 
 @epaule | Mouvement de l'épaule
 = OpenStax, Anatomy and Physiology 2e, chapitre 11 (muscles du membre supérieur), et fiches musculaires
 > https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-muscles-of-the-pectoral-girdle-and-upper-limbs
-abduction | Abduction | Le deltoïde élève le bras sur le côté, aidé par le supra-épineux, qui maintient aussi la tête de l'humérus dans la cavité glénoïdale. Dans la réalité, la scapula tourne en même temps ; ici, elle reste immobile.
-adduction | Adduction | Le grand dorsal, le grand rond et le grand pectoral ramènent le bras élevé vers le tronc.
+abduction | Abduction | Le deltoïde élève le bras sur le côté, aidé par le supra-épineux. La scapula tourne en même temps, tirée par le dentelé antérieur et le trapèze : environ un degré pour deux degrés de l'épaule, un rapport moyen qui varie selon les études.
+adduction | Adduction | Le grand dorsal, le grand rond et le grand pectoral ramènent le bras élevé vers le tronc, et la scapula reprend sa place.
 @avantbras | Pronation et supination
 = OpenStax, Anatomy and Physiology 2e, chapitre 11 (muscles du membre supérieur), et fiches musculaires
 > https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-muscles-of-the-pectoral-girdle-and-upper-limbs
@@ -71,3 +71,34 @@ extension | Extension | Les extenseurs radiaux du carpe, long et court, et l'ext
 > https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs
 flexion | Flexion | Le grand psoas et l'iliaque fléchissent la cuisse sur le bassin ; le droit fémoral et le sartorius y aident.
 extension | Extension | Le grand fessier étend la cuisse, avec les ischio-jambiers : chef long du biceps fémoral, semi-tendineux et semi-membraneux.
+@main | Flexion des doigts
+= OpenStax, Anatomy and Physiology 2e, chapitre 11 (muscles du membre supérieur), et fiches musculaires
+> https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-muscles-of-the-pectoral-girdle-and-upper-limbs
+flexion | Flexion | Les tendons des fléchisseurs profond et superficiel des doigts, dont les corps charnus sont dans l'avant-bras, plient les phalanges. Le long fléchisseur du pouce plie le pouce.
+extension | Extension | L'extenseur des doigts ouvre la main, avec les extenseurs propres de l'index et du petit doigt et ceux du pouce.
+@cou | Mouvements du cou
+= StatPearls, Neck Movements (NBK557555) et Cervical Spine (NBK557516), et fiches musculaires
+> https://www.ncbi.nlm.nih.gov/books/NBK557555/
+flexion | Flexion | Les deux sterno-cléido-mastoïdiens et les muscles longs de la tête abaissent le menton. Environ la moitié du mouvement se fait entre le crâne et l'atlas.
+extension | Extension | Les splénius et les semi-épineux de la tête redressent la tête puis la portent en arrière.
+rotation | Rotation à droite | Le sterno-cléido-mastoïdien gauche et le splénius de la tête droit tournent le visage vers la droite. Environ la moitié de la rotation se fait entre l'atlas et l'axis.
+@tronc | Mouvements du tronc
+= StatPearls, Lumbar Spine (NBK557616) et Pelvic Joints (NBK538523), et fiches musculaires
+> https://www.ncbi.nlm.nih.gov/books/NBK557616/
+flexion | Flexion | Les droits de l'abdomen et les obliques fléchissent le tronc. Ici, seule la région lombaire plie : le thorax bouge d'un bloc.
+extension | Extension | Les érecteurs du rachis, dont l'ilio-costal et le longissimus, redressent le tronc.
+inclinaison | Inclinaison à droite | Les muscles du côté droit, oblique externe, érecteurs du rachis et carré des lombes, inclinent le tronc de leur côté.
+@urine | Trajet de l'urine
+= StatPearls, Renal Physiology (NBK538339) et Ureter (NBK532980)
+> https://www.ncbi.nlm.nih.gov/books/NBK538339/
+filtration | Filtration | Les reins reçoivent environ un cinquième du débit du cœur. Dans les néphrons, trop petits pour ce modèle, le sang est filtré, puis l'essentiel de l'eau et des substances utiles est récupéré.
+ureteres | Uretères | L'urine ne tombe pas simplement dans la vessie : des ondes de contraction, le péristaltisme, la poussent le long des uretères.
+stockage | Vessie | La vessie se remplit et se distend. Son muscle, le détrusor, reste relâché pendant que les sphincters de l'urètre sont fermés.
+miction | Miction | Le détrusor se contracte, les sphincters se relâchent et l'urine s'écoule par l'urètre.
+@vision | De l'œil au cortex
+= StatPearls, Visual Pathway (NBK553189) et Optic Nerve (NBK507907)
+> https://www.ncbi.nlm.nih.gov/books/NBK553189/
+oeil | Nerf optique | La rétine transforme la lumière en signaux nerveux, qui quittent chaque œil par le nerf optique.
+chiasma | Chiasma optique | Les fibres venues de la moitié nasale de chaque rétine croisent vers l'autre côté ; celles de la moitié temporale restent du même côté.
+relais | Relais dans le thalamus | Les tractus optiques conduisent la plupart des fibres au corps géniculé latéral, relais situé dans le thalamus.
+cortex | Cortex visuel | Les radiations optiques, absentes de ce modèle, mènent les signaux au cortex visuel, dans le lobe occipital.
