@@ -79,6 +79,37 @@ export function shell({ p, index }) {
     distance: q => bvh.closestPointToPoint(q).distance };
 }
 
+// Profil d'un membre : perimetre de sections perpendiculaires a son axe, tous les 5 mm. Une marche se voit a un saut de pente.
+export function limbProfile(skin, joints, side, reach = 0.13) {
+  const cut = (at, dir, reach) => {
+    const { p, index } = skin, a = V(), b = V(), segments = [], near = i => a.fromArray(p, i * 3).sub(at);
+    for (let t = 0; t < index.length; t += 3) {
+      const d = [0, 1, 2].map(k => near(index[t + k]).dot(dir)), hit = [];
+      if (Math.min(...d) > 0 || Math.max(...d) < 0) continue;
+      for (let k = 0; k < 3; k++) { const m = (k + 1) % 3; if ((d[k] < 0) !== (d[m] < 0)) hit.push(b.fromArray(p, index[t + k] * 3).clone().lerp(a.fromArray(p, index[t + m] * 3), d[k] / (d[k] - d[m]))); }
+      if (hit.length === 2 && hit[0].distanceTo(at) < reach && side * hit[0].x > 0) segments.push(hit);
+    }
+    // Seul le contour qui entoure l'axe : les morceaux voisins (l'autre cuisse, la hanche) sont ecartes par leur distance.
+    return segments.reduce((s, [u, w]) => s + u.distanceTo(w), 0);
+  };
+  const out = [];
+  let run = 0;
+  for (let j = 0; j < joints.length - 1; j++) {
+    const from = joints[j], to = joints[j + 1], long = from.distanceTo(to), n = Math.round(long / 0.005);
+    for (let k = 0; k < n; k++) {
+      const s = k / n, at = from.clone().lerp(to, s), before = joints[j - 1], after = joints[j + 2];
+      const dir = to.clone().sub(from).normalize();
+      // Pres d'une articulation, le plan de coupe tourne progressivement d'un segment a l'autre.
+      if (after && s > 0.75) dir.lerp(after.clone().sub(to).normalize(), (s - 0.75) * 2); else if (before && s < 0.25) dir.lerp(from.clone().sub(before).normalize(), 0.5 - s * 2);
+      out.push([run + s * long, cut(at, dir.normalize(), reach)]);
+    }
+    run += long;
+  }
+  const change = out.slice(2, -2).map((_, i) => { const a = (out[i + 2][1] - out[i][1]) / 0.01, b = (out[i + 4][1] - out[i + 2][1]) / 0.01; return [out[i + 2][0], Math.abs(b - a), a]; });
+  const worst = change.reduce((a, b) => (b[1] > a[1] ? b : a));
+  return { perimetresCm: out.filter((_, i) => i % 10 === 0).map(o => +(o[1] * 100).toFixed(1)), penteMax: +Math.max(...change.map(c => Math.abs(c[2]))).toFixed(2), rupture: +worst[1].toFixed(2), a: +worst[0].toFixed(2) };
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const [dir, out, glb, ctGlb] = process.argv.slice(2), { parts } = read(dir), by = en => parts.find(p => p.en === en), report = {};
   const skin = by('skin'), body = shell(skin), v = V();
@@ -89,7 +120,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   // Pieces hors de l'enveloppe : tous les sommets, seuil d'un millimetre (precision du fichier et de la simplification).
   const loose = [], depth = {};
   for (const part of parts) {
-    if (part === skin || /nipple|areola/.test(part.en)) continue;
+    if (part.src === 'mh' || /nipple|areola/.test(part.en)) continue;
     const n = part.p.length / 3, step = Math.max(1, Math.floor(n / 6000)), inner = [];
     let far = 0, off = 0, seen = 0;
     for (let i = 0; i < n; i += step) { v.fromArray(part.p, i * 3); seen++; const d = body.distance(v); if (body.inside(v)) inner.push(d); else if (d > 0.001) { off++; far = Math.max(far, d); } }
@@ -98,6 +129,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }
   report.hors = loose.sort((a, b) => b.mm - a.mm);
   report.pieces = parts.length;
+  report.horsParSysteme = Object.fromEntries([[1, 'muscles'], [2, 'os'], [3, 'arteres'], [4, 'veines'], [5, 'nerfs'], [6, 'organes']].map(([layer, name]) => { const all = parts.filter(p => p.layer === layer), out = loose.filter(l => all.some(p => p.en === l.piece)); return [name, `${(out.reduce((s, l) => s + l.part, 0) / all.length).toFixed(1)} % des points, ${Math.max(0, ...out.map(l => l.mm))} mm au plus`]; }));
+  // Profil des membres, et hauteurs des articulations en fraction de la taille.
+  const { joints } = read(dir).meta.outline, J = k => V(...joints[k]), tall = size(skin).s.y;
+  report.jambe = limbProfile(skin, [J('hip').lerp(J('knee'), 0.22), J('knee'), J('ankle')], 1);
+  report.bras = limbProfile(skin, [J('shoulder').lerp(J('elbow'), 0.4), J('elbow'), J('wrist')], 1, 0.075);
+  report.articulations = Object.fromEntries(['ankle', 'knee', 'hip', 'shoulder'].map(k => [k, +(joints[k][1] / tall).toFixed(3)]));
   report.epaisseur = Object.fromEntries(['skull', 'left clavicle', 'left humerus', 'right humerus', 'left forearm bones', 'right forearm bones', 'left hand bones', 'right hand bones', 'sternum', 'left femur', 'left tibia', 'left foot bones', 'right foot bones'].filter(n => depth[n]).map(n => [n, depth[n]]));
 
   // Proportions : gauche contre droite, et rapports du corps entier.

@@ -14,7 +14,8 @@
 - Comparaison : les noms ne recouvrent plus les têtes, et chaque sujet affiche sa propre source.
 - Test de fluidité d'une minute, avec un résultat à copier.
 
-**En attente** : la nouvelle silhouette féminine (branche `femme-390`, essai 3.8.9) n'est pas intégrée, faute d'accord.
+**Corps féminin**
+- Nouvelle silhouette (MakeHuman non gonflé), acceptée à l'écran par l'auteur le 26/12/2026 ; coiffure, sourcils et yeux dessinés.
 
 ## 3.8.0 (26/12/2026, branche `v3`)
 **Ajouts**

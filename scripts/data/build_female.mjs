@@ -4,7 +4,8 @@
 //   - The Every Body Exhibit v0.4 (Solara Frequency Foundation, CC BY 4.0) : crane, cage thoracique,
 //     membres superieurs, pieds et quelques organes, reconstruits automatiquement du scanner et NON VERIFIES ;
 //   - Andreassen et al. 2023 (CC BY 4.0) : muscles des membres inferieurs, pris dans slorksmo/human-atlas.
-// L'enveloppe est dessinee : corps modele MakeHuman (CC0) ajuste autour de ces pieces (female_envelope.mjs).
+// L'enveloppe est dessinee : corps modele MakeHuman (CC0), regle par sa morphologie globale et le squelette, sans suivre
+// chaque piece (female_envelope.mjs). Les os des bras et des pieds sont poses dans cette silhouette.
 // usage : node build_female.mjs <3d-vh-f-united.glb> <every_body_female.glb> <human-atlas/public/models>
 //                               <mpfb2/src/mpfb/data> <organes_fr.tsv> <dossier sortie> [triangles cibles]
 import fs from 'node:fs';
@@ -23,7 +24,7 @@ fs.mkdirSync(outDir, { recursive: true });
 // Le placenta est un organe de reference a part : ce corps n'est pas celui d'une femme enceinte.
 const EXCLUDED = new Set(['VH_F_placenta']);
 // Part de triangles conservee, selon la richesse du maillage d'origine.
-const WEIGHT = { VH_F_skin: 1.2, ct_bone: 0.55, ct_organ: 0.5, donor: 0.9, VH_F_mammary_gland: 0.22, VH_F_eyes: 0.14, VH_F_nerves_of_eye: 0.3, VH_F_muscles_of_eye: 0.3,
+const WEIGHT = { VH_F_skin: 1.2, ct_bone: 0.55, ct_organ: 0.5, donor: 0.9, drawn: 1.1, VH_F_mammary_gland: 0.22, VH_F_eyes: 0.14, VH_F_nerves_of_eye: 0.3, VH_F_muscles_of_eye: 0.3,
   Allen_brain: 1.2, VH_F_vertebrae: 0.9, VH_F_tracheobronchial_tree: 0.6, Yao_lymph_node: 0.12 };
 
 // Groupes du fichier source -> nom (anglais technique, francais), dans l'ordre d'affichage.
@@ -81,12 +82,18 @@ const items = hra.found.filter(f => f.name.length && !EXCLUDED.has(f.group) && !
   .map(f => ({ ...f, geometry: hra.geometry(f.node) }));
 const missing = new Set();
 
-const extra = [...ctParts(ct), ...donorParts(donorDir)];
 const skin = items.find(i => i.name === 'VH_F_skin'), tibia = side => items.find(i => i.name === `VH_F_tibia_${side}`).geometry;
-const pose = placeLimbs({ skin: skin.geometry, tibias: { L: tibia('L'), R: tibia('R') }, extra });
-const inside = [...items.filter(i => i !== skin), ...extra];
-const envelope = buildEnvelope(bodyDir, inside, pose, skin.geometry);
+const tibias = { L: tibia('L'), R: tibia('R') }, own = items.filter(i => i !== skin);
+// Premier passage : la peau de l'atlas donne les longueurs et l'ouverture des bras ; second : les os vont dans la silhouette.
+const draft = [...ctParts(ct), ...donorParts(donorDir)], envelope = buildEnvelope(bodyDir, [...own, ...draft], placeLimbs({ skin: skin.geometry, tibias, extra: draft }));
+const extra = [...ctParts(ct), ...donorParts(donorDir)], copy = g => ({ positions: g.positions.slice(), indices: g.indices.slice() });
+placeLimbs({ skin: copy(envelope.skin), tibias, extra });
+const inside = [...own, ...extra];
 skin.geometry = envelope.skin;
+skin.marks = envelope.marks;
+const DRAWN = { layer: 0, src: 'mh', group: 'drawn', weight: 'drawn', stem: '', side: '', groups: [] };
+extra.push({ ...DRAWN, name: 'MH_hair', en: 'set of head hairs', fr: 'cheveux', cat: 0, geometry: envelope.hair }, { ...DRAWN, name: 'MH_brows', en: 'set of eyebrows', fr: 'sourcils et cils', cat: 0, geometry: envelope.brows },
+  { ...DRAWN, name: 'MH_eyes', en: 'eyeball', fr: 'globe oculaire', cat: 4, geometry: envelope.eyes.geometry, marks: envelope.eyes.marks });
 skin.src = 'mh';
 const loose = inside.map(({ name, geometry: { positions: p, indices } }) => {
   let out = 0, far = 0, n = 0;
@@ -104,7 +111,10 @@ for (let v = 0; v < skin.geometry.positions.length; v++) {
 }
 const offset = [-(box.min[0] + box.max[0]) / 2, -box.min[1], -(box.min[2] + box.max[2]) / 2];
 const all = [...items, ...extra];
-for (const item of all) for (let v = 0; v < item.geometry.positions.length; v++) item.geometry.positions[v] += offset[v % 3];
+for (const item of all) {
+  for (let v = 0; v < item.geometry.positions.length; v++) item.geometry.positions[v] += offset[v % 3];
+  item.marks = item.marks?.map(m => m.map((x, k) => +(k < 3 ? x + offset[k] : x).toFixed(4)));
+}
 
 const wanted = all.map(item => item.geometry.indices.length / 3 * (WEIGHT[item.weight || item.group] ?? 1));
 const ratio = budget / wanted.reduce((a, b) => a + b, 0);
@@ -126,7 +136,7 @@ all.forEach((item, at) => {
   const { positions, indices } = item.geometry;
   source += indices.length / 3;
   const target = Math.min(indices.length / 3, Math.max(300, Math.round(wanted[at] * ratio)));
-  const [simple] = MeshoptSimplifier.simplify(indices, positions, 3, target * 3, item.name === 'VH_F_skin' ? 0.00025 : 0.0015, ['ErrorAbsolute']);
+  const [simple] = MeshoptSimplifier.simplify(indices, positions, 3, target * 3, item.src === 'mh' ? 0.00025 : 0.0015, ['ErrorAbsolute']);
   const tris = new Uint32Array(simple);
   if (tris.length < 30) return;
   const layer = item.layer ?? layerOf(item.group, item.name);
@@ -137,7 +147,7 @@ all.forEach((item, at) => {
   kept += tris.length / 3;
   const { en, fr, stem, side } = item.en ? item : french(item);
   const cat = item.cat ?? categoryOf(item.group, item.name, layer);
-  const i = parts.push({ id: item.name, en, fr, cat, layer, ...(item.src && { src: item.src }), mesh: packed.mesh }) - 1;
+  const i = parts.push({ id: item.name, en, fr, cat, layer, ...(item.src && { src: item.src }), ...(item.marks && { marks: item.marks }), mesh: packed.mesh }) - 1;
   for (const key of item.groups || [item.group, item.chain[1]]) join(members, key, i);
   if (side) join(pairs, `${item.group}|${stem}`, i);
   if (item.shared) shared.set(`${item.group}|${stem}`, item.shared);
@@ -159,7 +169,9 @@ for (const [key, els] of pairs) {
   if (fr && !groups.some(g => g.en === en) && !parts.some(p => p.en === en)) groups.push({ id: key, en, fr, els });
 }
 
-const meta = { sex: 'f', parts, groups, files: {} };
+// Articulations de la silhouette : elles servent aux controles (audit_female.mjs).
+const joints = Object.fromEntries(['hip', 'knee', 'ankle', 'shoulder', 'elbow', 'wrist'].map(k => [k, envelope.t[k].L.toArray().map((x, a) => +(x + offset[a]).toFixed(4))]));
+const meta = { sex: 'f', outline: { joints }, parts, groups, files: {} };
 for (const [layer, file] of Object.entries(files)) {
   const name = `layer${layer}.bin`;
   fs.writeFileSync(path.join(outDir, name), Buffer.concat(file.chunks));

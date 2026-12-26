@@ -2,6 +2,7 @@
 // toujours le systeme (os, artere, veine, nerf...), aucune information n'est ajoutee au modele.
 import * as THREE from 'three';
 import { EFFECT_PARS, wave } from '../effects.js';
+import { MARK_PARS } from '../materials.js';
 
 const VERTEX = /* glsl */`
 #include <clipping_planes_pars_vertex>
@@ -28,6 +29,7 @@ vec3 unit(vec3 a) { float l = length(a); return l > 1e-6 ? a / l : vec3(0.0, 0.0
 
 const SOLID = /* glsl */`
 ${PARS}
+${MARK_PARS}
 void main() {
   #include <clipping_planes_fragment>
   if (vWorld.y > uReveal) discard;
@@ -44,7 +46,8 @@ void main() {
   float light = max(dot(n, normalize(vec3(-0.45, 0.55, 0.70))), 0.0);
   // Le lisere glisse du cyan au violet selon l'angle, comme un reseau holographique.
   vec3 sheen = mix(vec3(0.02, 0.55, 1.0), vec3(0.36, 0.10, 1.0), smoothstep(0.25, 0.95, rim));
-  vec3 color = uColor * (0.05 + 0.20 * light + 0.34 * light * light) + mix(sheen, uColor, 0.35) * rim * 1.15;
+  vec3 tint = marked(uColor, vObject);
+  vec3 color = tint * (0.05 + 0.20 * light + 0.34 * light * light) + mix(sheen, tint, 0.35) * rim * 1.15;
   float line = 0.5 + 0.5 * sin(vWorld.y * uFreq - uTime * 3.2);
   color *= 0.84 + 0.22 * line * line;
   color += vec3(0.08, 0.55, 0.85) * band(uSweep, uBand * 0.035) * (0.10 + rim);
@@ -99,6 +102,7 @@ export function holoMaterial(item, { kind, shared, planes, strength, fade, weigh
     uColor: { value: vivid(item.solid.color) }, uSelected: state.uSelected, uHover: state.uHover, ...shared,
     uGlow: state.uGlow, uFlow: state.uFlow, uAlpha: state.uAlpha, ...wave,
   };
+  Object.assign(uniforms, { uMarkAt: state.uMarkAt, uMarkSize: state.uMarkSize });
   if (kind === 'surface') return material(SOLID, uniforms, planes, { side: THREE.DoubleSide });
   Object.assign(uniforms, { uStrength: strength, uFade: fade, uWeight: { value: weight } });
   return material(CLEAR, uniforms, planes, {

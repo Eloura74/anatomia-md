@@ -23,6 +23,27 @@ const LOOKS = [
   { color: '#a5695c', rough: 0.58 },              // areole, mamelon (corps feminin)
 ];
 
+// Cheveux et sourcils des deux corps.
+const HAIR = { color: '#4b3426', rough: 0.55 };
+
+export const MARK_PARS = /* glsl */`
+// Teintes locales de la peau dessinee et des yeux : centre, rayons, nature (0 areole, 1 levres, 2 iris, 3 pupille).
+uniform vec4 uMarkAt[4]; uniform vec3 uMarkSize[4];
+vec3 marked(vec3 base, vec3 at) {
+  for (int i = 0; i < 4; i++) {
+    if (uMarkSize[i].x <= 0.0) continue;
+    float d = length((at - uMarkAt[i].xyz) / uMarkSize[i]), k = uMarkAt[i].w;
+    vec3 tone = k < 0.5 ? base * vec3(0.62, 0.42, 0.38) : k < 1.5 ? base * vec3(0.86, 0.50, 0.47) : k < 2.5 ? vec3(0.085, 0.045, 0.02) : vec3(0.004);
+    base = mix(base, tone, (k < 1.5 ? smoothstep(1.0, 0.6, d) * 0.8 : smoothstep(1.0, 0.88, d)));
+  }
+  return base;
+}
+`;
+export const markUniforms = marks => ({
+  uMarkAt: { value: [0, 1, 2, 3].map(i => new THREE.Vector4(...(marks?.[i] ? [...marks[i].slice(0, 3), marks[i][6]] : [0, 0, 0, 0]))) },
+  uMarkSize: { value: [0, 1, 2, 3].map(i => new THREE.Vector3(...(marks?.[i]?.slice(3, 6) || [0, 0, 0]))) },
+});
+
 const SURFACE_PARS = /* glsl */`
 uniform vec3 uAxis;
 uniform float uFiber;
@@ -43,6 +64,7 @@ float noise3(vec3 x) {
 const SURFACE_COLOR = /* glsl */`
 #include <color_fragment>
 {
+  diffuseColor.rgb = marked(diffuseColor.rgb, vObject);
   // Au-dela de 1,5 la lueur repeint la piece : la couleur reste lisible sur les surfaces claires.
   diffuseColor.rgb = mix(diffuseColor.rgb, uGlow.rgb * 0.55, 0.9 * step(1.5, uGlow.a));
   float mottle = noise3(vObject * 95.0) * 0.65 + noise3(vObject * 330.0) * 0.35;
@@ -79,12 +101,14 @@ if (!gl_FrontFacing) gl_FragColor = linearToOutputTexel(vec4(uCapColor, 1.0));
 `;
 
 export function surfaceMaterial(part, axis, planes) {
-  const look = LOOKS[part.cat] || LOOKS[15];
+  const look = /\bhairs$|^set of eyebrows$/.test(part.en) ? HAIR : LOOKS[part.cat] || LOOKS[15];
   const material = new THREE.MeshStandardMaterial({
     color: look.color, roughness: look.rough, metalness: 0, side: THREE.DoubleSide, dithering: true,
     clippingPlanes: planes,
   });
-  return decorate(material, look, axis);
+  decorate(material, look, axis);
+  Object.assign(material.userData.uniforms, markUniforms(part.marks));
+  return material;
 }
 
 // Ajoute teinte variee, stries, liseres, surbrillance et teinte de coupe a un materiau standard.
@@ -93,7 +117,7 @@ export function decorate(material, look, axis, extra) {
     uAxis: { value: axis }, uFiber: { value: look.fiber || 0 }, uGrain: { value: look.grain || 0 },
     uSelected: { value: 0 }, uHover: { value: 0 },
     uCapColor: { value: new THREE.Color(material.color).multiplyScalar(0.55) },
-    ...partUniforms(),
+    ...partUniforms(), ...markUniforms(),
   };
   material.userData.uniforms = uniforms;
   material.onBeforeCompile = shader => {
@@ -102,7 +126,7 @@ export function decorate(material, look, axis, extra) {
       .replace('#include <common>', '#include <common>\nvarying vec3 vObject;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObject = position;');
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', '#include <common>\n' + SURFACE_PARS + EFFECT_PARS)
+      .replace('#include <common>', '#include <common>\n' + SURFACE_PARS + MARK_PARS + EFFECT_PARS)
       .replace('#include <color_fragment>', SURFACE_COLOR)
       .replace('#include <emissivemap_fragment>', SURFACE_LIGHT)
       .replace('#include <dithering_fragment>', SURFACE_END);

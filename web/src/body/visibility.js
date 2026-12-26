@@ -8,6 +8,18 @@ import { scheduleLabels } from './overlay.js';
 
 export const isShown = i => state.layers[app.meta.parts[i].layer] !== 2 && !state.hidden.has(i) && (!state.isolated || state.isolated.has(i));
 
+// Corps feminin : la silhouette est dessinee et ne suit pas chaque organe. Tant que la peau est pleine et entiere, l'interieur
+// n'est donc pas dessine (rien n'est supprime) ; en coupe, en vue eclatee ou en transparence, il reapparait.
+const isSkin = part => part.en === 'skin', drawn = part => part.src === 'mh';
+let skinIndex;
+function covered() {
+  if (app.meta.sex !== 'f' || state.clip.axis || state.explode || state.context || state.reveal && state.selection.size) return false;
+  skinIndex ??= app.meta.parts.findIndex(isSkin);
+  return !!app.viewer.parts[skinIndex] && isShown(skinIndex) && state.layers[0] === 0;
+}
+// Les yeux dessines ne servent qu'a la silhouette : partout ailleurs, on voit ceux de l'atlas.
+const drawnEye = part => drawn(part) && part.en === 'eyeball';
+
 export function refresh() {
   const { viewer } = app;
   if (state.scene) viewer.apply(state.scene); // animation de physiologie : elle choisit ce qui est montre
@@ -15,7 +27,10 @@ export function refresh() {
     const { path, current } = state.tour;
     viewer.apply(i => ({ shown: path.has(i), ghost: !current.has(i), selected: current.has(i) }));
   } else {
+    const cover = covered();
     viewer.apply(i => {
+      const part = app.meta.parts[i];
+      if (cover ? !drawn(part) && !state.selection.has(i) : drawnEye(part)) return { shown: false, ghost: false, selected: false };
       const ghost = state.layers[app.meta.parts[i].layer] === 1
         || ((state.context || state.reveal) && state.selection.size > 0 && !state.selection.has(i));
       return { shown: isShown(i) && !(state.explode && ghost), ghost, selected: state.selection.has(i) && !state.isolatedQuiet };
