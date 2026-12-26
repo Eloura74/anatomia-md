@@ -1,17 +1,20 @@
 // Corps feminin, assemble de trois sources issues de la meme femme (Visible Human Female), au meme format que
 // le corps masculin (atlas.json + un fichier par couche) :
-//   - Human Reference Atlas feminin v2.0 (HuBMAP, CC BY 4.0) : peau, organes, bassin, colonne, jambes ;
+//   - Human Reference Atlas feminin v2.0 (HuBMAP, CC BY 4.0) : organes, bassin, colonne, jambes ;
 //   - The Every Body Exhibit v0.4 (Solara Frequency Foundation, CC BY 4.0) : crane, cage thoracique,
 //     membres superieurs, pieds et quelques organes, reconstruits automatiquement du scanner et NON VERIFIES ;
 //   - Andreassen et al. 2023 (CC BY 4.0) : muscles des membres inferieurs, pris dans slorksmo/human-atlas.
+// L'enveloppe est dessinee : corps modele MakeHuman (CC0) ajuste autour de ces pieces (female_envelope.mjs).
 // usage : node build_female.mjs <3d-vh-f-united.glb> <every_body_female.glb> <human-atlas/public/models>
-//                               <organes_fr.tsv> <dossier sortie> [triangles cibles]
+//                               <mpfb2/src/mpfb/data> <organes_fr.tsv> <dossier sortie> [triangles cibles]
 import fs from 'node:fs';
 import path from 'node:path';
+import { Vector3 } from 'three';
 import { readGlb, readNames, splitName, pack, MeshoptSimplifier, MeshoptEncoder } from './hra.mjs';
-import { ctParts, donorParts, fitSkin } from './female_extra.mjs';
+import { ctParts, donorParts, placeLimbs } from './female_extra.mjs';
+import { buildEnvelope } from './female_envelope.mjs';
 
-const [glbFile, ctFile, donorDir, namesFile, outDir, budgetArg] = process.argv.slice(2);
+const [glbFile, ctFile, donorDir, bodyDir, namesFile, outDir, budgetArg] = process.argv.slice(2);
 const budget = Number(budgetArg || 2_200_000);
 await MeshoptSimplifier.ready;
 await MeshoptEncoder.ready;
@@ -80,7 +83,18 @@ const missing = new Set();
 
 const extra = [...ctParts(ct), ...donorParts(donorDir)];
 const skin = items.find(i => i.name === 'VH_F_skin'), tibia = side => items.find(i => i.name === `VH_F_tibia_${side}`).geometry;
-fitSkin({ skin: skin.geometry, tibias: { L: tibia('L'), R: tibia('R') }, extra, breast: items.filter(i => i.group === 'VH_F_mammary_gland') });
+const pose = placeLimbs({ skin: skin.geometry, tibias: { L: tibia('L'), R: tibia('R') }, extra });
+const inside = [...items.filter(i => i !== skin), ...extra];
+const envelope = buildEnvelope(bodyDir, inside, pose, skin.geometry);
+skin.geometry = envelope.skin;
+skin.src = 'mh';
+const loose = inside.map(({ name, geometry: { positions: p, indices } }) => {
+  let out = 0, far = 0, n = 0;
+  for (let k = 0; k < indices.length; k += Math.max(1, Math.round(indices.length / 3000))) {
+    const i = indices[k] * 3; n++; const q = new Vector3(p[i], p[i + 1], p[i + 2]); if (!envelope.closed.inside(q)) { out++; far = Math.max(far, envelope.closed.distance(q)); } }
+  return { name, part: out / n, far };
+}).filter(r => r.far > 0.0005 && !/nipple|areol/.test(r.name)).sort((a, b) => b.far - a.far);
+console.log(`hors de la peau : ${loose.length} pieces`, loose.slice(0, 15).map(r => `${r.name} ${(r.part * 100).toFixed(1)} % ${(r.far * 1000).toFixed(1)} mm`).join(' ; '));
 
 // Repere commun : pieds au sol (y = 0), corps centre. +x est la gauche du sujet, +z l'avant.
 const box = { min: [Infinity, Infinity, Infinity], max: [-Infinity, -Infinity, -Infinity] };

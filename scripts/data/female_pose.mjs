@@ -140,10 +140,16 @@ export function poseArm(side, bones, skin, probe) {
   const upper = S.distanceTo(E), lower = E.distanceTo(W);
 
   // 4. Humerus.
-  const swing = new THREE.Quaternion().setFromUnitVectors(E.clone().sub(S).normalize(), reach(middle, S, upper).sub(S).normalize()), h0 = some(H, 160);
+  // Le scanner a les bras replies sur le ventre : l'humerus y est tourne vers l'interieur. Il revient a l'epaule, jusqu'a ce que
+  // le pli du coude regarde en avant comme la paume (position anatomique) ; la forme de l'os ne change pas.
+  const down = reach(middle, S, upper).sub(S).normalize(), across = (v, n) => v.clone().addScaledVector(n, -v.dot(n)).normalize();
+  const swing = new THREE.Quaternion().setFromUnitVectors(E.clone().sub(S).normalize(), down), h0 = some(H, 160);
+  const crease = across(W.clone().sub(E).applyQuaternion(swing), down), ahead = across(V(0, 0, 1), down);
+  const roll = Math.atan2(crease.clone().cross(ahead).dot(down), crease.dot(ahead));
+  swing.premultiply(new THREE.Quaternion().setFromAxisAngle(down, roll));
   const hm = a => about(euler(a).multiply(swing), S), ha = tune(a => cost(probe, h0, hm(a), 0.008) + 0.6 * (a[0] ** 2 + a[1] ** 2 + a[2] ** 2), [0, 0, 0]);
-  const HM = hm(ha), E2 = E.clone().applyMatrix4(HM), W2 = reach(middle.filter(p => p.distanceTo(S) > upper), E2, lower);
-  apply([humerus], HM);
+  let E2 = E.clone().applyMatrix4(hm(ha));
+  const W2 = reach(middle.filter(p => p.distanceTo(S) > upper), E2, lower);
 
   // 5. Mains : doigts de la peau et doigts des os.
   const palmSkin = { positions: [], indices: [] }, id = new Map(), out = W2.clone().sub(E2).normalize(), q = V();
@@ -160,14 +166,24 @@ export function poseArm(side, bones, skin, probe) {
   const mine = ordered(boneRays, W, bend, sign, 14), goal = ordered(skinRays, W2, V(0, 0, 1), sign, 26);
 
   // 6. Avant-bras : a l'aplomb du coude en haut, tourne avec la main en bas (torsion progressive, comme une supination).
-  const follow = new THREE.Quaternion().setFromRotationMatrix(HM), axis = E.clone().sub(W).negate().normalize();
-  const first = new THREE.Quaternion().setFromUnitVectors(axis.clone().applyQuaternion(follow), out).multiply(follow);
-  const flat = v => v.addScaledVector(out, -v.dot(out)).normalize(), now = flat(mine.thumb.clone().applyQuaternion(first)), then = flat(goal.thumb.clone());
-  const twist = Math.atan2(now.clone().cross(then).dot(out), now.dot(then));
-  each(forearm.positions, v => {
-    const r = v.clone().sub(E), s = Math.min(1, Math.max(0, r.dot(axis) / lower));
-    v.copy(r.applyQuaternion(first).applyAxisAngle(out, twist * s * s * (3 - 2 * s)).add(E2));
-  });
+  const axis = W.clone().sub(E).normalize();
+  const arrange = a => {
+    const matrix = hm(a), elbow = E.clone().applyMatrix4(matrix), to = W2.clone().sub(elbow).normalize();
+    const follow = new THREE.Quaternion().setFromRotationMatrix(matrix), first = new THREE.Quaternion().setFromUnitVectors(axis.clone().applyQuaternion(follow), to).multiply(follow);
+    const flat = v => v.addScaledVector(to, -v.dot(to)).normalize(), now = flat(mine.thumb.clone().applyQuaternion(first)), then = flat(goal.thumb.clone());
+    const twist = Math.atan2(now.clone().cross(then).dot(to), now.dot(then));
+    return { matrix, elbow, twist, move: v => {
+      const r = v.clone().sub(E), s = Math.min(1, Math.max(0, r.dot(axis) / lower));
+      return r.applyQuaternion(first).applyAxisAngle(to, twist * s * s * (3 - 2 * s)).add(elbow);
+    } };
+  };
+  // Epaule et coude sont regles ensemble : l'humerus ET l'avant-bras doivent tenir dans le bras. Seules des rotations sont permises.
+  const f0 = some(F, 260), still = new THREE.Matrix4();
+  const both = tune(a => { const p = arrange(a); return cost(probe, h0, p.matrix, 0.008) + 2 * cost(probe, f0.map(p.move), still, 0.005) + 0.3 * (a[0] ** 2 + a[1] ** 2 + a[2] ** 2); }, ha, 0.12);
+  const { matrix: HM, elbow, twist, move } = arrange(both);
+  E2 = elbow;
+  apply([humerus], HM);
+  each(forearm.positions, v => v.copy(move(v)));
 
   // 7. Main : chaque point suit les lignes des doigts voisins, de la pose pliee a la pose ouverte.
   const palmUp = V(0, 0, 1), maps = mine.rays.map((ray, k) => {
@@ -187,7 +203,8 @@ export function poseArm(side, bones, skin, probe) {
     for (const { gap, to } of all) { const w = 1 / (gap ** 5 + 1e-13); sum.addScaledVector(to, w); total += w; }
     v.copy(sum.divideScalar(total));
   });
-  console.log(`bras ${side} : torsion ${(twist * 57.3).toFixed(0)}°, ceinture ${ga.map(a => (a * 57.3).toFixed(0)).join('/')}° ; clavicule ${outside(probe, clavicle)} ; scapula ${outside(probe, scapula)} ; humerus ${outside(probe, humerus)} ; avant-bras ${outside(probe, forearm)} ; main ${outside(probe, hand)}`);
+  console.log(`bras ${side} : humerus tourne de ${(roll * 57.3).toFixed(0)}°, avant-bras tordu de ${(twist * 57.3).toFixed(0)}°, ceinture ${ga.map(a => (a * 57.3).toFixed(0)).join('/')}° ; clavicule ${outside(probe, clavicle)} ; scapula ${outside(probe, scapula)} ; humerus ${outside(probe, humerus)} ; avant-bras ${outside(probe, forearm)} ; main ${outside(probe, hand)}`);
+  return { shoulder: S, elbow: E2, wrist: W2, fingers: goal.rays.map(r => r.points) };
 }
 
 // Pied : il pend dans le scanner, il est a plat dans la peau. Rotation a la cheville.

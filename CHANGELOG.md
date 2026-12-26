@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.7.0 (26/12/2026, branche `v3`)
+**Corrections**
+- Animations : la vue ne tremble plus. Le travelling se faisait après la visée, qui avait donc une image de retard.
+- Corps féminin : nouvelle enveloppe, dessinée (MakeHuman, CC0) et ajustée autour du squelette et des organes, qui ne sont
+  ni coupés ni déformés pour y entrer. L'application la présente comme une représentation pédagogique.
+- Corps féminin : épaules et coudes replacés ; les os de l'avant-bras ne percent plus la peau.
+
+**Contrôles**
+- `scripts/data/audit_female.mjs` : contrôle chiffré du corps féminin. Essais image par image de la caméra et de l'enveloppe.
+
 ## 3.6.0 (25/12/2026, branche `v3`)
 **Ajouts**
 - Rendu « Lumière » : enveloppe de verre bleu, cœur incandescent, vaisseaux et organes lumineux. Automatique pendant les

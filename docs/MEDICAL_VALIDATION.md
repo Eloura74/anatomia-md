@@ -28,7 +28,7 @@ Aucune relecture anatomique ni validation spécialisée. Usage clinique exclu.
 | Organes de l'anatomie féminine (HRA) et leurs noms et fiches | non | non |
 | Corps féminin (HRA) : classement par système, noms français, côtés corrigés | non | non |
 | Corps féminin : pièces reconstruites du scanner (crâne, côtes, membres, estomac, vaisseaux…) | non | non |
-| Corps féminin : muscles des jambes, leur placement ; bras, mains et pieds articulés pour suivre la peau ; parties molles ramenées sous la peau | non | non |
+| Corps féminin : muscles des jambes, leur placement ; bras, mains et pieds articulés par calcul ; enveloppe dessinée (MakeHuman), étrangère au sujet anatomique | non | non |
 | Questions posées en classe en direct | à la charge du professeur | non |
 | Examens : énoncés, réponses attendues et propositions tirées des noms non relus | à la charge du professeur | non |
 

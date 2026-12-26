@@ -27,7 +27,7 @@ Contrairement à l'application Unreal, la version web **redistribue** des modèl
   placenta, bassin) le 24/12/2026. Auteurs : Kristen Browne, Heidi Schlehlein. DOI : HBM228.JBNJ.299 (utérus),
   HBM378.VWZG.633 et HBM989.SNHP.535 (sein), HBM796.CQJZ.982 (placenta), HBM427.CCRP.887 (bassin).
 - Corps féminin (`assets/anatomy/female/`) : **composite de trois sources**, 1 007 pièces.
-  1. `3d-vh-f-united.glb` ci-dessus (CC BY 4.0), SHA-256 `472567a5…2b529c`. Placenta retiré ; sa peau est celle du corps affiché.
+  1. `3d-vh-f-united.glb` ci-dessus (CC BY 4.0), SHA-256 `472567a5…2b529c`. Placenta retiré. Sa peau n'est plus affichée : elle sert de repère de pose et autour des aréoles.
   2. *The Every Body Exhibit* v0.4, Solara Frequency Foundation, CC BY 4.0 (`LICENSE-MODEL.md` lu le 24/12/2026) :
      https://github.com/sistersodium/every-body-exhibit, commit `1c680d69`, `model/every_body_female_v0.4.glb`,
      SHA-256 `1aa62b85…808671`. Seules les pièces reconstruites du scanner sont prises (crâne, ceinture
@@ -41,8 +41,12 @@ Contrairement à l'application Unreal, la version web **redistribue** des modèl
      données https://digitalcommons.du.edu/visiblehuman/1/, licence CC BY 4.0 lue sur cette page le 24/12/2026.
      Maillages repris déjà convertis et placés depuis https://github.com/slorksmo/human-atlas, commit `5bb5713`
      (détail des transformations dans son `public/ATTRIBUTION.md`). Aucun de ses os empruntés au corps masculin.
-  Modifications : recalage des repères, clavicules, scapulas, bras, mains et pieds du scanner articulés pour suivre
-  la peau de l'atlas, parties molles ramenées sous la peau (jusqu'à 23 mm), surfaces simplifiées
+  4. Enveloppe corporelle : maillage, cibles et squelette de MakeHuman, pris dans
+     https://github.com/makehumancommunity/mpfb2, commit `30c159e4` (`src/mpfb/data`) ; ces données sont en **CC0 1.0**
+     (`LICENSE.md` et `LICENSE.ASSETS.md` lus le 26/12/2026). Le code de MPFB (GPL) n'est ni utilisé ni distribué.
+     **Silhouette dessinée, étrangère au sujet anatomique** : déformée autour des pièces internes, qui ne bougent pas.
+  Modifications : recalage des repères, clavicules, scapulas, bras, mains et pieds du scanner articulés dans la pose de
+  la peau de l'atlas (rotations ; doigts dépliés, avant-bras tordu), surfaces simplifiées
   (2,2 millions de triangles), couleurs illustratives, noms français, côtés de l'encéphale corrigés.
 - Application Windows (`desktop/`) : Electron 45 (MIT) et Chromium (licences jointes à l'application :
   `LICENSE.electron.txt`, `LICENSES.chromium.html`) ; installateur NSIS (licence zlib).

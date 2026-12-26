@@ -50,7 +50,8 @@ vue portent `f=1`. Le corps féminin n'a pas de visites guidées. Ses animations
 
 Il est assemblé par `scripts/data/build_female.mjs` (atlas HRA, raccords) et `female_extra.mjs` (pièces du scanner,
 muscles des jambes). `female_pose.mjs` articule clavicules, scapulas, bras, mains et pieds du scanner pour suivre
-la peau de l'atlas. Chaque pièce venue d'ailleurs que l'atlas porte `src` (`ct`, `and`, `pos`), affiché dans
+la peau de l'atlas ; `female_envelope.mjs` ajuste l'enveloppe MakeHuman autour de l'ensemble ; `audit_female.mjs` contrôle le
+résultat par le calcul. Chaque pièce venue d'ailleurs que l'atlas porte `src` (`ct`, `and`, `pos`, `mh`), affiché dans
 sa fiche (`PART_SOURCES`, `body/sex.js`).
 
 ## Fiches et repères

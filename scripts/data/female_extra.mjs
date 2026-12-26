@@ -1,7 +1,6 @@
 // Les deux sources qui completent le corps feminin, ramenees dans le repere du Human Reference Atlas.
 import fs from 'node:fs';
 import path from 'node:path';
-import * as THREE from 'three';
 import { clean, poseArm, poseFoot, skinProbe } from './female_pose.mjs';
 
 // Repere du scanner (Every Body) -> repere de l'atlas : demi-tour autour de la verticale puis translation.
@@ -105,29 +104,17 @@ export function donorParts(dir) {
   });
 }
 
-// ---- Raccord entre les sources : la peau modelee de l'atlas sert de reference, les autres pieces s'y placent.
-// skin, tibias : geometries de l'atlas ; extra : pieces ajoutees ; breast : pieces du sein.
-export function fitSkin({ skin, tibias, extra, breast }) {
+// ---- Raccord entre les sources : bras, mains et pieds du scanner prennent la pose de la peau de l'atlas.
+// skin, tibias : geometries de l'atlas ; extra : pieces ajoutees. Rend les reperes des bras.
+export function placeLimbs({ skin, tibias, extra }) {
+  const pose = {};
   const probe = skinProbe(skin), of = name => extra.find(i => i.name === `CT_${name}`);
   for (const [side, word] of [['L', 'left'], ['R', 'right']]) {
     const names = { clavicle: 'clavicula', scapula: 'scapula', humerus: 'humerus', forearm: 'forearm_bones', hand: 'hand_bones', foot: 'foot_bones' };
     const items = Object.fromEntries(Object.entries(names).map(([k, n]) => [k, of(`${n}_${word}`)]));
     for (const item of Object.values(items)) { clean(item.geometry); item.src = 'pos'; }
-    poseArm(side, Object.fromEntries(Object.entries(items).map(([k, i]) => [k, i.geometry])), skin, probe);
+    pose[side] = poseArm(side, Object.fromEntries(Object.entries(items).map(([k, i]) => [k, i.geometry])), skin, probe);
     poseFoot(side, items.foot.geometry, probe, tibias[side]);
   }
-  // Parties molles qui affleurent : ramenees sous la peau. Les mamelons restent a la surface.
-  const v = new THREE.Vector3();
-  let moved = 0, worst = 0;
-  for (const { geometry, name } of [...extra.filter(i => i.src === 'and'), ...breast.filter(i => !/nipple|areol/.test(i.name))]) {
-    const p = geometry.positions, inset = /Rectus_femoris|Sartorius|Tensor|Gluteus_maximus/i.test(name) ? 0.0015 : 0.004;
-    for (let i = 0; i < p.length; i += 3) {
-      v.fromArray(p, i);
-      if (probe.inside(v)) continue;
-      const { point, distance } = probe.closest(v);
-      point.clone().addScaledVector(point.clone().sub(v).normalize(), inset).toArray(p, i);
-      moved++; worst = Math.max(worst, distance);
-    }
-  }
-  console.log(`sous la peau : ${moved} sommets ramenes, au plus de ${(worst * 1000).toFixed(0)} mm`);
+  return pose;
 }
