@@ -53,6 +53,7 @@ test('chaque piece dit d ou elle vient', async () => {
 
 test('digestion du corps feminin : elle commence a l oesophage', async () => {
   await t.page.click('#btn-reset');
+  await t.page.click('#tab-mouvement');
   await t.page.locator('#physio-list button', { hasText: 'digestion' }).click();
   await t.page.waitForSelector('#physio', { state: 'visible' });
   const seen = await t.page.evaluate(() => {

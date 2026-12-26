@@ -29,6 +29,7 @@ test('le corps propose vingt-six animations, chacune avec sa source', async () =
 
 test('respiration : pieces isolees, avance phase par phase, puis tout revient', async () => {
   const before = await visible();
+  await s.page.click('#tab-mouvement');
   await s.page.click('#physio-list [data-physio="respiration"]');
   await s.page.waitForSelector('#physio:not([hidden])');
   assert.ok(await visible() < before);

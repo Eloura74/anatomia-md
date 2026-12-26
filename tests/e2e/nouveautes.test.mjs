@@ -117,6 +117,7 @@ test('favori et note : conserves apres rechargement', async () => {
   await s.page.fill('#note-text', 'a revoir');
   await s.load();
   assert.equal(await s.page.locator('#favorites button').count(), 1);
+  await s.page.click('#tab-explorer');
   await s.page.click('#favorites button');
   assert.equal(await s.page.inputValue('#note-text'), 'a revoir');
   await s.page.click('#btn-reset');
@@ -135,6 +136,7 @@ test('revision : une erreur revient, une reussite l eloigne', async () => {
   assert.ok(wrong, 'dix reponses justes au hasard');
   await s.page.click('#quiz-quit');
   assert.match(await s.page.textContent('#btn-revision'), /\(1\)/);
+  await s.page.click('#tab-apprendre');
   await s.page.click('#btn-revision');
   const texts = await s.page.locator('#quiz-choices button').allTextContents();
   assert.ok(texts.includes(wrong));

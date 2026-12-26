@@ -311,19 +311,29 @@ function clearPanel() {
   const box = $('physio').getBoundingClientRect(), { innerWidth: w, innerHeight: h } = window;
   if (box.width) run.viewer.shift(box.width < w * 0.6 ? (w - box.left) / w : 0, box.width < w * 0.6 ? 0 : (h - box.top) / h);
 }
-function openCamera() {
-  const { target, dir, far } = wanted(run.viewer);
-  run.viewer.flyToPose(target.clone().addScaledVector(dir, far).toArray(), target.toArray(), 900);
+// La camera rejoint la pose voulue comme au bout d'un ressort amorti : sa vitesse varie sans jamais sauter, meme quand la frise saute.
+const spring = { eye: new THREE.Vector3(), aim: new THREE.Vector3() }, delta = new THREE.Vector3(), pull = new THREE.Vector3();
+function damp(value, goal, speed, dt, stiff = 4) {
+  // Solution exacte de l'amortissement critique : stable quelle que soit la duree de l'image.
+  delta.copy(value).sub(goal);
+  pull.copy(speed).addScaledVector(delta, stiff).multiplyScalar(dt);
+  const fade = Math.exp(-stiff * dt);
+  speed.addScaledVector(pull, -stiff).multiplyScalar(fade);
+  value.copy(goal).addScaledVector(delta.add(pull), fade);
 }
-// La camera rejoint la pose voulue avec un peu d'inertie : ni saut, ni a-coup quand on glisse la frise.
 function follow(viewer, dt) {
-  const { target, dir, far } = wanted(viewer), { camera, controls } = viewer, k = calm.matches ? 1 : 1 - Math.exp(-dt * 3.2);
+  const { target, dir, far } = wanted(viewer), { camera, controls } = viewer;
   dir.applyAxisAngle(SPIN, calm.matches ? 0 : Math.sin(run.clock * 0.22) * 0.14);
   const goal = target.clone().addScaledVector(dir, far);
-  if (goal.distanceToSquared(camera.position) < 1e-9 && target.distanceToSquared(controls.target) < 1e-9) return;
-  controls.target.lerp(target, k);
-  camera.position.lerp(goal, k);
+  if (calm.matches) { spring.eye.set(0, 0, 0); spring.aim.set(0, 0, 0); if (goal.distanceToSquared(camera.position) < 1e-12) return; controls.target.copy(target); camera.position.copy(goal); return viewer.invalidate(); }
+  damp(controls.target, target, spring.aim, dt);
+  damp(camera.position, goal, spring.eye, dt);
   viewer.invalidate();
+}
+function openCamera() {
+  const { target, dir, far } = wanted(run.viewer);
+  spring.eye.set(0, 0, 0); spring.aim.set(0, 0, 0);
+  run.viewer.flyToPose(target.clone().addScaledVector(dir, far).toArray(), target.toArray(), 900);
 }
 
 // Travelling lent, tant que personne n'a pris la main sur la vue.

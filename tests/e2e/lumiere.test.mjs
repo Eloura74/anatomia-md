@@ -41,6 +41,7 @@ test('bouton Lumiere : coupe et retenu', async () => {
 
 test('voyage : les plans changent les pieces montrees', async () => {
   const count = () => run(() => window.atlas.viewer.parts.filter(p => p?.mesh.visible).length);
+  await s.page.click('#tab-mouvement');
   await s.page.click('#btn-voyage');
   const skin = await count();
   await s.page.click('#physio-next');

@@ -31,6 +31,7 @@ test('un nerf montre ses muscles sur le squelette, et dit qu il n est pas dessin
 });
 
 test('parcours : decouvrir jusqu au bout, puis l etape est cochee', async () => {
+  await s.page.click('#tab-apprendre');
   await s.page.click('#btn-learn');
   await s.page.click('[data-path="jambe"] [data-stage="decouvrir"]');
   assert.match(await s.page.textContent('#tour-text'), /Tibia droit/);
