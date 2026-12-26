@@ -9,6 +9,7 @@ fiche | La fiche | Origine, terminaison, innervation, action, ou rôle et situat
 ecouter | Écoutez-la | Cliquez sur « Écouter la fiche ». Le passage lu est surligné, et la voix fonctionne sans Internet.
 relations | Suivez les relations | Os d'attache, nerf, mouvement : cliquez sur un lien pour passer d'une structure à l'autre.
 isoler | Isolez-la | « Isoler » ne garde que la structure choisie. Un double clic sur le corps fait la même chose.
+focus | Gardez les voisines | « Focus » montre la structure pleine et ses voisines immédiates en transparence. « Sur une coupe » ouvre la tranche à sa hauteur.
 chercher | Cherchez par le nom | Écrivez un nom en français ou en anglais, par exemple « fémur ». La recherche regarde aussi dans le texte des fiches.
 @interieur | Voir à l'intérieur
 systemes | Changez de système | Squelette, organes, vaisseaux : choisissez une vue toute faite, ou réglez chaque système dans la liste.
@@ -21,9 +22,11 @@ dissequer | Disséquez | Le curseur retire les systèmes l'un après l'autre. Le
 mouvement | Lancez un mouvement | Dix mouvements montrent les muscles qui agissent, en orange, et leurs opposés, en bleu. Essayez le coude.
 curseur | Prenez la main | Déplacez ce curseur pour placer l'articulation où vous voulez. « Membre seul » masque le reste.
 voyage | Voyagez dans le corps | Sept plans traversent le corps, de la peau au cerveau, dans une enveloppe de verre. Le bouton « Lumière » revient au rendu habituel.
+trajets | Suivez un trajet | Six voyages accompagnent le sang, les aliments, l'urine, la lumière ou un ordre moteur. Cliquez une structure en chemin pour lire sa fiche, puis reprenez où vous étiez.
 vivant | Le corps vivant | Le cœur bat, les poumons se remplissent et le sang circule, représenté par des particules. C'est une illustration, pas une mesure.
 physiologie | Les autres animations | Digestion, vaisseaux de chaque organe, voie visuelle, cycle du cœur : elles se lancent d'ici ou depuis l'accueil.
-cliniques | Suivez un cas clinique | Infarctus, accident vasculaire cérébral, fracture, calcul rénal : du corps sain à la lésion, puis à la réparation. Rien ici ne sert à établir un diagnostic.
+cliniques | Suivez un cas clinique | Dix cas vont de l'état sain à la prise en charge : infarctus, embolie, hernie discale, genou… Rien ici ne sert à établir un diagnostic.
+comprendre | Comprenez, puis testez-vous | Faites glisser la frise dans les deux sens. « Comprendre » résume les signes et les limites, « Questions » vérifie ce que vous avez retenu.
 comparer | Comparez les deux corps | L'homme et la femme côte à côte, à la même échelle. Tournez l'un, l'autre suit.
 @organes | Les organes en détail
 atelier | Ouvrez l'atelier | Quinze ensembles d'organes, bien plus fins que dans le corps entier.
@@ -31,11 +34,12 @@ atelier-outils | Les outils de l'atelier | Rendez les enveloppes transparentes, 
 @apprendre | Apprendre
 parcours | Suivez un parcours | Six parcours en quatre étapes : découvrir, voir bouger, reconnaître, comprendre. Votre progression reste sur cet appareil.
 exercice | Exercez-vous | Localisez ou nommez dix structures. Vos erreurs reviennent plus tard, de moins en moins souvent.
+reviser | Ciblez vos révisions | Dans « Parcours et progression », choisissez un système, une région et une difficulté. Le bilan ne compte que vos vraies réponses.
 @rendu | Changer de rendu
 hologramme | Passez en hologramme | Ce bouton, ou la touche O, change tout le rendu.
 apparence | Réglez l'image | Rayons X, fond, thème clair, taille du texte pour un amphithéâtre. « Studio photo » ajoute des ombres douces dès que la vue s'arrête.
 @partager | Enseigner et partager
-cours | Composez un cours | Enregistrez des vues, commentez-les, puis présentez-les l'une après l'autre.
+cours | Composez un cours | Enregistrez des vues, ajoutez-y une animation, des annotations ou une question, puis présentez-les en plein écran.
 partager | Partagez une vue | Un lien ou un QR code rouvre exactement ce que vous voyez.
 image | Gardez une image | Enregistrez l'image affichée. Une fiche peut aussi s'imprimer ou devenir un PDF.
 examen | Préparez un examen | Composez un sujet, puis lancez-le en classe : les élèves rejoignent avec un QR code, sur le même réseau.

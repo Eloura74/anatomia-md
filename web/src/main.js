@@ -46,6 +46,7 @@ import { bindSlices, slicePoint, sliceState } from './features/slices/panel.js';
 import { bindProbe } from './features/probe/panel.js';
 import { bindPrint } from './features/print.js';
 import { bindEditor } from './features/exam/editor.js';
+import { bindLinks } from './features/links.js';
 import { bindHome } from './body/home.js';
 import { bindCompare, compareState, startCompare } from './features/compare/panel.js';
 import { bindPhysiology, physiologyButton, sceneNow, startPhysiology } from './features/physiology/player.js';
@@ -105,6 +106,7 @@ function bindUi() {
   bindEditor();
   bindPhysiology();
   bindHome();
+  bindLinks();
   bindCompare();
   bindRelations();
   bindLearn();

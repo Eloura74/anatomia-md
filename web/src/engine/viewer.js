@@ -265,9 +265,22 @@ export class Viewer {
     });
   }
 
+  // Fondu entre deux rendus : la derniere image de l'ancien s'efface par-dessus le nouveau.
+  crossfade() {
+    if (this.software || calm.matches || !this.lastChange || document.hidden || !this.canvas.clientWidth || this.flat) return;
+    const copy = document.createElement('canvas'), { canvas } = this, box = canvas.getBoundingClientRect();
+    copy.width = canvas.width; copy.height = canvas.height; copy.className = 'crossfade';
+    this.render(false);
+    copy.getContext('2d').drawImage(canvas, 0, 0);
+    Object.assign(copy.style, { left: `${box.left}px`, top: `${box.top}px`, width: `${box.width}px`, height: `${box.height}px` });
+    canvas.after(copy);
+    copy.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, easing: 'ease-out' }).finished.finally(() => copy.remove());
+  }
+
   // ---- Rendus holographique et rayons X
   setStyle(name) {
     if (!['classic', 'holo', 'xray', 'lumiere'].includes(name) || name === this.style) return;
+    this.crossfade();
     this.style = name;
     const night = name !== 'classic', light = name === 'lumiere';
     if (night && !light && !this.projector) {

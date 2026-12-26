@@ -71,7 +71,9 @@ export async function runMinute(seconds = 60) {
       pill.textContent = `Test de fluidité ${i + 1} sur ${SCENES.length} : ${scene.name}. Échap pour arrêter.`;
       await scene.before();
       const times = await play(viewer, scene.move, seconds * 1000 / SCENES.length);
-      results.push({ name: scene.name, ...summarize(times), worst: worst(times) });
+      viewer.renderer.render(viewer.scene, viewer.camera);
+      const { calls, triangles } = viewer.renderer.info.render;
+      results.push({ name: scene.name, ...summarize(times), worst: worst(times), calls, triangles });
     }
   } catch (e) { error = e; }
   finally {
@@ -91,9 +93,9 @@ function report(results, error, seconds) {
   const { viewer } = app, { canvas } = viewer, box = $('perf-result');
   const text = error ? [`${error.message} Relancez le test.`] : [
     `Anatomia MD, test de fluidité de ${fr(seconds, 0)} s, ${new Date().toLocaleString('fr-FR')}`,
-    ...results.map(r => `${r.name} : ${fr(r.fps)} images/s (5 % les plus lentes : ${fr(r.low)} ; pire arrêt : ${fr(r.worst, 0)} ms)`),
+    ...results.map(r => `${r.name} : ${fr(r.fps)} images/s (5 % les plus lentes : ${fr(r.low)} ; pire arrêt : ${fr(r.worst, 0)} ms) ; ${fr(1000 / r.fps)} ms par image, ${r.calls} appels de rendu, ${fr(r.triangles / 1e6)} M de triangles`),
     `Vue de ${canvas.clientWidth} × ${canvas.clientHeight} px à ${fr(window.devicePixelRatio || 1, 2)}×, qualité ${viewer.quality ? 'haute' : 'économe'}`,
-    rendererName(viewer.renderer.getContext()),
+    `${rendererName(viewer.renderer.getContext())} ; ${viewer.renderer.capabilities.isWebGL2 ? 'WebGL 2' : 'WebGL 1'}, textures jusqu’à ${viewer.renderer.capabilities.maxTextureSize} px, ${viewer.renderer.info.memory.geometries} maillages et ${viewer.renderer.info.memory.textures} textures en mémoire`,
     'La mesure ne peut pas dépasser la fréquence de l’écran.',
   ];
   const lines = text.map((t, i) => Object.assign(document.createElement('p'), { textContent: t, className: i ? '' : 'main' }));

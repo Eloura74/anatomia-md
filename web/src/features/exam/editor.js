@@ -100,6 +100,15 @@ function addFree(e) {
   $('exam-free').reset();
 }
 
+// Questions venues d'un cours : un nouvel examen, a relire avant de le faire passer.
+export function importQuestions(title, questions) {
+  const clean = cleanExam({ title, minutes: 0, female, questions });
+  if (!clean?.questions.length) return toast('Ces questions n’ont pas pu être reprises.');
+  exams.push(clean); active = exams.length - 1;
+  save();
+  openEditor();
+  toast(`${clean.questions.length} question${clean.questions.length > 1 ? 's' : ''} reprise${clean.questions.length > 1 ? 's' : ''}.`);
+}
 function push(q) {
   if (!exam().questions.length) exam().female = female;
   exam().questions.push(q);

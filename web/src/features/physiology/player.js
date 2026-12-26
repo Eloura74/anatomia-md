@@ -324,8 +324,9 @@ function wanted(viewer) {
 }
 // Le sujet se place dans la partie libre de l'ecran, a cote du panneau (ou au-dessus sur un telephone).
 function clearPanel() {
-  const box = $('physio').getBoundingClientRect(), { innerWidth: w, innerHeight: h } = window;
-  if (box.width) run.viewer.shift(box.width < w * 0.6 ? (w - box.left) / w : 0, box.width < w * 0.6 ? 0 : (h - box.top) / h);
+  const lecturing = document.body.classList.contains('lecturing'), box = $(lecturing ? 'lecture' : 'physio').getBoundingClientRect(), { innerWidth: w, innerHeight: h } = window;
+  if (lecturing) run.viewer.shift(0, Math.min(0.45, (h - box.top) / h));
+  else if (box.width) run.viewer.shift(box.width < w * 0.6 ? (w - box.left) / w : 0, box.width < w * 0.6 ? 0 : (h - box.top) / h);
 }
 // La camera rejoint la pose voulue comme au bout d'un ressort amorti : sa vitesse varie sans jamais sauter, meme quand la frise saute.
 const spring = { eye: new THREE.Vector3(), aim: new THREE.Vector3() }, delta = new THREE.Vector3(), pull = new THREE.Vector3();
@@ -385,7 +386,7 @@ async function speak() {
   const mine = run;
   hush();
   mine.speaking = false;
-  if (!soundOn() || !canSpeak()) return;
+  if (!soundOn() || !canSpeak() || document.body.classList.contains('lecturing')) return; // en cours, c'est l'enseignant qui parle
   const phase = mine.phase;
   mine.speaking = true;
   await narrate([{ text: mine.text.phases[phase].text, node: $('physio-text') }]);
@@ -530,6 +531,17 @@ async function resume() {
   run.playing = true; run.last = performance.now();
   $('physio-play').textContent = 'Pause';
 }
+
+// ---- Pour les cours : lancer une animation a un instant donne (part de 0 a 1), la suspendre.
+export const animations = () => scenarios().map(({ id, title }) => ({ id, title }));
+export async function playFrom(id, part = 0) {
+  if (!info(id)) return toast('Cette animation n’existe pas pour ce corps.');
+  await startPhysiology(id);
+  if (run?.text.id !== id) return;
+  const T = part * run.text.phases.length;
+  if (run.scene) { seek(Math.min(run.text.phases.length - 0.01, T), true); run.playing = !calm.matches; run.last = performance.now(); } else showPhase(Math.min(run.text.phases.length - 1, Math.floor(T)));
+}
+export function togglePlay() { if (!run) return false; $('physio-play').click(); return !!run?.playing; }
 
 export function bindPhysiology() {
   const buttons = where => scenarios().map(s => {

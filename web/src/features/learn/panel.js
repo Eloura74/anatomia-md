@@ -1,10 +1,10 @@
 // Apprendre : parcours par region (decouvrir, voir bouger, reconnaitre, comprendre) et bilan personnel.
-import { app, state } from '../../core/app.js';
+import { app, state, LAYERS } from '../../core/app.js';
 import { female } from '../../body/sex.js';
 import { $, el } from '../../core/dom.js';
 import { label } from '../../core/text.js';
 import { toast } from '../../core/toast.js';
-import { cardFor, conceptByName, muscleFor } from '../../body/concepts.js';
+import { cardFor, conceptByName, concepts, muscleFor } from '../../body/concepts.js';
 import { anatomyCard } from '../../body/fiche.js';
 import { setMode } from '../../body/modes.js';
 import { choose } from '../../body/selection.js';
@@ -13,7 +13,9 @@ import { bodyHooks, startQuiz } from '../../body/exercise.js';
 import { quiz } from '../quiz.js';
 import { due, startRevision } from '../revision.js';
 import { linksFor } from '../relations.js';
-import { startPhysiology, onPhysiologyEnd } from '../physiology/player.js';
+import { animations, startPhysiology, onPhysiologyEnd } from '../physiology/player.js';
+import { openTab } from '../physiology/understand.js';
+import { openSlices } from '../slices/panel.js';
 import { addCommands } from '../commands.js';
 import { forget, mastered, mistakes, noteAnswer, noteStage, onProgress, progress } from './progress.js';
 import { understanding } from './questions.js';
@@ -98,8 +100,52 @@ function pathRow(path, done) {
   return row;
 }
 
+// ---- Revision ciblee : systeme, region, difficulte (nombre de propositions fausses)
+const layerOf = concept => app.meta.parts[concept.els[0]].layer;
+function regionOf(concept) {
+  const all = concept.els.map(i => app.meta.parts[i].mesh), mid = a => (Math.min(...all.map(m => m.min[a])) + Math.max(...all.map(m => m.max[a]))) / 2, x = Math.abs(mid(0)), y = mid(1);
+  // Reperes simples, en part de la taille du modele : valables pour un corps debout, bras le long du corps.
+  const tall = regionOf.tall ||= Math.max(...app.meta.parts.map(p => p.mesh.max[1])), part = y / tall;
+  if (part > 0.84) return 'haut';
+  if (x > 0.105 * tall || (x > 0.085 * tall && part < 0.8 && part > 0.45)) return 'bras';
+  return part < 0.47 ? 'jambe' : 'tronc';
+}
+function targets() {
+  const layer = $('learn-system').value, region = $('learn-side').value;
+  return concepts.filter(c => c.fr && c.els.length <= 4 && layerOf(c) > 0 && (!layer || layerOf(c) === Number(layer)) && (!region || regionOf(c) === region))
+    .map(concept => ({ name: label(concept), ids: concept.set, group: layerOf(concept), concept }));
+}
+async function drill(kind) {
+  const pool = targets();
+  if (pool.length < 4) return toast('Trop peu de structures pour ce choix : élargissez la région.');
+  $('learn').close();
+  await setMode('body');
+  startQuiz(kind, { ...hooksFor(pool), wrong: Number($('learn-level').value), ask(target, asked) { for (const i of target.ids) { state.layers[app.meta.parts[i].layer] = 0; state.hidden.delete(i); } state.isolated = null; bodyHooks.ask(target, asked); } });
+}
+// Bilan par systeme : uniquement les reponses donnees sur cet appareil.
+function stats(known) {
+  const rows = LAYERS.map((layer, n) => {
+    const cards = Object.entries(known).filter(([name]) => { const c = conceptByName.get(name); return c && layerOf(c) === n; }).map(([, card]) => card), good = cards.reduce((s, c) => s + c.good, 0), all = good + cards.reduce((s, c) => s + c.bad, 0);
+    return all && { name: layer.name || layer[0], good, all, share: good / all };
+  }).filter(Boolean);
+  $('learn-stats').hidden = !rows.length;
+  $('learn-stats').replaceChildren(el('h4', 'Mes résultats par système'), ...rows.map(({ name, good, all, share }) => { const row = el('div', null, { className: 'stat' }), bar = el('i'); bar.style.width = `${Math.round(share * 100)}%`; const track = el('span'); track.append(bar); row.append(el('b', name), track, el('small', `${good} sur ${all}`)); return row; }));
+}
+function caseRows(done) {
+  const mine = new Set(animations().map(a => a.id));
+  return app.meta.physiology.filter(p => p.quiz && mine.has(p.id)).map(({ id, title, quiz: list }) => {
+    const row = el('li', null, { className: 'case-row' }), result = done[id], ask = async () => { $('learn').close(); await startPhysiology(id); openTab('questions'); };
+    row.dataset.case = id;
+    row.append(el('span', title), el('small', result ? `dernier essai : ${result.right} sur ${result.total}` : 'pas encore essayé'), el('button', 'Voir', { onclick: () => { $('learn').close(); startPhysiology(id); } }), el('button', `${list.length} questions`, { onclick: ask }));
+    return row;
+  });
+}
+
 function render() {
-  const { structures: known, paths } = progress();
+  const { structures: known, paths, cases } = progress();
+  stats(known);
+  $('learn-cases').replaceChildren(...caseRows(cases));
+  $('learn-paths-title').hidden = !app.meta.paths.length;
   $('learn-paths').replaceChildren(...app.meta.paths.map(p => pathRow(p, paths[p.id] || {})));
   const good = mastered(known), bad = mistakes(known).map(n => conceptByName.get(n)).filter(Boolean).slice(0, 12), late = due().length;
   $('learn-summary').textContent = Object.keys(known).length
@@ -109,7 +155,7 @@ function render() {
   $('learn-review').textContent = `Revoir ce qui est dû (${late})`;
   $('learn-mistakes-block').hidden = !bad.length;
   $('learn-mistakes').replaceChildren(...bad.map(c => el('button', label(c), { onclick: async () => { $('learn').close(); await setMode('body'); choose(c); } })));
-  $('learn-forget').hidden = !Object.keys(known).length && !Object.keys(paths).length;
+  $('learn-forget').hidden = !Object.keys(known).length && !Object.keys(paths).length && !Object.keys(cases).length;
 }
 
 export function open() {
@@ -118,9 +164,11 @@ export function open() {
 }
 
 export function bindLearn() {
-  // Les parcours reprennent des structures que le corps feminin n'a pas toutes.
-  $('btn-learn').hidden = female;
-  if (female) return;
+  // Les parcours reprennent des structures que le corps feminin n'a pas toutes : ce corps n'a que la revision et les cas.
+  $('learn-system').replaceChildren(el('option', 'Tous les systèmes', { value: '' }), ...LAYERS.map((layer, n) => el('option', layer.name || layer[0], { value: n })).slice(1, 7));
+  $('learn-name').onclick = () => drill('name');
+  $('learn-find').onclick = () => drill('find');
+  $('learn-slices').onclick = () => { $('learn').close(); openSlices(); toast('Dans l’atlas de coupes, touchez « M’exercer sur cette coupe ».'); };
   $('btn-learn').onclick = open;
   $('learn-review').onclick = async () => { $('learn').close(); await setMode('body'); startRevision(); };
   $('learn-forget').onclick = e => {

@@ -58,7 +58,7 @@ function createQuiz() {
     $('quiz-recap').replaceChildren();
     $('quiz-kind').textContent = `${NAMES[session.kind]} · question ${session.index + 1} sur ${session.questions.length}`;
     $('quiz-text').textContent = target.question || (session.kind === 'find' ? `Cliquez sur : ${target.name}` : 'Quelle est la structure en surbrillance ?');
-    const choices = target.options ? target.options.map(name => ({ name })) : session.kind === 'name' ? shuffle([target, ...distractors(target, session.hooks.others?.() || session.pool)]) : [];
+    const choices = target.options ? target.options.map(name => ({ name })) : session.kind === 'name' ? shuffle([target, ...distractors(target, session.hooks.others?.() || session.pool, session.hooks.wrong)]) : [];
     $('quiz-choices').replaceChildren(...choices.map(c => node('button', c.name, { onclick: e => choose(c, e.currentTarget) })));
     $('quiz-next').textContent = 'Passer';
     $('quiz-next').hidden = false;

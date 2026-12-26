@@ -6,7 +6,7 @@
   <button id="lesson-add" class="primary wide">Ajouter la vue actuelle</button>
   <p id="lesson-empty" class="hint">Réglez la vue (structure, coupe, éclaté, angle, organe), puis ajoutez-la. Chaque étape la retrouvera.</p>
   <ol id="lesson-steps"></ol>
-  <div class="row"><button id="lesson-present" class="primary">Présenter</button><button id="lesson-share">Partager</button><button id="lesson-export">Exporter</button><button id="lesson-import">Importer</button></div>
+  <div class="row"><button id="lesson-present" class="primary">Présenter</button><button id="lesson-share">Partager</button><button id="lesson-export">Exporter</button><button id="lesson-import">Importer</button><button id="lesson-exam" title="Reprendre les questions du cours dans un examen">Créer un examen</button></div>
   <input id="lesson-file" type="file" accept="application/json,.json" hidden>
 </aside>
 
@@ -59,8 +59,9 @@
   <p class="eyebrow" id="lecture-count"></p>
   <h3 id="lecture-title"></h3>
   <p id="lecture-text"></p>
+  <div id="lecture-ask" hidden></div>
   <div class="progress"><span id="lecture-bar"></span></div>
-  <div class="row"><button id="lecture-prev">Précédent</button><button id="lecture-next" class="primary">Suivant</button><button id="lecture-quit">Quitter</button></div>
+  <div class="row"><button id="lecture-prev">Précédent</button><button id="lecture-next" class="primary">Suivant</button><button id="lecture-play" hidden>Pause</button><button id="lecture-full">Plein écran</button><button id="lecture-quit">Quitter</button></div>
 </div>
 
 <canvas id="annotate" hidden aria-label="Zone de dessin"></canvas>

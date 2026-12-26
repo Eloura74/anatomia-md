@@ -423,3 +423,29 @@ body.physiology #dock { opacity: .35; }
   .scene-note span { font-size: 11.5px; max-width: 130px; padding: 4px 7px; }
 }
 body.physiology.studio #organ-list { display: none; }
+
+/* ---------- Studio de cours ---------- */
+.lesson-more { grid-column: 2; font-size: 13px; }
+.lesson-more summary { cursor: pointer; color: var(--muted); padding: 2px 0; }
+.lesson-more > :not(summary) { margin-top: 6px; }
+.lesson-more :is(select, input:not([type="radio"], [type="range"])) { width: 100%; box-sizing: border-box; }
+.lesson-note { display: flex; align-items: center; gap: 6px; }
+#lesson-steps .lesson-note input[type="radio"] { flex: none; width: 16px; margin: 0; }
+.lesson-note button { padding: 3px 9px; }
+body.lecturing :is(#physio, #scene-map, #physio-resume) { display: none !important; }
+#lecture-ask p { font-size: 17px; margin: 8px 0 6px; }
+#lecture-ask button { flex: 1 1 40%; font-size: 15px; }
+#lecture-ask .right { border-color: var(--accent); color: var(--accent); opacity: 1; }
+#lecture-ask .wrong { border-color: #ff7a6b; color: #ff9c90; opacity: 1; }
+
+.crossfade { position: fixed; pointer-events: none; z-index: 1; }
+#learn h4 { margin: 16px 0 6px; }
+#learn-target select { flex: 1 1 120px; min-width: 0; padding: 7px 8px; border: 1px solid var(--line); border-radius: 9px; background: var(--solid); color: var(--ink); font: inherit; }
+#learn-cases { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.case-row { display: grid; grid-template-columns: 1fr auto auto; gap: 2px 6px; align-items: center; }
+.case-row small { grid-column: 1; grid-row: 2; color: var(--muted); }
+.case-row button { grid-row: 1 / 3; padding: 6px 10px; font-size: 13px; }
+.stat { display: grid; grid-template-columns: 120px 1fr 80px; gap: 10px; align-items: center; font-size: 13px; padding: 3px 0; }
+.stat span { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.stat i { display: block; height: 100%; background: var(--accent); }
+.stat small { color: var(--muted); text-align: right; }
