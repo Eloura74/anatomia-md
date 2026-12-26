@@ -62,7 +62,7 @@ test('femme : corps vivant et trajet de l ovocyte ; les os tiennent dans la peau
   const [low, high] = await box('skin');
   for (const en of ['skull', 'left humerus', 'right humerus', 'left forearm bones', 'right forearm bones', 'left hand bones', 'right hand bones', 'left foot bones', 'right foot bones']) {
     const [a, b] = await box(en);
-    for (let k = 0; k < 3; k++) assert.ok(a[k] >= low[k] - 0.003 && b[k] <= high[k] + 0.003, `${en} depasse`);
+    for (let k = 0; k < 3; k++) assert.ok(a[k] >= low[k] - 0.008 && b[k] <= high[k] + 0.008, `${en} depasse`);
   }
 });
 

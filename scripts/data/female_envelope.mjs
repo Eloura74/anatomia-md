@@ -1,5 +1,6 @@
-// Enveloppe corporelle feminine : le corps modele de MakeHuman (CC0 1.0, github.com/makehumancommunity/mpfb2) est ajuste
-// autour du squelette et des organes, qui ne bougent pas. C'est une silhouette DESSINEE, pas un releve anatomique.
+// Enveloppe corporelle feminine : le corps modele de MakeHuman (CC0 1.0, github.com/makehumancommunity/mpfb2), regle par sa
+// morphologie globale et par les longueurs du squelette. AUCUN gonflement local : la silhouette ne suit pas chaque piece.
+// C'est une silhouette DESSINEE, pas un releve anatomique ; les ecarts avec l'interieur sont mesures par audit_female.mjs.
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -18,11 +19,11 @@ const M = 'macrodetails/', MORPH = {
   [`${M}caucasian-female-young`]: 0.4, [`${M}african-female-young`]: 0.3, [`${M}asian-female-young`]: 0.3,
   [`${M}universal-female-young-averagemuscle-averageweight`]: 1,
   [`${M}proportions/female-young-averagemuscle-averageweight-idealproportions`]: 0.75,
-  'breast/female-young-averagemuscle-averageweight-maxcup-averagefirmness': 0.28, 'breast/female-young-averagemuscle-averageweight-averagecup-maxfirmness': 0.4,
-  'expression/units/caucasian/eye-left-closure': 1, 'expression/units/caucasian/eye-right-closure': 1,
 };
+const deltas = (dir, name) => zlib.gunzipSync(fs.readFileSync(path.join(dir, `targets/${name}.target.gz`))).toString().split('\n')
+  .map(l => l.trim().split(/\s+/)).filter(a => a.length === 4 && !a[0].startsWith('#')).map(a => a.map(Number));
 
-function load(dir) {
+function load(dir, extra = {}) {
   const v = [], faces = {}, groups = {};
   let g = '';
   for (const line of fs.readFileSync(path.join(dir, '3dobjs/base.obj'), 'utf8').split('\n')) {
@@ -31,12 +32,8 @@ function load(dir) {
     else if (a[0] === 'g') g = a[1];
     else if (a[0] === 'f') { const f = a.slice(1).map(x => parseInt(x, 10) - 1); (faces[g] ||= []).push(f); (groups[g] ||= new Set()); f.forEach(i => groups[g].add(i)); }
   }
-  for (const [name, w] of Object.entries(MORPH)) {
-    for (const line of zlib.gunzipSync(fs.readFileSync(path.join(dir, `targets/${name}.target.gz`))).toString().split('\n')) {
-      const [i, x, y, z] = line.trim().split(/\s+/);
-      if (!z || i.startsWith('#')) continue;
-      v[+i].x += w * +x; v[+i].y += w * +y; v[+i].z += w * +z;
-    }
+  for (const [name, w] of Object.entries({ ...MORPH, ...extra })) {
+    for (const [i, x, y, z] of deltas(dir, name)) { v[i].x += w * x; v[i].y += w * y; v[i].z += w * z; }
   }
   const { bones = null, ...rest } = JSON.parse(fs.readFileSync(path.join(dir, 'rigs/standard/rig.default.json'), 'utf8'));
   const weights = JSON.parse(fs.readFileSync(path.join(dir, 'rigs/standard/weights.default.json'), 'utf8')).weights;
@@ -58,73 +55,65 @@ function segment(a, b, refA, c, d, refC, wide) {
   return new THREE.Matrix4().makeTranslation(c.x, c.y, c.z).multiply(to).multiply(new THREE.Matrix4().makeScale(wide, long, wide)).multiply(from.invert()).multiply(new THREE.Matrix4().makeTranslation(-a.x, -a.y, -a.z));
 }
 
-// target : reperes mesures sur le squelette (voir landmarks).
-function envelope(dir, target) {
-  const mh = load(dir), { joint } = mh, rule = {};
-  const size = (target.shoulder.L.y - target.ankle.L.y) / (joint('l-shoulder').y - joint('l-ankle').y);
-  // Tronc : la hauteur, la largeur et la profondeur suivent les hanches, les epaules et la base du crane.
-  const hip = joint('l-upper-leg'), sh = joint('l-shoulder'), eye = joint('l-eye'), mid = (o, k) => (o.L[k] + (k === 'x' ? -1 : 1) * o.R[k]) / 2;
-  const top = Math.max(...mh.faces.body.flat().map(i => mh.v[i].y));
-  const knots = [ // y du modele -> [y, demi-largeur, z, echelle z]
-    [hip.y, [mid(target.hip, 'y'), mid(target.hip, 'x') / hip.x, mid(target.hip, 'z') - hip.z * size]],
-    [sh.y, [mid(target.shoulder, 'y'), mid(target.shoulder, 'x') / sh.x, mid(target.shoulder, 'z') - sh.z * size]],
-  ];
-  const head = { y: (target.top + 0.008 - target.eye.y) / (top - eye.y), x: target.eye.x / eye.x };
-  console.log('enveloppe : echelle', size.toFixed(4), 'hanches', knots[0][1][1].toFixed(4), 'epaules', knots[1][1][1].toFixed(4), 'tronc', ((knots[1][1][0] - knots[0][1][0]) / (sh.y - hip.y)).toFixed(4), 'tete x/y', head.x.toFixed(4), head.y.toFixed(4));
-  const hs = target.headScale || (head.x + head.y) / 2;
-  const headAt = p => V(p.x * hs, target.eye.y + (p.y - eye.y) * hs, target.eye.z + (p.z - eye.z) * hs);
-  const chin = joint('head').y;
-  const trunk = p => { const [y, sx, z] = lerpKnots(knots, Math.min(p.y, sh.y)), extra = Math.max(0, p.y - sh.y); return V(p.x * sx, y + extra * size * (0.85 - 0.3 * Math.min(1, Math.max(0, (Math.abs(p.x) * sx - 0.05) / 0.08))), z + p.z * size); };
-  // Le cou passe en douceur du tronc a la tete.
-  const body = p => { const t = Math.min(1, Math.max(0, (p.y - sh.y - 0.1) / (chin - sh.y - 0.1))), s = t * t * (3 - 2 * t); return trunk(p).lerp(headAt(p), s); };
+// Les deux cotes du squelette different un peu : la silhouette prend leur moyenne, elle est donc symetrique.
+function even(t) {
+  const flip = p => V(-p.x, p.y, p.z);
+  for (const k of ['hip', 'knee', 'ankle', 'toe', 'shoulder', 'elbow', 'wrist']) { const m = t[k].L.clone().add(flip(t[k].R)).multiplyScalar(0.5); t[k] = { L: m, R: flip(m) }; }
+  t.eye.x = Math.abs(t.eye.x);
+  return t;
+}
 
+// target : reperes mesures sur le squelette (voir landmarks). shape : epaisseurs globales, en fraction de l'echelle du corps.
+function envelope(dir, target, { morph, stance, depth = 1, thigh = 1, calf = 1, arm: armWide = 1, hand = 1, head: headScale } = {}) {
+  const mh = load(dir, morph), { joint } = mh, rule = {};
+  const size = (target.shoulder.L.y - target.ankle.L.y) / (joint('l-shoulder').y - joint('l-ankle').y);
+  const hip = joint('l-upper-leg'), sh = joint('l-shoulder'), eye = joint('l-eye');
+  const top = Math.max(...mh.faces.body.flat().map(i => mh.v[i].y));
+  // Tronc : une seule rampe des hanches aux epaules.
+  const knots = [[hip.y, [target.hip.L.y, target.hip.L.x / hip.x, target.hip.L.z - hip.z * size]], [sh.y, [target.shoulder.L.y, target.shoulder.L.x / sh.x, target.shoulder.L.z - sh.z * size]]];
+  const hs = headScale || ((target.top + 0.008 - target.eye.y) / (top - eye.y) + target.eye.x / eye.x) / 2;
+  console.log('enveloppe : echelle', size.toFixed(4), 'largeur hanches', (knots[0][1][1] / size).toFixed(3), 'epaules', (knots[1][1][1] / size).toFixed(3), 'hauteur du tronc', ((knots[1][1][0] - knots[0][1][0]) / (sh.y - hip.y) / size).toFixed(3), 'tete', (hs / size).toFixed(3));
+
+  const headAt = p => V(p.x * hs, target.eye.y + (p.y - eye.y) * hs, target.eye.z + (p.z - eye.z) * hs), chin = joint('head').y;
+  // Posture : la courbure du dos suit celle de la colonne du sujet, lissee sur une vingtaine de centimetres. Dos et ventre avancent ensemble.
+  const lean = stance || (() => 0), full = y => step(target.hip.L.y - 0.12, target.hip.L.y + 0.08, y) * (1 - step(target.shoulder.L.y - 0.06, target.shoulder.L.y + 0.1, y));
+  const trunk = p => { const [y, sx, z] = lerpKnots(knots, Math.min(p.y, sh.y)), extra = Math.max(0, p.y - sh.y), at = y + extra * size; return V(p.x * sx, at, z + p.z * size + p.z * size * (depth - 1) * full(at) + lean(at)); };
+  const joined = p => { const t = Math.min(1, Math.max(0, (p.y - sh.y - 0.05) / (chin - sh.y))), s = t * t * (3 - 2 * t); return trunk(p).lerp(headAt(p), s); };
+  // Le cou suit les cervicales : le milieu de la cinquieme est un peu en arriere du milieu du cou.
+  const ring = mh.faces.body.flat().map(i => mh.v[i]).filter(p => Math.abs(p.x) < 0.75 && p.y > sh.y && p.y < eye.y).map(joined).filter(p => Math.abs(p.y - target.neck.y) < 0.008);
+  const nape = ring.length ? target.neck.z + 0.016 - (Math.min(...ring.map(p => p.z)) + Math.max(...ring.map(p => p.z))) / 2 : 0;
+  const body = p => { const q = joined(p); q.z += nape * Math.exp(-(((q.y - target.neck.y) / 0.055) ** 2)); return q; };
   for (const [S, s] of [['L', 'l'], ['R', 'r']]) {
-    const j = n => joint(`${s}-${n}`), T = n => target[n][S], front = V(0, 0, 1);
+    const j = n => joint(`${s}-${n}`), T = n => target[n][S], front = V(0, 0, 1), sign = S === 'L' ? 1 : -1;
     const set = (names, m) => names.forEach(n => { rule[`${n}.${S}`] = m; });
-    const legs = [['upperleg01', 'upperleg02'], 'upper-leg', 'knee', 'hip', 'knee'], shin = [['lowerleg01', 'lowerleg02'], 'knee', 'ankle', 'knee', 'ankle'];
-    for (const [names, a, b, c, d] of [legs, shin]) set(names, segment(j(a), j(b), front, T(c), T(d), front, size * 1.04));
+    set(['upperleg01', 'upperleg02'], segment(j('upper-leg'), j('knee'), front, T('hip'), T('knee'), front, size * thigh));
+    set(['lowerleg01', 'lowerleg02'], segment(j('knee'), j('ankle'), front, T('knee'), T('ankle'), front, size * calf));
     const feet = Object.keys(mh.bones).filter(n => n.endsWith(`.${S}`) && /^(foot|toe)/.test(n)).map(n => n.slice(0, -2));
     // Pied a plat : meme pente que dans le modele, seulement tourne et mis a la longueur du squelette.
     const own = j('toe-2-4').sub(j('ankle')), goal = T('toe').clone().sub(T('ankle')), k = Math.hypot(goal.x, goal.z) / Math.hypot(own.x, own.z);
-    const flatToe = T('ankle').clone().add(V(goal.x, own.y * k, goal.z));
-    set(feet, segment(j('ankle'), j('toe-2-4'), V(0, 1, 0), T('ankle'), flatToe, V(0, 1, 0), size));
-    // Paume : normale prise entre l'index et l'auriculaire, des deux cotes.
-    const rays = T('fingers'), sign = S === 'L' ? 1 : -1;
-    const normal = (w, a, b) => a.clone().sub(w).cross(b.clone().sub(w)).multiplyScalar(sign).normalize();
-    const palmA = normal(j('hand'), j('finger-2-1'), j('finger-5-1')), base = r => r.at(-13), palmC = normal(T('wrist'), base(rays[1]), base(rays[4]));
-    // Le bras tourne progressivement jusqu'a la main.
-    set(['upperarm01', 'upperarm02'], segment(j('shoulder'), j('elbow'), front, T('shoulder'), T('elbow'), front, size * 0.88));
-    const a = j('elbow'), b = j('hand'), c = T('elbow'), d = T('wrist');
-    const refC = b.clone().sub(a).normalize(), axis = d.clone().sub(c).normalize();
-    const swing = new THREE.Quaternion().setFromUnitVectors(refC, axis), plain = palmA.clone().applyQuaternion(swing), flat = v => v.clone().addScaledVector(axis, -v.dot(axis)).normalize();
-    const twist = Math.atan2(flat(plain).cross(flat(palmC)).dot(axis), flat(plain).dot(flat(palmC)));
-    const roll = k => segment(a, b, palmA, c, d, plain.clone().applyAxisAngle(axis, twist * k), size * 0.92);
-    set(['lowerarm01'], roll(0.35)); set(['lowerarm02'], roll(0.75));
-    console.log(`  ${S} : torsion de l'avant-bras ${(twist * 57.3).toFixed(0)}°`);
-    for (let f = 1; f <= 5; f++) {
-      const ray = rays[f - 1], J = [1, 2, 3, 4].map(k => j(`finger-${f}-${k}`)), wrist = j('hand');
-      const total = ray.slice(1).reduce((n, p, i) => n + p.distanceTo(ray[i]), 0);
-      const own = [wrist, ...J], sum = own.slice(1).reduce((n, p, i) => n + p.distanceTo(own[i]), 0), scale = total / sum;
-      const at = s => { let left = Math.max(0, Math.min(total, s)), i = 1; while (i < ray.length - 1 && ray[i].distanceTo(ray[i - 1]) < left) left -= ray[i].distanceTo(ray[i++ - 1]); return ray[i - 1].clone().lerp(ray[i], left / ray[i].distanceTo(ray[i - 1])); };
-      let run = 0;
-      const goal = own.map((p, i) => at(run += i ? p.distanceTo(own[i - 1]) * scale : 0));
-      const refA = f === 1 ? palmA : palmA, refT = palmC;
-      if (f > 1) set([`metacarpal${f - 1}`], segment(own[0], own[1], refA, goal[0], goal[1], refT, size));
-      for (let k = 1; k <= 3; k++) set([`finger${f}-${k}`], segment(own[k], own[k + 1], refA, goal[k], goal[k + 1], refT, size * 1.12));
-      if (f === 3) set(['wrist'], segment(own[0], own[1], refA, goal[0], goal[1], refT, size));
-    }
+    goal.multiplyScalar(1.035); // les orteils depassent un peu le bout des os
+    set(feet, segment(j('ankle'), j('toe-2-4'), V(0, 1, 0), T('ankle'), T('ankle').clone().add(V(goal.x, own.y * k, goal.z)), V(0, 1, 0), size));
+    set(['upperarm01', 'upperarm02'], segment(j('shoulder'), j('elbow'), front, T('shoulder'), T('elbow'), front, size * armWide));
+    // L'avant-bras tourne progressivement, la main reste celle du modele : doigts naturels, paume vers l'avant et un peu en dedans.
+    const a = j('elbow'), b = j('hand'), c = T('elbow'), d = T('wrist'), axis = d.clone().sub(c).normalize();
+    const palmA = j('finger-2-1').sub(b).cross(j('finger-5-1').sub(b)).multiplyScalar(sign).normalize(), palmC = V(-0.45 * sign, 0, 1).normalize();
+    const plain = palmA.clone().applyQuaternion(new THREE.Quaternion().setFromUnitVectors(b.clone().sub(a).normalize(), axis)), flat = v => v.clone().addScaledVector(axis, -v.dot(axis)).normalize();
+    const twist = Math.atan2(flat(plain).cross(flat(palmC)).dot(axis), flat(plain).dot(flat(palmC))), turn = k => plain.clone().applyAxisAngle(axis, twist * k);
+    set(['lowerarm01'], segment(a, b, palmA, c, d, turn(0.35), size * armWide)); set(['lowerarm02'], segment(a, b, palmA, c, d, turn(0.75), size * armWide));
+    const along = j('finger-3-1').sub(b).normalize(), end = b.clone().add(along), to = d.clone().addScaledVector(axis, size * hand);
+    const whole = segment(b, end, palmA, d, to, turn(1), size * hand);
+    set(['wrist', 'metacarpal1', 'metacarpal2', 'metacarpal3', 'metacarpal4', ...[1, 2, 3, 4, 5].flatMap(f => [1, 2, 3].map(k => `finger${f}-${k}`))], whole);
+    if (S === 'L') console.log(`  avant-bras : longueur ${(c.distanceTo(d) / a.distanceTo(b) / size).toFixed(3)}, bras ${(T('shoulder').distanceTo(c) / j('shoulder').distanceTo(a) / size).toFixed(3)}, cuisse ${(T('hip').distanceTo(T('knee')) / j('upper-leg').distanceTo(j('knee')) / size).toFixed(3)}, jambe ${(T('knee').distanceTo(T('ankle')) / j('knee').distanceTo(j('ankle')) / size).toFixed(3)}, torsion ${(twist * 57.3).toFixed(0)}°`);
   }
-  // Melange selon les poids du squelette MakeHuman.
-  const out = mh.v.map(() => V()), sum = new Float32Array(mh.v.length);
+  const out = mh.v.map(() => V()), sum = new Float32Array(mh.v.length), arm = new Float32Array(mh.v.length);
   for (const [bone, list] of Object.entries(mh.weights)) {
-    const m = rule[bone];
-    for (const [i, w] of list) { out[i].addScaledVector(m ? mh.v[i].clone().applyMatrix4(m) : body(mh.v[i]), w); sum[i] += w; }
+    const m = rule[bone], limb = /^(upperarm|lowerarm|wrist|metacarpal|finger)/.test(bone);
+    for (const [i, w] of list) { out[i].addScaledVector(m ? mh.v[i].clone().applyMatrix4(m) : body(mh.v[i]), w); sum[i] += w; if (limb) arm[i] += w; }
   }
   out.forEach((p, i) => (sum[i] ? p.divideScalar(sum[i]) : p.copy(body(mh.v[i]))));
-  // Part du bras dans chaque point.
-  const arm = new Float32Array(mh.v.length);
-  for (const [bone, list] of Object.entries(mh.weights)) if (/^(upperarm|lowerarm|wrist|metacarpal|finger)/.test(bone)) for (const [i, w] of list) arm[i] += w;
-  return { points: out, faces: mh.faces, arm };
+  // Yeux et cils du modele : portes par la tete, d'un bloc.
+  for (const [g, list] of Object.entries(mh.faces)) if (/eye/.test(g)) for (const i of new Set(list.flat())) out[i].copy(headAt(mh.v[i]));
+  return { points: out, faces: mh.faces, arm, size, hs, plain: mh };
 }
 
 // Sous-division de Catmull-Clark : surface lisse a partir des quadrilateres.
@@ -164,47 +153,6 @@ function triangles(points, faces) {
   return { positions: new Float32Array(place), indices: new Uint32Array(tri) };
 }
 
-// Tranche par tranche, deplace et elargit le tronc et la tete pour entourer ce qu'ils contiennent. Deformation douce.
-function wrapTrunk({ points, faces, arm }, inner, hipY, neckY, eyeZ) {
-  const step = 0.01, low = hipY - 0.16, high = Math.max(...points.map(p => p.y)), n = Math.ceil((high - low) / step) + 1;
-  const used = [...new Set(faces.body.flat())], blank = () => Array.from({ length: n }, () => ({ w: 0, back: Infinity, front: -Infinity, c: 0 }));
-  const own = blank(), need = blank(), at = y => Math.round((y - low) / step);
-  const add = (rows, x, y, z, reach) => { for (let k = at(y) - reach; k <= at(y) + reach; k++) if (rows[k]) { const r = rows[k]; r.w = Math.max(r.w, Math.abs(x)); r.back = Math.min(r.back, z); if (Math.abs(x) < 0.05) r.front = Math.max(r.front, z); } };
-  for (const i of used) if (arm[i] < 0.05) add(own, points[i].x, points[i].y, points[i].z, 1);
-  for (const { positions: q, name, breast } of inner) if (!/humerus|forearm|hand|scapula|clavic|^AND/.test(name) && !breast) for (let i = 0; i < q.length; i += 3) add(need, q[i], q[i + 1], q[i + 2], 1);
-  // Par tranche : largeur, decalage et profondeur voulus.
-  const rows = own.map((o, k) => {
-    const y = low + k * step, i = need[k], headed = y > neckY;
-    if (!Number.isFinite(o.back) || !Number.isFinite(i.back) || !Number.isFinite(o.front) || !Number.isFinite(i.front)) return null;
-    const sx = Math.max(0.9, (i.w + (headed ? 0.007 : 0.006)) / o.w), back = i.back - 0.009, front = Math.max(i.front + 0.008, o.front + (back - o.back) * 0.8);
-    return { sx, back: Math.min(back, o.back + 0.012), front, ob: o.back, of: o.front };
-  });
-  for (let k = 1; k < n; k++) rows[k] ||= rows[k - 1];
-  for (let k = n - 2; k >= 0; k--) rows[k] ||= rows[k + 1];
-  // Largeur du tronc : un profil tendu sur le bassin et les cotes, sans creux entre deux obstacles.
-  let wide = rows.map((r, k) => r.sx * own[k].w);
-  const floor = wide.slice(), a0 = at(hipY - 0.02), a1 = at(neckY - 0.33);
-  for (let p = 0; p < 160; p++) wide = wide.map((x, k) => (k <= a0 || k >= a1 ? x : Math.max(floor[k], (wide[k - 1] + 2 * x + wide[k + 1]) / 4)));
-  rows.forEach((r, k) => { if (own[k].w > 0) r.sx = wide[k] / own[k].w; });
-  let sx = rows.map(r => r.sx), sz = rows.map(r => Math.min(1.35, Math.max(0.9, (r.front - r.back) / (r.of - r.ob)))), dz = rows.map((r, k) => r.back - r.ob * sz[k]);
-  // La tete garde ses proportions : une seule echelle.
-  const from = at(neckY + 0.03), whole = (list, f) => { const v = f(list.slice(from, n - 3)); for (let k = from; k < n; k++) list[k] = v; };
-  const mid = l => [...l].sort((a, b) => a - b)[Math.floor(l.length * 0.6)];
-  whole(sx, mid);
-  // L'arriere du crane tient dans la tete, et les paupieres passent devant les yeux.
-  const skull = rows.slice(from + 5, n - 3).reduce((a, r) => (r.back - r.ob < a.back - a.ob ? r : a)), deep = Math.max(1, (eyeZ + 0.005 - skull.back - 0.003) / (eyeZ - skull.ob));
-  for (let k = from; k < n; k++) { sz[k] = deep; dz[k] = eyeZ + 0.005 - eyeZ * deep; }
-  const soft = l => { let a = l; for (let p = 0; p < 14; p++) a = a.map((x, k) => (a[Math.max(0, k - 1)] + 2 * x + a[Math.min(n - 1, k + 1)]) / 4); return a; };
-  sx = soft(sx); sz = soft(sz); dz = soft(dz);
-  console.log('  tranches (largeur, profondeur, recul mm) :', [0, 10, 20, 30, 40, 50, 60, 70, 80, 90].filter(k => k < n).map(k => `${(low + k * step).toFixed(2)}:${sx[k].toFixed(2)}/${sz[k].toFixed(2)}/${((dz[k] + rows[k].ob * (sz[k] - 1)) * 1000).toFixed(0)}`).join(' '));
-  points.forEach((p, i) => {
-    const f = Math.min(n - 1.001, Math.max(0, (p.y - low) / step)), k = Math.floor(f), u = f - k, l = a => a[k] + (a[k + 1] - a[k]) * u;
-    const fade = Math.min(1, Math.max(0, (p.y - low) / 0.16)), w = (1 - arm[i]) * fade * fade * (3 - 2 * fade);
-    // Bras et epaules : pas d'elargissement, leur place vient des os.
-    p.x += p.x * (l(sx) - 1) * w; p.z += (p.z * (l(sz) - 1) + l(dz)) * w;
-  });
-}
-
 // Aisselle : le bras abaisse y plisse le modele. La jonction, et elle seule, est detendue.
 function easeArmpit({ points, faces, arm }, passes = 40) {
   const near = points.map(() => new Set());
@@ -215,61 +163,6 @@ function easeArmpit({ points, faces, arm }, passes = 40) {
     const next = points.map((p, i) => (weight[i] < 0.02 ? null : p.clone().lerp(mean([...near[i]].map(j => points[j])), 0.6 * weight[i])));
     next.forEach((p, i) => { if (p) points[i].copy(p); });
   }
-}
-
-// Retouche locale : la peau s'ecarte la ou une piece affleure encore. Le deplacement est etale puis lisse.
-// inner : [{ positions, margin, most }].
-function makeRoom(points, faces, inner, { rounds = 8, spread = 5, peak = 0.85 } = {}) {
-  const near = points.map(() => new Set()), used = new Uint8Array(points.length);
-  faces.forEach(f => f.forEach((a, k) => { const b = f[(k + 1) % f.length]; near[a].add(b); near[b].add(a); used[a] = 1; }));
-  const ray = new THREE.Ray(), lists = near.map(s => [...s]), start = points.map(p => p.clone()), dir = V(), q = V(), total = new Float32Array(points.length);
-  const index = []; faces.forEach(f => { index.push(f[0], f[1], f[2]); if (f.length > 3) index.push(f[0], f[2], f[3]); });
-  const normals = () => {
-    const out = points.map(() => V()), A = V(), B = V(), C = V();
-    for (let t = 0; t < index.length; t += 3) { A.copy(points[index[t]]); const c = B.copy(points[index[t + 1]]).sub(A).cross(C.copy(points[index[t + 2]]).sub(A)); for (let k = 0; k < 3; k++) out[index[t + k]].add(c); }
-    return out.map(v => v.normalize());
-  };
-  const smooth = (list, passes) => { let a = list; for (let k = 0; k < passes; k++) a = a.map((x, i) => (lists[i].length ? 0.4 * x + 0.6 * lists[i].reduce((s, j) => s + a[j], 0) / lists[i].length : x)); return a; };
-  // Directions prises sur la forme de depart et lissees : dans un pli, elles ne se croisent pas.
-  let way = normals();
-  for (let k = 0; k < 6; k++) way = way.map((v, i) => { const s = v.clone(); for (const j of lists[i]) s.add(way[j]); return s.normalize(); });
-  // Deux doigts voisins ne doivent pas se traverser : chacun avance de moins de la moitie de l'espace qui les separe.
-  const free = (() => {
-    const g = new THREE.BufferGeometry(), flat = new Float32Array(points.length * 3);
-    points.forEach((p, i) => p.toArray(flat, i * 3));
-    g.setAttribute('position', new THREE.BufferAttribute(flat, 3)); g.setIndex(index.slice());
-    const bvh = new MeshBVH(g);
-    return points.map((p, i) => { if (!used[i]) return 0; ray.origin.copy(p).addScaledVector(way[i], 2e-4); ray.direction.copy(way[i]); const hit = bvh.raycastFirst(ray, THREE.DoubleSide); return hit && hit.distance < 0.08 ? hit.distance * 0.42 : Infinity; });
-  })();
-  for (let round = 0; round < rounds; round++) {
-    const g = new THREE.BufferGeometry(), flat = new Float32Array(points.length * 3);
-    points.forEach((p, i) => p.toArray(flat, i * 3));
-    g.setAttribute('position', new THREE.BufferAttribute(flat, 3)); g.setIndex(index.slice());
-    const bvh = new MeshBVH(g), order = g.index.array, normal = normals(), push = new Float32Array(points.length);
-    let count = 0, worst = 0, who = '';
-    for (const { positions, margin, most, name } of inner) for (let i = 0; i < positions.length; i += 3) {
-      q.fromArray(positions, i);
-      const hit = bvh.closestPointToPoint(q, {}, 0, 0.06);
-      if (!hit) continue;
-      const tri = [0, 1, 2].map(k => order[hit.faceIndex * 3 + k]);
-      dir.copy(normal[tri[0]]).add(normal[tri[1]]).add(normal[tri[2]]).normalize();
-      const side = dir.dot(q.clone().sub(hit.point)) / (hit.distance || 1);
-      if (hit.distance > 0.001 && Math.abs(side) < 0.75) continue; // pli : direction incertaine
-      // Pres d'un pli, la normale trompe : un point dont aucun rayon ne s'echappe est dedans.
-      const out = side > 0 && WAYS.some(d => { ray.origin.copy(q); ray.direction.copy(d); return !bvh.raycastFirst(ray, THREE.DoubleSide); });
-      const need = (out ? hit.distance : -hit.distance) + margin;
-      if (need <= 0) continue;
-      count++; if (need > worst) { worst = need; who = name; }
-      for (const k of tri) push[k] = Math.max(push[k], Math.min(need, most - total[k]));
-    }
-    if (!round || round === rounds - 1) console.log(`  retouche ${round + 1} : ${count} points, au plus ${(worst * 1000).toFixed(0)} mm (${who})`);
-    let field = Float32Array.from(push);
-    for (let k = 0; k < spread; k++) field = smooth(field, 1).map((x, i) => Math.max(x, push[i] * peak));
-    field.forEach((x, i) => { total[i] = Math.min(free[i], total[i] + x * 0.7); });
-    const eased = smooth(total, 2);
-    points.forEach((p, i) => p.copy(start[i]).addScaledVector(way[i], Math.min(free[i], eased[i])));
-  }
-  return points;
 }
 
 // Plis des doigts, des orteils et de l'aine : les faces qui se croisent encore sont detendues avec leurs voisines.
@@ -341,76 +234,100 @@ function landmarks(points, pose) {
     t.hip[S] = box(femur.filter(p => p.distanceTo(inner) < 0.03)).getCenter(V());
     const knee = low(femur), ankle = low(tibia), tip = Math.max(...foot.map(p => p.z));
     t.knee[S] = mean(femur.filter(p => p.y < knee + 0.03));
-    t.ankle[S] = mean(tibia.filter(p => p.y < ankle + 0.02));
+    // Milieu des deux malleoles : tibia ET fibula.
+    t.ankle[S] = box([...tibia, ...points(`VH_F_fibula_${S}`)].filter(p => p.y < ankle + 0.02)).getCenter(V());
     t.toe[S] = mean(foot.filter(p => p.z > tip - 0.012));
     for (const k of ['shoulder', 'elbow', 'wrist', 'fingers']) t[k][S] = pose[S][k];
   }
   const eyes = ['L', 'R'].map(S => box(points(`VH_F_sclera_${S}`)).getCenter(V()));
   t.eye = V((eyes[0].x - eyes[1].x) / 2, (eyes[0].y + eyes[1].y) / 2, (eyes[0].z + eyes[1].z) / 2);
+  t.neck = box(points('VH_F_cervical_vertebra_5')).getCenter(V());
   t.top = Math.max(...points('CT_skull').map(p => p.y));
   return { t, eyes };
 }
 
-// Le sein du modele est amene, d'un bloc et en douceur, la ou l'atlas place le mamelon.
-function placeBreasts(points, arm, parts) {
-  for (const S of ['L', 'R']) {
-    const g = S === 'L' ? 1 : -1, goal = box(cloud(parts.find(p => p.name === `VH_F_nipple_${S}`).geometry)).getCenter(V());
-    const tip = points.reduce((a, p, i) => (arm[i] < 0.05 && g * p.x > 0.03 && g * p.x < 0.18 && Math.abs(p.y - goal.y) < 0.08 && p.z > a.z ? p : a), V(0, 0, -9)).clone();
-    const by = goal.clone().sub(tip);
-    points.forEach((p, i) => {
-      const u = Math.max(0, 1 - Math.hypot(p.x - tip.x, p.y - tip.y) / 0.13), front = Math.min(1, Math.max(0, (p.z - tip.z + 0.14) / 0.07));
-      p.addScaledVector(by, u * u * (3 - 2 * u) * front * front * (3 - 2 * front) * (1 - arm[i]));
-    });
-    console.log(`  sein ${S} : deplacement ${by.toArray().map(x => (x * 1000).toFixed(0)).join(' ')} mm`);
+// ---- Cheveux courts, sourcils et cils : dessines ici a partir de la peau (aucune source tierce), en deux pieces.
+const noise = (() => { const h = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); }; return (x, y) => { const i = Math.floor(x), j = Math.floor(y), f = x - i, g = y - j, u = f * f * (3 - 2 * f), v = g * g * (3 - 2 * g); return (h(i, j) * (1 - u) + h(i + 1, j) * u) * (1 - v) + (h(i, j + 1) * (1 - u) + h(i + 1, j + 1) * u) * v; }; })();
+const step = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+// Garde le plus grand morceau d'un seul tenant (le fond des orbites, au-dessus des yeux, n'est pas du cuir chevelu).
+function largest(faces) {
+  const root = new Map(), find = i => { let r = i; while ((root.get(r) ?? r) !== r) r = root.get(r); root.set(i, r); return r; };
+  for (const f of faces) for (const i of f) root.set(find(i), find(f[0]));
+  const count = new Map();
+  for (const f of faces) count.set(find(f[0]), (count.get(find(f[0])) || 0) + 1);
+  const best = [...count].reduce((a, b) => (b[1] > a[1] ? b : a))[0];
+  return faces.filter(f => find(f[0]) === best);
+}
+function hairOf(dir, model, eye) {
+  const { points, faces } = model, head = faces.body.filter(f => f.every(i => points[i].y > eye.y - 0.12)), a = subdivide(points, head), b = subdivide(a.points, a.faces), c = subdivide(b.points, b.faces);
+  const list = c.points;
+  // Pavillon : ce qui depasse nettement du crane quand la cible « wing » l'ecarte.
+  const lobes = ['l', 'r'].flatMap(s => { const l = deltas(dir, `ears/${s}-ear-wing-incr`).map(([i, x, y, z]) => [i, Math.hypot(x, y, z)]), top = Math.max(...l.map(a => a[1])); return l.filter(a => a[1] > top * 0.3).map(([i]) => points[i]); }), earBox = [1, -1].map(s => new THREE.Box3().setFromPoints(lobes.filter(p => s * p.x > 0)));
+  const normal = list.map(() => V()), A = V(), B = V(), used = new Set();
+  for (const f of c.faces) { const n = A.copy(list[f[2]]).sub(list[f[0]]).clone().cross(B.copy(list[f[3]]).sub(list[f[1]])); for (const i of f) { normal[i].add(n); used.add(i); } }
+  normal.forEach(n => n.normalize());
+  const skull = new THREE.Box3().setFromPoints([...used].map(i => list[i]).filter(p => p.y > eye.y)), mid = skull.getCenter(V()), crown = (console.log('  oreille (mm sous/sur les yeux, avant)', [earBox[0].min.y - eye.y, earBox[0].max.y - eye.y, earBox[0].min.z - mid.z, earBox[0].max.z - mid.z].map(x => (x * 1000).toFixed(0)).join(' ')), V)(0.012, skull.max.y, mid.z - 0.035);
+  // Lisiere : front, tempes, contour de l'oreille, nuque.
+  const inEar = p => { const e = earBox[p.x > 0 ? 0 : 1]; return p.y > e.min.y - 0.003 && p.y < e.max.y + 0.002 && p.z > e.min.z - 0.001 && p.z < e.max.z + 0.002 ? 1 : 0; };
+  const line = p => { const f = (p.z - mid.z) / (skull.max.z - mid.z), forehead = eye.y + 0.062 - 0.010 * step(0.02, 0.055, Math.abs(p.x)), temple = eye.y + 0.004, nape = eye.y - 0.062;
+    return f > 0.55 ? temple + (forehead - temple) * step(0.55, 0.86, f) : f > 0.05 ? eye.y - 0.012 + 0.016 * step(0.05, 0.55, f) : nape + (eye.y - 0.012 - nape) * step(-0.35, 0.05, f); };
+  const depth = p => { const over = p.y - line(p); return inEar(p) || over < 0 ? 0 : step(0, 0.022, over) * (0.006 + 0.010 * step(eye.y, skull.max.y - 0.02, p.y)); };
+  const strand = p => { const r = Math.hypot(p.x - crown.x, p.z - crown.z), a = Math.atan2(p.x - crown.x, p.z - crown.z) + r * 5; return (noise(a * 26 + 40, r * 16) - 0.5) * 0.7 + (noise(a * 62 + 90, r * 22) - 0.5) * 0.4; };
+  // Sourcils : a l'endroit que les cibles « eyebrows » deplacent.
+  const ridge = deltas(dir, 'eyebrows/eyebrows-trans-up').map(([i, x, y, z]) => [points[i], Math.hypot(x, y, z)]), most = Math.max(...ridge.map(r => r[1]));
+  const near = ridge.filter(r => r[1] > most * 0.6).map(r => r[0]), level = near.reduce((s, p) => s + p.y, 0) / near.length;
+  const browAt = p => { const u = (Math.abs(p.x) - 0.013) / 0.040; if (u < 0 || u > 1 || p.z < mid.z) return 0; const y = level - 0.002 + 0.0085 * Math.sin(Math.min(1, u * 1.25) * 1.75) - 0.006 * u * u; return (1 - Math.min(1, Math.abs(p.y - y) / (0.0036 * (1 - 0.72 * u * u)))) * step(0, 0.12, u); };
+  const out = [], hairs = new Map(), hairs2 = new Map(), made = [], brows = [];
+  const put = (i, lift, where) => { if (!where.has(i)) where.set(i, out.push(list[i].clone().addScaledVector(normal[i], lift)) - 1); return where.get(i); };
+  const h = list.map((p, i) => (used.has(i) ? depth(p) : 0)), w = list.map((p, i) => (used.has(i) ? browAt(p) : 0));
+  for (const f of c.faces) {
+    if (f.some(i => h[i] > 0)) made.push(f.map(i => put(i, h[i] > 0 ? h[i] * (1 + 0.42 * strand(list[i])) + 0.0004 : -0.0006, hairs)));
+    else if (f.some(i => w[i] > 0)) brows.push(f.map(i => put(i, w[i] > 0 ? 0.0003 + 0.0011 * Math.sqrt(w[i]) * (0.75 + 0.5 * noise(Math.abs(list[i].x) * 1500 + list[i].y * 900, list[i].y * 260)) : -0.0004, hairs2)));
   }
+  for (const [g, l] of Object.entries(faces)) if (/eyelashes/.test(g)) for (const f of l) { brows.push(f.map(i => out.push(points[i].clone()) - 1)); }
+  return { hair: triangles(out, largest(made)), brows: triangles(out, brows) };
 }
 
-// Autour des mamelons, la peau rejoint celle de l'atlas, dont l'areole et le mamelon sont des pieces a part.
-function meetAreola(points, parts, atlasSkin) {
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.BufferAttribute(atlasSkin.positions.slice(), 3)); g.setIndex(new THREE.BufferAttribute(atlasSkin.indices.slice(), 1));
-  const bvh = new MeshBVH(g);
-  for (const S of ['L', 'R']) {
-    const nipple = box(cloud(parts.find(p => p.name === `VH_F_nipple_${S}`).geometry)).getCenter(V());
-    let moved = 0;
-    points.forEach(p => {
-      const d = p.distanceTo(nipple);
-      if (d > 0.06) return;
-      const u = Math.min(1, Math.max(0, (0.06 - d) / 0.035)), goal = bvh.closestPointToPoint(p).point.clone();
-      goal.z -= 0.0008;
-      moved = Math.max(moved, goal.distanceTo(p));
-      p.lerp(goal, u * u * (3 - 2 * u));
-    });
-    console.log(`  areole ${S} : peau deplacee de ${(moved * 1000).toFixed(0)} mm au plus`);
-  }
+// Reperes de couleur portes par la peau : areoles et levres. [x, y, z, rayon x, rayon y, rayon z, teinte]
+function marksOf(dir, { points }) {
+  const tips = [1, -1].map(s => { const [i] = deltas(dir, `breast/nipple-point-incr`).filter(([i]) => s * points[i].x > 0).map(([i, x, y, z]) => [i, Math.hypot(x, y, z)]).sort((a, b) => b[1] - a[1])[0]; return points[i]; });
+  const lips = new THREE.Box3().setFromPoints(['mouth/mouth-lowerlip-volume-incr', 'mouth/mouth-upperlip-volume-incr'].flatMap(n => { const l = deltas(dir, n).map(([i, x, y, z]) => [i, Math.hypot(x, y, z)]), top = Math.max(...l.map(a => a[1])); return l.filter(a => a[1] > top * 0.35).map(([i]) => points[i]); })), c = lips.getCenter(V()), s = lips.getSize(V());
+  return [...tips.map(p => [p.x, p.y, p.z, 0.017, 0.017, 0.02, 0]), [c.x, c.y, lips.max.z - 0.006, s.x * 0.52, s.y * 0.5, 0.022, 1]];
 }
 
-export function buildEnvelope(dir, parts, pose, atlasSkin, probeStage) {
+// Yeux dessines, a la taille des paupieres du modele : ceux de l'atlas, plus petits, restent a l'interieur.
+function eyesOf({ points, faces }) {
+  const both = [...faces['helper-l-eye'], ...faces['helper-r-eye']], smooth = subdivide(points, both), marks = [];
+  for (const g of ['helper-l-eye', 'helper-r-eye']) {
+    const b = new THREE.Box3().setFromPoints([...new Set(faces[g].flat())].map(i => points[i])), c = b.getCenter(V()), r = b.getSize(V()).x / 2;
+    marks.push([c.x, c.y, b.max.z, r * 0.47, r * 0.47, r * 0.6, 2], [c.x, c.y, b.max.z, r * 0.2, r * 0.2, r * 0.5, 3]);
+  }
+  return { geometry: triangles(smooth.points, smooth.faces), marks };
+}
+
+// Morphologie retenue : adulte, poids un peu au-dessus de la moyenne du modele. Tout est global.
+export const SHAPE = {
+  depth: 1.12, calf: 1.12, arm: 1.12, hand: 1.03, cover: 0.012,
+  morph: { [`${M}universal-female-young-averagemuscle-averageweight`]: 0.6, [`${M}universal-female-young-averagemuscle-maxweight`]: 0.4, 'breast/female-young-averagemuscle-averageweight-averagecup-maxfirmness': 0.5 },
+};
+
+export function buildEnvelope(dir, parts, pose, shape = SHAPE) {
   const points = name => cloud(parts.find(p => p.name === name).geometry), { t, eyes } = landmarks(points, pose);
-  const model = envelope(dir, t), { body } = model.faces, inner = [];
-  for (const { name, group, geometry } of parts) {
-    if (/nipple|areol|ophthalmic|orbital|optic/.test(name) || /VH_F_(eyes|muscles_of_eye|nerves_of_eye)/.test(group)) continue;
-    const step = Math.max(1, Math.round(geometry.positions.length / 3 / (group === 'ct' ? 14000 : 4000)));
-    // Les paupieres se calent sur les yeux, pas sur les orbites osseuses.
-    const kept = cloud(geometry).filter((p, i) => i % step === 0 && !eyes.some(e => Math.hypot(p.x - e.x, p.y - e.y) < 0.024 && p.z > e.z - 0.02));
-    const forearm = /forearm|hand_bones/.test(name), foot = /foot/.test(name), muscle = group === 'and';
-    inner.push({ name, breast: group === 'VH_F_mammary_gland', positions: new Float32Array(kept.flatMap(p => [p.x, p.y, p.z])), margin: muscle ? 0.002 : forearm || foot ? 0.0025 : 0.005, most: forearm ? 0.02 : foot ? 0.012 : muscle ? 0.032 : 0.035 });
-  }
-  probeStage?.('pose', model.points, body);
-  wrapTrunk(model, inner, t.hip.L.y, 0.655, t.eye.z);
-  easeArmpit(model);
-  placeBreasts(model.points, model.arm, parts);
-  probeStage?.('tronc', model.points, body);
-  const limbs = p => Math.abs(p.x) > 0.3 || p.y < 0.03; // ni le visage ni les paupieres closes
-  untangle(model.points, body, limbs);
-  makeRoom(model.points, body, inner, { rounds: 5, spread: 18, peak: 0.35 });
-  untangle(model.points, body, limbs);
-  makeRoom(model.points, body, inner);
-  untangle(model.points, body, limbs);
-  makeRoom(model.points, body, inner.filter(i => /hand|foot|forearm/.test(i.name)), { rounds: 5, spread: 2 });
-  untangle(model.points, body, limbs, 8);
-  probeStage?.('place', model.points, body);
-  const fine = faces => { const a = subdivide(model.points, faces), b = subdivide(a.points, a.faces); meetAreola(b.points, parts, atlasSkin); return triangles(b.points, b.faces); };
-  // closed : avec l'interieur de la bouche, pour savoir ce qui est dedans ; skin : ce qui se voit.
-  return { closed: insideTest(fine(body)), skin: fine(outerFaces(model.points, body)) };
+  even(t);
+  // Dos du modele nu, au milieu, contre l'arriere des vertebres et du sacrum : l'ecart donne la posture.
+  const bare = envelope(dir, t, shape), rows = [], back = (list, y) => list.reduce((m, p) => (Math.abs(p.x) < 0.012 && Math.abs(p.y - y) < 0.012 ? Math.min(m, p.z) : m), Infinity);
+  const spine = parts.filter(p => /vertebra|VH_F_sacrum/.test(p.name)).flatMap(p => cloud(p.geometry)), used = [...new Set(bare.faces.body.flat())].filter(i => bare.arm[i] < 0.05).map(i => bare.points[i]);
+  for (let y = t.hip.L.y - 0.02; y < t.shoulder.L.y + 0.1; y += 0.01) { const a = back(spine, y), b = back(used, y); if (Number.isFinite(a) && Number.isFinite(b)) rows.push([y, a - (shape.cover || 0.014) - b]); }
+  const stance = y => { let s = 0, n = 0; for (const [at, d] of rows) { const w = Math.exp(-(((y - at) / 0.075) ** 2)); s += w * d; n += w; } const low = step(t.hip.L.y - 0.10, t.hip.L.y + 0.10, y), high = 1 - step(t.shoulder.L.y - 0.02, t.shoulder.L.y + 0.07, y); return n > 1e-6 ? s / n * low * high : 0; };
+  console.log('  posture (mm) :', [0, 0.1, 0.2, 0.3, 0.4, 0.5].map(h => (stance(t.hip.L.y + h) * 1000).toFixed(0)).join(' '));
+  const H = t.top + 0.008 - Math.min(...bare.points.filter((_, i) => i < 13000).map(p => p.y));
+  console.log('  sujet : taille', H.toFixed(3), Object.entries({ cheville: t.ankle, genou: t.knee, hanche: t.hip, epaule: t.shoulder }).map(([k, v]) => `${k} ${((v.L.y - t.ankle.L.y + 0.039 * H) / H).toFixed(3)}`).join(' '), 'demi-hanches', t.hip.L.x.toFixed(3), 'demi-epaules', t.shoulder.L.x.toFixed(3));
+  const model = envelope(dir, t, { ...shape, stance }), { body } = model.faces;
+  easeArmpit(model, 26);
+  untangle(model.points, body, p => Math.abs(p.x) > 0.3 || p.y < 0.03, 12);
+  const eyeball = new THREE.Box3().setFromPoints([...new Set(model.faces['helper-l-eye'].flat())].map(i => model.points[i])).getSize(V());
+  console.log('  oeil du modele', eyeball.toArray().map(x => (x * 500).toFixed(1)).join(' '), 'mm de rayon ; atlas', box(points('VH_F_sclera_L')).getSize(V()).toArray().map(x => (x * 500).toFixed(1)).join(' '));
+  for (const S of ['L', 'R']) { const n = box(points(`VH_F_nipple_${S}`)).getCenter(V()), m = marksOf(dir, model)[S === 'L' ? 0 : 1]; console.log(`  mamelon ${S} : ecart atlas - silhouette ${n.toArray().map((x, k) => ((x - m[k]) * 1000).toFixed(0)).join(' ')} mm`); }
+  const fine = faces => { const a = subdivide(model.points, faces), b = subdivide(a.points, a.faces); return triangles(b.points, b.faces); };
+  return { closed: insideTest(fine(body)), skin: fine(outerFaces(model.points, body)), ...hairOf(dir, model, t.eye), eyes: eyesOf(model), marks: marksOf(dir, model), model, t };
 }

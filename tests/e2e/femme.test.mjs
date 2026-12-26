@@ -48,7 +48,7 @@ test('chaque piece dit d ou elle vient', async () => {
   };
   assert.match(await sheet('skull'), /scanner, non vérifiée.*Every Body/s);
   assert.match(await sheet('left vastus lateralis'), /Origine.*position approchée.*Andreassen/s);
-  assert.match(await sheet('left humerus'), /articulé pour suivre la pose.*replacé/s);
+  assert.match(await sheet('left humerus'), /articulé pour tenir dans la silhouette.*replacé/s);
 });
 
 test('digestion du corps feminin : elle commence a l oesophage', async () => {

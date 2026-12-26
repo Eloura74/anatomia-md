@@ -13,8 +13,8 @@ export const BODY_SOURCE = female ? 'Human Reference Atlas 2.0' : 'BodyParts3D 3
 export const PART_SOURCES = {
   ct: ['The Every Body Exhibit 0.4', 'Reconstruction automatique à partir d’un scanner, non vérifiée.'],
   and: ['Andreassen et coll. 2023', 'Muscle segmenté par une équipe de recherche, puis placé automatiquement sur ce corps : position approchée, à quelques centimètres près.'],
-  mh: ['MakeHuman, corps modélisé (CC0)', 'Enveloppe pédagogique : silhouette dessinée, ajustée autour des os et des organes. Elle ne vient pas du même sujet et ne représente pas la peau d’une personne réelle ; épaisseurs et contours ne se mesurent pas.'],
-  pos: ['The Every Body Exhibit 0.4, replacé', 'Reconstruit automatiquement d’un scanner, puis articulé pour suivre la pose de la peau : forme et position approchées, non vérifiées.'],
+  mh: ['MakeHuman, corps modélisé (CC0)', 'Enveloppe pédagogique : silhouette dessinée, réglée sur la taille et les longueurs du squelette. Elle ne vient pas du même sujet et ne suit pas chaque organe ; épaisseurs et contours ne se mesurent pas.'],
+  pos: ['The Every Body Exhibit 0.4, replacé', 'Reconstruit automatiquement d’un scanner, puis articulé pour tenir dans la silhouette : forme et position approchées, non vérifiées.'],
 };
 // Defauts connus d'une piece precise, constates par la mesure (docs/PROJECT_STATUS.md).
 const PART_NOTES = female ? [
