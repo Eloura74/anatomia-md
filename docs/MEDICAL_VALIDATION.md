@@ -25,7 +25,7 @@ Aucune relecture anatomique ni validation spécialisée. Usage clinique exclu.
 | Repères mesurés : dimensions, niveau vertébral, structures voisines | non (calcul sur le maillage) | non |
 | Physiologie animée et ses textes (content/lexique/physiologie_fr.txt) | non | non |
 | Cas cliniques, déglutition, vaisseaux par organe, textes de la comparaison homme / femme | non | non |
-| Côtés gauche et droit des 693 paires de pièces | contrôle par le calcul du 26/12/2026 (position), pas une validation médicale | non |
+| Côtés gauche et droit des 1 073 paires de pièces | contrôle par le calcul du 26/12/2026 (position), pas une validation médicale | non |
 | Animations « Voyage dans le corps », pouls, cerveau, trajet de l'ovocyte et leurs textes ; éclat du rendu « Lumière » (sans valeur de mesure) | non | non |
 | Organes de l'anatomie féminine (HRA) et leurs noms et fiches | non | non |
 | Corps féminin (HRA) : classement par système, noms français, côtés corrigés | non | non |

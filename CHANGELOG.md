@@ -8,7 +8,7 @@
 - Cas cliniques animés : infarctus, AVC, fracture, calcul rénal. Du corps sain à la lésion, puis à la réparation.
 
 **Contrôles et limites signalées**
-- Gauche et droite vérifiées par le calcul dans tous les modèles (693 paires) ; essai automatique ajouté.
+- Gauche et droite vérifiées par le calcul dans tous les modèles (1 073 paires) ; essai automatique ajouté.
 - Fiches du corps féminin : côtes gauches 6 à 11 incomplètes, avant-bras droit épaissi, sixième vertèbre lombaire réelle.
 
 ## 3.7.0 (26/12/2026, branche `v3`)
