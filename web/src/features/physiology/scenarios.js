@@ -233,6 +233,70 @@ export const SCENARIOS = {
     legend: [[css(AIR), 'air'], [css([1, 0.08, 0.03]), 'bronche resserrée'], [css([0.58, 0.68, 0.15]), 'mucus']],
     phases: {},
   },
+  embolie: {
+    clinical: true,
+    show: part => (cat(9)(part) || cardiacWall(part) || lungs(part) || reads(/pulmonary/)(part) || en(/iliac vein$|^(inferior|superior) vena cava|^tricuspid valve$|^pulmonary valve$/)(part) ? 'solid' : part.layer === 2 ? 'ghost' : false),
+    base: [[lungs, { alpha: 0.28 }], [part => cat(9)(part) || cardiacWall(part), { alpha: 0.35, glow: [0, 0, 0, -0.6] }], [en(/iliac vein$|vena cava/), { flow: 1, alpha: 0.5, from: 'bottom', ...glow(BLUE, 0.8) }], [pulmonaryArtery, { flow: 1, alpha: 0.4, ...glow(BLUE, 0.35) }], [pulmonaryVein, { alpha: 0.12, glow: [0, 0, 0, -0.85] }]],
+    legend: [[css(BLUE), 'sang veineux'], [css([0.4, 0.01, 0.02]), 'caillot'], [css(HURT), 'poumon mal irrigué']],
+    phases: {},
+  },
+  hernie: {
+    clinical: true, look: 'classic',
+    show: part => (en(/lumbar vertebra$|^sacrum$|disk of \w+ lumbar vertebra$/)(part) ? 'solid' : part.layer === 2 ? 'ghost' : false),
+    base: [[en(/disk of fourth lumbar vertebra$/), { alpha: 0.5 }]],
+    legend: [[css([0.16, 0.63, 0.8]), 'noyau du disque'], [css([1, 0.75, 0.35]), 'trajet figuré : racine absente']],
+    phases: {},
+  },
+  ligament: {
+    clinical: true, organ: 'genou',
+    base: [[en(/^(femur|tibia|fibula|patella)|condyle|perichondular|patellar surface|intercondylar fossa/), { alpha: 0.4 }], [en(/articular cartilage|meniscus/), { alpha: 0.6 }]],
+    legend: [[css([1, 0.1, 0.02]), 'ligament tendu'], [css([0.8, 0.72, 0.52]), 'greffe']],
+    phases: {},
+  },
+  arthrose: {
+    clinical: true, organ: 'genou',
+    base: [[en(/^(femur|tibia|fibula|patella)/), { alpha: 0.75 }], [en(/enthesis|perichondular|patellar surface|intercondylar fossa/), { alpha: 0.3 }], [en(/articular cartilage/), glow([0.35, 0.7, 0.95], 0.5)], [en(/meniscus/), { alpha: 0.7 }]],
+    legend: [[css([0.8, 0.58, 0.25]), 'cartilage aminci'], [css([0.58, 0.1, 0.04]), 'os à nu'], [css([0.6, 0.45, 0.25]), 'ostéophytes']],
+    phases: {},
+  },
+  // Voyages : le trajet, les etiquettes et la camera sont dans journeys.js.
+  'v-sang': {
+    journey: true,
+    show: part => (cat(9)(part) || cardiacWall(part) || lungs(part) || part.layer === 3 || part.layer === 4 || kidneys(part) ? 'solid' : part.layer === 2 ? 'ghost' : false),
+    base: [[lungs, { alpha: 0.2 }], [part => cat(9)(part) || cardiacWall(part), { alpha: 0.35, glow: [0, 0, 0, -0.6] }], [kidneys, { alpha: 0.4 }], [arteries, { flow: 1, alpha: 0.45, ...glow(RED, 0.45) }], [veins, { flow: -1, alpha: 0.45, ...glow(BLUE, 0.45) }], [pulmonaryArtery, { flow: 1, alpha: 0.35, ...glow(BLUE, 0.2) }], [pulmonaryVein, { flow: -1, alpha: 0.35, ...glow(RED, 0.2) }]],
+    legend: [[css(RED), 'sang riche en oxygène'], [css(BLUE), 'sang pauvre en oxygène']],
+    phases: {},
+  },
+  'v-aliments': {
+    journey: true, show: part => (tract(part) || /^jejenum$/.test(part.en) ? 'solid' : part.layer === 2 ? 'ghost' : false),
+    base: [[part => tract(part) || /^jejenum$/.test(part.en), { alpha: 0.5 }], [glands, { alpha: 0.3 }], [teeth, { alpha: 0.3 }]],
+    legend: [[css([1, 0.63, 0.16]), 'trajet du bol']], phases: {},
+  },
+  'v-urine': {
+    journey: true, show: part => (kidneys(part) || ureters(part) || bladder(part) || urethra(part) ? 'solid' : part.layer === 2 ? 'ghost' : false),
+    base: [[kidneys, { alpha: 0.5 }], [part => bladder(part) || urethra(part), { alpha: 0.4 }], [ureters, { flow: 1, alpha: 0.5, from: 'top', ...glow(URINE, 0.7) }]],
+    legend: [[css(URINE), 'urine']], phases: {},
+  },
+  'v-vue': {
+    journey: true, show: part => ((part.layer === 6 && /optic (disc|choroid)$|sclera|retina$|cornea|\blens$|iris|vitreous/.test(part.en)) || (eyes(part) && part.src !== 'mh') || en(/optic (nerve|chiasm|tract|radiation)$|lateral geniculate/)(part) || brain(part) ? 'solid' : part.layer === 2 ? 'ghost' : false),
+    base: [[brain, { alpha: 0.22, glow: [0, 0, 0, -0.55] }], [en(/occipital lobe$|cuneus$|lingual gyrus/), { alpha: 0.45, ...glow(SIGNAL, 0.35) }], [part => /optic (nerve|chiasm|tract|radiation)$|lateral geniculate/.test(part.en), { alpha: 1, ...glow(SIGNAL, 0.8) }], [eyes, { alpha: 0.7 }]],
+    legend: [[css(SIGNAL), 'voie visuelle']], phases: {},
+  },
+  'v-geste': {
+    journey: true, show: part => (brain(part) || /spinal cord/.test(part.en) || (arm(part) && (part.layer === 2 || /biceps|brachialis/.test(part.en))) ? 'solid' : part.layer === 2 ? 'ghost' : false),
+    base: [[brain, { alpha: 0.25, glow: [0, 0, 0, -0.5] }], [en(/precentral gyrus$/), { alpha: 0.6, ...glow(SIGNAL, 0.45) }], [en(/peduncle|^pons$|basilar part of pons|medulla|spinal cord/), { alpha: 0.6, ...glow(SIGNAL, 0.35) }]],
+    legend: [[css([0.4, 1, 0.68]), 'ordre moteur'], [css([1, 0.75, 0.35]), 'trajet figuré : structure absente']],
+    phases: { muscle: [[part => rightSide(part) && /biceps brachii|brachialis/.test(part.en), glow(ACTIVE, 0.8)]] },
+  },
+  'v-profondeur': {
+    journey: true, look: 'classic', show: part => (part.layer === 5 || part.src === 'mh' && part.en === 'eyeball' ? false : 'solid'), base: [],
+    phases: {
+      muscles: [[layer(0), { alpha: 0 }]],
+      os: [[layer(0), { alpha: 0 }], [layer(1), { alpha: 0 }]],
+      organes: [[layer(0), { alpha: 0 }], [layer(1), { alpha: 0 }], [part => ribs(part) || sternum(part), { alpha: 0.14 }]],
+      colonne: [[layer(0), { alpha: 0 }], [layer(1), { alpha: 0 }], [part => ribs(part) || sternum(part), { alpha: 0.08 }], [layer(6), { alpha: 0.08 }], [layer(3, 4), { alpha: 0.3 }]],
+    },
+  },
   coeur: {
     organ: 'coeur',
     wave: { around: id(/_valve$/), frequency: 260 },

@@ -188,6 +188,13 @@ export async function physiology(file = 'physiologie_fr.txt') {
       out.push({ id, title, source: '', url: '', phases: [] });
     } else if (line.startsWith('=')) out.at(-1).source = line.slice(1).trim();
     else if (line.startsWith('>')) out.at(-1).url = line.slice(1).trim();
+    // * Titre | texte : rubrique « Comprendre ». ? question | juste | faux | faux | instant | explication
+    else if (line.startsWith('*')) { const [title, ...text] = line.slice(1).split('|').map(p => p.trim()); (out.at(-1).facts ||= []).push({ title, text: text.join('|') }); }
+    else if (line.startsWith('?')) {
+      const [question, right, a, b, at, why] = line.slice(1).split('|').map(p => p.trim());
+      if (!why || !Number.isFinite(Number(at))) throw new Error(`Question incomplete : ${line}`);
+      (out.at(-1).quiz ||= []).push({ question, right, wrong: [a, b], at: Number(at), why });
+    }
     else if (line.startsWith('+')) out.at(-1).phases.at(-1).source = line.slice(1).trim(); // source propre a cette etape
     else if (line.includes('|')) {
       const [id, title, ...text] = line.split('|').map(p => p.trim());

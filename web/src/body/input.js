@@ -13,6 +13,7 @@ import { showStep } from './tours.js';
 import { toggleHolo } from '../features/render-mode.js';
 import { scalpel, cut } from '../features/dissection.js';
 import { probing, probeAt } from '../features/probe/panel.js';
+import { exploreAt } from '../features/physiology/player.js';
 import { examMode } from '../features/exam/mode.js';
 
 const lookFrom = name => app.viewer.flyTo(app.viewer.visibleBox(), new THREE.Vector3(...VIEWS[name]));
@@ -24,6 +25,7 @@ function click(event) {
     if (hit) examMode.pick(hit.index);
     return;
   }
+  if (document.body.classList.contains('physiology') && exploreAt(app.viewer.pick(event.clientX, event.clientY)?.index)) return;
   if (probing()) { probeAt(event.clientX, event.clientY); return; }
   const hit = app.viewer.pick(event.clientX, event.clientY);
   if (state.measure) { if (hit) addMeasurePoint(hit.point); return; }

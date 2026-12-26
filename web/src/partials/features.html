@@ -78,6 +78,9 @@
 
 <div id="physio" class="panel" hidden role="group" aria-label="Animation de physiologie">
   <p id="physio-title"></p>
+  <div id="physio-tabs" role="tablist" aria-label="Cas clinique" hidden><button role="tab" data-tab="animation" aria-selected="true">Animation</button><button role="tab" data-tab="comprendre" aria-selected="false">Comprendre</button><button role="tab" data-tab="questions" aria-selected="false">Questions</button></div>
+  <div id="physio-learn" hidden></div>
+  <div id="physio-ask" hidden></div>
   <div id="physio-steps" aria-hidden="true"></div>
   <p id="physio-phase"></p>
   <p id="physio-text"></p>
@@ -101,6 +104,7 @@
     <button id="physio-light" aria-pressed="true" title="Rendu lumineux dans une enveloppe de verre">Lumière</button>
     <button id="physio-healthy" aria-pressed="false" title="Comparer avec l’état sain, sans perdre sa place" hidden>Voir sain</button>
     <button id="physio-cut" aria-pressed="false" title="Ouvrir la zone pour voir l’intérieur" hidden>Coupe</button>
+    <button id="physio-explore" title="S’arrêter et cliquer une structure" hidden>Explorer ici</button>
     <button id="physio-focus" aria-pressed="false" title="Masquer les os qui ne participent pas">Membre seul</button>
     <button id="physio-sound" aria-pressed="true" hidden>Voix activée</button>
     <button id="physio-quit">Quitter</button>
@@ -232,6 +236,10 @@
   <div class="progress"><span id="tuto-bar"></span></div>
   <div class="row"><button id="tuto-prev">Précédent</button><button id="tuto-show">Montrez-moi</button><button id="tuto-sound" aria-pressed="true">Voix activée</button><button id="tuto-next" class="primary">Suivant</button></div>
 </section>
+
+<div id="scene-notes" aria-hidden="true"></div>
+<canvas id="scene-map" width="220" height="280" hidden role="img" aria-label="Position de la vue dans le corps, de face et de profil"></canvas>
+<button id="physio-resume" class="pill primary" hidden></button>
 
 <div id="compare-captions">
   <p id="compare-label-mine" class="compare-label mine"></p><p id="compare-label-other" class="compare-label other"></p>

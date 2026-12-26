@@ -165,6 +165,13 @@ ischemie | Le muscle manque d'oxygène | En aval, la paroi se contracte de moins
 necrose | Des cellules meurent | Sans sang, les lésions deviennent irréversibles entre vingt minutes et deux heures environ, puis s'étendent. Chaque minute compte.
 angioplastie | Rouvrir l'artère | Un fil est glissé dans l'artère. Un ballonnet gonflé écrase la plaque, puis un petit ressort métallique, le stent, garde le passage ouvert.
 reperfusion | Le sang revient | Le muscle encore vivant récupère. La partie détruite devient peu à peu une cicatrice, qui ne se contracte plus.
+* Signes | Le plus souvent, une douleur ou un serrement dans la poitrine qui dure, parfois ressenti dans le bras, le dos ou la mâchoire, avec essoufflement, sueurs ou malaise. Les signes peuvent être plus discrets, surtout chez la femme, la personne âgée ou diabétique.
+* Prise en charge | Rouvrir l'artère le plus vite possible, le plus souvent par angioplastie, avec des médicaments qui empêchent un nouveau caillot. Ensuite, traiter les facteurs de risque et réadapter le cœur à l'effort.
+* À retenir | une artère coronaire bouchée prive de sang la paroi qu'elle dessert ; la contraction faiblit avant que les cellules ne meurent ; rouvrir l'artère sauve le muscle encore vivant, pas la partie détruite
+* Limites | Plaque, caillot, fil, ballonnet et stent sont dessinés. La zone colorée est calculée d'après la distance aux artères : ce n'est pas un territoire mesuré. Les durées sont très raccourcies.
+? Qu'est-ce qui bouche l'artère, dans ce cas ? | Un caillot formé sur une plaque rompue | Une bulle d'air | Un spasme du ventricule | 2.7 | Le caillot se forme là où la surface de la plaque s'est fissurée.
+? Que devient d'abord la paroi privée de sang ? | Elle se contracte moins | Elle se contracte plus fort | Elle ne change pas avant plusieurs jours | 3.8 | Le muscle perd sa force avant de mourir.
+? Que devient la partie détruite ? | Une cicatrice qui ne se contracte plus | Un muscle neuf | Une nouvelle artère | 6.8 | La cicatrice est solide, mais elle ne participe plus au battement.
 @avc | Accident vasculaire cérébral
 = StatPearls, « Middle Cerebral Artery Stroke », NBK556132 ; signes d'alerte : ministère de la Santé
 > https://www.ncbi.nlm.nih.gov/books/NBK556132/
@@ -175,6 +182,13 @@ penombre | La lésion s'étend | Au centre, les cellules sont vite perdues. Auto
 signes | Un bras qui retombe | Chaque côté du cerveau commande le côté opposé du corps. Une atteinte à gauche peut affaiblir le bras et le visage à droite, et troubler la parole.
 agir | Appeler tout de suite | Bouche déformée, bras ou jambe qui faiblit, parole troublée : si l'un de ces signes apparaît brutalement, appelez le 15 ou le 112. Certains traitements ne sont possibles que dans les premières heures.
 retrait | Retirer le caillot | Selon les cas, un médicament le dissout, ou un cathéter monté par les artères le retire. La zone de pénombre peut alors récupérer ; le cœur de la lésion, non.
+* Signes | Ils apparaissent d'un coup : visage déformé d'un côté, bras ou jambe faible, parole troublée, vision perdue. Même s'ils disparaissent, il faut appeler.
+* Prise en charge | Une imagerie distingue d'abord l'artère bouchée du saignement, car les traitements s'opposent. Si l'artère est bouchée, on cherche à dissoudre ou à retirer le caillot dans les délais. La rééducation commence tôt.
+* À retenir | le cœur de la lésion est perdu vite, la pénombre peut encore être sauvée ; un côté du cerveau commande l'autre côté du corps ; l'heure du début des signes est une information capitale
+* Limites | Les artères du cerveau manquent dans le modèle : le trajet du caillot est figuré en pointillé. La lésion est un volume calculé autour de l'insula, pas une image réelle. Seul l'AVC par artère bouchée est montré, pas l'hémorragie.
+? Une lésion à gauche donne surtout des signes… | à droite du corps | à gauche du corps | des deux côtés | 4.3 | Les voies motrices se croisent dans le bas du tronc cérébral.
+? Quelle zone cherche-t-on à sauver ? | La pénombre | Le cœur de la lésion | Le crâne | 3.6 | Ses cellules souffrent, mais elles ne sont pas encore mortes.
+? Que faire devant une bouche déformée d'un coup ? | Appeler le 15 ou le 112 | Attendre le lendemain | Dormir | 5.5 | Certains traitements ne sont possibles que dans les premières heures.
 @fracture | Fracture et consolidation
 = StatPearls, « Fracture Healing Overview », NBK551678 ; durée du cal mou : Queen's University
 > https://www.ncbi.nlm.nih.gov/books/NBK551678/
@@ -185,6 +199,13 @@ reduction | Remettre en place | Le médecin réaligne les fragments, puis les im
 calmou | Le cal mou | Un tissu fibreux et cartilagineux gagne le trait depuis ses bords et relie les fragments. Il s'installe dans les premières semaines et reste fragile.
 calosseux | Le cal osseux | Ce tissu est peu à peu remplacé par de l'os encore immature, qui solidarise les fragments.
 remodelage | Le remodelage | Pendant des mois, parfois des années, le surplus s'efface et l'os se rapproche de sa forme d'origine.
+* Signes | Douleur vive, gonflement, bleu, membre déformé ou impossible à utiliser. Une plaie en regard de l'os, un pied froid ou insensible imposent des soins urgents.
+* Prise en charge | Réaligner les fragments si besoin, puis les maintenir : plâtre, attelle, ou vis, plaque et clou posés au bloc. La remise en charge est progressive.
+* À retenir | l'os est vivant et se répare par étapes ; le cal mou relie, le cal osseux solidifie, le remodelage affine ; stabilité et bonne circulation favorisent la consolidation
+* Limites | Le trait, le déplacement, l'hématome et le cal sont dessinés. La peau et les muscles ne sont pas montrés blessés. Les délais varient selon l'os, l'âge et la fracture.
+? Que se forme-t-il en premier autour du trait ? | Un hématome | Un cal osseux | Du cartilage articulaire | 2.7 | Les vaisseaux rompus saignent, et ce caillot attire les cellules réparatrices.
+? D'où part le cal, dans cette animation ? | Des bords du trait vers son centre | Du genou | De la peau | 4.6 | Il gagne le trait depuis ses bords et finit par relier les fragments.
+? À quoi sert le remodelage ? | À enlever le surplus d'os | À rompre le cal | À remplacer l'os par du cartilage | 6.7 | L'os se rapproche peu à peu de sa forme d'origine.
 @calcul | Calcul rénal
 = StatPearls, « Ureterolithiasis » et « Hydronephrosis and Hydroureter », NBK563217
 > https://www.statpearls.com/articlelibrary/viewarticle/30818
@@ -195,6 +216,13 @@ blocage | Il se coince | L'uretère a trois passages étroits : à la sortie du 
 dilatation | L'urine s'accumule | Au-dessus de l'obstacle, l'uretère et le rein se dilatent. La douleur peut être intense. Avec de la fièvre, c'est une urgence.
 fragmentation | Le fragmenter | Beaucoup de petits calculs partent seuls. Quand ce n'est pas le cas, un urologue peut monter une fibre laser dans l'uretère et briser le calcul.
 elimination | Les fragments sortent | Les débris sont retirés ou éliminés avec l'urine. L'écoulement reprend et le rein retrouve peu à peu son volume.
+* Signes | Douleur brutale et violente du flanc, souvent par vagues, qui descend vers l'aine, parfois avec nausées ou sang dans les urines. Fièvre ou absence d'urine : c'est une urgence.
+* Prise en charge | Soulager la douleur, puis laisser passer un petit calcul sous surveillance. Sinon : ondes de choc, laser par les voies naturelles, ou dérivation de l'urine en urgence.
+* À retenir | la douleur vient surtout de la pression au-dessus de l'obstacle ; le calcul se coince aux passages étroits ; boire suffisamment aide à prévenir les récidives
+* Limites | Calcul, fibre et fragments sont dessinés et grossis. Les contractions de l'uretère et la dilatation du rein sont exagérées. L'intérieur du rein n'est pas ouvert.
+? Où le calcul s'arrête-t-il ici ? | À l'entrée de la vessie | Dans l'estomac | Dans l'urètre | 3.6 | C'est l'un des trois passages étroits de l'uretère.
+? Pourquoi le rein se dilate-t-il ? | L'urine s'accumule au-dessus de l'obstacle | Il produit du sang | Il se contracte | 4.8 | L'urine continue d'arriver mais ne s'écoule plus.
+? Que fait la fibre laser ? | Elle brise le calcul | Elle élargit le rein | Elle bouche l'uretère | 5.6 | Les fragments, plus petits, peuvent être retirés ou éliminés.
 @pneumothorax | Pneumothorax
 = StatPearls, « Pneumothorax », NBK441885, et « Pneumothorax Overview », NBK538316
 > https://www.ncbi.nlm.nih.gov/books/NBK441885/
@@ -203,6 +231,13 @@ breche | Une brèche s'ouvre | De l'air entre dans cet espace, par une plaie du 
 affaissement | Le poumon s'affaisse | L'air s'accumule et décolle le poumon de la paroi : il se rétracte et respire moins. Si l'air ne peut plus ressortir, la pression monte et c'est une urgence vitale.
 drain | Évacuer l'air | Un petit pneumothorax peut être simplement surveillé. Sinon, l'air est retiré à l'aiguille ou par un drain placé entre deux côtes.
 retour | Le poumon se redéploie | L'air parti, le poumon revient contre la paroi et reprend ses mouvements. Une récidive reste possible.
+* Signes | Douleur brutale d'un côté de la poitrine et essoufflement. Si la respiration devient très difficile ou que la personne fait un malaise, c'est une urgence vitale.
+* Prise en charge | Selon la taille et la gêne : surveillance, ponction à l'aiguille ou drain. Après une récidive, une intervention peut accoler la plèvre.
+* À retenir | le poumon tient ouvert parce que la pression pleurale est basse ; l'air entré dans la plèvre le décolle et le rétracte ; le poumon se redéploie quand l'air est évacué
+* Limites | La brèche, l'air et le drain sont dessinés ; la plèvre n'existe pas dans le modèle. Le poumon est réduit vers son hile de façon uniforme. Le déplacement du cœur, possible dans la forme grave, n'est pas montré.
+? Où se trouve l'air anormal ? | Entre le poumon et la paroi | Dans l'estomac | Dans le cœur | 2.8 | Il occupe l'espace de la plèvre.
+? Pourquoi le poumon se rétracte-t-il ? | Il n'est plus retenu contre la paroi | Il manque de sang | Ses bronches sont bouchées | 2.8 | Le tissu du poumon est élastique : décollé, il se referme sur lui-même.
+? À quoi sert le drain ? | À évacuer l'air | À injecter de l'eau | À fermer la trachée | 3.6 | Une fois l'air parti, le poumon revient contre la paroi.
 @asthme | Crise d'asthme
 = StatPearls, « Asthma », NBK430901, et « Pathophysiology of Asthma »
 > https://www.ncbi.nlm.nih.gov/books/NBK430901/
@@ -211,3 +246,128 @@ declencheur | Un déclencheur | Pollen, acariens, air froid, effort ou infection
 crise | Les bronches se resserrent | Leurs muscles se contractent, leur paroi gonfle et du mucus s'accumule. Le passage se rétrécit et la respiration siffle. Le resserrement est exagéré ici pour être visible.
 piege | L'air reste piégé | L'expiration devient longue et difficile : le poumon ne se vide plus bien et reste gonflé. Si la personne peine à parler ou si le traitement ne soulage pas, appelez le 15 ou le 112.
 traitement | Les bronches se rouvrent | Un bronchodilatateur inhalé relâche leurs muscles en quelques minutes. Un traitement de fond calme l'inflammation et prévient les crises.
+* Signes | Sifflements, toux, poitrine serrée, essoufflement, souvent la nuit ou à l'effort. Une crise où l'on ne peut plus parler normalement est une urgence.
+* Prise en charge | Pendant la crise, un bronchodilatateur inhalé. Au long cours, un traitement de fond contre l'inflammation, et éviter les déclencheurs. Un plan d'action écrit aide à réagir.
+* À retenir | muscle contracté, paroi gonflée et mucus rétrécissent ensemble les bronches ; l'air sort plus mal qu'il n'entre ; l'obstruction est en grande partie réversible
+* Limites | Le resserrement des bronches et le mucus sont exagérés et dessinés. Le modèle s'arrête aux grosses bronches : les plus fines, très touchées, n'y sont pas.
+? Qu'est-ce qui rétrécit les bronches ? | Muscle contracté, paroi gonflée et mucus | Un os déplacé | Un manque de sang | 2.8 | Les trois mécanismes s'ajoutent.
+? Pendant la crise, le plus difficile est de… | vider l'air | remplir l'estomac | avaler | 3.7 | L'air piégé garde le poumon gonflé.
+? Que fait le bronchodilatateur ? | Il relâche les muscles des bronches | Il tue un microbe | Il ferme les bronches | 4.6 | Le passage se rouvre en quelques minutes.
+@embolie | Phlébite et embolie pulmonaire
+= StatPearls, « Acute Pulmonary Embolism », NBK560551
+> https://www.ncbi.nlm.nih.gov/books/NBK560551/
+normal | Le retour du sang | Le sang pauvre en oxygène remonte par les veines jusqu'au cœur droit, qui l'envoie vers les poumons.
+thrombose | Un caillot dans une veine | Immobilité, opération, cancer ou terrain familial : le sang peut coaguler dans une veine profonde. Il naît le plus souvent dans la jambe. Le modèle n'en a pas les veines : le caillot est montré dans le bassin.
+migration | Il se détache | Un fragment part avec le courant et remonte la veine cave inférieure.
+coeur | À travers le cœur droit | Il passe de l'oreillette au ventricule droit, puis franchit la valve pulmonaire.
+obstruction | Une artère se bouche | Les artères du poumon se divisent et rétrécissent : le caillot s'y coince. La région desservie ne reçoit plus assez de sang.
+retentissement | Le cœur droit force | L'air arrive encore dans cette région, mais le sang n'y passe presque plus. Le ventricule droit pousse contre l'obstacle et peut se dilater.
+traitement | Empêcher le caillot de grossir | Un anticoagulant évite que le caillot ne s'étende ou ne se reforme. L'organisme le dissout peu à peu. Dans les formes graves, on cherche à le dissoudre ou à le retirer rapidement.
+* Signes | Essoufflement ou douleur dans la poitrine apparus d'un coup, parfois toux, malaise. Un mollet gonflé et douloureux peut révéler la phlébite. Ces signes ne sont pas propres à l'embolie, mais ils imposent d'appeler le 15 ou le 112.
+* Prise en charge | Anticoagulants, le plus souvent plusieurs mois. Si la circulation s'effondre : dissoudre le caillot, l'aspirer par cathéter ou l'opérer. Marcher tôt après une opération aide à prévenir la phlébite.
+* À retenir | phlébite et embolie sont deux temps de la même maladie ; le caillot traverse le cœur droit avant d'atteindre le poumon ; la gravité dépend surtout de la façon dont le ventricule droit résiste
+* Limites | Le caillot est dessiné et grossi. Les veines de la jambe manquent dans le modèle. La zone mal irriguée est calculée d'après la distance aux branches de l'artère. La dilatation du ventricule est exagérée.
+? D'où vient le plus souvent le caillot ? | D'une veine profonde de la jambe | D'une artère du bras | De l'estomac | 1.7 | Il est montré ici dans le bassin, faute de veines de jambe dans le modèle.
+? Quel ventricule traverse-t-il ? | Le droit | Le gauche | Aucun | 3.5 | Le cœur droit envoie le sang veineux vers les poumons.
+? Que fait surtout un anticoagulant ? | Il empêche le caillot de grossir | Il retire aussitôt le caillot | Il dilate les bronches | 6.5 | C'est ensuite l'organisme qui dissout le caillot.
+@hernie | Hernie discale lombaire
+= StatPearls, « Lumbar Disc Herniation » (24453), « Disc Herniation », NBK441822, et « Low Back Pain and Sciatica », NBK448134
+> https://www.ncbi.nlm.nih.gov/books/NBK441822/
+normal | Un disque souple | Entre deux vertèbres, le disque amortit et permet le mouvement. Un anneau fibreux entoure un noyau gélatineux, riche en eau. Le noyau est dessiné ici.
+charge | Sous la charge | Quand on se penche ou qu'on porte, la pression écrase un peu le disque et repousse le noyau vers l'arrière.
+fissure | L'anneau se fissure | Avec l'âge, le disque perd de l'eau et son anneau se fragilise. Des fissures s'y ouvrent, parfois sans aucune douleur.
+hernie | Le noyau sort | Une partie du noyau passe par la fissure et déborde, le plus souvent en arrière et sur le côté. Presque toutes les hernies lombaires touchent les deux derniers disques.
+conflit | Une racine est irritée | La hernie peut comprimer ou enflammer la racine d'un nerf voisin. La douleur descend alors dans la jambe : c'est la sciatique. La racine manque dans ce modèle, son passage est figuré.
+evolution | Souvent, cela passe | La plupart des hernies douloureuses s'améliorent en quelques semaines sans opération, et la hernie peut diminuer.
+traitement | Quand opérer | Si la douleur persiste ou si la force baisse, retirer le fragment libère la racine. Perte de force brutale, ou troubles pour uriner : c'est une urgence.
+* Signes | Douleur du bas du dos, puis de la jambe, avec fourmillements ou faiblesse dans une zone précise. Une hernie peut aussi ne donner aucun signe et être découverte par hasard.
+* Prise en charge | Rester actif autant que possible, soulager la douleur, rééducation. Infiltration ou chirurgie si cela ne suffit pas.
+* À retenir | le disque a un anneau fibreux et un noyau gélatineux ; la hernie est le passage du noyau à travers l'anneau ; la plupart guérissent sans opération
+* Limites | Le noyau, la fissure et la hernie sont dessinés. Les racines des nerfs et la queue de cheval manquent dans le modèle masculin. L'écrasement du disque est exagéré.
+? Qu'est-ce qui sort du disque ? | Son noyau | Un os | Du liquide articulaire | 3.8 | Il passe par une fissure de l'anneau fibreux.
+? Dans quelle direction, le plus souvent ? | En arrière et sur le côté | En avant | Vers le haut | 3.8 | C'est là que passent les racines des nerfs.
+? Que deviennent la plupart des hernies douloureuses ? | Elles s'améliorent sans opération | Elles exigent toutes une opération | Elles paralysent | 5.7 | L'amélioration se fait souvent en quelques semaines.
+@ligament | Rupture du ligament croisé antérieur
+= StatPearls, « Anterior Cruciate Ligament Knee Injury », NBK499848, et « Knee Anterior Cruciate Ligament », NBK559233
+> https://www.ncbi.nlm.nih.gov/books/NBK499848/
+normal | Au centre du genou | Deux ligaments se croisent entre le fémur et le tibia. Le ligament croisé antérieur part de l'arrière du fémur et s'attache à l'avant du tibia.
+role | Il retient le tibia | Il empêche le tibia de glisser vers l'avant et limite sa rotation. Sur un genou sain, ce glissement reste de quelques millimètres.
+torsion | Le pied reste, le genou tourne | Un appui brusque, un changement de direction, une réception de saut : souvent sans aucun choc, le ligament se tend à l'extrême.
+rupture | Il cède | Beaucoup de blessés décrivent un craquement. Le genou gonfle souvent dans les heures qui suivent, car il saigne à l'intérieur.
+instabilite | Le tibia part en avant | Sans ligament, le tibia avance trop et le genou peut lâcher dans les changements de direction. Le mouvement est exagéré ici.
+greffe | Remplacer le ligament | Le chirurgien peut le reconstruire avec un tendon prélevé près du genou, passé dans des tunnels osseux. Ce n'est pas toujours nécessaire.
+stable | Un genou de nouveau stable | La greffe met des mois à devenir solide. La rééducation compte autant que l'opération.
+* Signes | Craquement, douleur, gonflement rapide, puis impression que le genou lâche. L'examen et l'IRM recherchent aussi une atteinte des ménisques et des autres ligaments.
+* Prise en charge | Rééducation dans tous les cas. La reconstruction se discute selon l'instabilité, l'âge et l'activité.
+* À retenir | le ligament croisé antérieur empêche le tibia d'avancer ; il se rompt souvent sans contact, sur un pivot ; un genou stable s'obtient par la rééducation, avec ou sans greffe
+* Limites | Os et ligaments viennent de l'atelier du genou. La torsion, le tiroir, le saignement et la greffe sont dessinés ou exagérés. Les deux faisceaux du ligament ne sont pas distingués, ni les tunnels osseux.
+? Quel mouvement ce ligament empêche-t-il surtout ? | Le tibia qui avance | Le tibia qui recule | La jambe qui s'allonge | 1.5 | Le croisé postérieur, lui, retient le tibia vers l'arrière.
+? Quel est le mécanisme montré ici ? | Un pivot, pied fixé au sol | Un choc sur la rotule | Une chute sur le dos | 2.8 | La rupture survient souvent sans aucun contact.
+? Après la greffe, qu'est-ce qui est indispensable ? | Une longue rééducation | Un plâtre définitif | Rien | 6.6 | La greffe devient solide en plusieurs mois.
+@arthrose | Arthrose du genou
+= StatPearls, « Osteoarthritis », NBK482326, « Knee Osteoarthritis » (PubMed 29939661), et InformedHealth, NBK544982
+> https://www.ncbi.nlm.nih.gov/books/NBK482326/
+normal | Un cartilage lisse | Le cartilage recouvre les surfaces de l'os et les laisse glisser presque sans frottement. Il n'a pas de vaisseaux.
+glissement | Il se nourrit du mouvement | À chaque appui il se comprime, puis reprend sa forme : c'est ainsi qu'il échange avec le liquide de l'articulation. Les ménisques répartissent la charge.
+usure | Il s'amincit | Âge, ancienne blessure, surpoids ou défaut d'axe : le cartilage perd de sa matière plus vite qu'il ne se renouvelle. Il se fissure et s'amincit.
+pincement | L'os se rapproche | L'interligne se pince. Là où l'os est mis à nu, il s'épaissit et durcit.
+osteophytes | L'os réagit | Des excroissances, les ostéophytes, se forment au bord de l'articulation.
+retentissement | Un genou raide | L'articulation perd de l'amplitude. La douleur n'est pas proportionnelle aux images : certains genoux très abîmés font peu souffrir.
+traitement | Bouger pour préserver | L'activité physique adaptée et la perte de poids, si elle est utile, soulagent et améliorent la fonction. Quand cela ne suffit plus, une prothèse peut remplacer les surfaces usées.
+* Signes | Douleur à l'effort calmée par le repos, raideur brève le matin, craquements, parfois gonflement.
+* Prise en charge | Exercice, perte de poids si besoin, antalgiques et parfois infiltrations. Aucun médicament n'a prouvé qu'il arrête l'arthrose. La prothèse est réservée aux formes très gênantes.
+* À retenir | l'arthrose touche toute l'articulation, pas seulement le cartilage ; pincement et ostéophytes se voient sur la radiographie ; le mouvement adapté soigne, il n'use pas
+* Limites | L'atteinte est placée au compartiment interne pour l'exemple. Le cartilage du tibia manque dans le modèle : l'usure y est peinte sur l'os. Ostéophytes et débris sont dessinés.
+? Que voit-on d'abord ici ? | Le cartilage s'amincit | Un ligament se rompt | Le fémur se casse | 2.8 | L'os n'est mis à nu que plus tard.
+? Qu'est-ce qu'un ostéophyte ? | Une excroissance d'os au bord de l'articulation | Un caillot | Un muscle | 4.7 | L'os réagit à la contrainte en formant ces becs.
+? Quel est le premier traitement ? | Une activité physique adaptée | L'immobilisation complète | La prothèse pour tous | 6.5 | Le mouvement nourrit le cartilage et entretient les muscles.
+@v-sang | Le trajet du sang
+= OpenStax, Anatomy and Physiology 2e, § 19.1 et 20.1 ; StatPearls, « Anatomy, Thorax, Heart », NBK470256
+> https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy
+cave | La veine cave inférieure | Le sang des jambes et de l'abdomen remonte vers le cœur. Il a cédé une grande partie de son oxygène.
+droit | Le cœur droit | Il entre dans l'oreillette droite, passe la valve tricuspide, puis le ventricule droit le pousse vers les poumons.
+artere | L'artère pulmonaire | C'est l'une des rares artères qui transportent du sang pauvre en oxygène.
+poumon | L'échange | Au bout des plus fines branches, le sang se charge en oxygène et rend du gaz carbonique. Ces capillaires sont trop petits pour figurer dans le modèle.
+gauche | Le cœur gauche | Les veines pulmonaires ramènent un sang riche en oxygène. Il franchit la valve mitrale, puis le ventricule gauche le propulse.
+aorte | L'aorte | La plus grosse artère du corps forme une crosse, puis descend devant la colonne en distribuant ses branches.
+rein | Un organe parmi d'autres | L'artère rénale conduit une part importante du débit vers le rein, qui filtre le sang.
+@v-aliments | Le trajet des aliments
+= OpenStax, Anatomy and Physiology 2e, § 23.1 à 23.5 ; StatPearls, « Physiology, Gastrointestinal », NBK537103
+> https://openstax.org/books/anatomy-and-physiology-2e/pages/23-1-overview-of-the-digestive-system
+oesophage | L'œsophage | Derrière la trachée, des vagues de contraction poussent le bol vers le bas. La bouche et le pharynx ne sont pas dans ce trajet.
+estomac | L'estomac | Il brasse les aliments avec un suc acide et les laisse passer par petites quantités.
+duodenum | Le duodénum | Cette courbe en C reçoit la bile et le suc du pancréas, qui poursuivent la digestion.
+grele | L'intestin grêle | Le jéjunum puis l'iléon absorbent l'essentiel des nutriments. Leurs anses sont mobiles et changent d'une personne à l'autre.
+colon | Le côlon | Il encadre l'intestin grêle et récupère de l'eau. Ce qui n'a pas été absorbé y progresse lentement.
+rectum | Le rectum | Dernier segment avant le canal anal, il retient les matières jusqu'à leur évacuation.
+@v-urine | Le trajet de l'urine
+= OpenStax, Anatomy and Physiology 2e, § 25.2 et 25.3 ; StatPearls, « Bladder », NBK531465
+> https://openstax.org/books/anatomy-and-physiology-2e/pages/25-2-gross-anatomy-of-urine-transport
+rein | Le rein | Il filtre le sang en continu et règle l'eau et les sels du corps. L'urine se rassemble en son centre.
+uretere | L'uretère | Un conduit de quelques millimètres, qui pousse l'urine vers le bas par vagues de contraction.
+vessie | La vessie | Ce réservoir musculaire se remplit et s'étire, puis se contracte pour se vider.
+sortie | La sortie | Chez l'homme, l'urètre traverse la prostate puis le pénis ; il est bien plus court chez la femme. Il manque dans le modèle féminin.
+@v-vue | De l'œil au cerveau
+= OpenStax, Anatomy and Physiology 2e, § 14.1 et 14.2
+> https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception
+oeil | L'œil | La cornée et le cristallin concentrent la lumière sur la rétine, au fond de l'œil, qui la transforme en signaux nerveux.
+nerf | Le nerf optique | Plus d'un million de fibres quittent l'œil et traversent l'orbite vers l'intérieur du crâne.
+chiasma | Le croisement | Au chiasma, les fibres venues de la moitié interne de chaque rétine changent de côté. Chaque hémisphère reçoit ainsi l'autre moitié du champ visuel.
+relais | Le relais | Presque toutes les fibres font étape dans le corps géniculé latéral, une petite partie du thalamus.
+cortex | Le cortex visuel | Les radiations optiques rejoignent l'arrière du cerveau, où l'image est analysée. Dans le modèle masculin elles manquent : le passage est en pointillé.
+@v-geste | De la pensée au geste
+= StatPearls, « Neuroanatomy, Lateral Corticospinal Tract » (36654) et « Pyramidal Tract Lesions » (28112)
+> https://www.statpearls.com/point-of-care/36654
+cortex | Le cortex moteur | L'ordre d'un mouvement volontaire part surtout du gyrus précentral. Chaque région du corps y a sa place. Ici, l'ordre part de l'hémisphère gauche.
+descente | La descente | Les fibres se rassemblent dans la capsule interne, puis dans le pédoncule cérébral. Le passage est en pointillé : cette partie de la capsule manque dans le modèle.
+tronc | Le tronc cérébral | La voie traverse le pont, puis le bulbe. En bas du bulbe, la grande majorité des fibres changent de côté.
+moelle | La moelle épinière | Les fibres descendent du côté opposé et transmettent l'ordre à d'autres neurones. Le modèle masculin n'a que le haut du canal central ; le modèle féminin a les segments de la moelle.
+muscle | Le muscle répond | Un nerf conduit l'ordre jusqu'au muscle, qui se raccourcit et plie le coude. Le nerf manque dans les deux modèles, les muscles du bras dans le modèle féminin.
+@v-profondeur | De la surface à la profondeur
+= OpenStax, Anatomy and Physiology 2e, § 1.6
+> https://openstax.org/books/anatomy-and-physiology-2e/pages/1-6-anatomical-terminology
+peau | La peau | Elle enveloppe tout le corps et le sépare du milieu extérieur.
+muscles | Les muscles | Sous la peau et la graisse, qui n'est pas montrée, les muscles recouvrent le squelette et le font bouger.
+os | La cage thoracique | Les côtes et le sternum protègent le cœur et les poumons, et s'écartent à chaque inspiration.
+organes | Les organes du thorax | Le cœur est logé entre les deux poumons, un peu vers la gauche.
+colonne | La colonne vertébrale | Tout au fond, elle porte le tronc et protège la moelle épinière.

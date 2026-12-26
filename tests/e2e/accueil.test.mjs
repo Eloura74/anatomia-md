@@ -16,7 +16,7 @@ test('accueil : une seule entree ouverte, chaque liste a sa place, choix garde',
     assert.equal(await s.page.locator('#welcome [role="tabpanel"]:not([hidden])').count(), 1);
     assert.equal(await s.page.locator('#home-tabs [aria-selected="true"]').count(), 1);
   }
-  assert.equal(await s.page.locator('#clinic-list button').count(), 6);
+  assert.equal(await s.page.locator('#clinic-list button').count(), 10);
   await s.page.keyboard.press('ArrowRight');
   assert.equal(await s.page.locator('#home-tabs [aria-selected="true"]').getAttribute('data-home'), 'explorer');
 });

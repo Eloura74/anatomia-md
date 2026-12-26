@@ -48,7 +48,7 @@ import { bindPrint } from './features/print.js';
 import { bindEditor } from './features/exam/editor.js';
 import { bindHome } from './body/home.js';
 import { bindCompare, compareState, startCompare } from './features/compare/panel.js';
-import { bindPhysiology, physiologyButton, startPhysiology } from './features/physiology/player.js';
+import { bindPhysiology, physiologyButton, sceneNow, startPhysiology } from './features/physiology/player.js';
 
 function createViewer(meta) {
   try {
@@ -186,7 +186,7 @@ async function main() {
   // Acces pour les essais automatises.
   window.atlas = {
     state, viewer: app.viewer, concepts, choose, startTour, startQuiz, preset, PRESETS, refresh, isolate, reset, sliceState, slicePoint,
-    studio: app.studio, setMode, quiz, account: app.account, prefs: app.prefs, startPhysiology, showNerve, startTutorial, startCompare, compareState, runMinute, meta: app.meta, startXR, xrSession,
+    studio: app.studio, setMode, quiz, account: app.account, prefs: app.prefs, startPhysiology, showNerve, startTutorial, startCompare, compareState, runMinute, sceneNow, meta: app.meta, startXR, xrSession,
   };
 
   const inClass = bindClasse(); // seulement avec une adresse de classe

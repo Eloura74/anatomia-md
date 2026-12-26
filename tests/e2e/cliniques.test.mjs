@@ -13,7 +13,7 @@ const toBody = async sex => { await run(x => { localStorage.setItem('anatomia.co
 const phase = async (id, n) => { await run(([a, b]) => window.atlas.startPhysiology(a, b), [id, n]); await s.page.click('#physio-play'); };
 // Cas clinique a l'instant T (0 a nombre d'etapes), comme si on glissait la frise.
 const at = async (id, T, open = true) => { if (open) await run(x => window.atlas.startPhysiology(x), id); await run(x => { const time = document.getElementById('physio-time'); time.value = x * 1000; time.dispatchEvent(new Event('input')); }, T); };
-const CASES = ['infarctus', 'avc', 'fracture', 'calcul', 'pneumothorax', 'asthme'];
+const CASES = ['infarctus', 'avc', 'fracture', 'calcul', 'pneumothorax', 'asthme', 'embolie'];
 const shapes = () => run(() => window.atlas.viewer.parts.map(p => { const a = p.mesh.geometry.attributes.position.array; let h = 0; for (let i = 0; i < a.length; i += 7) h = (h * 31 + Math.round(a[i] * 1e6)) | 0; return h; }));
 const settled = () => s.page.waitForFunction(() => { const mine = window.atlas.viewer, state = window.atlas.compareState(), arm = v => v.camera.position.clone().sub(v.controls.target); return state && arm(mine).distanceTo(arm(state.other)) < 1e-4; }, null, { timeout: 20000 });
 const quit = () => s.page.click('#physio-quit');

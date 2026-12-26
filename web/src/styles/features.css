@@ -124,9 +124,9 @@ body.female :is(.male-only, #motion-list) { display: none; }
 #physio-muscles li { margin: 0 0 5px; line-height: 1.4; }
 .reading { background: color-mix(in srgb, var(--accent) 14%, transparent); border-radius: 5px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent); }
 body.physiology :is(#dock, #studio-dock, #legal, #systems) { display: none !important; }
-:is(#physio-list, #clinic-list) { display: flex; flex-direction: column; gap: 6px; }
-:is(#physio-list, #clinic-list) button { display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left; }
-:is(#physio-list, #clinic-list) small { color: var(--muted); }
+:is(#physio-list, #clinic-list, #journey-list) { display: flex; flex-direction: column; gap: 6px; }
+:is(#physio-list, #clinic-list, #journey-list) button { display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left; }
+:is(#physio-list, #clinic-list, #journey-list) small { color: var(--muted); }
 #pop-physio p { margin: 0 0 6px; }
 body.projecting #physio { display: none !important; }
 body.studio #pop-physio { display: none; }
@@ -393,3 +393,33 @@ body.physiology #views { right: auto; left: 14px; }
   @keyframes arrive { from { opacity: 0; } }
 }
 #physio-list [data-physio="voyage"] { display: none; } /* deja propose juste au-dessus */
+
+/* ---------- Scenes : onglets, etiquettes, mini-carte ---------- */
+#physio-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 8px 0 4px; }
+#physio-tabs[hidden] { display: none; }
+#physio-tabs button { padding: 6px 4px; font-size: 12.5px; }
+#physio-tabs [aria-selected="true"] { border-color: var(--accent); color: var(--accent); }
+body[data-scene="comprendre"] #physio > :not(#physio-title, #physio-tabs, #physio-learn, .meta), body[data-scene="questions"] #physio > :not(#physio-title, #physio-tabs, #physio-ask) { display: none; }
+:is(#physio-learn, #physio-ask) h3 { font: 500 16px/1.35 var(--serif); margin: 12px 0 4px; }
+:is(#physio-learn, #physio-ask) p { font-size: 13.5px; line-height: 1.5; }
+#physio-learn ul { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.5; }
+#physio-ask .wide { margin-top: 6px; text-align: left; white-space: normal; }
+#physio-ask .right { border-color: var(--accent); color: var(--accent); opacity: 1; }
+#physio-ask .wrong { border-color: #ff7a6b; color: #ff9c90; opacity: 1; }
+#physio-ask .answer { margin: 10px 0 4px; }
+#scene-notes { position: fixed; inset: 0; pointer-events: none; z-index: 4; }
+.scene-note > * { position: absolute; left: 0; top: 0; }
+.scene-note i { width: 1px; height: 1px; background: #cfe9f5; transform-origin: 0 50%; }
+.scene-note span { max-width: 210px; padding: 5px 10px; border-radius: 8px; background: rgba(6, 16, 26, .82); color: #eef7fb; font-size: 13px; line-height: 1.3; }
+#scene-map { position: fixed; left: 14px; bottom: 16px; width: 110px; height: 140px; z-index: 4; border-radius: 10px; background: rgba(6, 16, 26, .6); }
+#scene-map[hidden], #physio-resume[hidden] { display: none; }
+#physio-resume { position: fixed; left: 50%; bottom: 92px; transform: translateX(-50%); z-index: 9; }
+body.exploring #physio { display: none !important; }
+body.exploring.physiology #info { display: block !important; }
+body.projecting :is(#scene-notes, #scene-map), body.exploring #scene-map { display: none; }
+body.physiology #dock { opacity: .35; }
+@media (max-width: 860px) {
+  #scene-map { left: auto; right: 8px; bottom: auto; top: 250px; width: 66px; height: 84px; }
+  .scene-note span { font-size: 11.5px; max-width: 130px; padding: 4px 7px; }
+}
+body.physiology.studio #organ-list { display: none; }

@@ -18,14 +18,18 @@ import { addCommands } from '../commands.js';
 import { SCENARIOS, SUPPLY } from './scenarios.js';
 import { drawTrace } from './trace.js';
 import { createProps } from './props.js';
-import { createCase } from './cases.js';
+import { CASES, createScene } from './cases.js';
+import { JOURNEYS } from './journeys.js';
+import { clearNotes, drawMap, drawNotes } from './guide.js';
+import { bindUnderstanding, openTab, setupUnderstanding } from './understand.js';
+import { conceptOfPart as conceptAt } from '../../body/concepts.js';
 
 const SECONDS = 5, CASE_SECONDS = 9; // duree de lecture d'une phase, sans rapport avec la duree reelle
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 let run = null;
 
 // Le corps feminin n'a ni dents, ni diaphragme, ni uretre : les phases et animations qui en dependent n'y sont pas proposees.
-const FEMALE = new Set(['voyage', 'vivant', 'circulation', 'pouls', 'digestion', 'urine', 'cerveau', 'ovocyte', 'irrigation', 'infarctus', 'avc', 'fracture', 'calcul', 'pneumothorax', 'asthme']);
+const FEMALE = new Set(['voyage', 'vivant', 'circulation', 'pouls', 'digestion', 'urine', 'cerveau', 'ovocyte', 'irrigation', 'infarctus', 'avc', 'fracture', 'calcul', 'pneumothorax', 'asthme', 'embolie', 'ligament', 'arthrose', 'v-sang', 'v-aliments', 'v-urine', 'v-vue', 'v-geste', 'v-profondeur']);
 const ABSENT = female ? { digestion: 'bouche', urine: 'miction' } : { irrigation: 'uterus' };
 const scenarios = () => app.meta.physiology
   .filter(s => SCENARIOS[s.id] && (female ? SCENARIOS[s.id].organ || FEMALE.has(s.id) : s.id !== 'ovocyte'))
@@ -33,12 +37,12 @@ const scenarios = () => app.meta.physiology
 // Rendu « Lumiere » pendant les animations du corps entier, au choix.
 const LIGHT = 'anatomia.lumiere', lightOn = () => read(LIGHT, 1) === 1;
 function dress() {
-  const { scenario, viewer } = run, light = !scenario.organ && !scenario.motion;
+  const { scenario, viewer } = run, light = !scenario.organ && !scenario.motion && !scenario.look;
   $('physio-light').hidden = !light;
   $('physio-light').setAttribute('aria-pressed', String(lightOn()));
   $('physio-light').disabled = !!run.cut;
   // Une coupe se lit mal dans des volumes de verre : elle passe en matiere pleine.
-  viewer.setStyle(run.cut ? 'classic' : light && lightOn() ? 'lumiere' : app.prefs.get().render);
+  viewer.setStyle(run.cut || scenario.look ? 'classic' : light && lightOn() ? 'lumiere' : app.prefs.get().render);
 }
 const info = id => scenarios().find(s => s.id === id);
 let watcher = null;
@@ -47,6 +51,7 @@ export const onPhase = fn => { watcher = fn; };
 const endings = [];
 export const onPhysiologyEnd = fn => endings.push(fn);
 // La phase affichee, sous la forme "coeur/2" (vide quand l'animation est fermee).
+export const sceneNow = () => run?.scene && { scene: run.scene, T: run.phase + progressNow(), playing: run.playing, exploring: !!run.exploring };
 export const physiologyState = () => (run ? `${run.text.id}/${run.phase}` : '');
 const smooth = x => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
 
@@ -124,6 +129,7 @@ export async function startPhysiology(id, at = 0) {
     syncClip();
   }
   closePopovers();
+  $('physio-resume').hidden = true;
   const viewer = scenario.organ ? app.studio.viewer : app.viewer;
   const parts = scenario.organ ? app.studio.organ.parts : app.meta.parts;
   // Une piece deformee par un cas doit d'abord avoir retrouve sa forme.
@@ -132,7 +138,7 @@ export async function startPhysiology(id, at = 0) {
     scenario, text, viewer, parts, phase: 0, elapsed: 0, clock: 0, speaking: false, playing: !calm.matches, speed: 1, last: performance.now(),
     targets: prepare(scenario, text, viewer, parts),
     props: scenario.props ? createProps(scenario.props, viewer, parts) : null,
-    scene: scenario.clinical ? createCase(id, viewer, parts) : null,
+    scene: CASES[id] || JOURNEYS[id] ? createScene(CASES[id] || JOURNEYS[id], viewer, parts) : null,
     motion: scenario.motion ? createMotion(viewer, parts, scenario.motion) : null,
     breathing: scenario.breathing && viewer.parts.map((item, i) => item && target(parts[i], item, [...scenario.base, ...scenario.breathing])),
   };
@@ -156,6 +162,7 @@ export async function startPhysiology(id, at = 0) {
     item.append(dot, label);
     return item;
   }));
+  $('physio-explore').hidden = !run.scene || !!scenario.organ;
   $('physio-source').textContent = `${text.source} · non relu${scenario.clinical ? ' · ne sert ni au diagnostic ni au traitement' : ''}`;
   dress();
   showPhase(at);
@@ -198,6 +205,10 @@ export function stopPhysiology() {
   document.body.classList.remove('physiology');
   $('physio').hidden = true;
   watcher?.(null);
+  clearNotes();
+  $('scene-map').hidden = true;
+  document.body.classList.remove('exploring');
+  delete document.body.dataset.scene;
   window.dispatchEvent(new Event('resize'));
   if (!scenario.organ) { state.scene = null; refresh(); }
   for (const fn of endings) fn(text.id);
@@ -243,6 +254,7 @@ function flowStart(from, { box }) {
   const middle = box.getCenter(new THREE.Vector3());
   if (Array.isArray(from)) return new THREE.Vector3(...from);
   if (from === 'top') middle.y = box.max.y;
+  else if (from === 'bottom') middle.y = box.min.y;
   else if (from === 'front') middle.z = box.max.z;
   else if (from === 'outer') middle.x = Math.abs(box.min.x) > Math.abs(box.max.x) ? box.min.x : box.max.x;
   else if (from === 'inner') middle.x = Math.abs(box.min.x) < Math.abs(box.max.x) ? box.min.x : box.max.x;
@@ -264,7 +276,9 @@ function startFlow() {
 const pace = () => (run.scene ? CASE_SECONDS : SECONDS), progressNow = () => Math.min(1, run.elapsed / pace());
 function setupCase() {
   const { scene, text } = run;
-  for (const id of ['physio-time-box', 'physio-healthy']) $(id).hidden = !scene;
+  setupUnderstanding(scene && text, T => { run.playing = false; seek(T, true); });
+  $('physio-time-box').hidden = !scene;
+  $('physio-healthy').hidden = !run.scenario.clinical;
   $('physio-cut').hidden = !scene?.cut;
   $('physio-steps').hidden = !!scene;
   $('physio-healthy').textContent = 'Voir sain';
@@ -293,7 +307,9 @@ function cutCase() {
 }
 // Pose de camera voulue a cet instant : entre deux plans, elle glisse de l'un a l'autre.
 function wanted(viewer) {
-  const { scene } = run, T = run.healthy ? 0.5 : run.phase + progressNow(), keys = run.cut ? [[0, 'cut']] : scene.camera;
+  const { scene } = run, T = run.healthy ? 0.5 : run.phase + progressNow();
+  if (scene.pose) { const { target, dir, radius } = scene.pose(T); return { target, dir, far: viewer.reach(new THREE.Vector3(radius, radius, radius).multiplyScalar(2), dir, 0.06) }; }
+  const keys = run.cut ? [[0, 'cut']] : scene.camera;
   const pose = name => {
     const { box, at, radius, view } = scene.poses[name], dir = new THREE.Vector3(...view).normalize();
     const size = box ? box.getSize(new THREE.Vector3()) : new THREE.Vector3(radius, radius, radius).multiplyScalar(2);
@@ -359,7 +375,7 @@ function showScene() {
     // En lumiere, l'enveloppe de verre reste autour de tout.
     if (light && !how && !solid && /^(skin|ear)$/.test(part.en)) return { shown: true, ghost: true, selected: false };
     if (run?.cut && how === 'ghost') return { shown: false, ghost: false, selected: false }; // seules les pieces utiles sont coupees
-    return { shown: (!!how || !!solid) && !away, ghost: how === 'ghost' && !solid, selected: false };
+    return { shown: (!!how || !!solid) && !away, ghost: how === 'ghost' && !solid, selected: !!run?.exploring && state.selection.has(i) };
   };
   refresh();
 }
@@ -437,6 +453,7 @@ function frame(viewer, now) {
   if (!run || run.viewer !== viewer) return;
   // Un autre organe a ete ouvert : l'animation n'a plus d'objet.
   if (run.scenario.organ && (!inStudio() || app.studio.organ?.id !== run.scenario.organ)) return stopPhysiology();
+  if (run.scene) { drawNotes(viewer, run.exploring || run.cut ? [] : run.scene.notes, run.healthy ? 0.5 : run.phase + progressNow()); if (!run.scenario.organ && now - (run.mapped || 0) > 90) { run.mapped = now; drawMap(viewer, run.parts); } }
   if (now - run.last < 33) return;
   const dt = Math.min(0.1, (now - run.last) / 1000);
   run.last = now;
@@ -483,6 +500,37 @@ export function physiologyButton(organ) {
   return [button];
 }
 
+// ---- S'arreter en chemin : une structure cliquee ouvre sa fiche, puis on reprend exactement au meme instant.
+let bookmark = null;
+export function exploreAt(index) {
+  if (!run?.scene || run.scenario.organ || index == null) return false;
+  const concept = conceptAt(index);
+  run.playing = false; hush(); run.speaking = false;
+  $('physio-play').textContent = 'Lecture';
+  bookmark = { id: run.text.id, title: run.text.title, T: run.phase + progressNow() };
+  run.exploring = true; run.held = true;
+  document.body.classList.add('exploring');
+  $('physio-resume').textContent = `Reprendre : ${bookmark.title}`;
+  $('physio-resume').hidden = false;
+  state.selection = new Set(concept.els);
+  showSheet(concept);
+  showScene();
+  return true;
+}
+async function resume() {
+  const { id, T } = bookmark;
+  $('physio-resume').hidden = true;
+  if (run?.text.id !== id) { await startPhysiology(id); if (run?.text.id !== id) return; }
+  run.exploring = false;
+  document.body.classList.remove('exploring');
+  state.selection = new Set();
+  showSheet(null);
+  seek(T, true);
+  showScene();
+  run.playing = true; run.last = performance.now();
+  $('physio-play').textContent = 'Pause';
+}
+
 export function bindPhysiology() {
   const buttons = where => scenarios().map(s => {
     const button = el('button', null, { onclick: () => startPhysiology(s.id) });
@@ -491,9 +539,13 @@ export function bindPhysiology() {
     button.append(el('span', s.title), where ? el('small', kind) : '');
     return button;
   });
-  const kindOf = b => (SCENARIOS[b.dataset.physio].motion ? 'motion' : SCENARIOS[b.dataset.physio].clinical ? 'clinical' : 'other'), isMotion = b => kindOf(b) === 'motion';
+  const kindOf = b => (SCENARIOS[b.dataset.physio].journey ? 'journey' : SCENARIOS[b.dataset.physio].motion ? 'motion' : SCENARIOS[b.dataset.physio].clinical ? 'clinical' : 'other'), isMotion = b => kindOf(b) === 'motion';
   $('physio-list').replaceChildren(...buttons(true).filter(b => kindOf(b) === 'other'));
   $('clinic-list').replaceChildren(...buttons(true).filter(b => kindOf(b) === 'clinical'));
+  $('journey-list').replaceChildren(...buttons(true).filter(b => kindOf(b) === 'journey'));
+  bindUnderstanding();
+  $('physio-resume').onclick = resume;
+  $('physio-explore').onclick = () => { if (run.playing) $('physio-play').click(); toast('Cliquez une structure pour ouvrir sa fiche.'); };
   $('motion-list').replaceChildren(...buttons(false).filter(isMotion));
   $('pop-physio-list').replaceChildren(...buttons(false));
   $('btn-physio').onclick = () => popover('pop-physio');
