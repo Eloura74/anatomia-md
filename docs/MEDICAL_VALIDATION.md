@@ -24,7 +24,7 @@ Aucune relecture anatomique ni validation spécialisée. Usage clinique exclu.
 | Fiches d'anatomie (content/lexique/anatomie_fr.txt) | non | non |
 | Repères mesurés : dimensions, niveau vertébral, structures voisines | non (calcul sur le maillage) | non |
 | Physiologie animée et ses textes (content/lexique/physiologie_fr.txt) | non | non |
-| Cas cliniques (six, dont pneumothorax et asthme), déglutition, vaisseaux par organe, textes de la comparaison homme / femme | non | non |
+| Cas cliniques (dix : textes, signes, prise en charge, limites, questions), voyages, déglutition, vaisseaux par organe, textes de la comparaison homme / femme | non | non |
 | Côtés gauche et droit des 1 073 paires de pièces | contrôle par le calcul du 26/12/2026 (position), pas une validation médicale | non |
 | Animations « Voyage dans le corps », pouls, cerveau, trajet de l'ovocyte et leurs textes ; éclat du rendu « Lumière » (sans valeur de mesure) | non | non |
 | Organes de l'anatomie féminine (HRA) et leurs noms et fiches | non | non |
@@ -143,3 +143,6 @@ Avant tout usage d'enseignement officiel, faire relire `docs/relecture_noms.csv`
 
 Un tableau de relecture classé par priorité (291 points, 25/12/2026) a été préparé à part pour l'auteur, avec une colonne
 « Pré-contrôle IA » ; ses colonnes « Avis » sont vides : rien n'est relu tant qu'un professionnel ne l'a pas rempli et que les corrections ne sont pas reportées ici.
+
+Le mode relecture liste chaque étape des cas et des voyages. Les rubriques « Comprendre » et les questions n'y sont pas encore : à relire
+dans `content/lexique/physiologie_fr.txt` (lignes `*` et `?`).

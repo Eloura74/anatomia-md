@@ -44,7 +44,8 @@ Contrairement à l'application Unreal, la version web **redistribue** des modèl
   4. Enveloppe corporelle : maillage, cibles et squelette de MakeHuman, pris dans
      https://github.com/makehumancommunity/mpfb2, commit `30c159e4` (`src/mpfb/data`) ; ces données sont en **CC0 1.0**
      (`LICENSE.md` et `LICENSE.ASSETS.md` lus le 26/12/2026). Le code de MPFB (GPL) n'est ni utilisé ni distribué.
-     **Silhouette dessinée, étrangère au sujet anatomique** : déformée autour des pièces internes, qui ne bougent pas.
+     Cils et yeux : ressources MakeHuman du même dépôt (CC0). Coiffure et sourcils : dessinés ici par le programme, sans ressource tierce.
+     **Silhouette dessinée, étrangère au sujet anatomique** : ajustée par sa morphologie et sa pose, sans gonflement local.
   Modifications : recalage des repères, clavicules, scapulas, bras, mains et pieds du scanner articulés dans la pose de
   la peau de l'atlas (rotations ; doigts dépliés, avant-bras tordu), surfaces simplifiées
   (2,2 millions de triangles), couleurs illustratives, noms français, côtés de l'encéphale corrigés.
@@ -94,6 +95,6 @@ françaises de Piper (affinées à partir d'une voix anglaise dont les données 
 |---|---|---|
 | BodyParts3D (corps masculin) | CC BY-SA 2.1 Japon : partage à l'identique | Vente permise avec mention, mais les modèles dérivés restent sous cette licence : un client peut les redistribuer |
 | OpenStax, Anatomy and Physiology 2e | Présenté comme CC BY-NC-SA 4.0 : pas d'usage commercial du **texte** | Aucun passage n'est recopié ; les fiches reformulent des faits et citent l'ouvrage. À confirmer pour une vente, ou remplacer par des sources sans clause NC |
-| StatPearls, Smithsonian (fiche sur le squelette), Kenhub, TeachMeAnatomy, Radiopaedia, tables Texas Tech, atlas de l'Université de Washington | Contenus protégés | Consultés pour comparer des faits, seulement cités par un lien |
+| StatPearls, InformedHealth.org, Smithsonian (fiche sur le squelette), Kenhub, TeachMeAnatomy, Radiopaedia, tables Texas Tech, atlas de l'Université de Washington | Contenus protégés | Consultés pour comparer des faits, seulement cités par un lien |
 | Human Reference Atlas | CC BY 4.0 | Vente permise avec mention |
 | Voix Kokoro, base SIWIS | Apache 2.0 et CC BY 4.0 | Vente permise avec mention |

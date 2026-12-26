@@ -85,6 +85,11 @@ la frise va dans les deux sens. `track()` donne une valeur entre des repères, `
 pièces et les rend intactes. `poses` et `camera` règlent la caméra, `cut` la coupe. Les pièces et couleurs de base sont dans
 `scenarios.js`, le texte et sa source dans `physiologie_fr.txt`. `tests/e2e/cliniques.test.mjs` contrôle l'absence de saut.
 
+**Un voyage** : `features/physiology/journeys.js`. Une étape = une ligne de points pris sur les pièces (`through`, `chain`), un cadre et une
+direction de vue. Passage sans structure : `dotted: true`, et l'étiquette dit ce qui manque. Contrôle : `tests/e2e/immersif.test.mjs`.
+
+**« Comprendre » et questions d'un cas** : dans `physiologie_fr.txt`, `* Titre | texte` et `? question | juste | faux | faux | instant | explication`.
+
 **Une route serveur** : `server/app.mjs`, la logique dans `server/lib/`, un essai dans `tests/unit/`.
 
 **Les modèles 3D** (rarement) :

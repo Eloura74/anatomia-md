@@ -21,6 +21,7 @@ const cap = s => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
 const [male, female, organs] = await Promise.all(['atlas.json', 'atlas_f.json', 'organs.json'].map(json));
 // Les textes guides d'abord : ce sont eux que le depot garde (assets/voice).
 add('guide', male.tours.flatMap(t => t.steps.map(s => s.text)), male.physiology.flatMap(p => p.phases.map(s => s.text)), male.comparison.phases.map(s => s.text));
+add('guide', male.physiology.flatMap(p => (p.facts || []).flatMap(f => (f.title === 'À retenir' ? f.text.split(' ; ').map(cap) : [f.text]))));
 add('guide', male.tutorial.flatMap(c => c.steps.map(s => s.text)));
 add('guide', Object.values(male.cards).flatMap(card => card.split('\n').filter(l => l.startsWith('•')).map(l => l.slice(1))));
 // Les parcours : noms et textes de leurs structures (memes choix que essentials(), features/learn/panel.js).

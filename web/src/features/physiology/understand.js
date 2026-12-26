@@ -1,6 +1,7 @@
 // « Comprendre » et « Questions » d'un cas : signes, principes de prise en charge, synthese, limites, puis un questionnaire court.
 // Tout vient de content/lexique/physiologie_fr.txt. Les reponses sont gardees sur l'appareil, telles que donnees.
 import { $, el } from '../../core/dom.js';
+import { canSpeak, hush, narrate } from '../speech.js';
 import { noteCase } from '../learn/progress.js';
 
 const shuffled = list => { const out = list.slice(); for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; } return out; };
@@ -9,6 +10,7 @@ let seek = null, text = null, quiz = null;
 export function openTab(name) {
   for (const tab of $('physio-tabs').children) tab.setAttribute('aria-selected', String(tab.dataset.tab === name));
   document.body.dataset.scene = name;
+  if (name !== 'animation') hush();
   $('physio-learn').hidden = name !== 'comprendre';
   $('physio-ask').hidden = name !== 'questions';
   if (name === 'questions' && !quiz) begin();
@@ -21,6 +23,7 @@ export function setupUnderstanding(scenario, goTo) {
   $('physio-learn').replaceChildren(...(scenario?.facts || []).flatMap(({ title, text: body }) => [el('h3', title), ...(title === 'À retenir' ? [Object.assign(el('ul'), {})] : [el('p', body)])]));
   const list = $('physio-learn').querySelector('ul');
   if (list) list.append(...scenario.facts.find(f => f.title === 'À retenir').text.split(' ; ').map(t => el('li', t.charAt(0).toUpperCase() + t.slice(1))));
+  if (has && canSpeak()) $('physio-learn').append(el('button', 'Écouter', { className: 'wide', onclick: () => { hush(); narrate([...$('physio-learn').querySelectorAll('p, li')].map(node => ({ text: node.textContent, node }))); } }));
 }
 function begin() {
   quiz = { questions: shuffled(text.quiz), at: 0, right: 0 };

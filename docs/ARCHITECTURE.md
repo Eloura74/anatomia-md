@@ -27,6 +27,12 @@ Pas de cadriciel : modules JavaScript, three.js, esbuild. Le site est statique ;
 | `features/` | fonctions transversales, une par fichier | body, organs |
 | `features/physiology/` | animations illustratives et leur lecteur ; `motion.js` (une articulation) et `rig.js` (chaînes) déforment les maillages | engine/effects, speech |
 | `features/physiology/props.js` | bol alimentaire de la déglutition, et ligne centrale d'un conduit (`spine`) | three, engine/flow |
+| `features/physiology/kit.js` | outils des scènes : repères dans le temps, zones peintes, déformations réversibles | three |
+| `features/physiology/cases-more.js` | embolie, hernie, ligament, arthrose | kit |
+| `features/physiology/journeys.js` | voyages : trajet calculé dans les conduits, pose de caméra `pose(T)` | kit, engine/flow |
+| `features/physiology/guide.js` | étiquettes et mini-carte | three |
+| `features/physiology/understand.js` | « Comprendre » et questionnaire d'un cas | learn/progress |
+| `features/links.js` | passerelles des fiches (cas, trajets, coupe) et Focus | body, physiology, slices |
 | `features/physiology/cases.js` | cas cliniques : chaque scène est une fonction du temps T (0 à nombre d'étapes) et de l'horloge ; accessoires, zones peintes, déformations, caméra, coupe | three, engine/flow, motion |
 | `body/home.js` | accueil : quatre entrées, une seule ouverte | core |
 | `features/performance/minute.js` | test de fluidité d'une minute, résultat à copier | body, physiology |

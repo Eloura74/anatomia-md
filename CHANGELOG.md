@@ -1,5 +1,33 @@
 # Changelog
 
+## 4.0.0 (26/12/2026, branche `v3`) : édition immersive
+**Physiopathologie**
+- Quatre nouveaux cas : phlébite et embolie pulmonaire, hernie discale, rupture du ligament croisé antérieur, arthrose du genou.
+- Chaque cas a trois onglets : animation, « Comprendre » (signes, prise en charge, à retenir, limites) et questions. Une réponse
+  montre l'instant de l'animation qui l'explique.
+- Étiquettes reliées aux structures, qui suivent le mouvement.
+
+**Voyages**
+- Six trajets suivis dans les structures réelles : sang, aliments, urine, vision, ordre moteur, de la peau à la colonne.
+- Mini-carte de face et de profil. Une structure cliquée ouvre sa fiche ; « Reprendre » revient au même instant.
+- Les passages dont la structure manque dans le modèle sont en pointillé et nommés.
+
+**Enseigner**
+- Studio de cours : animation à un instant choisi, annotations sur les structures, question à la classe, plein écran, et questions
+  reprises dans un examen noté.
+
+**Apprendre**
+- Révision par système, région et difficulté ; bilan par système tiré des réponses ; questionnaires des cas. Disponible aussi pour le corps féminin.
+- Fiches reliées aux cas, aux trajets et aux coupes. « Focus » montre une structure et ses voisines immédiates.
+
+**Rendu et réglages**
+- Fondu entre les rendus. Caméra des cas sur ressort amorti, sans saut de vitesse.
+- Test d'une minute : temps par image, appels de rendu, triangles, capacités de la carte.
+
+**Corrections**
+- Un cours affiché sans avoir été rechargé perdait l'isolement de la structure et le corps féminin.
+
+
 ## 3.9.0 (26/12/2026, branche `v3`)
 **Cas cliniques**
 - Mouvement continu, sans coupure entre les étapes : frise à faire glisser, « Voir sain », caméra qui accompagne l'action.
