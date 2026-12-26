@@ -158,34 +158,56 @@ estomac | Arriver dans l'estomac | Le sphincter inférieur de l'œsophage se rel
 @infarctus | Infarctus du myocarde
 = StatPearls, « Anterior Myocardial Infarction » ; signes et numéros d'urgence : sante.fr
 > https://www.statpearls.com/point-of-care/695
-normal | Le cœur sain | Les artères coronaires apportent en continu l'oxygène au muscle cardiaque. L'artère interventriculaire antérieure dessert surtout la face avant et la cloison.
-occlusion | L'artère se bouche | Une plaque de graisse se rompt dans la paroi de l'artère. Un caillot se forme à cet endroit et arrête le sang.
-ischemie | Le muscle manque d'oxygène | En aval du caillot, le muscle souffre. La zone colorée est calculée d'après la distance à l'artère : elle est approximative. Une douleur dans la poitrine qui dure est un signe d'alerte : il faut appeler le 15 ou le 112.
-necrose | Des cellules meurent | Sans sang, les lésions deviennent irréversibles entre vingt minutes et deux heures environ, puis s'étendent.
-reperfusion | Rétablir le passage | Déboucher l'artère au plus vite, le plus souvent par une angioplastie, limite l'étendue des dégâts. La zone détruite devient peu à peu une cicatrice, qui ne se contracte plus.
+normal | Le cœur sain | À chaque battement, le muscle cardiaque se contracte. Les artères coronaires lui apportent l'oxygène dont il a besoin sans interruption.
+plaque | Une plaque se forme | Au fil des années, un dépôt gras, la plaque d'athérome, épaissit la paroi de l'artère et rétrécit le passage. On peut ne rien ressentir.
+occlusion | La plaque se rompt | La surface de la plaque se fissure. Un caillot se forme sur la brèche et finit par arrêter le sang.
+ischemie | Le muscle manque d'oxygène | En aval, la paroi se contracte de moins en moins. La zone colorée est approximative : elle est calculée d'après la distance à l'artère. Une douleur dans la poitrine qui dure doit faire appeler le 15 ou le 112.
+necrose | Des cellules meurent | Sans sang, les lésions deviennent irréversibles entre vingt minutes et deux heures environ, puis s'étendent. Chaque minute compte.
+angioplastie | Rouvrir l'artère | Un fil est glissé dans l'artère. Un ballonnet gonflé écrase la plaque, puis un petit ressort métallique, le stent, garde le passage ouvert.
+reperfusion | Le sang revient | Le muscle encore vivant récupère. La partie détruite devient peu à peu une cicatrice, qui ne se contracte plus.
 @avc | Accident vasculaire cérébral
 = StatPearls, « Middle Cerebral Artery Stroke », NBK556132 ; signes d'alerte : ministère de la Santé
 > https://www.ncbi.nlm.nih.gov/books/NBK556132/
-normal | Une région bien irriguée | L'artère cérébrale moyenne dessert une grande part de la face latérale du cerveau. Ici son territoire est montré à gauche, par régions entières : c'est une approximation.
-occlusion | Un caillot bloque l'artère | Dans un AVC ischémique, un caillot formé sur place, ou venu du cœur ou d'une autre artère, ferme le passage. Les artères du cerveau manquent dans ce modèle : seules les carotides, dans le cou, sont visibles.
-penombre | La zone à sauver | Au centre, les cellules sont vite perdues. Autour, la zone de pénombre souffre mais peut encore récupérer si le sang revient à temps. Le partage montré ici est illustratif.
-signes | Les signes | Chaque côté du cerveau commande le côté opposé du corps. Une atteinte à gauche peut affaiblir le visage et le bras droits, et troubler la parole.
+normal | Un cerveau bien irrigué | Le sang monte par les carotides, dans le cou, puis se répartit dans le cerveau. Les artères du cerveau elles-mêmes manquent dans ce modèle.
+trajet | Un caillot se détache | Il peut venir du cœur ou d'une artère du cou. Le sang l'emporte vers le cerveau. Le pointillé figure son trajet là où le modèle n'a pas d'artère.
+occlusion | L'artère se bouche | Le caillot se coince le plus souvent dans l'artère cérébrale moyenne. La région qu'elle dessert ne reçoit plus assez de sang.
+penombre | La lésion s'étend | Au centre, les cellules sont vite perdues. Autour, la zone de pénombre souffre mais peut encore récupérer : c'est elle que l'on cherche à sauver. Le partage montré est illustratif.
+signes | Un bras qui retombe | Chaque côté du cerveau commande le côté opposé du corps. Une atteinte à gauche peut affaiblir le bras et le visage à droite, et troubler la parole.
 agir | Appeler tout de suite | Bouche déformée, bras ou jambe qui faiblit, parole troublée : si l'un de ces signes apparaît brutalement, appelez le 15 ou le 112. Certains traitements ne sont possibles que dans les premières heures.
+retrait | Retirer le caillot | Selon les cas, un médicament le dissout, ou un cathéter monté par les artères le retire. La zone de pénombre peut alors récupérer ; le cœur de la lésion, non.
 @fracture | Fracture et consolidation
 = StatPearls, « Fracture Healing Overview », NBK551678 ; durée du cal mou : Queen's University
 > https://www.ncbi.nlm.nih.gov/books/NBK551678/
 intact | L'os sain | Le tibia porte l'essentiel du poids du corps à la jambe. C'est un tissu vivant, parcouru de vaisseaux.
-fracture | La fracture | L'os se rompt et les fragments se décalent. Le trait et le déplacement sont dessinés pour l'exemple ; le péroné reste intact ici, ce qui n'est pas toujours le cas.
-hematome | L'hématome | Les vaisseaux rompus saignent aussitôt et un caillot se forme autour du trait. Il attire les cellules qui lancent la réparation.
-calmou | Le cal mou | Une fois les fragments remis en place, un tissu fibreux et cartilagineux les relie. Il s'installe dans les premières semaines et reste fragile.
+choc | Le choc | L'os se rompt et les fragments se décalent. Le trait et le déplacement sont dessinés pour l'exemple ; la fibula reste intacte ici, ce qui n'est pas toujours le cas.
+hematome | L'hématome | Les vaisseaux rompus saignent aussitôt et un caillot entoure le trait. Il attire les cellules qui lancent la réparation.
+reduction | Remettre en place | Le médecin réaligne les fragments, puis les immobilise. Un os bien aligné et stable se répare mieux.
+calmou | Le cal mou | Un tissu fibreux et cartilagineux gagne le trait depuis ses bords et relie les fragments. Il s'installe dans les premières semaines et reste fragile.
 calosseux | Le cal osseux | Ce tissu est peu à peu remplacé par de l'os encore immature, qui solidarise les fragments.
-remodelage | Le remodelage | Pendant des mois, parfois des années, l'os se retouche : le surplus disparaît et sa forme se rapproche de celle d'origine.
+remodelage | Le remodelage | Pendant des mois, parfois des années, le surplus s'efface et l'os se rapproche de sa forme d'origine.
 @calcul | Calcul rénal
 = StatPearls, « Ureterolithiasis » et « Hydronephrosis and Hydroureter », NBK563217
 > https://www.statpearls.com/articlelibrary/viewarticle/30818
-normal | L'urine s'écoule | Le rein produit l'urine, que l'uretère conduit jusqu'à la vessie.
+normal | L'urine s'écoule | Le rein produit l'urine. L'uretère la pousse vers la vessie par des contractions qui descendent en vagues.
 formation | Un calcul se forme | Quand certains sels sont trop concentrés dans l'urine, ils cristallisent. La plupart des calculs contiennent du calcium. Celui-ci est grossi pour être visible.
-migration | Il descend | Le calcul quitte le rein et s'engage dans l'uretère, un conduit de quelques millimètres.
+migration | Il descend par à-coups | Le calcul s'engage dans l'uretère, un conduit de quelques millimètres. Chaque contraction le pousse un peu plus loin.
 blocage | Il se coince | L'uretère a trois passages étroits : à la sortie du rein, au croisement des vaisseaux iliaques et à l'entrée de la vessie. Le calcul s'arrête ici au dernier.
-dilatation | La pression monte | L'urine s'accumule au-dessus de l'obstacle : l'uretère et le rein se dilatent. La douleur peut être intense. Avec de la fièvre, c'est une urgence.
-elimination | Il sort | Beaucoup de petits calculs sont éliminés avec l'urine. Les autres sont fragmentés ou retirés par un urologue.
+dilatation | L'urine s'accumule | Au-dessus de l'obstacle, l'uretère et le rein se dilatent. La douleur peut être intense. Avec de la fièvre, c'est une urgence.
+fragmentation | Le fragmenter | Beaucoup de petits calculs partent seuls. Quand ce n'est pas le cas, un urologue peut monter une fibre laser dans l'uretère et briser le calcul.
+elimination | Les fragments sortent | Les débris sont retirés ou éliminés avec l'urine. L'écoulement reprend et le rein retrouve peu à peu son volume.
+@pneumothorax | Pneumothorax
+= StatPearls, « Pneumothorax », NBK441885, et « Pneumothorax Overview », NBK538316
+> https://www.ncbi.nlm.nih.gov/books/NBK441885/
+normal | Une respiration normale | Le poumon suit la paroi du thorax à chaque inspiration. Entre les deux, la plèvre forme un espace très mince où la pression est plus basse que dans l'air.
+breche | Une brèche s'ouvre | De l'air entre dans cet espace, par une plaie du thorax ou par la rupture d'une petite bulle à la surface du poumon.
+affaissement | Le poumon s'affaisse | L'air s'accumule et décolle le poumon de la paroi : il se rétracte et respire moins. Si l'air ne peut plus ressortir, la pression monte et c'est une urgence vitale.
+drain | Évacuer l'air | Un petit pneumothorax peut être simplement surveillé. Sinon, l'air est retiré à l'aiguille ou par un drain placé entre deux côtes.
+retour | Le poumon se redéploie | L'air parti, le poumon revient contre la paroi et reprend ses mouvements. Une récidive reste possible.
+@asthme | Crise d'asthme
+= StatPearls, « Asthma », NBK430901, et « Pathophysiology of Asthma »
+> https://www.ncbi.nlm.nih.gov/books/NBK430901/
+normal | Des bronches ouvertes | L'air descend par la trachée et les bronches, de plus en plus fines, puis ressort librement.
+declencheur | Un déclencheur | Pollen, acariens, air froid, effort ou infection : chez une personne asthmatique, les bronches réagissent trop fort.
+crise | Les bronches se resserrent | Leurs muscles se contractent, leur paroi gonfle et du mucus s'accumule. Le passage se rétrécit et la respiration siffle. Le resserrement est exagéré ici pour être visible.
+piege | L'air reste piégé | L'expiration devient longue et difficile : le poumon ne se vide plus bien et reste gonflé. Si la personne peine à parler ou si le traitement ne soulage pas, appelez le 15 ou le 112.
+traitement | Les bronches se rouvrent | Un bronchodilatateur inhalé relâche leurs muscles en quelques minutes. Un traitement de fond calme l'inflammation et prévient les crises.

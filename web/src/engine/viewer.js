@@ -128,6 +128,13 @@ export class Viewer {
     this.composer.addPass(new OutputPass());
   }
 
+  // Decale l'image pour laisser libre une part de l'ecran, a droite (x) ou en bas (y).
+  shift(x = 0, y = 0) { this.inset = { x, y }; this.offset(); this.invalidate(); }
+  offset() {
+    const { x = 0, y = 0 } = this.inset || {}, w = this.canvas.clientWidth || window.innerWidth, h = this.canvas.clientHeight || window.innerHeight;
+    if (x || y) this.camera.setViewOffset(w, h, x * w / 2, y * h / 2, w, h); else this.camera.clearViewOffset();
+  }
+
   invalidate() { this.dirty = true; this.lastChange = performance.now(); }
 
   resize() {
@@ -136,6 +143,7 @@ export class Viewer {
     // Sur un ecran etroit, le champ s'elargit pour garder le corps entier visible.
     this.camera.fov = w / h < 0.8 ? 40 : 30;
     this.camera.updateProjectionMatrix();
+    this.offset();
     this.renderer.setPixelRatio(this.ratio);
     this.renderer.setSize(w, h, false);
     this.composer.setPixelRatio(this.ratio);
@@ -394,16 +402,19 @@ export class Viewer {
     return box;
   }
 
+  // Distance a laquelle une taille donnee tient dans l'image, vue depuis une direction.
+  reach(size, dir, least = this.minFrame || 0.12) {
+    const half = THREE.MathUtils.degToRad(this.camera.fov / 2), across = Math.abs(dir.x) > 0.7 ? size.z : size.x, { x = 0, y = 0 } = this.inset || {};
+    return Math.max(least, Math.max(size.y / 2 / (Math.tan(half) * (1 - y)), across / 2 / (Math.tan(half) * this.camera.aspect * (1 - x))) * (this.margin || 1.22) + Math.max(size.x, size.z) / 2);
+  }
+
   // Vol de camera vers une boite, en conservant ou imposant une direction.
   flyTo(box, direction, instant, length = 650) {
     if (box.isEmpty()) return;
     const center = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3());
     const dir = direction ? direction.clone().normalize()
       : this.camera.position.clone().sub(this.controls.target).normalize();
-    const half = THREE.MathUtils.degToRad(this.camera.fov / 2);
-    const across = Math.abs(dir.x) > 0.7 ? size.z : size.x;
-    const distance = Math.max(this.minFrame || 0.12, Math.max(size.y / 2 / Math.tan(half), across / 2 / (Math.tan(half) * this.camera.aspect))
-      * (this.margin || 1.22) + Math.max(size.x, size.z) / 2);
+    const distance = this.reach(size, dir);
     const goal = center.clone().addScaledVector(dir, distance);
     if (instant) { this.camera.position.copy(goal); this.controls.target.copy(center); this.invalidate(); return; }
     this.flight = {

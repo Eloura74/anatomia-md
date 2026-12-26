@@ -65,9 +65,10 @@ void main() {
     color += mix(uRim, vec3(1.0, 0.85, 0.65), 0.35) * web * uWeb * (0.35 + 0.65 * rim);
   }
   // La lueur d'une animation remplace la teinte ; le coeur garde la sienne et s'avive.
-  float lit = min(1.0, uGlow.a);
+  float lit = clamp(uGlow.a, 0.0, 1.0);
   vec3 glow = uGlow.rgb * (0.10 + uBase * 0.9 + uEdge * rim * 1.1 + web * uWeb * 0.6) * (0.6 + 0.6 * uGlow.a);
   color = mix(color, uOwn > 0.5 ? color * (1.0 + 0.35 * lit) : glow, lit * (uOwn > 0.5 ? 1.0 : 0.85));
+  color *= 1.0 + 0.9 * clamp(uGlow.a, -1.0, 0.0); // intensite negative : piece mise en retrait
   color += mix(uRim, vec3(1.0, 0.9, 0.75), 0.5) * flowWave(vObject) * 0.35 * step(0.02, uBase);
   // Onde de pouls : un front part du coeur a chaque battement.
   float front = exp(-pow((distance(vObject, uFlowOrigin) - uBeat * uBeatSpeed) * 17.0, 2.0)) * uLive * uFlowLive;

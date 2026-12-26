@@ -57,7 +57,7 @@ function measure(list) {
   return { images: list.length, aim, back, jerk, rush, turn, matrix };
 }
 
-for (const id of ['vivant', 'pouls', 'voyage']) {
+for (const id of ['vivant', 'pouls', 'voyage', 'infarctus']) {
   test(`${id} : aucune vibration sur 20 secondes simulees`, async t => {
     const all = await film(id, { frames: 1200, jitter: 1.5 }), m = measure(all);
     t.diagnostic(JSON.stringify(m));

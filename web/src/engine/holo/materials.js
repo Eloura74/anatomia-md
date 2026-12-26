@@ -53,7 +53,7 @@ void main() {
   picked *= 0.90 + 0.10 * line;
   color = mix(color, picked * (1.0 + 0.10 * sin(uTime * 4.5)), uSelected);
   color += vec3(0.10, 0.28, 0.34) * uHover;
-  color = mix(color, uGlow.rgb * (0.25 + 0.55 * light + rim), uGlow.a * 0.7);
+  color = mix(color, uGlow.rgb * (0.25 + 0.55 * light + rim), max(0.0, uGlow.a) * 0.7);
   color += mix(uColor, vec3(0.6, 0.9, 1.0), 0.5) * flowWave(vObject) * 0.8;
   gl_FragColor = vec4(color, uAlpha);
   #include <colorspace_fragment>

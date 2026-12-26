@@ -18,13 +18,14 @@ import { addCommands } from '../commands.js';
 import { SCENARIOS, SUPPLY } from './scenarios.js';
 import { drawTrace } from './trace.js';
 import { createProps } from './props.js';
+import { createCase } from './cases.js';
 
-const SECONDS = 5; // duree de lecture d'une phase, sans rapport avec la duree reelle
+const SECONDS = 5, CASE_SECONDS = 9; // duree de lecture d'une phase, sans rapport avec la duree reelle
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 let run = null;
 
 // Le corps feminin n'a ni dents, ni diaphragme, ni uretre : les phases et animations qui en dependent n'y sont pas proposees.
-const FEMALE = new Set(['voyage', 'vivant', 'circulation', 'pouls', 'digestion', 'urine', 'cerveau', 'ovocyte', 'irrigation', 'infarctus', 'avc', 'fracture', 'calcul']);
+const FEMALE = new Set(['voyage', 'vivant', 'circulation', 'pouls', 'digestion', 'urine', 'cerveau', 'ovocyte', 'irrigation', 'infarctus', 'avc', 'fracture', 'calcul', 'pneumothorax', 'asthme']);
 const ABSENT = female ? { digestion: 'bouche', urine: 'miction' } : { irrigation: 'uterus' };
 const scenarios = () => app.meta.physiology
   .filter(s => SCENARIOS[s.id] && (female ? SCENARIOS[s.id].organ || FEMALE.has(s.id) : s.id !== 'ovocyte'))
@@ -35,7 +36,9 @@ function dress() {
   const { scenario, viewer } = run, light = !scenario.organ && !scenario.motion;
   $('physio-light').hidden = !light;
   $('physio-light').setAttribute('aria-pressed', String(lightOn()));
-  viewer.setStyle(light && lightOn() ? 'lumiere' : app.prefs.get().render);
+  $('physio-light').disabled = !!run.cut;
+  // Une coupe se lit mal dans des volumes de verre : elle passe en matiere pleine.
+  viewer.setStyle(run.cut ? 'classic' : light && lightOn() ? 'lumiere' : app.prefs.get().render);
 }
 const info = id => scenarios().find(s => s.id === id);
 let watcher = null;
@@ -123,14 +126,18 @@ export async function startPhysiology(id, at = 0) {
   closePopovers();
   const viewer = scenario.organ ? app.studio.viewer : app.viewer;
   const parts = scenario.organ ? app.studio.organ.parts : app.meta.parts;
+  // Une piece deformee par un cas doit d'abord avoir retrouve sa forme.
+  if (run) stopPhysiology();
   run = {
     scenario, text, viewer, parts, phase: 0, elapsed: 0, clock: 0, speaking: false, playing: !calm.matches, speed: 1, last: performance.now(),
     targets: prepare(scenario, text, viewer, parts),
     props: scenario.props ? createProps(scenario.props, viewer, parts) : null,
+    scene: scenario.clinical ? createCase(id, viewer, parts) : null,
     motion: scenario.motion ? createMotion(viewer, parts, scenario.motion) : null,
     breathing: scenario.breathing && viewer.parts.map((item, i) => item && target(parts[i], item, [...scenario.base, ...scenario.breathing])),
   };
   listMuscles(scenario.motion, viewer, parts);
+  setupCase();
   $('physio-scrub-box').hidden = $('physio-focus').hidden = !run.motion;
   $('physio-focus').setAttribute('aria-pressed', 'false');
   for (const name of ['physio-prev', 'physio-next']) $(name).hidden = text.phases.length < 2;
@@ -153,7 +160,8 @@ export async function startPhysiology(id, at = 0) {
   dress();
   showPhase(at);
   window.dispatchEvent(new Event('resize'));
-  if (!scenario.shots) aim(); // un film a deja lance le mouvement de son premier plan
+  if (run.scene) openCamera();
+  else if (!scenario.shots) aim(); // un film a deja lance le mouvement de son premier plan
 }
 
 // Le plan d'un film, ou les reglages de l'animation.
@@ -175,11 +183,14 @@ function aim(length) {
 
 export function stopPhysiology() {
   if (!run) return;
-  const { viewer, scenario, motion, props, text } = run;
+  const { viewer, scenario, motion, props, scene, text } = run;
   run = null;
   hush();
   motion?.restore();
   props?.dispose();
+  scene?.dispose();
+  if (viewer.flow) viewer.flow.gate = viewer.flow.warp = null;
+  if (scene) viewer.shift();
   viewer.flow?.clear();
   wave.uLive.value = 0;
   clearEffects(viewer);
@@ -192,23 +203,31 @@ export function stopPhysiology() {
   for (const fn of endings) fn(text.id);
 }
 
-function showPhase(n) {
+function showPhase(n, at = 0) {
   const count = run.text.phases.length;
   run.phase = ((n % count) + count) % count;
-  run.elapsed = 0;
+  run.elapsed = at * pace();
   const phase = run.text.phases[run.phase];
   $('physio-title').textContent = `${run.text.title} · ${run.phase + 1} sur ${count}`;
   $('physio-phase').textContent = phase.title;
   $('physio-text').textContent = phase.text;
   $('physio-play').textContent = run.playing ? 'Pause' : 'Lecture';
   speak();
+  [...$('physio-ticks').children].forEach((tick, i) => (i === run.phase ? tick.setAttribute('aria-current', 'step') : tick.removeAttribute('aria-current')));
   [...$('physio-steps').children].length === count || $('physio-steps').replaceChildren(...run.text.phases.map(() => el('i')));
   [...$('physio-steps').children].forEach((dot, i) => dot.classList.toggle('on', i <= run.phase));
   showScene();
   listVessels(phase.id);
-  startFlow();
-  apply(run.playing ? 0 : 1);
-  if (run.scenario.shots) { run.held = false; aim(1900); }
+  // Un cas garde les memes particules du debut a la fin : c'est leur debit qui change.
+  if (!run.scene || !run.streaming) startFlow();
+  if (run.scene) {
+    run.streaming = true;
+    if (run.viewer.flow && run.scene.gate) { run.viewer.flow.gate = (item, v) => run.scene.gate(item, v); run.viewer.flow.warp = run.scene.warp || null; }
+    cutCase(); clearPanel();
+  }
+  apply(run.scene ? at : run.playing ? 0 : 1);
+  if (run.scene) run.held = false;
+  else if (run.scenario.shots) { run.held = false; aim(1900); }
   watcher?.({ scenario: run.text.id, id: phase.id, text: phase.text });
 }
 
@@ -241,11 +260,78 @@ function startFlow() {
   viewer.flow.set(streams);
 }
 
+// ---- Cas cliniques : temps continu, frise, camera qui suit l'action.
+const pace = () => (run.scene ? CASE_SECONDS : SECONDS), progressNow = () => Math.min(1, run.elapsed / pace());
+function setupCase() {
+  const { scene, text } = run;
+  for (const id of ['physio-time-box', 'physio-healthy']) $(id).hidden = !scene;
+  $('physio-cut').hidden = !scene?.cut;
+  $('physio-steps').hidden = !!scene;
+  $('physio-healthy').textContent = 'Voir sain';
+  for (const id of ['physio-healthy', 'physio-cut']) $(id).setAttribute('aria-pressed', 'false');
+  if (!scene) return;
+  $('physio-time').max = text.phases.length * 1000;
+  $('physio-time').value = 0;
+  $('physio-ticks').replaceChildren(...text.phases.map((phase, i) => el('button', String(i + 1), { title: phase.title, onclick: () => { run.playing = false; seek(i + 0.8); } })));
+}
+// Se place a l'instant T (0 a nombre d'etapes). quiet : pas de voix pendant qu'on glisse.
+function seek(T, quiet) {
+  const last = run.text.phases.length, n = Math.min(last - 1, Math.floor(T)), at = Math.min(1, T - n);
+  run.ended = false;
+  if (n !== run.phase || !quiet) showPhase(n, at);
+  else { run.elapsed = at * pace(); apply(at); }
+  if (quiet) { hush(); run.speaking = false; }
+  $('physio-play').textContent = 'Lecture';
+  run.held = false;
+  run.viewer.invalidate();
+}
+function cutCase() {
+  if (!run.scene) return;
+  run.scene.section(run.cut);
+  if (run.cut && run.scene.cut) run.viewer.plane.setFromNormalAndCoplanarPoint(run.scene.cut.normal, run.scene.cut.point);
+  else run.viewer.plane.set(new THREE.Vector3(0, -1, 0), 100);
+}
+// Pose de camera voulue a cet instant : entre deux plans, elle glisse de l'un a l'autre.
+function wanted(viewer) {
+  const { scene } = run, T = run.healthy ? 0.5 : run.phase + progressNow(), keys = run.cut ? [[0, 'cut']] : scene.camera;
+  const pose = name => {
+    const { box, at, radius, view } = scene.poses[name], dir = new THREE.Vector3(...view).normalize();
+    const size = box ? box.getSize(new THREE.Vector3()) : new THREE.Vector3(radius, radius, radius).multiplyScalar(2);
+    return { target: box ? box.getCenter(new THREE.Vector3()) : at.clone(), dir, far: viewer.reach(size, dir, box ? undefined : 0.06) };
+  };
+  let i = keys.findIndex(([t]) => t > T);
+  if (i < 0) i = keys.length;
+  const a = pose(keys[Math.max(0, i - 1)][1]);
+  if (i === 0 || i === keys.length) return a;
+  const b = pose(keys[i][1]), t = smooth((T - keys[i - 1][0]) / (keys[i][0] - keys[i - 1][0]));
+  return { target: a.target.lerp(b.target, t), dir: a.dir.lerp(b.dir, t).normalize(), far: a.far * (b.far / a.far) ** t };
+}
+// Le sujet se place dans la partie libre de l'ecran, a cote du panneau (ou au-dessus sur un telephone).
+function clearPanel() {
+  const box = $('physio').getBoundingClientRect(), { innerWidth: w, innerHeight: h } = window;
+  if (box.width) run.viewer.shift(box.width < w * 0.6 ? (w - box.left) / w : 0, box.width < w * 0.6 ? 0 : (h - box.top) / h);
+}
+function openCamera() {
+  const { target, dir, far } = wanted(run.viewer);
+  run.viewer.flyToPose(target.clone().addScaledVector(dir, far).toArray(), target.toArray(), 900);
+}
+// La camera rejoint la pose voulue avec un peu d'inertie : ni saut, ni a-coup quand on glisse la frise.
+function follow(viewer, dt) {
+  const { target, dir, far } = wanted(viewer), { camera, controls } = viewer, k = calm.matches ? 1 : 1 - Math.exp(-dt * 3.2);
+  dir.applyAxisAngle(SPIN, calm.matches ? 0 : Math.sin(run.clock * 0.22) * 0.14);
+  const goal = target.clone().addScaledVector(dir, far);
+  if (goal.distanceToSquared(camera.position) < 1e-9 && target.distanceToSquared(controls.target) < 1e-9) return;
+  controls.target.lerp(target, k);
+  camera.position.lerp(goal, k);
+  viewer.invalidate();
+}
+
 // Travelling lent, tant que personne n'a pris la main sur la vue.
 const SPIN = new THREE.Vector3(0, 1, 0);
 function drift(viewer, now) {
   const dt = Math.max(0, Math.min(0.05, (now - (viewer.cruisedAt || now)) / 1000));
   viewer.cruisedAt = now;
+  if (run?.scene && run.viewer === viewer && !run.held && !viewer.renderer.xr.isPresenting) return follow(viewer, dt);
   if (!run || run.viewer !== viewer || !run.playing || run.held || calm.matches || viewer.renderer.xr.isPresenting) return;
   run.drift = (run.drift || 0) + dt * run.speed;
   viewer.camera.position.sub(viewer.controls.target).applyAxisAngle(SPIN, Math.sin(run.drift * 0.4) * 0.07 * dt * run.speed).add(viewer.controls.target);
@@ -262,6 +348,7 @@ function showScene() {
     const away = (run?.focus && motion && !muscle && !run.motion.near(i)) || (run?.only && muscle && !run.only.set.has(i));
     // En lumiere, l'enveloppe de verre reste autour de tout.
     if (light && !how && !solid && /^(skin|ear)$/.test(part.en)) return { shown: true, ghost: true, selected: false };
+    if (run?.cut && how === 'ghost') return { shown: false, ghost: false, selected: false }; // seules les pieces utiles sont coupees
     return { shown: (!!how || !!solid) && !away, ghost: how === 'ghost' && !solid, selected: false };
   };
   refresh();
@@ -311,7 +398,9 @@ function apply(progress) {
   if (run.scenario.live) return live();
   const { viewer, targets, phase } = run;
   if (run.motion) pose(calm.matches ? 1 : smooth((progress - 0.06) / 0.7));
-  const previous = targets[(phase + targets.length - 1) % targets.length], current = targets[phase];
+  // Un cas ne boucle pas : sa premiere etape part de l'etat sain. « Sain » montre cet etat sans perdre sa place.
+  const at = run.healthy ? 0 : phase;
+  const previous = targets[run.scene ? Math.max(0, at - 1) : (phase + targets.length - 1) % targets.length], current = targets[at];
   const move = calm.matches ? 1 : smooth(progress / 0.65), light = calm.matches ? 1 : smooth(progress * 5);
   const beat = run.playing && !calm.matches ? Math.sin(performance.now() / 220) : 0;
   viewer.parts.forEach((item, i) => {
@@ -321,11 +410,15 @@ function apply(progress) {
     setEffect(item, {
       glow: b.glow.map((value, k) => mix(a.glow[k], value, light)),
       flow: b.flow,
-      alpha: mix(a.alpha, b.alpha, light),
+      alpha: run.cut ? 1 : mix(a.alpha, b.alpha, light), // une section se lit dans une matiere pleine
       scale: a.scale.clone().lerp(b.scale, move).multiplyScalar((1 + b.pulse * beat) * (run.scenario.beating?.(run.parts[i]) ? 1 - 0.075 * heartbeat() : 1)),
       shift: a.shift.clone().lerp(b.shift, move),
     });
   });
+  if (run.scene) {
+    run.scene.update(run.healthy ? 0.5 : phase + Math.min(0.9999, progress), run.clock);
+    if (document.activeElement !== $('physio-time') || run.playing) $('physio-time').value = Math.round((phase + progress) * 1000);
+  }
   run.props?.update(run.text.phases[phase].id, calm.matches ? 1 : progress, run.clock);
   viewer.invalidate();
 }
@@ -337,6 +430,13 @@ function frame(viewer, now) {
   if (now - run.last < 33) return;
   const dt = Math.min(0.1, (now - run.last) / 1000);
   run.last = now;
+  // En pause, un cas continue de battre et de respirer : seul son deroulement s'arrete.
+  if (run.scene && !run.playing && !calm.matches) {
+    run.clock += dt * run.speed;
+    wave.uFlowTime.value += dt * run.speed;
+    viewer.flow?.step(dt * run.speed);
+    apply(progressNow());
+  }
   if (run.playing) {
     run.elapsed += dt * run.speed;
     run.clock += dt * run.speed;
@@ -344,8 +444,12 @@ function frame(viewer, now) {
     wave.uLive.value = run.scenario.beating && !calm.matches ? 1 : 0;
     wave.uBeat.value = (run.clock + BEAT * 0.86) % BEAT;
     viewer.flow?.step(dt * run.speed);
-    if (run.elapsed >= SECONDS && !run.speaking && !run.scenario.live) return showPhase(run.phase + 1);
-    apply(Math.min(1, run.elapsed / SECONDS));
+    if (run.elapsed >= pace() && !run.speaking && !run.scenario.live) {
+      if (!run.scene || run.phase < run.text.phases.length - 1) return showPhase(run.phase + 1);
+      // Fin du cas : on s'arrete sur la derniere image, sans revenir brutalement au debut.
+      run.playing = false; run.ended = true; $('physio-play').textContent = 'Revoir';
+    }
+    apply(Math.min(1, run.elapsed / pace()));
   }
   if (run.scenario.trace) {
     const [from, to] = run.scenario.trace[run.text.phases[run.phase].id];
@@ -383,9 +487,21 @@ export function bindPhysiology() {
   $('motion-list').replaceChildren(...buttons(false).filter(isMotion));
   $('pop-physio-list').replaceChildren(...buttons(false));
   $('btn-physio').onclick = () => popover('pop-physio');
-  $('physio-prev').onclick = () => { run.playing = false; showPhase(run.phase - 1); };
-  $('physio-next').onclick = () => { run.playing = false; showPhase(run.phase + 1); };
+  // Dans un cas, on se place au milieu de l'etape voulue : c'est la que son geste se voit.
+  const stepTo = n => { run.playing = false; if (run.scene) seek(Math.min(run.text.phases.length - 1, Math.max(0, n)) + 0.8); else showPhase(n); };
+  $('physio-prev').onclick = () => stepTo(run.phase - 1);
+  $('physio-next').onclick = () => stepTo(run.phase + 1);
+  $('physio-time').oninput = e => { run.playing = false; hush(); run.speaking = false; seek(Number(e.target.value) / 1000, true); };
+  $('physio-healthy').onclick = () => { run.healthy = !run.healthy; $('physio-healthy').setAttribute('aria-pressed', String(run.healthy)); $('physio-healthy').textContent = run.healthy ? 'Voir malade' : 'Voir sain'; apply(progressNow()); };
+  $('physio-cut').onclick = () => { run.cut = !run.cut; $('physio-cut').setAttribute('aria-pressed', String(run.cut)); dress(); showScene(); cutCase(); run.held = false; apply(progressNow()); };
   $('physio-play').onclick = () => {
+    if (run.scene) {
+      if (run.ended) { run.ended = false; run.playing = true; run.last = performance.now(); return showPhase(0); }
+      run.playing = !run.playing; run.last = performance.now();
+      $('physio-play').textContent = run.playing ? 'Pause' : 'Lecture';
+      if (run.playing) speak(); else { hush(); run.speaking = false; }
+      return;
+    }
     run.playing = !run.playing;
     run.last = performance.now();
     $('physio-play').textContent = run.playing ? 'Pause' : 'Lecture';
@@ -397,10 +513,13 @@ export function bindPhysiology() {
     run.playing = !calm.matches;
     $('physio-focus').setAttribute('aria-pressed', 'false');
     for (const b of $('physio-muscles').querySelectorAll('button')) b.setAttribute('aria-pressed', 'false');
+    run.ended = run.healthy = run.cut = false;
+    setupCase();
     showPhase(0);
-    if (!run.scenario.shots) aim();
+    if (run.scene) openCamera();
+    else if (!run.scenario.shots) aim();
   };
-  $('physio-light').onclick = () => { write(LIGHT, lightOn() ? 0 : 1); dress(); showScene(); apply(run.playing ? Math.min(1, run.elapsed / SECONDS) : 1); };
+  $('physio-light').onclick = () => { write(LIGHT, lightOn() ? 0 : 1); dress(); showScene(); cutCase(); apply(run.playing || run.scene ? progressNow() : 1); };
   $('btn-voyage').onclick = () => startPhysiology('voyage');
   $('physio-focus').onclick = () => {
     run.focus = !run.focus;

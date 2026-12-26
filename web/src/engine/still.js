@@ -91,10 +91,11 @@ export class Still {
     key.intensity = 0;
     fill.intensity = before[1] * 0.3;
     scene.environmentIntensity = environment * 0.2;
-    camera.setViewOffset(size.x, size.y, halton(i, 5) - 0.5, halton(i, 7) - 0.5, size.x, size.y);
+    const { x = 0, y = 0 } = viewer.inset || {};
+    camera.setViewOffset(size.x, size.y, x * size.x / 2 + halton(i, 5) - 0.5, y * size.y / 2 + halton(i, 7) - 0.5, size.x, size.y);
     renderer.setRenderTarget(sample);
     renderer.render(scene, camera);
-    camera.clearViewOffset();
+    viewer.offset();
     [key.intensity, fill.intensity] = before;
     scene.environmentIntensity = environment;
     sun.visible = false;

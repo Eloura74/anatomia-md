@@ -82,6 +82,7 @@
   <p id="physio-phase"></p>
   <p id="physio-text"></p>
   <p id="physio-vessels" class="meta" hidden></p>
+  <div id="physio-time-box" hidden><input id="physio-time" type="range" min="0" max="1000" value="0" step="1" aria-label="Avancement du cas"><div id="physio-ticks"></div></div>
   <label id="physio-scrub-box" hidden>Position de l’articulation<input id="physio-scrub" type="range" min="0" max="1000" value="0"></label>
   <details id="physio-muscles" hidden><summary>Muscles en jeu</summary><ul></ul></details>
   <div id="physio-legend"></div>
@@ -98,6 +99,8 @@
     <select id="physio-speed" aria-label="Vitesse"><option value="0.5">× 0,5</option><option value="1" selected>× 1</option><option value="2">× 2</option></select>
     <button id="physio-reset" title="Reprendre au début, vue d’origine">Réinitialiser</button>
     <button id="physio-light" aria-pressed="true" title="Rendu lumineux dans une enveloppe de verre">Lumière</button>
+    <button id="physio-healthy" aria-pressed="false" title="Comparer avec l’état sain, sans perdre sa place" hidden>Voir sain</button>
+    <button id="physio-cut" aria-pressed="false" title="Ouvrir la zone pour voir l’intérieur" hidden>Coupe</button>
     <button id="physio-focus" aria-pressed="false" title="Masquer les os qui ne participent pas">Membre seul</button>
     <button id="physio-sound" aria-pressed="true" hidden>Voix activée</button>
     <button id="physio-quit">Quitter</button>

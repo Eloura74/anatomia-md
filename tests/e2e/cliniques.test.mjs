@@ -11,6 +11,10 @@ const ready = () => s.page.waitForFunction(() => window.atlas?.studio && !window
 const toBody = async sex => { await run(x => { localStorage.setItem('anatomia.corps', x); localStorage.setItem('anatomia.corps.vu', '1'); }, sex); await s.page.reload(); await ready(); };
 // Va au bout d'une phase : les accessoires sont a leur place finale.
 const phase = async (id, n) => { await run(([a, b]) => window.atlas.startPhysiology(a, b), [id, n]); await s.page.click('#physio-play'); };
+// Cas clinique a l'instant T (0 a nombre d'etapes), comme si on glissait la frise.
+const at = async (id, T, open = true) => { if (open) await run(x => window.atlas.startPhysiology(x), id); await run(x => { const time = document.getElementById('physio-time'); time.value = x * 1000; time.dispatchEvent(new Event('input')); }, T); };
+const CASES = ['infarctus', 'avc', 'fracture', 'calcul', 'pneumothorax', 'asthme'];
+const shapes = () => run(() => window.atlas.viewer.parts.map(p => { const a = p.mesh.geometry.attributes.position.array; let h = 0; for (let i = 0; i < a.length; i += 7) h = (h * 31 + Math.round(a[i] * 1e6)) | 0; return h; }));
 const settled = () => s.page.waitForFunction(() => { const mine = window.atlas.viewer, state = window.atlas.compareState(), arm = v => v.camera.position.clone().sub(v.controls.target); return state && arm(mine).distanceTo(arm(state.other)) < 1e-4; }, null, { timeout: 20000 });
 const quit = () => s.page.click('#physio-quit');
 const extras = () => run(() => window.atlas.viewer.scene.children.filter(o => o.isMesh && o.geometry.type === 'IcosahedronGeometry').map(o => o.position.toArray()));
@@ -19,7 +23,7 @@ for (const sex of ['m', 'f']) {
   test(`${sex} : chaque phase montre au moins une piece, et tout est remis en place`, async () => {
     if (sex === 'f') await toBody('f'); else await ready();
     const before = await run(() => window.atlas.viewer.scene.children.length);
-    for (const id of ['irrigation', ...(sex === 'm' ? ['deglutition'] : []), 'infarctus', 'avc', 'fracture', 'calcul']) {
+    for (const id of ['irrigation', ...(sex === 'm' ? ['deglutition'] : []), ...CASES]) {
       await run(x => window.atlas.startPhysiology(x), id);
       const count = await run(() => document.getElementById('physio-steps').children.length);
       for (let n = 0; n < count; n++) {
@@ -42,8 +46,47 @@ for (const sex of ['m', 'f']) {
     await quit();
   });
 
+  test(`${sex} : chaque cas se deroule sans saut, et rend au modele sa forme exacte`, async () => {
+    const before = await shapes();
+    for (const id of CASES) {
+      await at(id, 0.5);
+      const steps = await run(() => document.getElementById('physio-ticks').children.length);
+      // Tout ce qui est dessine ou deforme, juste avant et juste apres chaque changement d'etape.
+      const state = () => run(() => {
+        const out = [], { viewer } = window.atlas;
+        const add = o => { if (!o.visible) return; o.updateWorldMatrix(true, false); out.push([o.uuid, ...o.matrixWorld.elements.slice(12, 15), o.scale.x]); };
+        for (const o of viewer.scene.children) if (o.isMesh || o.isGroup) o.traverse(add);
+        for (const p of viewer.parts) out.push([p.mesh.uuid, ...p.mesh.position.toArray(), p.mesh.scale.x, p.solid.userData.uniforms.uGlow.value.w]);
+        return out;
+      });
+      await s.page.emulateMedia({ reducedMotion: 'reduce' }); // horloge arretee : seule la frise bouge
+      for (let n = 1; n < steps; n++) {
+        await at(id, n - 0.004, false); const a = new Map((await state()).map(([k, ...v]) => [k, v]));
+        await at(id, n + 0.004, false);
+        for (const [key, ...v] of await state()) { const w = a.get(key); if (w) v.forEach((x, k) => assert.ok(Math.abs(x - w[k]) < (k < 3 ? 0.006 : 0.06), `${id} etape ${n} : saut de ${Math.abs(x - w[k])}`)); }
+      }
+      await s.page.emulateMedia({ reducedMotion: 'no-preference' });
+      await quit();
+    }
+    assert.deepEqual(await shapes(), before);
+  });
+
+  test(`${sex} : voir sain garde la place, la coupe se retire en quittant`, async () => {
+    await at('infarctus', 4.5);
+    const zone = () => run(() => { let a = 0; window.atlas.viewer.scene.children.forEach(o => { const c = o.visible && o.geometry?.attributes.color; if (c?.itemSize === 4) for (let i = 3; i < c.array.length; i += 4) a = Math.max(a, c.array[i]); }); return a; });
+    assert.ok(await zone() > 0.5);
+    await s.page.click('#physio-healthy');
+    assert.equal(await zone(), 0);
+    assert.equal(await s.page.locator('#physio-phase').textContent(), 'Des cellules meurent');
+    await s.page.click('#physio-healthy');
+    await s.page.click('#physio-cut');
+    assert.ok(await run(() => window.atlas.viewer.plane.constant < 1 && window.atlas.viewer.style === 'classic'));
+    await quit();
+    assert.ok(await run(() => window.atlas.viewer.plane.constant > 10));
+  });
+
   test(`${sex} : calcul, il suit l uretere et s arrete avant la vessie`, async () => {
-    await phase('calcul', 3);
+    await at('calcul', 3.9);
     const [stone] = await extras();
     const near = await run(at => {
       const { viewer, meta } = window.atlas, item = viewer.parts[meta.parts.findIndex(p => p.en === 'right ureter')], p = item.mesh.geometry.attributes.position;
@@ -57,30 +100,42 @@ for (const sex of ['m', 'f']) {
   });
 
   test(`${sex} : infarctus, le territoire est une partie seulement de la paroi`, async () => {
-    await phase('infarctus', 2);
+    await at('infarctus', 3.95);
     const share = await run(() => {
-      let zone = 0, wall = 0;
-      for (const p of window.atlas.viewer.parts) { const z = p.mesh.children.find(c => c.geometry.attributes.color?.itemSize === 4); if (z) { zone += z.geometry.index.count; wall += p.mesh.geometry.index.count; } }
+      const area = (g, weight) => { const p = g.attributes.position.array, x = g.index.array; let s = 0; for (let t = 0; t < x.length; t += 3) { const [a, b, c] = [x[t] * 3, x[t + 1] * 3, x[t + 2] * 3], u = [0, 1, 2].map(k => p[b + k] - p[a + k]), v = [0, 1, 2].map(k => p[c + k] - p[a + k]); s += Math.hypot(u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]) / 2 * (weight ? +(weight[x[t] * 4 + 3] > 0.3) : 1); } return s; };
+      const zone = window.atlas.viewer.scene.children.filter(o => o.isMesh && o.geometry.attributes.color?.itemSize === 4).reduce((s, o) => s + area(o.geometry, o.geometry.attributes.color.array), 0);
+      const wall = window.atlas.viewer.parts.filter((p, i) => /^wall of heart$|^left ventricle$|^interventricular septum$|^right ventricle$/.test(window.atlas.meta.parts[i].en)).reduce((s, p) => s + area(p.mesh.geometry), 0);
       return zone / wall;
     });
     assert.ok(share > 0.05 && share < 0.5, `part ${share}`);
     await quit();
   });
 
-  test(`${sex} : AVC a gauche, signes a droite`, async () => {
-    await phase('avc', 3);
-    const sides = await run(() => { const out = { brain: [], limb: [] }; window.atlas.viewer.parts.forEach((p, i) => { const part = window.atlas.meta.parts[i], glow = p.solid.userData.uniforms.uGlow.value.w; if (!p.mesh.visible || !glow) return; if (part.layer === 5) out.brain.push(p.center.x); else if (part.layer < 3) out.limb.push(p.center.x); }); return out; });
-    assert.ok(sides.brain.length > 5 && sides.brain.every(x => x > 0), 'encephale a gauche');
-    assert.ok(sides.limb.length > 1 && sides.limb.every(x => x < 0), 'membre a droite');
+  test(`${sex} : AVC, la lesion est a gauche`, async () => {
+    await at('avc', 3.8);
+    const sides = await run(() => window.atlas.viewer.scene.children.filter(o => o.isMesh && o.visible && o.geometry.attributes.color?.itemSize === 4).map(o => o.geometry.boundingSphere.center.x));
+    assert.ok(sides.length >= 5 && sides.every(x => x > 0), sides.join());
     await quit();
   });
 
-  test(`${sex} : fracture, tous les triangles du tibia restent dans les deux fragments`, async () => {
-    await phase('fracture', 1);
-    const got = await run(() => { const { viewer, meta } = window.atlas, bone = viewer.parts[meta.parts.findIndex(p => p.en === 'right tibia')], pieces = viewer.scene.children.filter(o => o.isMesh && o.visible && o.material === bone.mesh.material); return { hidden: !bone.mesh.visible, all: bone.mesh.geometry.index.count, parts: pieces.map(p => p.geometry.index.count) }; });
-    assert.ok(got.hidden);
-    assert.equal(got.parts.length, 2);
-    assert.equal(got.parts[0] + got.parts[1], got.all);
+  test(`${sex} : fracture, toute la surface du tibia reste dans les deux fragments`, async () => {
+    await at('fracture', 1.6);
+    const got = await run(() => {
+      const { viewer, meta } = window.atlas, bone = viewer.parts[meta.parts.findIndex(p => p.en === 'right tibia')];
+      const area = (g, count) => { const p = g.attributes.position.array, x = g.index.array; let s = 0; for (let t = 0; t < count; t += 3) { const [a, b, c] = [x[t] * 3, x[t + 1] * 3, x[t + 2] * 3], u = [0, 1, 2].map(k => p[b + k] - p[a + k]), v = [0, 1, 2].map(k => p[c + k] - p[a + k]); s += Math.hypot(u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]) / 2; } return s; };
+      const pieces = viewer.scene.children.filter(o => o.userData.fragment && o.visible);
+      return { hidden: !bone.mesh.visible, n: pieces.length, ratio: pieces.reduce((s, o) => s + area(o.geometry, o.geometry.groups[0].count), 0) / area(bone.mesh.geometry, bone.mesh.geometry.index.count) };
+    });
+    assert.ok(got.hidden); assert.equal(got.n, 2);
+    assert.ok(Math.abs(got.ratio - 1) < 0.001, `surface ${got.ratio}`);
+    await quit();
+    assert.ok(await run(() => window.atlas.viewer.parts[window.atlas.meta.parts.findIndex(p => p.en === 'right tibia')].mesh.visible));
+  });
+
+  test(`${sex} : pneumothorax, seul le poumon droit s affaisse`, async () => {
+    await at('pneumothorax', 2.95);
+    const sizes = await run(() => window.atlas.viewer.parts.map((p, i) => ({ p, part: window.atlas.meta.parts[i] })).filter(({ part }) => part.cat === 11).map(({ p }) => [p.center.x, p.mesh.scale.x]));
+    assert.ok(sizes.some(([x]) => x < 0) && sizes.every(([x, k]) => (x < 0 ? k < 0.7 : k > 0.95)), JSON.stringify(sizes));
     await quit();
   });
 

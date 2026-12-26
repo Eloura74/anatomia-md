@@ -180,8 +180,10 @@ export class Flow {
   step(dt) {
     if (!this.particles.length) return;
     for (const p of this.particles) {
-      const { nodes } = p.tree, gap = Math.max(0.0012, nodes[p.at].at.distanceTo(nodes[p.next].at));
-      p.t += dt * 0.11 * p.pace / gap;
+      const { nodes } = p.tree;
+      p.open = this.gate ? this.gate(p.tree.item, nodes[p.at].at) : 1; // part du debit normal, de 0 a 1
+      const gap = Math.max(0.0012, nodes[p.at].at.distanceTo(nodes[p.next].at));
+      p.t += dt * 0.11 * p.pace * p.open / gap;
       for (let n = 0; p.t >= 1 && n < 4; n++) { p.t -= 1; p.at = p.next; this.advance(p); }
       if (p.t >= 1) p.t = 0;
     }
@@ -192,9 +194,11 @@ export class Flow {
     const { position, tint, span } = this.points.geometry.attributes, v = new THREE.Vector3();
     this.particles.forEach((p, i) => {
       const a = p.tree.nodes[p.at], b = p.tree.nodes[p.next], radius = a.radius + (b.radius - a.radius) * p.t;
-      v.lerpVectors(a.at, b.at, p.t).addScaledVector(p.shift, radius).toArray(position.array, i * 3);
+      v.lerpVectors(a.at, b.at, p.t).addScaledVector(p.shift, radius);
+      this.warp?.(v);
+      v.toArray(position.array, i * 3);
       tint.array.set(p.tree.color, i * 3);
-      span.array[i] = Math.min(0.0055, Math.max(0.0016, radius * 0.75));
+      span.array[i] = Math.min(0.0055, Math.max(0.0016, radius * 0.75)) * (0.35 + 0.65 * (p.open ?? 1));
     });
     for (const attribute of [position, tint, span]) attribute.needsUpdate = true;
     this.points.geometry.setDrawRange(0, this.particles.length);
