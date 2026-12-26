@@ -94,6 +94,6 @@ françaises de Piper (affinées à partir d'une voix anglaise dont les données 
 |---|---|---|
 | BodyParts3D (corps masculin) | CC BY-SA 2.1 Japon : partage à l'identique | Vente permise avec mention, mais les modèles dérivés restent sous cette licence : un client peut les redistribuer |
 | OpenStax, Anatomy and Physiology 2e | Présenté comme CC BY-NC-SA 4.0 : pas d'usage commercial du **texte** | Aucun passage n'est recopié ; les fiches reformulent des faits et citent l'ouvrage. À confirmer pour une vente, ou remplacer par des sources sans clause NC |
-| StatPearls, Kenhub, TeachMeAnatomy, Radiopaedia, tables Texas Tech, atlas de l'Université de Washington | Contenus protégés | Consultés pour comparer des faits, seulement cités par un lien |
+| StatPearls, Smithsonian (fiche sur le squelette), Kenhub, TeachMeAnatomy, Radiopaedia, tables Texas Tech, atlas de l'Université de Washington | Contenus protégés | Consultés pour comparer des faits, seulement cités par un lien |
 | Human Reference Atlas | CC BY 4.0 | Vente permise avec mention |
 | Voix Kokoro, base SIWIS | Apache 2.0 et CC BY 4.0 | Vente permise avec mention |

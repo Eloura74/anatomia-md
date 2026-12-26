@@ -24,7 +24,7 @@ Aucune relecture anatomique ni validation spécialisée. Usage clinique exclu.
 | Fiches d'anatomie (content/lexique/anatomie_fr.txt) | non | non |
 | Repères mesurés : dimensions, niveau vertébral, structures voisines | non (calcul sur le maillage) | non |
 | Physiologie animée et ses textes (content/lexique/physiologie_fr.txt) | non | non |
-| Cas cliniques, déglutition, vaisseaux par organe, textes de la comparaison homme / femme | non | non |
+| Cas cliniques (six, dont pneumothorax et asthme), déglutition, vaisseaux par organe, textes de la comparaison homme / femme | non | non |
 | Côtés gauche et droit des 1 073 paires de pièces | contrôle par le calcul du 26/12/2026 (position), pas une validation médicale | non |
 | Animations « Voyage dans le corps », pouls, cerveau, trajet de l'ovocyte et leurs textes ; éclat du rendu « Lumière » (sans valeur de mesure) | non | non |
 | Organes de l'anatomie féminine (HRA) et leurs noms et fiches | non | non |

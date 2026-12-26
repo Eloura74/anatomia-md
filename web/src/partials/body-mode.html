@@ -10,36 +10,46 @@
 <aside id="info" class="panel">
   <button id="info-close" class="close" aria-label="Fermer la fiche">×</button>
   <div id="welcome">
-    <h2>Explorer</h2>
-    <p>Cliquez une structure, ou cherchez son nom. Double-cliquez pour l'isoler.</p>
-    <div class="stack">
-      <button id="btn-voyage" class="wide primary">Voyage dans le corps</button>
-      <button id="btn-compare" class="wide">Comparer homme et femme</button>
-      <button data-tutorial class="wide">Tutoriel interactif</button>
+    <div id="home-tabs" role="tablist" aria-label="Que voulez-vous faire ?">
+      <button role="tab" id="tab-explorer" aria-controls="home-explorer" data-home="explorer"><strong>Explorer</strong><small>Visites, coupes, comparaison</small></button>
+      <button role="tab" id="tab-mouvement" aria-controls="home-mouvement" data-home="mouvement"><strong>Voir en mouvement</strong><small>Fonctions et articulations</small></button>
+      <button role="tab" id="tab-cliniques" aria-controls="home-cliniques" data-home="cliniques"><strong>Cas cliniques</strong><small>De l’état sain au traitement</small></button>
+      <button role="tab" id="tab-apprendre" aria-controls="home-apprendre" data-home="apprendre"><strong>Apprendre</strong><small>Parcours, exercices, examens</small></button>
     </div>
-    <h2>Apprendre</h2>
-    <div class="stack">
-      <button id="btn-learn" class="wide primary">Parcours et progression</button>
-      <button id="btn-revision" class="wide" hidden></button>
-      <button id="btn-quiz-find" class="wide">Localiser une structure</button>
-      <button id="btn-quiz-name" class="wide">Nommer la structure montrée</button>
-      <button id="open-exam" class="wide">Préparer un examen noté</button>
-    </div>
-    <h2 class="male-only">Anatomie fonctionnelle</h2>
-    <div id="motion-list"></div>
-    <select id="nerve-pick" class="wide" aria-label="Montrer les muscles d’un nerf" hidden></select>
-    <h2>Physiologie</h2>
-    <div id="physio-list"></div>
-    <h2>Cas cliniques</h2>
-    <div id="clinic-list"></div>
-    <h2>Visites guidées</h2>
-    <div id="tour-list"></div>
-    <div id="favorites-block" hidden><h2>Mes favoris et notes</h2><div id="favorites" class="chips"></div></div>
-    <h2>Coupes et sonde</h2>
-    <div class="stack">
-      <button id="open-slices" class="wide">Atlas de coupes</button>
-      <button id="open-probe" class="wide">Sonde de profondeur</button>
-    </div>
+    <section id="home-explorer" role="tabpanel" aria-labelledby="tab-explorer">
+      <p>Cliquez une structure, ou cherchez son nom. Double-cliquez pour l'isoler.</p>
+      <div class="stack">
+        <button id="btn-compare" class="wide primary">Comparer homme et femme</button>
+        <button id="open-slices" class="wide">Atlas de coupes</button>
+        <button id="open-probe" class="wide">Sonde de profondeur</button>
+      </div>
+      <h2>Visites guidées</h2>
+      <div id="tour-list"></div>
+      <div id="favorites-block" hidden><h2>Mes favoris et notes</h2><div id="favorites" class="chips"></div></div>
+    </section>
+    <section id="home-mouvement" role="tabpanel" aria-labelledby="tab-mouvement" hidden>
+      <div class="stack"><button id="btn-voyage" class="wide primary">Voyage dans le corps</button></div>
+      <h2>Physiologie</h2>
+      <div id="physio-list"></div>
+      <h2 class="male-only">Articulations et muscles</h2>
+      <div id="motion-list"></div>
+      <select id="nerve-pick" class="wide" aria-label="Montrer les muscles d’un nerf" hidden></select>
+    </section>
+    <section id="home-cliniques" role="tabpanel" aria-labelledby="tab-cliniques" hidden>
+      <p>Faites glisser la frise, comparez avec l’état sain, ouvrez la zone en coupe.</p>
+      <div id="clinic-list"></div>
+      <p class="meta">Animations simplifiées, non relues par un professionnel. Elles ne servent ni au diagnostic ni au traitement.</p>
+    </section>
+    <section id="home-apprendre" role="tabpanel" aria-labelledby="tab-apprendre" hidden>
+      <div class="stack">
+        <button id="btn-learn" class="wide primary">Parcours et progression</button>
+        <button id="btn-revision" class="wide" hidden></button>
+        <button id="btn-quiz-find" class="wide">Localiser une structure</button>
+        <button id="btn-quiz-name" class="wide">Nommer la structure montrée</button>
+        <button id="open-exam" class="wide">Préparer un examen noté</button>
+        <button data-tutorial class="wide">Tutoriel interactif</button>
+      </div>
+    </section>
   </div>
   <div id="relation" hidden>
     <h2>Relations</h2>

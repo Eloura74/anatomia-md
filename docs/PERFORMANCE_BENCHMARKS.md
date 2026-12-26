@@ -20,8 +20,8 @@ seconde au plus). La pyramide dessine la scène quatre fois, le relief deux fois
 économique et quand l'appareil demande moins d'animations. **Le coût propre de chaque rendu n'est pas mesuré.**
 
 ## Mesurer sur vos machines (version 3)
-Réglages d'affichage → « Tester la fluidité » : une rotation de 4 secondes, puis la qualité est réglée en
-conséquence. « Copier le résultat » donne le texte à coller ici.
+Apparence → « Test de fluidité d'une minute » : corps entier, approche, coupe, corps vivant, infarctus (12 secondes chacun).
+« Copier le résultat » donne le texte à coller ici. « Régler la qualité pour cet appareil » reste le test court de 4 secondes.
 
 | Machine | Carte graphique | Écran | Images par seconde (haute / économe) | Date |
 |---|---|---|---|---|

@@ -1,7 +1,7 @@
 // Test de fluidite : le calcul et la decision, sans navigateur.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { summarize, feel, recommend } from '../../web/src/features/performance/stats.js';
+import { summarize, feel, recommend, worst } from '../../web/src/features/performance/stats.js';
 import { isSoftware } from '../../web/src/engine/gpu.js';
 
 const every = (ms, n) => Array.from({ length: n }, (_, i) => i * ms);
@@ -28,4 +28,10 @@ test('le mode econome n est retenu que s il apporte un gain net', () => {
   assert.equal(isSoftware('ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device), SwiftShader driver)'), true);
   assert.equal(isSoftware('ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11)'), true);
   assert.equal(isSoftware('ANGLE (NVIDIA GeForce RTX 3060)'), false);
+});
+
+test('pire arret : le plus long trou entre deux images, hors mise en route', () => {
+  const times = [0, 500, 516, 532, 548, 564, 580, 700, 716];
+  assert.equal(worst(times), 120);
+  assert.equal(worst([0]), 0);
 });

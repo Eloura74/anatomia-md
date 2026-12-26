@@ -90,6 +90,7 @@ async function show(topic) {
   for (const button of $('compare-topics').children) button.setAttribute('aria-pressed', String(button.dataset.topic === topic));
   $('compare-title').textContent = text.title;
   $('compare-text').textContent = text.text;
+  $('compare-source').textContent = `${text.source} · non relu · l’enveloppe féminine est dessinée`;
   $('compare-name-mine').textContent = '';
   $('compare-name-other').textContent = 'Chargement…';
   hush();
@@ -154,7 +155,6 @@ export function bindCompare() {
   document.body.classList.toggle('compare-swap', female);
   $('compare-label-mine').textContent = female ? 'Femme' : 'Homme';
   $('compare-label-other').textContent = female ? 'Homme' : 'Femme';
-  $('compare-source').textContent = `${texts().source} · non relu · l’enveloppe féminine est dessinée`;
   $('btn-compare').onclick = () => startCompare();
   $('compare-quit').onclick = stopCompare;
   $('compare-switch').textContent = female ? 'Explorer l’homme' : 'Explorer la femme';

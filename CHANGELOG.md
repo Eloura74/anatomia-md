@@ -1,5 +1,21 @@
 # Changelog
 
+## 3.9.0 (26/12/2026, branche `v3`)
+**Cas cliniques**
+- Mouvement continu, sans coupure entre les étapes : frise à faire glisser, « Voir sain », caméra qui accompagne l'action.
+- Infarctus (cœur qui bat, plaque, caillot, ballonnet, stent), AVC (caillot, pénombre, bras qui retombe, retrait), fracture
+  (choc, saignement, cal qui pousse depuis les bords), calcul rénal (contractions, à-coups, dilatation, laser).
+- Deux nouveaux cas : pneumothorax et crise d'asthme.
+- Vue en coupe pour l'infarctus, l'AVC, la fracture et le pneumothorax.
+- Coronaires et lésion lisibles : l'éclat du muscle cardiaque est baissé.
+
+**Finition**
+- Accueil en quatre entrées : Explorer, Voir en mouvement, Cas cliniques, Apprendre.
+- Comparaison : les noms ne recouvrent plus les têtes, et chaque sujet affiche sa propre source.
+- Test de fluidité d'une minute, avec un résultat à copier.
+
+**En attente** : la nouvelle silhouette féminine (branche `femme-390`, essai 3.8.9) n'est pas intégrée, faute d'accord.
+
 ## 3.8.0 (26/12/2026, branche `v3`)
 **Ajouts**
 - Comparer homme et femme : les deux corps côte à côte, à la même échelle, avec une seule caméra et sept sujets.

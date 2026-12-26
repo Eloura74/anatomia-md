@@ -80,6 +80,11 @@ de `scripts/voice/record.py`). `npm test` signale une phase d'animation sans son
 **Un mouvement articulaire** : `features/physiology/motion.js` (`JOINTS` : axe, os mobiles, muscles et leur rôle) et
 son texte dans `content/lexique/physiologie_fr.txt`.
 
+**Un cas clinique** : `features/physiology/cases.js` (`CASES`). `update(T, clock)` doit dessiner l'instant T sans mémoire :
+la frise va dans les deux sens. `track()` donne une valeur entre des repères, `Patch` peint une zone, `Warp` déforme les
+pièces et les rend intactes. `poses` et `camera` règlent la caméra, `cut` la coupe. Les pièces et couleurs de base sont dans
+`scenarios.js`, le texte et sa source dans `physiologie_fr.txt`. `tests/e2e/cliniques.test.mjs` contrôle l'absence de saut.
+
 **Une route serveur** : `server/app.mjs`, la logique dans `server/lib/`, un essai dans `tests/unit/`.
 
 **Les modèles 3D** (rarement) :

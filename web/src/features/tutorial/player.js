@@ -1,5 +1,6 @@
 // Tutoriel interactif : une bulle guide des gestes faits dans la vraie application, chapitre par chapitre.
 // Il s'ouvre depuis l'accueil, l'aide et la palette ; chaque chapitre fait est garde sur l'appareil.
+import { revealHome } from '../../body/home.js';
 import { app } from '../../core/app.js';
 import { female } from '../../body/sex.js';
 import { $, el } from '../../core/dom.js';
@@ -79,6 +80,7 @@ async function go(at) {
   await step.before?.(mine.memo);
   if (run !== mine || mine.at !== at) return;
   mine.node = step.target ? document.querySelector(step.target) : null;
+  revealHome(mine.node);
   mine.node?.scrollIntoView({ block: 'nearest', inline: 'center' });
   mine.busy = false;
   if (soundOn() && canSpeak()) narrate([step.text]);

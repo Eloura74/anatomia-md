@@ -21,7 +21,7 @@ const opened = id => () => $(id).open;
 const eye = () => { const { camera, controls } = app.viewer; return camera.position.clone().sub(controls.target); };
 const pick = name => { const concept = conceptByName.get(name); if (concept) choose(concept); };
 const sheet = () => { if (!state.concept) pick(MUSCLE); $('info').classList.add('open'); };
-const home = () => { $('info').classList.add('open'); $('info').scrollTop = 0; };
+const home = () => { $('info').classList.add('open'); $('info').scrollTop = 0; }; // le groupe voulu est ouvert par le tutoriel (revealHome)
 const playing = () => document.body.classList.contains('physiology');
 
 export const STEPS = {

@@ -12,6 +12,12 @@ export function summarize(times, warmup = 5) {
   return { frames: gaps.length, fps: rate(at(0.5)), low: rate(at(0.95)) };
 }
 
+// Plus long temps entre deux images, en millisecondes (la mise en route ne compte pas).
+export function worst(times, warmup = 5) {
+  const kept = times.slice(Math.min(warmup, Math.max(0, times.length - 3)));
+  return kept.slice(1).reduce((most, t, i) => Math.max(most, t - kept[i]), 0);
+}
+
 export const feel = fps => (fps >= 45 ? 'Fluide' : fps >= 28 ? 'Correct' : 'Lent');
 
 // Une machine lente passe en econome des que cela aide un peu : ce mode supprime aussi l'image nette calculee

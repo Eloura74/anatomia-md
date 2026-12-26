@@ -34,6 +34,7 @@ import { bindLessons, receiveLink } from './features/lessons.js';
 import { bindNotes } from './features/notes.js';
 import { bindReview } from './features/review/panel.js';
 import { bindClasse } from './features/classe/panel.js';
+import { bindMinute, runMinute } from './features/performance/minute.js';
 import { bindPerformance } from './features/performance/panel.js';
 import { bindXR, startXR, xrSession } from './features/xr/session.js';
 import { bindRevision } from './features/revision.js';
@@ -45,6 +46,7 @@ import { bindSlices, slicePoint, sliceState } from './features/slices/panel.js';
 import { bindProbe } from './features/probe/panel.js';
 import { bindPrint } from './features/print.js';
 import { bindEditor } from './features/exam/editor.js';
+import { bindHome } from './body/home.js';
 import { bindCompare, compareState, startCompare } from './features/compare/panel.js';
 import { bindPhysiology, physiologyButton, startPhysiology } from './features/physiology/player.js';
 
@@ -102,11 +104,13 @@ function bindUi() {
   bindPrint();
   bindEditor();
   bindPhysiology();
+  bindHome();
   bindCompare();
   bindRelations();
   bindLearn();
   bindTutorial();
   bindPerformance();
+  bindMinute();
   $('btn-capture').onclick = capture;
   $('btn-help').onclick = () => $('help').showModal();
   $('btn-share').onclick = shareCurrentView;
@@ -182,7 +186,7 @@ async function main() {
   // Acces pour les essais automatises.
   window.atlas = {
     state, viewer: app.viewer, concepts, choose, startTour, startQuiz, preset, PRESETS, refresh, isolate, reset, sliceState, slicePoint,
-    studio: app.studio, setMode, quiz, account: app.account, prefs: app.prefs, startPhysiology, showNerve, startTutorial, startCompare, compareState, meta: app.meta, startXR, xrSession,
+    studio: app.studio, setMode, quiz, account: app.account, prefs: app.prefs, startPhysiology, showNerve, startTutorial, startCompare, compareState, runMinute, meta: app.meta, startXR, xrSession,
   };
 
   const inClass = bindClasse(); // seulement avec une adresse de classe

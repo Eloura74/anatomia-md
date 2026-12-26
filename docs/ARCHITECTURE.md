@@ -26,7 +26,10 @@ Pas de cadriciel : modules JavaScript, three.js, esbuild. Le site est statique ;
 | `organs/` | mode « organes en détail » | core, engine |
 | `features/` | fonctions transversales, une par fichier | body, organs |
 | `features/physiology/` | animations illustratives et leur lecteur ; `motion.js` (une articulation) et `rig.js` (chaînes) déforment les maillages | engine/effects, speech |
-| `features/physiology/props.js` | accessoires des animations (caillot, calcul, fracture, bol), placés d'après les pièces réelles | three, engine/flow |
+| `features/physiology/props.js` | bol alimentaire de la déglutition, et ligne centrale d'un conduit (`spine`) | three, engine/flow |
+| `features/physiology/cases.js` | cas cliniques : chaque scène est une fonction du temps T (0 à nombre d'étapes) et de l'horloge ; accessoires, zones peintes, déformations, caméra, coupe | three, engine/flow, motion |
+| `body/home.js` | accueil : quatre entrées, une seule ouverte | core |
+| `features/performance/minute.js` | test de fluidité d'une minute, résultat à copier | body, physiology |
 | `features/compare/` | second corps dans une seconde vue, caméras liées ; sujets dans `topics.js`, textes dans `comparaison_fr.txt` | engine, body |
 | `features/relations.js` | relations d'une structure (`meta.links`, extrait des fiches par `scripts/lib/muscle-links.mjs`) | body, physiology |
 | `features/tutorial/` | tutoriel interactif : `steps.js` (cible, geste attendu, démonstration), `player.js` (bulle) ; textes dans `content/lexique/tutoriel_fr.txt` | tout |

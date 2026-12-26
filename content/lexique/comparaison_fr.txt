@@ -1,11 +1,18 @@
 ; Comparaison des deux corps : meme format que physiologie_fr.txt (une seule serie). NON RELU par un professionnel de sante.
 @comparaison | Homme et femme
-= Bassin : StatPearls, « Anatomy, Abdomen and Pelvis, Pelvic Inlet », NBK519068, et Radiopaedia, « Bony pelvis »
+= Une source par sujet : ligne + sous chacun
 > https://www.ncbi.nlm.nih.gov/books/NBK519068/
 ensemble | Corps entier | Deux personnes précises, à la même échelle. Leur taille et leur corpulence ne représentent pas tous les hommes ni toutes les femmes.
++ Constat sur les deux modèles, sans source médicale
 squelette | Squelette | Les deux squelettes ont le même plan. Les différences les plus nettes sont au bassin ; la taille des os varie surtout d'une personne à l'autre.
++ Smithsonian, National Museum of Natural History, « Is the Skeleton Male or Female? »
 bassin | Bassin | En moyenne, l'entrée du bassin féminin est plus ronde ou ovale et l'angle sous le pubis plus ouvert. L'entrée du bassin masculin a plutôt la forme d'un cœur. Regardez-les aussi de dessus.
++ StatPearls, « Anatomy, Abdomen and Pelvis, Pelvic Inlet », NBK519068 ; Radiopaedia, « Bony pelvis »
 genital | Appareils génitaux | Chez la femme, ovaires, trompes, utérus et vagin sont dans le bassin. Chez l'homme, les testicules sont à l'extérieur et la prostate entoure le début de l'urètre, sous la vessie.
++ StatPearls, « Anatomy, Abdomen and Pelvis: Female Internal Genitals » et « Prostate »
 coeur | Cœur et gros vaisseaux | L'organisation est la même : quatre cavités, une aorte, un tronc pulmonaire. Les deux modèles ne sont pas découpés de la même façon.
++ StatPearls, « Anatomy, Thorax, Heart », NBK470256
 digestif | Appareil digestif | Les mêmes organes, dans le même ordre. La place exacte des anses intestinales change d'une personne à l'autre.
++ StatPearls, « Physiology, Gastrointestinal », NBK537103
 urinaire | Appareil urinaire | Reins, uretères et vessie se ressemblent. L'urètre masculin, plus long, traverse la prostate et le pénis ; celui de la femme manque dans ce modèle.
++ StatPearls, « Anatomy, Abdomen and Pelvis, Male Urethra », NBK542238, et « Bladder », NBK531465
