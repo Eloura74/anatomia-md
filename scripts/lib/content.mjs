@@ -204,6 +204,20 @@ export async function physiology(file = 'physiologie_fr.txt') {
   return out;
 }
 
+// Vascularisation, innervation, variations : une fiche par expression reguliere, avec sa source.
+export async function supplies(names) {
+  const FIELDS = { A: 'arteries', V: 'veins', N: 'nerves', X: 'variants' }, out = [];
+  for (const line of await lines('vaisseaux_nerfs_fr.txt')) {
+    if (!line.trim()) continue;
+    const kind = line[0], text = line.slice(1).trim();
+    if (kind === '@') out.push({ match: text });
+    else if (kind === '=') { const [source, url] = text.split('|').map(p => p.trim()); assert.ok(/^https:/.test(url), `source sans adresse : ${line}`); Object.assign(out.at(-1), { source, url }); }
+    else { assert.ok(FIELDS[kind] && line[1] === ' ', `ligne illisible : ${line}`); out.at(-1)[FIELDS[kind]] = text; }
+  }
+  for (const card of out) { assert.ok(card.url, `sans source : ${card.match}`); assert.ok(names.some(n => new RegExp(card.match).test(n)), `aucune structure : ${card.match}`); }
+  return out;
+}
+
 // Tutoriel : chapitres et etapes (textes seulement).
 export async function tutorial() {
   const out = [];

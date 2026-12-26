@@ -104,10 +104,12 @@
     <button id="physio-reset" title="Reprendre au début, vue d’origine">Réinitialiser</button>
     <button id="physio-light" aria-pressed="true" title="Rendu lumineux dans une enveloppe de verre">Lumière</button>
     <button id="physio-healthy" aria-pressed="false" title="Comparer avec l’état sain, sans perdre sa place" hidden>Voir sain</button>
+    <button id="physio-split" aria-pressed="false" title="Montrer l’état sain et l’état malade côte à côte" hidden>Côte à côte</button>
     <button id="physio-cut" aria-pressed="false" title="Ouvrir la zone pour voir l’intérieur" hidden>Coupe</button>
     <button id="physio-explore" title="S’arrêter et cliquer une structure" hidden>Explorer ici</button>
     <button id="physio-focus" aria-pressed="false" title="Masquer les os qui ne participent pas">Membre seul</button>
     <button id="physio-sound" aria-pressed="true" hidden>Voix activée</button>
+    <button id="physio-video" title="Enregistrer cette animation, du début à la fin" hidden>Vidéo</button>
     <button id="physio-quit">Quitter</button>
   </div>
 </div>
@@ -238,6 +240,9 @@
   <div class="row"><button id="tuto-prev">Précédent</button><button id="tuto-show">Montrez-moi</button><button id="tuto-sound" aria-pressed="true">Voix activée</button><button id="tuto-next" class="primary">Suivant</button></div>
 </section>
 
+<button id="film-stop" class="pill">Arrêter l’enregistrement</button>
+<canvas id="split-view" hidden aria-hidden="true"></canvas>
+<div id="split-names" hidden><span>État sain</span><span>À cette étape</span></div>
 <div id="scene-notes" aria-hidden="true"></div>
 <canvas id="scene-map" width="220" height="280" hidden role="img" aria-label="Position de la vue dans le corps, de face et de profil"></canvas>
 <button id="physio-resume" class="pill primary" hidden></button>

@@ -30,6 +30,7 @@ Pas de cadriciel : modules JavaScript, three.js, esbuild. Le site est statique ;
 | `features/physiology/kit.js` | outils des scènes : repères dans le temps, zones peintes, déformations réversibles | three |
 | `features/physiology/cases-more.js` | embolie, hernie, ligament, arthrose | kit |
 | `features/physiology/journeys.js` | voyages : trajet calculé dans les conduits, pose de caméra `pose(T)` | kit, engine/flow |
+| `features/physiology/video.js` | export vidéo (MediaRecorder), image composée hors écran | speech, player |
 | `features/physiology/guide.js` | étiquettes et mini-carte | three |
 | `features/physiology/understand.js` | « Comprendre » et questionnaire d'un cas | learn/progress |
 | `features/links.js` | passerelles des fiches (cas, trajets, coupe) et Focus | body, physiology, slices |

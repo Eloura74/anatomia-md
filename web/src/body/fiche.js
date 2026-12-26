@@ -31,6 +31,18 @@ export function anatomyNodes(card, lead = true) {
   return nodes;
 }
 
+// Vascularisation, innervation et variations relevees pour cette structure, avec leur source.
+const SUPPLIED = [['arteries', 'Artères'], ['veins', 'Veines'], ['nerves', 'Innervation'], ['variants', 'Variations']];
+export function supplyNodes(name) {
+  const card = app.meta.supplies?.find(c => (c.test ||= new RegExp(c.match)).test(name));
+  if (!card) return [];
+  const list = el('dl', null, { className: 'fiche supply' });
+  for (const [field, title] of SUPPLIED) if (card[field]) list.append(el('dt', title), el('dd', card[field]));
+  const source = el('p', 'D’après ', { className: 'source' });
+  source.append(link(card.source, card.url));
+  return [el('h2', 'Vaisseaux, nerfs, variations'), list, source, el('p', 'Relevé par une IA dans cette page, non relu par un professionnel de santé.', { className: 'meta' })];
+}
+
 // ---- Reperes mesures sur le maillage
 
 const ORDINALS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth'];

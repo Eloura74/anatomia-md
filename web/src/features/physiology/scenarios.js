@@ -259,6 +259,12 @@ export const SCENARIOS = {
     legend: [[css([0.8, 0.58, 0.25]), 'cartilage aminci'], [css([0.58, 0.1, 0.04]), 'os à nu'], [css([0.6, 0.45, 0.25]), 'ostéophytes']],
     phases: {},
   },
+  valve: {
+    clinical: true, organ: 'coeur',
+    base: [[() => true, { alpha: 0.16 }], [id(/left_cardiac_atrium|heart_left_ventricle/), { alpha: 0.3 }], [id(/mitral_valve/), { alpha: 1, ...glow([1, 0.75, 0.5], 0.25) }], [id(/papillary/), { alpha: 0.6 }], [id(/aortic_valve/), { alpha: 0.7 }]],
+    legend: [[css([0.75, 0.02, 0.03]), 'sang vers l’aorte'], [css([1, 0.45, 0.03]), 'sang qui reflue'], [css([0.8, 0.72, 0.55]), 'cordages (dessinés)']],
+    phases: {},
+  },
   // Voyages : le trajet, les etiquettes et la camera sont dans journeys.js.
   'v-sang': {
     journey: true,

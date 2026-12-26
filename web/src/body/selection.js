@@ -5,7 +5,7 @@ import { female, notesOf, PART_SOURCES, sourcesOf } from './sex.js';
 import { $, el } from '../core/dom.js';
 import { label } from '../core/text.js';
 import { cardFor, containing, contained, muscleFor } from './concepts.js';
-import { anatomyCard, anatomyNodes, hasDetails, measures, neighbours } from './fiche.js';
+import { anatomyCard, anatomyNodes, hasDetails, supplyNodes, measures, neighbours } from './fiche.js';
 import { refresh, remember, frameSelection } from './visibility.js';
 import { leaveModes, studioOf, syncClip } from './modes.js';
 
@@ -87,6 +87,7 @@ export function showSheet(concept) {
     if (anatomy && completes && hasDetails(anatomy)) card.append(...anatomyNodes(anatomy, false));
   }
   if (muscle) card.append(...(anatomy ? [el('h2', 'Le muscle')] : []), ...muscleBlock(muscle));
+  card.append(...supplyNodes(concept.en));
   const origins = [...new Set(concept.els.map(i => app.meta.parts[i].src))];
   for (const origin of origins) if (PART_SOURCES[origin]) card.append(el('p', PART_SOURCES[origin][1], { className: 'meta origin' }));
   if (concept.els.length < 8) for (const text of notesOf(app.meta.parts, concept.els)) card.append(el('p', text, { className: 'meta origin' }));

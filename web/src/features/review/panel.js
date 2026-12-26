@@ -103,7 +103,7 @@ function inventory(kind) {
   }
   return meta.physiology.flatMap(s => s.phases.map((phase, i) => ({
     key: `physio:${s.id}/${phase.id}`, shown: phase.text, title: `${s.title} : ${phase.title}`, open: () => startPhysiology(s.id, i),
-  })));
+  }))); // les rubriques « Comprendre » et les questions sont dans le dossier Word (scripts/dossier-relecture.py)
 }
 
 const totals = () => Object.fromEntries(Object.keys(KINDS).map(kind => [kind, inventory(kind).length]));

@@ -449,3 +449,15 @@ body.lecturing :is(#physio, #scene-map, #physio-resume) { display: none !importa
 .stat span { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
 .stat i { display: block; height: 100%; background: var(--accent); }
 .stat small { color: var(--muted); text-align: right; }
+
+/* ---------- Cote a cote ---------- */
+#split-view { position: fixed; z-index: 1; pointer-events: none; background: var(--stage-bg, #050b14); box-shadow: 1px 0 0 rgba(255, 255, 255, .3); }
+#split-names { position: fixed; left: 0; top: 74px; z-index: 4; display: grid; grid-template-columns: 1fr 1fr; pointer-events: none; text-align: center; }
+#split-names span { justify-self: center; padding: 5px 14px; border-radius: 8px; background: rgba(6, 16, 26, .7); color: #eef7fb; font: 500 17px var(--serif); }
+#split-view[hidden], #split-names[hidden] { display: none; }
+body.splitting :is(#views, .compass) { display: none; }
+@media (max-width: 860px) { #split-names { top: 112px; } #split-names span { font-size: 13px; padding: 3px 9px; } }
+
+#film-stop { display: none; position: fixed; left: 50%; top: 14px; transform: translateX(-50%); z-index: 9; }
+body.filming #film-stop { display: block; }
+body.filming :is(#physio, #top, #dock, #views, .compass, #scene-map, #legal, #gpu-pill) { display: none !important; }

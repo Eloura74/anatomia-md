@@ -89,6 +89,7 @@ export class Still {
     const before = [key.intensity, fill.intensity];
     sun.visible = true;
     key.intensity = 0;
+    key.shadow.autoUpdate = false; // la lampe eteinte n'a pas a recalculer son ombre
     fill.intensity = before[1] * 0.3;
     scene.environmentIntensity = environment * 0.2;
     const { x = 0, y = 0 } = viewer.inset || {};
@@ -97,6 +98,7 @@ export class Still {
     renderer.render(scene, camera);
     viewer.offset();
     [key.intensity, fill.intensity] = before;
+    key.shadow.autoUpdate = true;
     scene.environmentIntensity = environment;
     sun.visible = false;
 

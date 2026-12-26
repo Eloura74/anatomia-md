@@ -10,7 +10,7 @@ import { summarize, feel, recommend } from './stats.js';
 
 const SECONDS = 4;
 const UP = new Vector3(0, 1, 0);
-const LABELS = { auto: 'Automatique', eco: 'Économe' };
+const LABELS = { ultra: 'Ultra', auto: 'Automatique', eco: 'Économe' };
 const fr = (n, digits = 1) => n.toLocaleString('fr-FR', { maximumFractionDigits: digits });
 let running = false;
 
@@ -86,9 +86,11 @@ export async function runTest() {
     const details = facts(viewer);
     const sharp = sharpTime(viewer);
     const eco = full.fps < 45 ? await sample(viewer, 'eco') : null;
-    const chosen = recommend(full, eco);
+    // Grande marge en haute : on essaie Ultra, garde seulement s'il reste fluide.
+    const ultra = full.fps >= 55 && !viewer.software ? await sample(viewer, 'ultra') : null;
+    const chosen = ultra?.fps >= 50 ? 'ultra' : recommend(full, eco);
     app.prefs.set('quality', chosen);
-    show({ full, eco, chosen, sharp, ...details });
+    show({ full, eco, ultra, chosen, sharp, ...details });
   } catch (error) {
     app.prefs.set('quality', app.prefs.get().quality);
     show({ error: error.message });
@@ -107,9 +109,10 @@ function show(result) {
   const line = (text, className) => Object.assign(document.createElement('p'), { textContent: text, className: className || '' });
   box.hidden = false;
   if (result.error) return box.replaceChildren(line(`${result.error} Relancez le test.`));
-  const { full, eco, chosen, sharp, renderer, size, triangles } = result;
-  const lines = [line(`${feel((chosen === 'eco' ? eco : full).fps)} : ${fr(full.fps)} images par seconde en qualité haute (les plus lentes : ${fr(full.low)}).`, 'main')];
+  const { full, eco, ultra, chosen, sharp, renderer, size, triangles } = result;
+  const lines = [line(`${feel((chosen === 'eco' ? eco : chosen === 'ultra' ? ultra : full).fps)} : ${fr(full.fps)} images par seconde en qualité haute (les plus lentes : ${fr(full.low)}).`, 'main')];
   if (eco) lines.push(line(`En qualité économe : ${fr(eco.fps)} images par seconde.`));
+  if (ultra) lines.push(line(`En qualité Ultra : ${fr(ultra.fps)} images par seconde (les plus lentes : ${fr(ultra.low)}).`));
   lines.push(line(`Qualité réglée sur « ${LABELS[chosen]} ».`));
   if (isSoftware(renderer)) lines.push(line('L’image est dessinée sans la carte graphique : aucun réglage de l’atlas n’y changera grand-chose.'));
   const detail = `Vue de ${size} px à ${fr(window.devicePixelRatio || 1, 2)}× · ${fr(triangles / 1e6)} M de triangles · image nette au repos : ${fr(sharp, 0)} ms · ${renderer}`;

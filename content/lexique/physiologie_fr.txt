@@ -321,6 +321,23 @@ traitement | Bouger pour préserver | L'activité physique adaptée et la perte 
 ? Que voit-on d'abord ici ? | Le cartilage s'amincit | Un ligament se rompt | Le fémur se casse | 2.8 | L'os n'est mis à nu que plus tard.
 ? Qu'est-ce qu'un ostéophyte ? | Une excroissance d'os au bord de l'articulation | Un caillot | Un muscle | 4.7 | L'os réagit à la contrainte en formant ces becs.
 ? Quel est le premier traitement ? | Une activité physique adaptée | L'immobilisation complète | La prothèse pour tous | 6.5 | Le mouvement nourrit le cartilage et entretient les muscles.
+@valve | Fuite de la valve mitrale
+= StatPearls, « Mitral Regurgitation », NBK553135, et « Anatomy, Thorax, Mitral Valve », NBK549884 ; Mitral Valve Repair (PubMed 31751069)
+> https://www.ncbi.nlm.nih.gov/books/NBK553135/
+normal | Un passage à sens unique | Le sang venu des poumons remplit l'oreillette gauche, puis passe dans le ventricule gauche à travers la valve mitrale.
+fermeture | La valve se ferme | Quand le ventricule se contracte, les deux feuillets se rejoignent. Des cordages, tendus par les muscles papillaires, les empêchent de se retourner. Tout le sang part vers l'aorte.
+cordage | Un cordage se rompt | Avec l'âge ou une maladie du tissu, des cordages s'allongent ou cassent. Le feuillet n'est plus retenu et bascule vers l'oreillette.
+fuite | Le sang reflue | La valve ne se ferme plus. À chaque battement, une partie du sang repart dans l'oreillette : c'est le jet orange.
+retentissement | Le cœur se dilate | L'oreillette et le ventricule gauches reçoivent trop de sang et s'agrandissent. Longtemps, on peut ne rien sentir. Puis viennent l'essoufflement et la fatigue.
+reparation | Réparer la valve | Le chirurgien peut refaire les cordages et resserrer l'anneau. Des techniques par cathéter existent aussi. Quand la réparation n'est pas possible, la valve est remplacée.
+apres | Le sens unique revient | La valve ferme de nouveau et la fuite disparaît. Le cœur peut retrouver en partie sa taille.
+* Signes | Essoufflement à l'effort, fatigue, palpitations, jambes gonflées. Au stéthoscope, un souffle pendant la contraction du cœur fait souvent découvrir la fuite. Une rupture brutale peut provoquer une détresse respiratoire : c'est une urgence.
+* Prise en charge | Une échographie mesure la fuite. Une fuite légère est surveillée. Une fuite importante se répare si possible, avant que le ventricule ne s'épuise.
+* À retenir | la valve mitrale sépare l'oreillette et le ventricule gauches ; la fuite a lieu pendant la contraction du ventricule ; réparer à temps protège le muscle du cœur
+* Limites | Les cordages et l'anneau sont dessinés : le modèle ne les contient pas. Le mouvement des feuillets est calculé, pas mesuré. La quantité de sang et la dilatation sont choisies pour être visibles. Seule la fuite par rupture de cordage est montrée.
+? Quand le sang reflue-t-il ? | Quand le ventricule se contracte | Quand le ventricule se remplit | Entre deux jours | 3.6 | C'est à ce moment que la valve devrait être fermée.
+? À quoi servent les cordages ? | À retenir les feuillets | À produire du sang | À écarter les côtes | 1.7 | Sans eux, un feuillet se retourne vers l'oreillette.
+? Que devient l'oreillette gauche si la fuite dure ? | Elle se dilate | Elle disparaît | Elle devient un ventricule | 4.8 | Elle reçoit à la fois le sang des poumons et celui qui reflue.
 @v-sang | Le trajet du sang
 = OpenStax, Anatomy and Physiology 2e, § 19.1 et 20.1 ; StatPearls, « Anatomy, Thorax, Heart », NBK470256
 > https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy

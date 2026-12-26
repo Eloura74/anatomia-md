@@ -144,5 +144,8 @@ Avant tout usage d'enseignement officiel, faire relire `docs/relecture_noms.csv`
 Un tableau de relecture classé par priorité (291 points, 25/12/2026) a été préparé à part pour l'auteur, avec une colonne
 « Pré-contrôle IA » ; ses colonnes « Avis » sont vides : rien n'est relu tant qu'un professionnel ne l'a pas rempli et que les corrections ne sont pas reportées ici.
 
-Le mode relecture liste chaque étape des cas et des voyages. Les rubriques « Comprendre » et les questions n'y sont pas encore : à relire
-dans `content/lexique/physiologie_fr.txt` (lignes `*` et `?`).
+Dossier à remettre au relecteur : `node scripts/relecture/dossier.cjs sortie.docx [captures]` (demande le module docx). À son retour, reporter les
+corrections dans `content/lexique/`, avec le nom du relecteur et la date, seulement s'il l'accepte.
+
+Le mode relecture liste chaque étape des cas et des voyages. Les rubriques « Comprendre » et les questions sont dans le dossier Word.
+Les fiches « Vaisseaux, nerfs, variations » (`vaisseaux_nerfs_fr.txt`) ne sont dans aucun des deux.

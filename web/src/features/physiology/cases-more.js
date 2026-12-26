@@ -184,4 +184,62 @@ export const MORE = {
       camera: [[0, 'knee'], [0.9, 'knee'], [1.4, 'medial'], [2, 'medial'], [2.4, 'under'], [2.9, 'under'], [3.3, 'medial'], [4.9, 'medial'], [5.4, 'knee']],
     };
   },
+
+  // Coeur de l'atelier. T : 0 sain, 1 fermeture, 2 cordage rompu, 3 fuite, 4 retentissement, 5 reparation, 6 apres.
+  valve({ find, add, dispose }) {
+    const one = re => find(p => re.test(p.en))[0], la = one(/^left cardiac atrium$/), lv = one(/^heart left ventricle$/), mitral = one(/^mitral valve$/), aortic = one(/^aortic valve$/), aorta = one(/^ascending aorta$/), ra = one(/^right cardiac atrium$/), rv = one(/^heart right ventricle$/), septum = one(/^interventricular septum$/), pillars = find(p => /papillary muscle of heart (anterolateral|posteromedial)$/.test(p.en)), veins = find(p => /^pulmonary vein/.test(p.en));
+    const atrium = mid(la), chamber = mid(lv), axis = chamber.clone().sub(atrium).normalize(), middle = mid(mitral), pts = []; { const p = mitral.mesh.geometry.attributes.position; for (let i = 0; i < p.count; i++) pts.push(V().fromBufferAttribute(p, i)); }
+    const depths = pts.map(p => p.clone().sub(middle).dot(axis)), top = Math.min(...depths), long = Math.max(...depths) - top, ring = middle.clone().addScaledVector(axis, top + long * 0.12), wide = Math.max(...pts.map(p => p.clone().sub(ring).addScaledVector(axis, -p.clone().sub(ring).dot(axis)).length()));
+    const back = V(0.7, 0.1, -1); back.addScaledVector(axis, -back.dot(axis)).normalize();
+    const info = v => { const d = v.clone().sub(ring), depth = d.dot(axis), out = d.addScaledVector(axis, -depth), r = out.length(); return { depth, r, dir: r > 1e-6 ? out.divideScalar(r) : back.clone(), free: smooth(depth / (long * 0.75)), flail: r > 1e-6 ? smooth((out.dot(back) - 0.25) / 0.5) : 0 }; };
+    // Un tour de coeur ralenti : remplissage, contraction de l'oreillette, puis du ventricule.
+    const PERIOD = 1.7, hump = (u, a, b) => { const t = clamp((u - a) / (b - a)); return Math.sin(Math.PI * t) ** 1.5; }, valveWarp = new Warp([mitral], info);
+    dispose(() => valveWarp.restore());
+    const leaflet = (v, d, shut, flail) => {
+      const bad = flail * d.flail * shut, r = d.r * (1 - 0.9 * shut * d.free * (1 - 0.55 * bad)), depth = d.depth * (1 - 0.45 * shut * d.free) - bad * d.free * long * 0.95;
+      return v.copy(ring).addScaledVector(d.dir, r).addScaledVector(axis, depth);
+    };
+    const walls = [la, lv, ra, rv, septum, ...pillars, mitral, aortic].filter(Boolean), rest = walls.filter(i => i !== mitral), body = new Warp(rest, (v, item) => ({ up: item === la || item === ra ? 1 : 0, left: smooth((v.distanceTo(atrium) < v.distanceTo(chamber) ? 1 : 0)), fix: smooth(v.distanceTo(ring) / 0.03) }));
+    dispose(() => body.restore());
+    // Cordages : absents du modele, dessines entre les piliers et le bord libre de la valve.
+    const tips = pts.map(info).map((d, i) => ({ d, i })).filter(({ d }) => d.free > 0.9), heads = pillars.map(p => mid(p).lerp(ring, 0.25)), cords = [];
+    for (let k = 0; k < 12; k++) { const angle = k / 12 * Math.PI * 2, side = V().crossVectors(axis, back), want = back.clone().multiplyScalar(Math.cos(angle)).addScaledVector(side, Math.sin(angle)), tip = tips.reduce((a, b) => (b.d.dir.dot(want) > a.d.dir.dot(want) ? b : a)); const mesh = add(new THREE.Mesh(new THREE.CylinderGeometry(0.00028, 0.00028, 1, 6), solid('#e8dcc4', 0.12))); cords.push({ mesh, d: tip.d, broken: Math.cos(angle) > 0.75, head: null, rest: V().copy(pts[tip.i]) }); }
+    for (const c of cords) c.head = heads.reduce((a, b) => (b.distanceTo(c.rest) < a.distanceTo(c.rest) ? b : a));
+    const band = add(new THREE.Mesh(new THREE.TorusGeometry(wide * 0.96, 0.0011, 10, 64), steel())); band.position.copy(ring); band.quaternion.setFromUnitVectors(V(0, 0, 1), axis); band.renderOrder = 6;
+    // Sang : chaque grain passe de l'oreillette au ventricule, puis vers l'aorte ou, s'il y a fuite, vers l'oreillette.
+    const N = 420, rand = random(23), grains = Array.from({ length: N }, () => ({ late: rand(), leak: rand(), j: V(rand() - 0.5, rand() - 0.5, rand() - 0.5) })), blood = add(new THREE.InstancedMesh(new THREE.SphereGeometry(0.0007, 8, 6), solid('#ffffff', 0, { roughness: 0.35 }), N)), m = new THREE.Matrix4(), still = new THREE.Quaternion(), at = V(), tint = C(), red = C('#c40a16'), jet = C('#ff9410'), tip = V(), dir = V(), UP = V(0, 1, 0);
+    blood.renderOrder = 6; blood.frustumCulled = false;
+    const apex = ring.clone().lerp(chamber, 0.95), exit = mid(aortic), far = topOf(aorta), source = boxOf(veins.length ? veins : [la]).getCenter(V()).lerp(atrium, 0.6), pathIn = curveOf([atrium.clone().lerp(source, 0.3), atrium.clone().lerp(ring, 0.6), ring, ring.clone().lerp(apex, 0.55), apex]), pathOut = curveOf([apex, ring.clone().lerp(exit, 0.4).lerp(apex, 0.35), exit, mid(aorta), far]), pathBack = curveOf([apex, ring.clone().addScaledVector(axis, long * 0.8), ring.clone().addScaledVector(back, wide * 0.35), ring.clone().addScaledVector(axis, -0.012).addScaledVector(back, wide * 0.2), atrium.clone().addScaledVector(axis, -0.008).addScaledVector(back, -wide * 0.4)]);
+    const flailAt = T => track(T, [[2.25, 0], [2.6, 1], [5.35, 1], [5.85, 0]]), wideAt = T => track(T, [[4, 0], [4.9, 1], [6, 1], [6.95, 0.45]]);
+    return {
+      update(T, clock) {
+        const u = (clock / PERIOD) % 1, shut = clamp((smooth((u - 0.56) / 0.07) - smooth((u - 0.95) / 0.05))), vent = hump(u, 0.58, 1), atr = hump(u, 0.4, 0.6), flail = flailAt(T), big = wideAt(T);
+        valveWarp.set(`${q(shut)}/${q(flail)}`, (v, d) => leaflet(v, d, shut, flail));
+        body.set(`${q(vent)}/${q(atr)}/${q(big)}`, (v, d) => { const c = d.left ? atrium : chamber, s = d.up ? 1 - 0.07 * atr + 0.05 * vent * (1 + flail) + 0.17 * big : 1 - 0.11 * vent + 0.09 * big; v.sub(c).multiplyScalar(1 + (s - 1) * d.fix).add(c); });
+        for (const c of cords) {
+          leaflet(tip, c.d, shut, flail);
+          const cut = c.broken ? track(T, [[2.2, 0], [2.32, 1], [5.45, 1], [5.8, 0]]) : 0, end = cut > 0 ? tip.clone().lerp(c.head.clone().add(V(0, -0.002, 0)), 0.62 * cut) : tip, length = end.distanceTo(c.head);
+          c.mesh.visible = length > 1e-4; dir.copy(end).sub(c.head).divideScalar(length || 1);
+          c.mesh.position.copy(c.head).lerp(end, 0.5); c.mesh.quaternion.setFromUnitVectors(UP, dir); c.mesh.scale.set(1, length, 1);
+        }
+        const fix = track(T, [[5.05, 0], [5.45, 1]]); band.visible = fix > 0.01; band.scale.setScalar(Math.max(0.01, 1.35 - 0.35 * fix));
+        const share = 0.55 * flail;
+        grains.forEach((g, i) => {
+          const leaks = g.leak < share, fill = smooth((u - 0.03 - g.late * 0.3) / 0.24), out = smooth((u - 0.6 - g.late * 0.14) / 0.24);
+          let size = 1, loose = 0.013;
+          if (out <= 0) { pathIn.getPointAt(clamp(fill), at); loose = mix(0.013, 0.0145, fill) * (1 - 0.6 * Math.exp(-(((fill - 0.55) / 0.16) ** 2))); size = smooth(u / 0.06); }
+          else if (leaks) { pathBack.getPointAt(clamp(out), at); loose = 0.0145 * (1 - 0.86 * Math.exp(-(((out - 0.45) / 0.2) ** 2))); }
+          else { pathOut.getPointAt(clamp(out), at); loose = mix(0.0145, 0.006, out); size = 1 - smooth((u - 0.9) / 0.09); }
+          if (leaks && u < 0.06) size = 1;
+          at.addScaledVector(g.j, loose * 1.5);
+          blood.setMatrixAt(i, m.compose(at, still, V(1, 1, 1).multiplyScalar(Math.max(1e-3, size)))); blood.setColorAt(i, tint.copy(leaks && out > 0 ? jet : red));
+        });
+        blood.instanceMatrix.needsUpdate = blood.instanceColor.needsUpdate = true;
+      },
+      cut: { normal: V(0, 0, -1), point: ring.clone().add(V(0, 0, 0.004)) },
+      notes: [{ from: 0.15, to: 1, text: 'Oreillette gauche', at: atrium }, { from: 0.15, to: 1, text: 'Ventricule gauche', at: chamber }, { from: 1.1, to: 2, text: 'Valve mitrale', at: ring }, { from: 2.3, to: 3, text: 'Cordages rompus (dessinés)', at: () => cords[0].mesh.position }, { from: 3.1, to: 4, text: 'Le sang reflue', at: ring.clone().addScaledVector(axis, -0.011) }, { from: 4.2, to: 5, text: 'Oreillette dilatée', at: atrium }, { from: 5.3, to: 6.4, text: 'Anneau (dessiné)', at: ring }],
+      poses: { cut: { box: boxOf([la, lv]), view: [0.1, 0.12, 1] }, heart: { box: boxOf([la, lv, rv]), view: [0.45, 0.15, 1] }, valve: { at: ring, radius: 0.03, view: [0.75, 0.25, 1] }, close: { at: ring, radius: 0.022, view: [0.9, 0.45, 0.8] } },
+      camera: [[0, 'heart'], [0.85, 'heart'], [1.2, 'valve'], [1.95, 'valve'], [2.25, 'close'], [2.9, 'close'], [3.2, 'valve'], [3.95, 'valve'], [4.3, 'heart'], [4.9, 'heart'], [5.2, 'close'], [6, 'close'], [6.5, 'heart']],
+    };
+  },
 };

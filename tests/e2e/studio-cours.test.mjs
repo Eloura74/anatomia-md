@@ -67,7 +67,7 @@ test('fiche : cas, trajets, coupe et Focus', async () => {
 
 test('revision ciblee : regions justes, difficulte, bilan tire des reponses', async () => {
   await tap('#btn-learn');
-  assert.equal(await s.page.locator('#learn-cases li').count(), 10);
+  assert.equal(await s.page.locator('#learn-cases li').count(), 11);
   await s.page.selectOption('#learn-system', '2'); await s.page.selectOption('#learn-side', 'jambe'); await s.page.selectOption('#learn-level', '5');
   await tap('#learn-name');
   await s.page.waitForFunction(() => window.atlas.quiz.active);

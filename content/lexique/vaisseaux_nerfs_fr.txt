@@ -1,0 +1,167 @@
+; Vascularisation, innervation et variations de structures souvent enseignees.
+; Releve par une IA le 26/12/2026 dans les pages StatPearls citees (faits reformules, aucun texte recopie). NON RELU.
+; Une rubrique absente n'a pas ete trouvee dans la page : elle n'est pas remplie. Deux erreurs manifestes de la page « Muscles »
+; (nerf de l'elevateur de la scapula, nerf du flechisseur ulnaire du carpe) n'ont pas ete reprises.
+; @ expression reguliere sur le nom anglais     A arteres   V veines   N innervation   X variations   = source | adresse
+@ ^wall of heart$|^heart$
+A Deux artères coronaires. La gauche se divise en interventriculaire antérieure (deux tiers antérieurs du septum, une partie de la paroi antérieure) et circonflexe (paroi latérale et postérieure du ventricule gauche). La droite irrigue le ventricule droit, l'atrium droit et la paroi inférieure du ventricule gauche.
+V La plupart des veines rejoignent le sinus coronaire, qui s'ouvre dans l'atrium droit.
+N Fibres sympathiques et parasympathiques (nerf vague) vers les nœuds sinusal et atrioventriculaire.
+X Position plus horizontale chez les personnes petites et corpulentes, plus verticale chez les grandes et minces. Division et calibre des coronaires variables.
+= StatPearls, « Anatomy, Thorax, Heart » | https://www.ncbi.nlm.nih.gov/books/NBK470256/
+@ lobe of .*lung$|^middle lobe of lung$|^(left |right )?lung$|bronchopulmonary segm
+A L'artère pulmonaire apporte le sang à oxygéner ; les artères bronchiques nourrissent le tissu du poumon.
+V Quatre veines pulmonaires vers l'atrium gauche ; veines bronchiques vers la veine azygos.
+N Plexus pulmonaire : le nerf vague resserre les bronches, le sympathique les dilate.
+X Scissures ou lobes supplémentaires possibles.
+= StatPearls, « Anatomy, Thorax, Lungs » | https://www.ncbi.nlm.nih.gov/books/NBK470197/
+@ ^spleen$|surface of spleen|hilum of spleen
+A Artère splénique, issue du tronc cœliaque. Elle se divise en branches sans communication entre elles.
+V Veine splénique, qui forme la veine porte avec la mésentérique supérieure.
+N Plexus cœliaque et nerf vague.
+X Rates accessoires, encoches ou lobulations ; rate mobile si ses ligaments sont lâches.
+= StatPearls, « Anatomy, Abdomen and Pelvis, Spleen » | https://www.statpearls.com/point-of-care/29374
+@ ^stomach$
+A Branches du tronc cœliaque : artères gastriques gauche et droite sur la petite courbure, gastro-épiploïques sur la grande, gastriques courtes pour le fundus.
+V Vers la veine porte, directement ou par les veines splénique et mésentérique supérieure.
+N Troncs vagaux antérieur et postérieur ; sympathique de T5 à T9 par le grand nerf splanchnique et le plexus cœliaque.
+X Forme, taille et position changent d'une personne à l'autre, souvent selon l'alimentation.
+= StatPearls, « Anatomy, Abdomen and Pelvis: Stomach » | https://www.statpearls.com/point-of-care/17013
+@ urinary bladder
+A Artères vésicales supérieures et inférieures, branches de l'iliaque interne ; appoint des artères obturatrice et glutéale inférieure.
+V Vers la veine iliaque interne.
+N Parasympathique S2 à S4 pour vider ; sympathique T10 à L2 pour remplir ; nerf pudendal (S2 à S4) pour retenir.
+X L'artère vésicale inférieure naît parfois de l'artère pudendale interne.
+= StatPearls, « Anatomy, Abdomen and Pelvis: Bladder » | https://www.ncbi.nlm.nih.gov/books/NBK531465/
+@ part of (left|right) deltoid$|^(left|right) deltoid$
+A Surtout l'artère thoracoacromiale ; appoint des artères circonflexe humérale postérieure et profonde du bras.
+N Nerf axillaire (C5, C6).
+X La partie postérieure peut être séparée du reste du muscle ; insertion anormale possible sur l'épicondyle médial.
+= StatPearls, « Deltoid Muscle » | https://www.ncbi.nlm.nih.gov/books/NBK537056/
+@ biceps brachii$
+A Région alimentée par l'artère brachiale.
+N Nerf musculocutané.
+X Chefs supplémentaires possibles ; la forme à trois chefs est la plus fréquente.
+= StatPearls, « Shoulder and Upper Limb, Muscles » | https://www.ncbi.nlm.nih.gov/books/NBK482410/
+@ (left|right) brachialis$
+A Région alimentée par l'artère brachiale.
+N Nerf musculocutané, et le nerf radial pour une petite partie.
+X Une lame de fascia peut comprimer le nerf médian.
+= StatPearls, « Arm Muscles » | https://www.statpearls.com/point-of-care/32383
+@ coracobrachialis$
+A Région alimentée par l'artère brachiale.
+N Nerf musculocutané.
+X Faisceaux supplémentaires possibles.
+= StatPearls, « Arm Muscles » | https://www.statpearls.com/point-of-care/32383
+@ triceps brachii$
+A Artère profonde du bras et collatérales ulnaires.
+N Nerf radial.
+X Un quatrième chef est décrit.
+= StatPearls, « Arm Muscles » | https://www.statpearls.com/point-of-care/32383
+@ anconeus$
+N Nerf radial.
+= StatPearls, « Arm Muscles » | https://www.statpearls.com/point-of-care/32383
+@ pectoralis major$
+A Région alimentée par l'artère axillaire et ses branches.
+N Nerfs pectoraux médial et latéral.
+= StatPearls, « Shoulder and Upper Limb, Muscles » | https://www.ncbi.nlm.nih.gov/books/NBK482410/
+@ pectoralis minor$
+A Région alimentée par l'artère axillaire et ses branches.
+N Nerf pectoral médial.
+= StatPearls, « Shoulder and Upper Limb, Muscles » | https://www.ncbi.nlm.nih.gov/books/NBK482410/
+@ serratus anterior$
+N Nerf thoracique long.
+= StatPearls, « Shoulder and Upper Limb, Muscles » | https://www.ncbi.nlm.nih.gov/books/NBK482410/
+@ latissimus dorsi$
+N Nerf thoracodorsal.
+= StatPearls, « Shoulder and Upper Limb, Muscles » | https://www.ncbi.nlm.nih.gov/books/NBK482410/
+@ part of (left|right) trapezius$|^(left|right) trapezius$
+N Nerf accessoire (XI).
+= StatPearls, « Shoulder and Upper Limb, Muscles » | https://www.ncbi.nlm.nih.gov/books/NBK482410/
+@ rhomboid(eus)? (major|minor)$
+N Nerf dorsal de la scapula.
+= StatPearls, « Shoulder and Upper Limb, Muscles » | https://www.ncbi.nlm.nih.gov/books/NBK482410/
+@ supraspinatus$|infraspinatus( muscle)?$
+A Région alimentée par l'artère axillaire et ses branches.
+N Nerf suprascapulaire.
+= StatPearls, « Shoulder and Upper Limb, Muscles » | https://www.ncbi.nlm.nih.gov/books/NBK482410/
+@ teres minor$
+N Nerf axillaire.
+= StatPearls, « Shoulder and Upper Limb, Muscles » | https://www.ncbi.nlm.nih.gov/books/NBK482410/
+@ teres major$
+N Nerf subscapulaire inférieur.
+= StatPearls, « Shoulder and Upper Limb, Muscles » | https://www.ncbi.nlm.nih.gov/books/NBK482410/
+@ subscapularis$
+N Nerfs subscapulaires.
+= StatPearls, « Shoulder and Upper Limb, Muscles » | https://www.ncbi.nlm.nih.gov/books/NBK482410/
+@ pronator teres$|flexor carpi radialis$|flexor digitorum superficialis$
+N Nerf médian.
+= StatPearls, « Shoulder and Upper Limb, Muscles » | https://www.ncbi.nlm.nih.gov/books/NBK482410/
+@ palmaris longus$
+N Nerf médian.
+X Muscle très variable : forme inversée (charnu en bas, tendineux en haut), attache basse changeante.
+= StatPearls, « Shoulder and Upper Limb, Muscles » | https://www.ncbi.nlm.nih.gov/books/NBK482410/
+@ flexor digitorum profundus$
+N Nerf ulnaire pour la partie médiale, nerf interosseux antérieur pour la partie latérale.
+= StatPearls, « Shoulder and Upper Limb, Muscles » | https://www.ncbi.nlm.nih.gov/books/NBK482410/
+@ pronator quadratus$|flexor pollicis longus$
+N Nerf interosseux antérieur, branche du médian.
+= StatPearls, « Shoulder and Upper Limb, Muscles » | https://www.ncbi.nlm.nih.gov/books/NBK482410/
+@ brachioradialis$|extensor carpi radialis longus$
+N Nerf radial.
+= StatPearls, « Shoulder and Upper Limb, Muscles » | https://www.ncbi.nlm.nih.gov/books/NBK482410/
+@ extensor carpi radialis brevis$|(left|right) supinator$
+N Branche profonde du nerf radial.
+= StatPearls, « Shoulder and Upper Limb, Muscles » | https://www.ncbi.nlm.nih.gov/books/NBK482410/
+@ extensor digiti minimi$|extensor carpi ulnaris$|extensor indicis$|abductor pollicis longus$|extensor pollicis (longus|brevis)$|^(left|right) extensor digitorum$
+N Nerf interosseux postérieur, suite du radial.
+= StatPearls, « Shoulder and Upper Limb, Muscles » | https://www.ncbi.nlm.nih.gov/books/NBK482410/
+@ gluteus maximus$
+A Artères glutéales supérieure et inférieure, qui pénètrent au centre du muscle.
+N Nerf glutéal inférieur (L5, S1, S2).
+X L'attache basse, entre tractus iliotibial et tubérosité glutéale, varie nettement d'une personne à l'autre.
+= StatPearls, « Gluteus Maximus Muscle » | https://www.ncbi.nlm.nih.gov/books/NBK538193/
+@ (left|right) iliacus$
+A Artère iliolombaire, branche de l'iliaque interne.
+N Nerf fémoral (L1 à L3).
+= StatPearls, « Thigh Muscles » | https://statpearls.com/point-of-care/24169
+@ psoas major$
+A Artère iliolombaire, branche de l'iliaque interne.
+N Branches directes du plexus lombaire (L1 à L3).
+= StatPearls, « Thigh Muscles » | https://statpearls.com/point-of-care/24169
+@ (left|right) sartorius$
+A Branches musculaires de l'artère fémorale.
+N Nerf fémoral (L2 à L4).
+= StatPearls, « Thigh Muscles » | https://statpearls.com/point-of-care/24169
+@ pectineus$
+A Artères circonflexe fémorale médiale et obturatrice.
+N Nerf fémoral le plus souvent.
+X Parfois innervé par le nerf obturateur.
+= StatPearls, « Thigh Muscles » | https://statpearls.com/point-of-care/24169
+@ adductor (longus|brevis)$
+A Artères obturatrice et circonflexe fémorale médiale.
+N Nerf obturateur.
+= StatPearls, « Thigh Muscles » | https://statpearls.com/point-of-care/24169
+@ adductor magnus$
+A Circonflexe fémorale médiale, obturatrice, glutéale inférieure, perforantes et branches de la poplitée.
+N Nerf obturateur ; nerf tibial pour la partie verticale.
+= StatPearls, « Thigh Muscles » | https://statpearls.com/point-of-care/24169
+@ gracilis$
+A Artères obturatrice, circonflexe fémorale médiale et branches de la fémorale profonde.
+N Nerf obturateur (L2, L3).
+= StatPearls, « Thigh Muscles » | https://statpearls.com/point-of-care/24169
+@ rectus femoris$|vastus (lateralis|intermedius)$
+A Artère circonflexe fémorale latérale.
+N Nerf fémoral (L2 à L4).
+= StatPearls, « Thigh Muscles » | https://statpearls.com/point-of-care/24169
+@ vastus medialis$
+A Artères fémorale, fémorale profonde et géniculée supérieure médiale.
+N Nerf fémoral (L2 à L4).
+= StatPearls, « Thigh Muscles » | https://statpearls.com/point-of-care/24169
+@ semitendinosus$|semimembranosus$|long head of (left|right) biceps femoris$
+A Perforantes de la fémorale profonde, glutéale inférieure et branches de la poplitée.
+N Nerf tibial (L5, S1, S2).
+= StatPearls, « Thigh Muscles » | https://statpearls.com/point-of-care/24169
+@ short head of (left|right) biceps femoris$
+N Nerf fibulaire commun : le seul ischiojambier que le nerf tibial ne commande pas.
+= StatPearls, « Thigh Muscles » | https://statpearls.com/point-of-care/24169

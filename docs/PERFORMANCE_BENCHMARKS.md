@@ -27,4 +27,6 @@ Apparence → « Test de fluidité d'une minute » : corps entier, approche, cou
 |---|---|---|---|---|
 | PC Windows de l'auteur, navigateur **sans accélération** | aucune (Microsoft Basic Render Driver) | 1868 × 914 à 1×, 2,5 M de triangles | 4 / 4,5 (image nette au repos : 575 ms) | 24/12/2026 |
 | PC Windows de l'auteur, **application Windows** | NVIDIA GeForce RTX 3060 (Direct3D 11) | 1920 × 983 à 1×, 2,5 M de triangles | 100 (les plus lentes : 99), qualité haute ; le test ne dépasse pas la fréquence de l'écran. Image nette au repos : 15 ms | 24/12/2026 |
+| PC Windows de l'auteur, **application 4.0.0**, test d'une minute | NVIDIA GeForce RTX 3060 (Direct3D 11) | 1920 × 983 à 1×, 934 appels de rendu, 2,5 M de triangles (corps entier) | 100 dans les cinq scènes (5 % les plus lentes : 99 ; pire arrêt : 10 ms), qualité haute, plafonné par l'écran | 26/12/2026 |
+| à remplir : qualité **Ultra** (4.1.0), jamais mesurée sur une carte graphique | | | | |
 | à remplir : PC sans carte dédiée, tablette, téléphone | | | | |

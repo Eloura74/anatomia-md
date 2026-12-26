@@ -9,7 +9,7 @@ import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { acceleratedRaycast, computeBoundsTree } from 'three-mesh-bvh';
 import { decodePart, principalAxis, ready } from './geometry.js';
-import { surfaceMaterial, glassMaterial } from './materials.js';
+import { surfaceMaterial, glassMaterial, tissue } from './materials.js';
 import { STAGES, turntable } from './stages.js';
 import { createShared } from './holo/shared.js';
 import { holoMaterial } from './holo/materials.js';
@@ -32,6 +32,9 @@ THREE.Mesh.prototype.raycast = acceleratedRaycast;
 // Cede la main au navigateur pour que l'interface reste reactive pendant un long travail.
 const breathe = () => new Promise(done => setTimeout(done, 0));
 const idle = window.requestIdleCallback || (hook => setTimeout(() => hook({ timeRemaining: () => 8 }), 30));
+
+// Direction de la lampe principale, dans le repere de la camera.
+const SUN = new THREE.Vector3(-1.2, 1.3, 2.4).normalize();
 
 export class Viewer {
   constructor(canvas, meta) {
@@ -179,10 +182,50 @@ export class Viewer {
     if (mode === 'auto' && this.software) mode = 'eco';
     this.auto = mode === 'auto';
     this.quality = mode !== 'eco';
+    this.ultra = mode === 'ultra' && !this.software;
+    tissue.uFine.value = this.ultra ? 1 : 0;
+    this.sunlight(this.ultra);
     if (!this.quality) { this.scan = null; this.shared.uReveal.value = 100; }
-    this.ratio = mode === 'eco' ? 1 : Math.min(2, Math.max(device, this.minRatio || 1));
+    this.ratio = mode === 'eco' ? 1 : this.ultra ? Math.min(2.5, Math.max(1.5, device * 1.25)) : Math.min(2, Math.max(device, this.minRatio || 1));
     this.slow = 0;
     this.resize();
+  }
+
+  // Qualite Ultra : la lampe principale projette des ombres en permanence, pas seulement a l'arret.
+  sunlight(on) {
+    const [key] = this.lamps;
+    if (!on && !key.castShadow) return;
+    key.castShadow = on;
+    if (on) {
+      this.renderer.shadowMap.enabled = true;
+      this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      key.shadow.mapSize.set(4096, 4096);
+      key.shadow.radius = 3;
+      key.shadow.intensity = 0.82;
+    }
+    this.scene.traverse(o => { if (o.material) for (const m of [o.material].flat()) m.needsUpdate = true; });
+  }
+  // Les ombres couvrent ce que voit la camera ; la profondeur couvre tout le modele, qui peut projeter la sienne.
+  aimSun() {
+    const [key] = this.lamps, { camera, controls } = this;
+    if (this.sunStale) {
+      this.sunStale = false;
+      this.sunBall = this.visibleBox().getBoundingSphere(new THREE.Sphere());
+      for (const item of this.parts) if (item) { item.mesh.castShadow = !item.ghost && !item.mesh.material.transparent; item.mesh.receiveShadow = true; }
+    }
+    const ball = this.sunBall;
+    if (!ball || !(ball.radius > 0)) return;
+    const far = camera.position.distanceTo(controls.target), radius = Math.max(0.02, Math.min(ball.radius, far * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 2.1)), middle = radius < ball.radius ? controls.target : ball.center, depth = ball.radius + middle.distanceTo(ball.center) + 0.05;
+    // La lampe est portee par la camera : sa place est donnee dans le repere de la camera.
+    camera.updateMatrixWorld();
+    const at = camera.worldToLocal(middle.clone());
+    key.target.position.copy(at);
+    key.position.copy(at).addScaledVector(SUN, depth);
+    const view = key.shadow.camera;
+    Object.assign(view, { left: -radius, right: radius, top: radius, bottom: -radius, near: 0.005, far: depth * 2 });
+    view.updateProjectionMatrix();
+    key.shadow.normalBias = radius / 2048 * 1.8;
+    key.shadow.bias = -0.0003;
   }
 
   // ---- Chargement d'une couche (tampons meshoptimizer). Rend la main regulierement a la page.
@@ -393,6 +436,7 @@ export class Viewer {
     // Autour d'une structure mise en evidence, le verre s'efface davantage.
     this.fade.value = chosen ? 0.5 : 1;
     this.hasGhosts = ghosts;
+    this.sunStale = true;
     if (this.style !== 'classic') this.refit();
     this.invalidate();
   }
@@ -542,6 +586,7 @@ export class Viewer {
   render(sharp) {
     if (this.flat) return this.flat.render(this.projection === 'pyramid' ? [this.floor, this.projector].filter(o => o?.visible) : []);
     if (this.style !== 'classic') return this.holoRender(sharp);
+    if (this.ultra) this.aimSun();
     if (sharp && this.refining) {
       // Demande d'image finie (capture, impression) : toutes les passes d'un coup.
       this.still ||= new Still(this);
@@ -550,7 +595,7 @@ export class Viewer {
       return this.still.present();
     }
     // L'occlusion ambiante ne s'applique qu'aux vues sans transparence.
-    if (sharp && this.quality && !this.hasGhosts) this.composer.render();
+    if ((sharp || this.ultra) && this.quality && !this.hasGhosts) this.composer.render();
     else this.renderer.render(this.scene, this.camera);
   }
 
@@ -596,8 +641,8 @@ export class Viewer {
         this.dirty = false;
         this.still?.reset();
         this.watch(now);
-        this.render(false);
-        this.sharpPending = this.quality && this.style === 'classic' && !this.flat;
+        if (this.twin) this.twin(); else this.render(false);
+        this.sharpPending = !this.twin && this.quality && this.style === 'classic' && !this.flat;
       } else if (this.sharpPending && this.refining && now - this.lastChange > 200) {
         this.still ||= new Still(this);
         const more = this.still.step();

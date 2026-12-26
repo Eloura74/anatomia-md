@@ -59,6 +59,24 @@ export function hush() {
   stopped?.(false);
 }
 
+// Pendant un enregistrement video, la voix passe aussi dans la bande son. En dehors, le son suit son chemin habituel.
+let mixer = null;
+function route(clip) {
+  if (!mixer?.live) return;
+  const source = mixer.context.createMediaElementSource(clip);
+  source.connect(mixer.output); source.connect(mixer.context.destination);
+}
+export function voiceTrack() {
+  if (!settings.sound || !recorded.size || !window.AudioContext) return null;
+  mixer ||= { context: new AudioContext() };
+  mixer.context.resume();
+  mixer.output = mixer.context.createMediaStreamDestination();
+  mixer.live = true;
+  const [track] = mixer.output.stream.getAudioTracks(), stop = track.stop.bind(track);
+  track.stop = () => { mixer.live = false; stop(); };
+  return track;
+}
+
 // Le fichier est lu en entier puis joue : le cache hors ligne ne garde pas les lectures partielles.
 async function clip(key, mine) {
   const response = await fetch(`voice/${key}.opus?v=1`);
@@ -68,6 +86,7 @@ async function clip(key, mine) {
   url = URL.createObjectURL(blob);
   audio = new Audio(url);
   audio.playbackRate = settings.rate;
+  route(audio);
   await new Promise((done, fail) => {
     audio.onended = done;
     audio.onerror = () => fail(new Error('son illisible'));

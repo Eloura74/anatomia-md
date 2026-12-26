@@ -20,6 +20,7 @@ import { drawTrace } from './trace.js';
 import { createProps } from './props.js';
 import { CASES, createScene } from './cases.js';
 import { JOURNEYS } from './journeys.js';
+import { canRecord, record, recording, stopRecording } from './video.js';
 import { clearNotes, drawMap, drawNotes } from './guide.js';
 import { bindUnderstanding, openTab, setupUnderstanding } from './understand.js';
 import { conceptOfPart as conceptAt } from '../../body/concepts.js';
@@ -29,7 +30,7 @@ const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 let run = null;
 
 // Le corps feminin n'a ni dents, ni diaphragme, ni uretre : les phases et animations qui en dependent n'y sont pas proposees.
-const FEMALE = new Set(['voyage', 'vivant', 'circulation', 'pouls', 'digestion', 'urine', 'cerveau', 'ovocyte', 'irrigation', 'infarctus', 'avc', 'fracture', 'calcul', 'pneumothorax', 'asthme', 'embolie', 'ligament', 'arthrose', 'v-sang', 'v-aliments', 'v-urine', 'v-vue', 'v-geste', 'v-profondeur']);
+const FEMALE = new Set(['voyage', 'vivant', 'circulation', 'pouls', 'digestion', 'urine', 'cerveau', 'ovocyte', 'irrigation', 'infarctus', 'avc', 'fracture', 'calcul', 'pneumothorax', 'asthme', 'embolie', 'ligament', 'arthrose', 'valve', 'v-sang', 'v-aliments', 'v-urine', 'v-vue', 'v-geste', 'v-profondeur']);
 const ABSENT = female ? { digestion: 'bouche', urine: 'miction' } : { irrigation: 'uterus' };
 const scenarios = () => app.meta.physiology
   .filter(s => SCENARIOS[s.id] && (female ? SCENARIOS[s.id].organ || FEMALE.has(s.id) : s.id !== 'ovocyte'))
@@ -52,6 +53,16 @@ const endings = [];
 export const onPhysiologyEnd = fn => endings.push(fn);
 // La phase affichee, sous la forme "coeur/2" (vide quand l'animation est fermee).
 export const sceneNow = () => run?.scene && { scene: run.scene, T: run.phase + progressNow(), playing: run.playing, exploring: !!run.exploring };
+export const currentTitle = () => run && { title: run.text.title, phase: run.text.phases[run.phase].title };
+// Reprend du debut et joue jusqu'au bout ; repond quand la derniere image est atteinte, ou faux si l'animation est quittee.
+export function playThrough() {
+  const mine = run;
+  if (!mine?.scene) return Promise.resolve(false);
+  openTab('animation');
+  Object.assign(mine, { ended: false, playing: true, healthy: false, last: performance.now() });
+  showPhase(0);
+  return new Promise(done => { const watch = setInterval(() => { if (run !== mine || mine.ended || (!mine.playing && !mine.ended)) { clearInterval(watch); done(run === mine && !!mine.ended); } }, 100); });
+}
 export const physiologyState = () => (run ? `${run.text.id}/${run.phase}` : '');
 const smooth = x => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
 
@@ -190,6 +201,8 @@ function aim(length) {
 
 export function stopPhysiology() {
   if (!run) return;
+  if (recording()) stopRecording(true);
+  splitView(false);
   const { viewer, scenario, motion, props, scene, text } = run;
   run = null;
   hush();
@@ -270,6 +283,7 @@ function startFlow() {
   if (!viewer.flow && !streams.length) return;
   viewer.flow ||= new Flow(viewer);
   viewer.flow.set(streams);
+  run.streams = streams;
 }
 
 // ---- Cas cliniques : temps continu, frise, camera qui suit l'action.
@@ -278,7 +292,9 @@ function setupCase() {
   const { scene, text } = run;
   setupUnderstanding(scene && text, T => { run.playing = false; seek(T, true); });
   $('physio-time-box').hidden = !scene;
-  $('physio-healthy').hidden = !run.scenario.clinical;
+  $('physio-healthy').hidden = $('physio-split').hidden = !run.scenario.clinical;
+  $('physio-video').hidden = !scene || !canRecord();
+  splitView(false);
   $('physio-cut').hidden = !scene?.cut;
   $('physio-steps').hidden = !!scene;
   $('physio-healthy').textContent = 'Voir sain';
@@ -305,6 +321,39 @@ function cutCase() {
   if (run.cut && run.scene.cut) run.viewer.plane.setFromNormalAndCoplanarPoint(run.scene.cut.normal, run.scene.cut.point);
   else run.viewer.plane.set(new THREE.Vector3(0, -1, 0), 100);
 }
+// ---- Ecran partage : la meme scene dessinee deux fois par image, saine a gauche, a l'instant choisi a droite. Une seule camera.
+function splitView(on) {
+  if (!run || !!run.split === on) return;
+  const { viewer } = run, host = $('split-view');
+  run.split = on;
+  $('physio-split').setAttribute('aria-pressed', String(on));
+  host.hidden = $('split-names').hidden = !on;
+  document.body.classList.toggle('splitting', on);
+  if (!on) {
+    viewer.twin = null;
+    if (run.sane) { run.sane.points.removeFromParent(); run.sane.points.geometry.dispose(); run.sane = null; }
+    if (viewer.flow) viewer.flow.points.visible = viewer.flow.particles.length > 0;
+    clearPanel(); apply(progressNow());
+    return;
+  }
+  run.healthy = false; $('physio-healthy').textContent = 'Voir sain'; $('physio-healthy').setAttribute('aria-pressed', 'false');
+  // Le sang de la moitie saine a son propre cours : il ne s'arrete pas quand l'artere malade se bouche.
+  if (viewer.flow?.particles.length) { run.sane = new Flow(viewer); run.sane.set(run.streams); run.sane.gate = (item, v) => run.scene.gate?.(item, v) ?? 1; run.sane.warp = run.scene.warp || null; }
+  const g = host.getContext('2d');
+  viewer.twin = () => {
+    const { canvas } = viewer, box = canvas.getBoundingClientRect(), free = box.width * (1 - (run.room || 0)), half = Math.round(free / 2 / box.width * canvas.width), show = side => { if (viewer.flow) viewer.flow.points.visible = side && viewer.flow.particles.length > 0; if (run.sane) run.sane.points.visible = !side; };
+    if (host.width !== half || host.height !== canvas.height) { host.width = half; host.height = canvas.height; Object.assign(host.style, { left: `${box.left}px`, top: `${box.top}px`, width: `${free / 2}px`, height: `${box.height}px` }); $('split-names').style.width = `${free}px`; }
+    const inset = viewer.inset, quarter = (free / 4) / box.width; // centre de chaque moitie, en part de la largeur
+    run.healthy = true; apply(progressNow()); show(false);
+    viewer.inset = { x: 1 - 2 * quarter, y: 0 }; viewer.offset(); viewer.render(false);
+    g.clearRect(0, 0, half, host.height); g.drawImage(canvas, 0, 0, half, canvas.height, 0, 0, half, canvas.height);
+    run.healthy = false; apply(progressNow()); show(true);
+    viewer.inset = inset; viewer.offset(); viewer.render(false);
+    viewer.dirty = false;
+  };
+  clearPanel(); apply(progressNow());
+}
+
 // Pose de camera voulue a cet instant : entre deux plans, elle glisse de l'un a l'autre.
 function wanted(viewer) {
   const { scene } = run, T = run.healthy ? 0.5 : run.phase + progressNow();
@@ -323,10 +372,14 @@ function wanted(viewer) {
   return { target: a.target.lerp(b.target, t), dir: a.dir.lerp(b.dir, t).normalize(), far: a.far * (b.far / a.far) ** t };
 }
 // Le sujet se place dans la partie libre de l'ecran, a cote du panneau (ou au-dessus sur un telephone).
-function clearPanel() {
+export function clearPanel() {
   const lecturing = document.body.classList.contains('lecturing'), box = $(lecturing ? 'lecture' : 'physio').getBoundingClientRect(), { innerWidth: w, innerHeight: h } = window;
-  if (lecturing) run.viewer.shift(0, Math.min(0.45, (h - box.top) / h));
-  else if (box.width) run.viewer.shift(box.width < w * 0.6 ? (w - box.left) / w : 0, box.width < w * 0.6 ? 0 : (h - box.top) / h);
+  run.room = box.width && box.width < w * 0.6 ? (w - box.left) / w : 0;
+  // Moitie malade : son centre est aux trois quarts de la largeur libre.
+  if (run.split) run.viewer.shift(1 - 2 * 0.75 * (1 - run.room), 0);
+  else if (lecturing) run.viewer.shift(0, Math.min(0.45, (h - box.top) / h));
+  else if (!box.width) run.viewer.shift(0, 0);
+  else run.viewer.shift(box.width < w * 0.6 ? (w - box.left) / w : 0, box.width < w * 0.6 ? 0 : (h - box.top) / h);
 }
 // La camera rejoint la pose voulue comme au bout d'un ressort amorti : sa vitesse varie sans jamais sauter, meme quand la frise saute.
 const spring = { eye: new THREE.Vector3(), aim: new THREE.Vector3() }, delta = new THREE.Vector3(), pull = new THREE.Vector3();
@@ -450,6 +503,13 @@ function apply(progress) {
   viewer.invalidate();
 }
 
+function stepFlow(dt) {
+  run.viewer.flow?.step(dt);
+  if (!run.sane) return;
+  // Le debit de la moitie saine se lit sur la scene placee a l'etat sain ; la moitie malade la remet a l'instant voulu.
+  const T = run.phase + progressNow();
+  run.scene.update(0.5, run.clock); run.sane.step(dt); run.scene.update(Math.min(run.text.phases.length - 1e-4, T), run.clock);
+}
 function frame(viewer, now) {
   if (!run || run.viewer !== viewer) return;
   // Un autre organe a ete ouvert : l'animation n'a plus d'objet.
@@ -462,7 +522,7 @@ function frame(viewer, now) {
   if (run.scene && !run.playing && !calm.matches) {
     run.clock += dt * run.speed;
     wave.uFlowTime.value += dt * run.speed;
-    viewer.flow?.step(dt * run.speed);
+    stepFlow(dt * run.speed);
     apply(progressNow());
   }
   if (run.playing) {
@@ -471,7 +531,7 @@ function frame(viewer, now) {
     wave.uFlowTime.value += dt * run.speed;
     wave.uLive.value = run.scenario.beating && !calm.matches ? 1 : 0;
     wave.uBeat.value = (run.clock + BEAT * 0.86) % BEAT;
-    viewer.flow?.step(dt * run.speed);
+    stepFlow(dt * run.speed);
     if (run.elapsed >= pace() && !run.speaking && !run.scenario.live) {
       if (!run.scene || run.phase < run.text.phases.length - 1) return showPhase(run.phase + 1);
       // Fin du cas : on s'arrete sur la derniere image, sans revenir brutalement au debut.
@@ -567,6 +627,9 @@ export function bindPhysiology() {
   $('physio-next').onclick = () => stepTo(run.phase + 1);
   $('physio-time').oninput = e => { run.playing = false; hush(); run.speaking = false; seek(Number(e.target.value) / 1000, true); };
   $('physio-healthy').onclick = () => { run.healthy = !run.healthy; $('physio-healthy').setAttribute('aria-pressed', String(run.healthy)); $('physio-healthy').textContent = run.healthy ? 'Voir malade' : 'Voir sain'; apply(progressNow()); };
+  $('physio-split').onclick = () => splitView(!run.split);
+  $('film-stop').onclick = () => stopRecording(false);
+  $('physio-video').onclick = () => (recording() ? stopRecording(false) : record());
   $('physio-cut').onclick = () => { run.cut = !run.cut; $('physio-cut').setAttribute('aria-pressed', String(run.cut)); dress(); showScene(); cutCase(); run.held = false; apply(progressNow()); };
   $('physio-play').onclick = () => {
     if (run.scene) {

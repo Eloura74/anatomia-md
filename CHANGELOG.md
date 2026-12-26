@@ -1,5 +1,19 @@
 # Changelog
 
+## 4.1.0 (26/12/2026, branche `v3`)
+**Rendu**
+- Qualité « Ultra » : ombres et occlusion pendant le mouvement, relief fin des muscles et des os, tissus humides, lumière diffusée.
+- Pièces translucides plus nettes : le bord porte la matière, le centre laisse voir. Les cas du genou y gagnent beaucoup.
+
+**Animations**
+- Onzième cas : fuite de la valve mitrale (valve qui s'ouvre et se ferme, cordages, sang qui reflue, dilatation, réparation).
+- « Côte à côte » : état sain et état malade ensemble, avec une seule caméra.
+- « Vidéo » : l'animation enregistrée en 1920 × 1080, avec étiquettes, voix, source et mention « non relue ».
+
+**Contenu**
+- Vaisseaux, nerfs et variations pour 72 noms de structures, avec la page consultée.
+- Dossier de relecture médicale au format Word, généré depuis les textes de l'application.
+
 ## 4.0.0 (26/12/2026, branche `v3`) : édition immersive
 **Physiopathologie**
 - Quatre nouveaux cas : phlébite et embolie pulmonaire, hernie discale, rupture du ligament croisé antérieur, arthrose du genou.

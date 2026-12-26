@@ -25,7 +25,7 @@ voyage | Voyagez dans le corps | Sept plans traversent le corps, de la peau au c
 trajets | Suivez un trajet | Six voyages accompagnent le sang, les aliments, l'urine, la lumière ou un ordre moteur. Cliquez une structure en chemin pour lire sa fiche, puis reprenez où vous étiez.
 vivant | Le corps vivant | Le cœur bat, les poumons se remplissent et le sang circule, représenté par des particules. C'est une illustration, pas une mesure.
 physiologie | Les autres animations | Digestion, vaisseaux de chaque organe, voie visuelle, cycle du cœur : elles se lancent d'ici ou depuis l'accueil.
-cliniques | Suivez un cas clinique | Dix cas vont de l'état sain à la prise en charge : infarctus, embolie, hernie discale, genou… Rien ici ne sert à établir un diagnostic.
+cliniques | Suivez un cas clinique | Onze cas vont de l'état sain à la prise en charge. « Côte à côte » montre les deux états ensemble, « Vidéo » enregistre l'animation. Rien ici ne sert à établir un diagnostic.
 comprendre | Comprenez, puis testez-vous | Faites glisser la frise dans les deux sens. « Comprendre » résume les signes et les limites, « Questions » vérifie ce que vous avez retenu.
 comparer | Comparez les deux corps | L'homme et la femme côte à côte, à la même échelle. Tournez l'un, l'autre suit.
 @organes | Les organes en détail
