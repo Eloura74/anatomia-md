@@ -133,6 +133,7 @@ export async function startPhysiology(id, at = 0) {
   for (const name of ['physio-prev', 'physio-next']) $(name).hidden = text.phases.length < 2;
   if (!viewer.physiologyHook) { viewer.physiologyHook = true;
     viewer.onFrame.push(now => frame(viewer, now));
+    viewer.cruise = now => drift(viewer, now);
     for (const event of ['pointerdown', 'wheel']) viewer.canvas.addEventListener(event, () => { if (run) run.held = true; }, { passive: true });
   }
   document.body.classList.add('physiology');
@@ -149,7 +150,7 @@ export async function startPhysiology(id, at = 0) {
   dress();
   showPhase(at);
   window.dispatchEvent(new Event('resize'));
-  aim();
+  if (!scenario.shots) aim(); // un film a deja lance le mouvement de son premier plan
 }
 
 // Le plan d'un film, ou les reglages de l'animation.
@@ -227,11 +228,13 @@ function startFlow() {
 
 // Travelling lent, tant que personne n'a pris la main sur la vue.
 const SPIN = new THREE.Vector3(0, 1, 0);
-function drift(dt) {
-  const { viewer } = run;
-  if (run.held || calm.matches || viewer.flight || viewer.renderer.xr.isPresenting) return;
-  run.drift = (run.drift || 0) + dt;
-  viewer.camera.position.sub(viewer.controls.target).applyAxisAngle(SPIN, Math.cos(run.drift * 0.4) * 0.07 * dt).add(viewer.controls.target);
+function drift(viewer, now) {
+  const dt = Math.max(0, Math.min(0.05, (now - (viewer.cruisedAt || now)) / 1000));
+  viewer.cruisedAt = now;
+  if (!run || run.viewer !== viewer || !run.playing || run.held || calm.matches || viewer.renderer.xr.isPresenting) return;
+  run.drift = (run.drift || 0) + dt * run.speed;
+  viewer.camera.position.sub(viewer.controls.target).applyAxisAngle(SPIN, Math.sin(run.drift * 0.4) * 0.07 * dt * run.speed).add(viewer.controls.target);
+  viewer.invalidate();
 }
 
 // Pieces visibles. Dans un mouvement, on peut n'en garder que le membre, ou qu'un seul muscle.
@@ -325,7 +328,6 @@ function frame(viewer, now) {
     wave.uLive.value = run.scenario.beating && !calm.matches ? 1 : 0;
     wave.uBeat.value = (run.clock + BEAT * 0.86) % BEAT;
     viewer.flow?.step(dt * run.speed);
-    drift(dt);
     if (run.elapsed >= SECONDS && !run.speaking && !run.scenario.live) return showPhase(run.phase + 1);
     apply(Math.min(1, run.elapsed / SECONDS));
   }
@@ -373,7 +375,7 @@ export function bindPhysiology() {
     $('physio-focus').setAttribute('aria-pressed', 'false');
     for (const b of $('physio-muscles').querySelectorAll('button')) b.setAttribute('aria-pressed', 'false');
     showPhase(0);
-    aim();
+    if (!run.scenario.shots) aim();
   };
   $('physio-light').onclick = () => { write(LIGHT, lightOn() ? 0 : 1); dress(); showScene(); apply(run.playing ? Math.min(1, run.elapsed / SECONDS) : 1); };
   $('btn-voyage').onclick = () => startPhysiology('voyage');

@@ -407,7 +407,7 @@ export class Viewer {
     const goal = center.clone().addScaledVector(dir, distance);
     if (instant) { this.camera.position.copy(goal); this.controls.target.copy(center); this.invalidate(); return; }
     this.flight = {
-      start: performance.now(), length,
+      start: null, length,
       from: this.camera.position.clone().sub(this.controls.target), to: goal.clone().sub(center),
       fromTarget: this.controls.target.clone(), toTarget: center,
     };
@@ -423,7 +423,7 @@ export class Viewer {
       this.controls.target.copy(center);
     } else {
       this.flight = {
-        start: performance.now(), length,
+        start: null, length,
         from: this.camera.position.clone().sub(this.controls.target), to: goal.sub(center),
         fromTarget: this.controls.target.clone(), toTarget: center,
       };
@@ -433,6 +433,7 @@ export class Viewer {
 
   stepFlight(now) {
     const f = this.flight;
+    f.start ??= now; // le temps ne court qu'a partir de la premiere image : preparer une scene peut la retarder
     const t = Math.min(1, (now - f.start) / f.length), e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
     const a = new THREE.Spherical().setFromVector3(f.from), b = new THREE.Spherical().setFromVector3(f.to);
     let turn = b.theta - a.theta;
@@ -563,6 +564,8 @@ export class Viewer {
       requestAnimationFrame(loop);
       if (this.renderer.xr.isPresenting) return; // en realite virtuelle, le casque donne la cadence
       if (this.flight) this.stepFlight(now);
+      // Toujours avant controls.update() : la visee doit etre recalculee dans la meme image, sinon la vue tremble.
+      else this.cruise?.(now);
       this.controls.update();
       this.tick(now);
       if (this.dirty) {
