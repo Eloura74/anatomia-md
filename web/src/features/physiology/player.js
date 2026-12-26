@@ -15,18 +15,20 @@ import { createMotion, muscleOf, jointsOf, JOINTS } from './motion.js';
 import { Flow } from '../../engine/flow.js';
 import { clearEffects, rest, setEffect, wave } from '../../engine/effects.js';
 import { addCommands } from '../commands.js';
-import { SCENARIOS } from './scenarios.js';
+import { SCENARIOS, SUPPLY } from './scenarios.js';
 import { drawTrace } from './trace.js';
+import { createProps } from './props.js';
 
 const SECONDS = 5; // duree de lecture d'une phase, sans rapport avec la duree reelle
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 let run = null;
 
 // Le corps feminin n'a ni dents, ni diaphragme, ni uretre : les phases et animations qui en dependent n'y sont pas proposees.
-const FEMALE = new Set(['voyage', 'vivant', 'circulation', 'pouls', 'digestion', 'urine', 'cerveau', 'ovocyte']), ABSENT = { digestion: 'bouche', urine: 'miction' };
+const FEMALE = new Set(['voyage', 'vivant', 'circulation', 'pouls', 'digestion', 'urine', 'cerveau', 'ovocyte', 'irrigation', 'infarctus', 'avc', 'fracture', 'calcul']);
+const ABSENT = female ? { digestion: 'bouche', urine: 'miction' } : { irrigation: 'uterus' };
 const scenarios = () => app.meta.physiology
   .filter(s => SCENARIOS[s.id] && (female ? SCENARIOS[s.id].organ || FEMALE.has(s.id) : s.id !== 'ovocyte'))
-  .map(s => (female && ABSENT[s.id] ? { ...s, phases: s.phases.filter(p => p.id !== ABSENT[s.id]) } : s));
+  .map(s => (ABSENT[s.id] ? { ...s, phases: s.phases.filter(p => p.id !== ABSENT[s.id]) } : s));
 // Rendu « Lumiere » pendant les animations du corps entier, au choix.
 const LIGHT = 'anatomia.lumiere', lightOn = () => read(LIGHT, 1) === 1;
 function dress() {
@@ -124,6 +126,7 @@ export async function startPhysiology(id, at = 0) {
   run = {
     scenario, text, viewer, parts, phase: 0, elapsed: 0, clock: 0, speaking: false, playing: !calm.matches, speed: 1, last: performance.now(),
     targets: prepare(scenario, text, viewer, parts),
+    props: scenario.props ? createProps(scenario.props, viewer, parts) : null,
     motion: scenario.motion ? createMotion(viewer, parts, scenario.motion) : null,
     breathing: scenario.breathing && viewer.parts.map((item, i) => item && target(parts[i], item, [...scenario.base, ...scenario.breathing])),
   };
@@ -146,7 +149,7 @@ export async function startPhysiology(id, at = 0) {
     item.append(dot, label);
     return item;
   }));
-  $('physio-source').textContent = `${text.source} · non relu`;
+  $('physio-source').textContent = `${text.source} · non relu${scenario.clinical ? ' · ne sert ni au diagnostic ni au traitement' : ''}`;
   dress();
   showPhase(at);
   window.dispatchEvent(new Event('resize'));
@@ -164,15 +167,19 @@ function aim(length) {
     : viewer.visibleBox(i => frame(parts[i]));
   // Place pour le mouvement : le cadre est pris sur la position de depart.
   if (scenario.space && !frameBox.isEmpty()) { frameBox.min.add(new THREE.Vector3(...scenario.space[0])); frameBox.max.add(new THREE.Vector3(...scenario.space[1])); }
+  // Gros plan : on ne garde que le milieu du cadre.
+  const { close = 1 } = shot();
+  if (close < 1) { const middle = frameBox.getCenter(new THREE.Vector3()), size = frameBox.getSize(new THREE.Vector3()); frameBox.setFromCenterAndSize(middle, size.setY(size.y * close)); }
   if (!frameBox.isEmpty()) viewer.flyTo(frameBox.expandByScalar(scenario.organ ? 0 : 0.04), new THREE.Vector3(...(view || [0.12, 0.05, 1])), false, length);
 }
 
 export function stopPhysiology() {
   if (!run) return;
-  const { viewer, scenario, motion, text } = run;
+  const { viewer, scenario, motion, props, text } = run;
   run = null;
   hush();
   motion?.restore();
+  props?.dispose();
   viewer.flow?.clear();
   wave.uLive.value = 0;
   clearEffects(viewer);
@@ -198,10 +205,18 @@ function showPhase(n) {
   [...$('physio-steps').children].length === count || $('physio-steps').replaceChildren(...run.text.phases.map(() => el('i')));
   [...$('physio-steps').children].forEach((dot, i) => dot.classList.toggle('on', i <= run.phase));
   showScene();
+  listVessels(phase.id);
   startFlow();
   apply(run.playing ? 0 : 1);
   if (run.scenario.shots) { run.held = false; aim(1900); }
   watcher?.({ scenario: run.text.id, id: phase.id, text: phase.text });
+}
+
+// Vaisseaux allumes dans cette phase, tels que le modele les nomme.
+function listVessels(phase) {
+  const test = run.scenario.vessels?.(phase), names = test ? [...new Set(run.parts.filter((part, i) => run.viewer.parts[i] && test(part)).map(part => part.fr || part.en))] : [];
+  $('physio-vessels').hidden = !names.length;
+  $('physio-vessels').textContent = names.length ? `Dans ce modèle : ${names.slice(0, 7).join(', ')}${names.length > 7 ? ` et ${names.length - 7} autres` : ''}.` : '';
 }
 
 // Point de depart d'un flux : un repere du modele, ou l'origine de l'onde.
@@ -311,6 +326,7 @@ function apply(progress) {
       shift: a.shift.clone().lerp(b.shift, move),
     });
   });
+  run.props?.update(run.text.phases[phase].id, calm.matches ? 1 : progress, run.clock);
   viewer.invalidate();
 }
 
@@ -337,6 +353,12 @@ function frame(viewer, now) {
   }
 }
 
+// Organe dont l'animation « irrigation » montre les vaisseaux : toutes les pieces de la structure doivent en faire partie.
+function suppliedBy(concept) {
+  const phases = info('irrigation')?.phases.map(p => p.id) || [];
+  return phases.find(id => concept.els.every(i => SUPPLY[id].organ(app.meta.parts[i])));
+}
+
 // Raccourci propose sur la fiche des organes qui ont une animation.
 const OF_ORGAN = { coeur: ['coeur', 'Voir le cycle cardiaque'], poumons: ['respiration', 'Voir la respiration'], digestif: ['digestion', 'Voir la digestion'] };
 export function physiologyButton(organ) {
@@ -355,8 +377,9 @@ export function bindPhysiology() {
     button.append(el('span', s.title), where ? el('small', kind) : '');
     return button;
   });
-  const isMotion = b => !!SCENARIOS[b.dataset.physio].motion;
-  $('physio-list').replaceChildren(...buttons(true).filter(b => !isMotion(b)));
+  const kindOf = b => (SCENARIOS[b.dataset.physio].motion ? 'motion' : SCENARIOS[b.dataset.physio].clinical ? 'clinical' : 'other'), isMotion = b => kindOf(b) === 'motion';
+  $('physio-list').replaceChildren(...buttons(true).filter(b => kindOf(b) === 'other'));
+  $('clinic-list').replaceChildren(...buttons(true).filter(b => kindOf(b) === 'clinical'));
   $('motion-list').replaceChildren(...buttons(false).filter(isMotion));
   $('pop-physio-list').replaceChildren(...buttons(false));
   $('btn-physio').onclick = () => popover('pop-physio');
@@ -407,6 +430,10 @@ export function bindPhysiology() {
     const [joint] = sides.flatMap(jointsOf);
     $('act-motion').hidden = !joint;
     $('act-motion').onclick = () => startPhysiology(joint);
+    // Depuis la fiche d'un organe : les vaisseaux qui le desservent.
+    const organ = concept && suppliedBy(concept);
+    $('act-vessels').hidden = !organ;
+    $('act-vessels').onclick = () => startPhysiology('irrigation', info('irrigation').phases.findIndex(p => p.id === organ));
   });
   $('physio-speed').onchange = e => { if (run) run.speed = Number(e.target.value); };
   $('physio-quit').onclick = () => {

@@ -18,6 +18,7 @@ import { examMode } from '../features/exam/mode.js';
 const lookFrom = name => app.viewer.flyTo(app.viewer.visibleBox(), new THREE.Vector3(...VIEWS[name]));
 
 function click(event) {
+  if (document.body.classList.contains('comparing')) return; // la comparaison a sa propre selection
   if (examMode.active) {
     const hit = examMode.pick && app.viewer.pick(event.clientX, event.clientY);
     if (hit) examMode.pick(hit.index);
@@ -57,7 +58,7 @@ function bindPointer(canvas) {
     down = null;
     const now = performance.now(), twice = now - last < 320;
     last = now;
-    if (twice && !examMode.active && !state.measure && !quiz.active && !state.tour && !scalpel() && !probing()) { isolate(); return; }
+    if (twice && !document.body.classList.contains('comparing') && !examMode.active && !state.measure && !quiz.active && !state.tour && !scalpel() && !probing()) { isolate(); return; }
     click(e);
   });
   canvas.addEventListener('pointermove', e => {

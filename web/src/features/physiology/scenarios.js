@@ -95,6 +95,51 @@ const area = (test, extra = {}) => [test, { alpha: 1, ...glow(ACTIVE, 1.8), ...e
 const genital = both(layer(6), en(/ovar|\buter|fallopian|cervix|cervicovaginal|vagina|mesovarium|fibria/));
 const inGenital = re => both(genital, en(re));
 
+
+// ---- Vaisseaux d'un organe : seuls ceux qui existent dans le modele affiche.
+const any = (...tests) => part => tests.some(test => test(part));
+const reads = re => part => (part.layer === 3 || part.layer === 4) && re.test(part.en);
+const liver = female ? cat(10) : en(/^liver$/), spleenPart = female ? cat(13) : en(/^spleen$/);
+const bowel = part => smallBowel(part) || colon(part) || /^jejenum$/.test(part.en);
+const supply = (organ, vessels, view = [0.2, 0.08, 1]) => ({ organ, vessels, view });
+export const SUPPLY = {
+  coeur: supply(heart, reads(/coronary|cardiac vein|circumflex|anterior descending|marginal (branch|artery|vein)$|interventricular|posterior (descending|left ventricular|veins? of left)|diagonal branch|oblique vein/), [0.35, 0.1, 1]),
+  poumons: supply(lungs, reads(/pulmonary/)),
+  tete: supply(brain, reads(/common carotid|internal jugular|brachiocephalic/), [0.5, 0.1, 1]),
+  foie: supply(liver, reads(/celiac|hepatic|portal vein/)),
+  rate: supply(spleenPart, reads(/celiac|splenic/)),
+  estomac: supply(stomach, reads(/celiac|left gastric|splenic artery|common hepatic/)),
+  intestin: supply(bowel, reads(/mesenteric|colic|sigmoid|superior rectal|Drummond/)),
+  reins: supply(kidneys, reads(/renal|^descending aorta|inferior vena cava/)),
+  uterus: supply(part => genital(part), reads(/uterine|internal iliac|(left|right) iliac/), [0.25, 0.2, 1]),
+};
+const legendSupply = [[css(RED), 'artères'], [css(BLUE), 'veines']];
+// Dans les poumons les couleurs s'inversent.
+const lightVessels = vessels => [
+  [part => vessels(part) && part.layer === 3 && !pulmonaryArtery(part), { flow: 1, ...glow(RED, 1) }], [part => vessels(part) && part.layer === 4 && !pulmonaryVein(part), { flow: -1, ...glow(BLUE, 1) }],
+  [part => vessels(part) && pulmonaryArtery(part), { flow: 1, ...glow(BLUE, 1.2) }], [part => vessels(part) && pulmonaryVein(part), { flow: -1, ...glow(RED, 1.2) }]];
+
+// ---- Cas cliniques
+const coronary = part => part.layer === 3 && SUPPLY.coeur.vessels(part);
+const lad = en(/^anterior interventricular branch of left coronary artery$|^set of interventricular septal branches of left|^left anterior descending artery$|^diagonal branch/);
+const cardiacWall = female ? both(cat(9), en(/ventricle$|atri|septum|appendage/)) : en(/^wall of heart$/);
+// Le cote est lu dans le nom francais : il est corrige la ou la source inversait gauche et droite.
+const onLeft = part => /gauche/.test(part.fr || ''), rightSide = part => /droite?\b/.test(part.fr || '');
+const sylvian = part => part.layer === 5 && onLeft(part) && /precentral|postcentral|middle frontal|inferior frontal|superior temporal|middle temporal|transverse temporal|supramarginal|angular gyrus|insula|operculum/.test(part.en);
+const strokeCore = part => sylvian(part) && /precentral|postcentral|insula|operculum/.test(part.en);
+const arm = part => rightSide(part) && (part.layer === 1 || part.layer === 2) && /biceps brachii|triceps brachii|brachialis|brachioradialis|deltoid|flexor (carpi|digitorum (profundus|superficialis)|pollicis longus)|extensor (carpi|digiti minimi|pollicis|indicis)|extensor digitorum$|pronator|supinator|humerus|radius$|ulna$|forearm bones|hand bones/.test(part.en) && !/ of foot/.test(part.en);
+const smile = part => rightSide(part) && part.layer === 1 && /zygomatic|levator (labii|anguli)|depressor (labii|anguli)|buccinator|risorius/.test(part.en);
+const HURT = [0.32, 0.05, 1], DEAD = [0.09, 0.05, 0.09];
+const legBones = en(/^right (tibia|fibula|patella|talus)$/), leg = part => legBones(part) || (part.layer === 2 && /^right (femur|calcaneus|foot bones)$|^right .*(metatarsal|cuneiform|navicular|cuboid)/.test(part.en));
+const rightUrinary = part => (kidneys(part) || ureters(part)) && /right/.test(part.en);
+const urineFlow = [part => ureters(part) && /right/.test(part.en), { flow: 1, alpha: 0.5, from: 'top', ...glow(URINE, 0.9) }];
+
+// ---- Deglutition
+const hyoid = en(/^hyoid bone$/), thyroid = en(/^thyroid cartilage$/), trachea = en(/^trachea$/);
+const lifters = en(/(geniohyoid|mylohyoid|stylohyoid)$|digastric$/), thyrohyoid = en(/thyrohyoid$/), lowerers = en(/(sternohyoid|omohyoid|sternothyroid)$/);
+const chewers = en(/masseter$|temporalis$|pterygoid$/), mandible = en(/^mandible$/);
+const RISE = [0, 0.013, 0.008];
+
 // show : 'solid' | 'ghost' | false, pour le corps entier.
 export const SCENARIOS = {
   // Un film : un systeme apres l'autre, dans l'enveloppe du corps. Chaque plan a ses pieces et son cadre.
@@ -120,6 +165,89 @@ export const SCENARIOS = {
       digestion: [[esophagus, { flow: 1, from: 'top' }]],
       ensemble: [[arteries, { flow: 1 }], [veins, { flow: -1 }], [pulmonaryArtery, { flow: 1, ...glow(BLUE, 1) }], [pulmonaryVein, { flow: -1, ...glow(RED, 1) }]],
     },
+  },
+  irrigation: {
+    show: () => false,
+    base: [],
+    wave: { around: heart, frequency: 75 },
+    legend: legendSupply,
+    vessels: phase => SUPPLY[phase].vessels,
+    shots: Object.fromEntries(Object.entries(SUPPLY).map(([key, { organ, vessels, view }]) => [key, {
+      show: part => (vessels(part) ? 'solid' : organ(part) ? (key === 'coeur' ? 'ghost' : 'solid') : part.layer === 2 && !/tooth/.test(part.en) ? 'ghost' : false),
+      frame: key === 'tete' ? any(organ, vessels) : organ, view }])),
+    phases: Object.fromEntries(Object.entries(SUPPLY).map(([key, { organ, vessels }]) => [key, [[organ, { alpha: 0.35 }], ...lightVessels(vessels)]])),
+  },
+  // Le modele masculin n'a ni langue, ni pharynx, ni epiglotte : seuls l'os hyoide, le larynx et leurs muscles bougent.
+  deglutition: {
+    props: 'deglutition',
+    show: part => (any(teeth, hyoid, thyroid, lifters, thyrohyoid, lowerers, esophagus, stomach, chewers)(part) ? 'solid' : mandible(part) || trachea(part) || part.layer === 2 ? 'ghost' : false),
+    wave: { around: teeth, frequency: 80 },
+    base: [[esophagus, { alpha: 0.4 }], [stomach, { alpha: 0.4 }], [part => lowerers(part) || chewers(part), { alpha: 0.5 }]],
+    legend: [[css([1, 0.45, 0.05]), 'bol alimentaire'], [css(ACTIVE), 'muscles qui agissent']],
+    shots: Object.fromEntries(['mastication', 'propulsion', 'pharynx', 'oesophage', 'estomac'].map(key => [key, {
+      show: part => (any(teeth, hyoid, thyroid, lifters, thyrohyoid, lowerers, esophagus, stomach)(part) || (key === 'mastication' && chewers(part)) ? 'solid' : part.layer === 2 || trachea(part) ? 'ghost' : false),
+      frame: key === 'oesophage' ? any(esophagus, hyoid) : key === 'estomac' ? any(stomach) : any(mandible, hyoid, thyroid, teeth), view: key === 'oesophage' ? [1, 0.05, 0.75] : [1, 0.05, 0.45] }])),
+    phases: {
+      mastication: [[chewers, { ...glow(ACTIVE, 0.9), pulse: 0.02 }], [teeth, glow(LIT, 0.3)]],
+      propulsion: [[en(/mylohyoid$/), glow(ACTIVE, 0.9)]],
+      pharynx: [[hyoid, { shift: RISE, ...glow(ACTIVE, 0.4) }], [thyroid, { shift: [0, 0.016, 0.007], ...glow(ACTIVE, 0.4) }], [lifters, { shift: [0, 0.005, 0.003], ...glow(ACTIVE, 1) }],
+        [thyrohyoid, { shift: [0, 0.014, 0.007], scale: [1.08, 0.86, 1.08], ...glow(ACTIVE, 1) }], [lowerers, { shift: [0, 0.006, 0.003] }]],
+      oesophage: [[esophagus, { alpha: 0.5, ...glow(LIT, 0.5) }]],
+      estomac: [lit(stomach, { ...glow(LIT, 0.8), pulse: 0.02 })],
+    },
+  },
+  infarctus: {
+    clinical: true, props: 'infarctus',
+    show: part => (cat(9)(part) || cardiacWall(part) || coronary(part) || en(/^ascending aorta$|arch of aorta|aortic arch/)(part) ? 'solid' : ribs(part) || sternum(part) ? 'ghost' : false),
+    base: [[cardiacWall, { alpha: 0.3 }], [coronary, { flow: 1, from: 'top', ...glow(RED, 1) }]],
+    legend: [[css(HURT), 'muscle privé de sang'], [css(RED), 'sang des coronaires']],
+    phases: {
+      normal: [],
+      occlusion: [[lad, { flow: 0, alpha: 0.7, ...glow(DEAD, 1) }]],
+      ischemie: [[lad, { flow: 0, alpha: 0.7, ...glow(DEAD, 1) }]],
+      necrose: [[lad, { flow: 0, alpha: 0.7, ...glow(DEAD, 1) }]],
+      reperfusion: [[lad, { flow: 1, from: 'top', ...glow(RED, 1.2) }]],
+    },
+    view: [0.55, 0.05, 1], frame: cardiacWall,
+  },
+  avc: {
+    clinical: true,
+    show: () => false,
+    base: [],
+    legend: [[css(HURT), 'tissu en souffrance'], [css([1, 0.1, 0.05]), 'cœur de la lésion']],
+    shots: Object.fromEntries(['normal', 'occlusion', 'penombre', 'signes', 'agir'].map(key => [key, {
+      show: part => (brain(part) ? 'solid' : key === 'signes' && (arm(part) || smile(part)) ? 'solid' : (key === 'signes' || key === 'occlusion') && part.layer === 2 ? 'ghost' : key === 'occlusion' && reads(/common carotid/)(part) ? 'solid' : false),
+      frame: key === 'signes' ? any(brain, arm) : key === 'occlusion' ? any(brain, reads(/common carotid/)) : brain, view: key === 'signes' ? [0.15, 0.03, 1] : [1, 0.18, 0.35] }])),
+    phases: {
+      normal: [[sylvian, glow(ACTIVE, 0.8)]],
+      occlusion: [[reads(/common carotid/), { flow: 1 }], [sylvian, glow(HURT, 0.9)]],
+      penombre: [[sylvian, glow(HURT, 1.1)], [strokeCore, glow([1, 0.03, 0.02], 1.2)]],
+      signes: [[sylvian, glow(HURT, 1)], [strokeCore, glow([1, 0.03, 0.02], 1.2)], [any(arm, smile), glow(HURT, 1.3)]],
+      agir: [[sylvian, glow(ACTIVE, 0.7)], [strokeCore, glow([1, 0.03, 0.02], 1)]],
+    },
+  },
+  fracture: {
+    clinical: true, props: 'fracture',
+    show: () => false,
+    base: [[en(/^right tibia$/), glow([0.45, 0.75, 1], 0.9)]],
+    legend: [[css([0.75, 0.02, 0.04]), 'sang'], [css([0.1, 0.48, 0.68]), 'cal mou'], [css([0.8, 0.62, 0.32]), 'cal osseux']],
+    shots: Object.fromEntries(['intact', 'fracture', 'hematome', 'calmou', 'calosseux', 'remodelage'].map(key => [key, { show: part => (legBones(part) ? 'solid' : leg(part) ? 'ghost' : false), frame: en(/^right tibia$/), close: key === 'intact' ? 1 : 0.38, view: [-0.5, 0.06, 1] }])),
+    phases: { intact: [], fracture: [], hematome: [], calmou: [], calosseux: [], remodelage: [] },
+  },
+  calcul: {
+    clinical: true, props: 'calcul',
+    show: part => (kidneys(part) || ureters(part) || bladder(part) ? 'solid' : part.layer === 2 ? 'ghost' : false),
+    base: [[kidneys, { alpha: 0.5 }], [part => ureters(part) || bladder(part), { alpha: 0.4 }]],
+    legend: [[css(URINE), 'urine'], [css([1, 0.7, 0.35]), 'calcul']],
+    phases: {
+      normal: [urineFlow],
+      formation: [urineFlow, [part => kidneys(part) && /right/.test(part.en), glow(ACTIVE, 0.4)]],
+      migration: [urineFlow],
+      blocage: [[part => rightUrinary(part), glow(URINE, 0.3)]],
+      dilatation: [[part => kidneys(part) && /right/.test(part.en), { alpha: 0.6, ...glow([1, 0.2, 0.02], 0.8) }]],
+      elimination: [urineFlow],
+    },
+    view: [-0.15, 0.05, 1], frame: part => rightUrinary(part) || bladder(part),
   },
   coeur: {
     organ: 'coeur',

@@ -1,7 +1,7 @@
 // Selection, fiche de la structure et actions sur la selection.
 import * as THREE from 'three';
 import { app, state, initialState } from '../core/app.js';
-import { female, PART_SOURCES, sourcesOf } from './sex.js';
+import { female, notesOf, PART_SOURCES, sourcesOf } from './sex.js';
 import { $, el } from '../core/dom.js';
 import { label } from '../core/text.js';
 import { cardFor, containing, contained, muscleFor } from './concepts.js';
@@ -89,6 +89,7 @@ export function showSheet(concept) {
   if (muscle) card.append(...(anatomy ? [el('h2', 'Le muscle')] : []), ...muscleBlock(muscle));
   const origins = [...new Set(concept.els.map(i => app.meta.parts[i].src))];
   for (const origin of origins) if (PART_SOURCES[origin]) card.append(el('p', PART_SOURCES[origin][1], { className: 'meta origin' }));
+  if (concept.els.length < 8) for (const text of notesOf(app.meta.parts, concept.els)) card.append(el('p', text, { className: 'meta origin' }));
   showLandmarks(concept);
   const parents = containing(concept).slice(0, 6);
   $('parents').replaceChildren(...parents.map(chip));

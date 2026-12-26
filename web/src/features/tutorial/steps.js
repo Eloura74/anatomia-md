@@ -11,6 +11,7 @@ import { inStudio, popover, setMode, syncClip } from '../../body/modes.js';
 import { PRESETS } from '../../core/app.js';
 import { quiz } from '../quiz.js';
 import { startPhysiology } from '../physiology/player.js';
+import { startCompare } from '../compare/panel.js';
 import { speaking } from '../speech.js';
 
 const MUSCLE = 'long head of right biceps brachii';
@@ -49,6 +50,8 @@ export const STEPS = {
   voyage: { target: '#btn-voyage', before: home, done: playing, show: () => startPhysiology('voyage') },
   vivant: { target: '#physio', before: () => startPhysiology('vivant') },
   physiologie: { target: '#btn-physio', done: shown('pop-physio'), show: click('btn-physio') },
+  cliniques: { target: '#clinic-list', before: home, done: playing, show: () => startPhysiology('infarctus') },
+  comparer: { target: '#btn-compare', before: home, done: () => document.body.classList.contains('comparing'), show: () => startCompare('bassin') },
   atelier: { target: '#mode-studio', done: inStudio, show: () => setMode('studio') },
   'atelier-outils': { target: '#studio-dock', studio: true, before: () => { if (!inStudio()) return setMode('studio'); } },
   parcours: { target: '#btn-learn', before: home, done: opened('learn'), show: click('btn-learn') },

@@ -56,13 +56,14 @@ async function load() {
   meta.cards = await cards();
   meta.tours = await tours(names);
   meta.physiology = await physiology();
+  [meta.comparison] = await physiology('comparaison_fr.txt');
   meta.tutorial = await tutorial();
   meta.muscles = await muscles();
   meta.links = muscleLinks(meta.muscles);
   meta.paths = await paths(names, new Set(meta.physiology.map(p => p.id)));
   // Corps feminin : memes textes, mais ni les visites (noms du corps masculin) ni les animations du corps entier.
   const female = await json(path.join(PATHS.female, 'atlas.json'));
-  Object.assign(female, { cards: meta.cards, tours: [], physiology: meta.physiology, muscles: meta.muscles, links: meta.links, tutorial: meta.tutorial, paths: [] });
+  Object.assign(female, { cards: meta.cards, tours: [], physiology: meta.physiology, comparison: meta.comparison, muscles: meta.muscles, links: meta.links, tutorial: meta.tutorial, paths: [] });
   const catalog = await json(path.join(PATHS.organs, 'organs.json'));
   for (const organ of catalog.organs) organ.premium = !plans.free_organs.includes(organ.id);
   await correct(meta, catalog, female);

@@ -16,6 +16,13 @@ export const PART_SOURCES = {
   mh: ['MakeHuman, corps modélisé (CC0)', 'Enveloppe pédagogique : silhouette dessinée, ajustée autour des os et des organes. Elle ne vient pas du même sujet et ne représente pas la peau d’une personne réelle ; épaisseurs et contours ne se mesurent pas.'],
   pos: ['The Every Body Exhibit 0.4, replacé', 'Reconstruit automatiquement d’un scanner, puis articulé pour suivre la pose de la peau : forme et position approchées, non vérifiées.'],
 };
+// Defauts connus d'une piece precise, constates par la mesure (docs/PROJECT_STATUS.md).
+const PART_NOTES = female ? [
+  [/^left rib ([6-9]|10|11)$/, 'Côte incomplète : son extrémité avant manque dans la source. La même côte à droite est entière.'],
+  [/^right forearm bones$/, 'Contour épaissi près du coude : la source y a englobé plus que l’os. Comparez avec le côté gauche.'],
+  [/^lumbar vertebra 6$/, 'Ce sujet a six vertèbres lombaires au lieu de cinq. C’est une variation réelle, signalée par les auteurs du Human Reference Atlas.'],
+] : [];
+export const notesOf = (parts, els) => [...new Set(els.flatMap(i => PART_NOTES.filter(([re]) => re.test(parts[i].en)).map(([, text]) => text)))];
 export const BODY_CREDIT = female
   ? 'Human Reference Atlas (HuBMAP), The Every Body Exhibit (Solara Frequency Foundation), Andreassen et al. 2023, Visible Human Project (NLM), CC BY 4.0 ; enveloppe : MakeHuman, CC0'
   : 'BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japon';

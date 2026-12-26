@@ -23,7 +23,7 @@
     { "organe": "cerveau", "ids": "^Allen_frontal_pole_[LR]", "repere": "A",
       "motif": "Nommée « pôle frontal » mais située en arrière et en bas de l'hémisphère." },
     { "organe": "cerveau", "ids": "^Allen_frontomarginal_gyrus_[LR]", "repere": "B",
-      "motif": "Nommée « gyrus frontomarginal » mais située sous le lobe temporal." },
+      "motif": "Nommée « gyrus frontomarginal » mais située sous le lobe temporal, à 11 mm du gyrus parahippocampique antérieur. Hypothèse à confirmer : c'est la place attendue du gyrus périrhinal, nom que la source donne à l'aire C." },
     { "organe": "cerveau", "ids": "^Allen_perirhinal_gyrus[a-zA-Z_]*_[LR]", "repere": "C",
       "motif": "Nommée « gyrus périrhinal » mais située dans la moitié postérieure de l'hémisphère." }
   ]

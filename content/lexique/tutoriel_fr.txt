@@ -22,7 +22,9 @@ mouvement | Lancez un mouvement | Dix mouvements montrent les muscles qui agisse
 curseur | Prenez la main | Déplacez ce curseur pour placer l'articulation où vous voulez. « Membre seul » masque le reste.
 voyage | Voyagez dans le corps | Sept plans traversent le corps, de la peau au cerveau, dans une enveloppe de verre. Le bouton « Lumière » revient au rendu habituel.
 vivant | Le corps vivant | Le cœur bat, les poumons se remplissent et le sang circule, représenté par des particules. C'est une illustration, pas une mesure.
-physiologie | Les autres animations | Digestion, trajet de l'urine, voie visuelle, cycle du cœur : elles se lancent d'ici ou depuis l'accueil.
+physiologie | Les autres animations | Digestion, vaisseaux de chaque organe, voie visuelle, cycle du cœur : elles se lancent d'ici ou depuis l'accueil.
+cliniques | Suivez un cas clinique | Infarctus, accident vasculaire cérébral, fracture, calcul rénal : du corps sain à la lésion, puis à la réparation. Rien ici ne sert à établir un diagnostic.
+comparer | Comparez les deux corps | L'homme et la femme côte à côte, à la même échelle. Tournez l'un, l'autre suit.
 @organes | Les organes en détail
 atelier | Ouvrez l'atelier | Quinze ensembles d'organes, bien plus fins que dans le corps entier.
 atelier-outils | Les outils de l'atelier | Rendez les enveloppes transparentes, coupez, écartez les pièces, et cliquez sur chacune pour la nommer.

@@ -135,3 +135,57 @@ capture | Capture | Les franges de la trompe utérine, les fimbriae, recueillent
 ampoule | Ampoule | C'est habituellement dans l'ampoule de la trompe que la fécondation peut avoir lieu, dans les 24 heures environ qui suivent l'ovulation.
 trajet | Transport | Les cils de la muqueuse et les contractions de la trompe font avancer l'ovocyte vers l'utérus.
 uterus | Utérus | Fécondé, il peut s'implanter dans la muqueuse de l'utérus. Sinon, cette muqueuse est éliminée pendant les règles.
+@irrigation | Vaisseaux de chaque organe
+= OpenStax, Anatomy and Physiology 2e, §20.5 ; artères de l'abdomen : StatPearls, « Abdominal Arteries »
+> https://openstax.org/books/anatomy-and-physiology-2e/pages/20-5-circulatory-pathways
+coeur | Le cœur | Les deux artères coronaires, gauche et droite, naissent au début de l'aorte et nourrissent le muscle cardiaque. La plupart de ses veines rejoignent le sinus coronaire.
+poumons | Les poumons | L'artère pulmonaire apporte du sang pauvre en oxygène ; les veines pulmonaires le ramènent, enrichi en oxygène, à l'atrium gauche. Les couleurs s'inversent donc ici.
+tete | La tête et l'encéphale | Le sang monte par les carotides et par les artères vertébrales, et redescend surtout par les veines jugulaires internes. Ce modèle s'arrête aux gros vaisseaux : les artères vertébrales et celles du cerveau n'y sont pas.
+foie | Le foie | Il reçoit deux sangs : celui de l'artère hépatique, riche en oxygène, et celui de la veine porte, chargé des nutriments venus de l'intestin. Les veines hépatiques le rendent à la veine cave inférieure.
+rate | La rate | L'artère splénique, branche du tronc cœliaque, longe le pancréas jusqu'à la rate. La veine splénique contribue ensuite à former la veine porte.
+estomac | L'estomac | Les trois branches du tronc cœliaque participent à son irrigation : artère gastrique gauche, artère splénique et artère hépatique commune.
+intestin | L'intestin | L'artère mésentérique supérieure dessert l'intestin grêle et le début du côlon ; l'inférieure, la fin du côlon et le haut du rectum.
+reins | Les reins | Chaque rein reçoit de l'aorte une artère rénale. La veine rénale ramène le sang à la veine cave inférieure.
+uterus | L'utérus | L'artère utérine, branche de l'artère iliaque interne, monte le long de l'utérus. Des veines du même nom l'accompagnent.
+@deglutition | La déglutition
+= StatPearls, « Physiology, Swallowing », NBK541071
+> https://www.ncbi.nlm.nih.gov/books/NBK541071/
+mastication | Préparer | Les dents broient les aliments pendant que la salive les humidifie : le bol alimentaire se forme. Cette partie reste volontaire.
+propulsion | Pousser vers l'arrière | La langue presse le bol contre le palais et l'envoie vers le pharynx. La langue et le pharynx manquent dans ce modèle : seul le trajet du bol est figuré.
+pharynx | Protéger les voies aériennes | Le réflexe prend le relais et la respiration s'interrompt un court instant. Les muscles situés au-dessus de l'os hyoïde le tirent vers le haut et l'avant, avec le larynx : l'entrée de l'œsophage s'ouvre.
+oesophage | Descendre | Le larynx reprend sa place. Une onde de contraction, le péristaltisme, pousse le bol de haut en bas, à quelques centimètres par seconde.
+estomac | Arriver dans l'estomac | Le sphincter inférieur de l'œsophage se relâche pour laisser passer le bol, puis se referme, ce qui limite les remontées acides.
+@infarctus | Infarctus du myocarde
+= StatPearls, « Anterior Myocardial Infarction » ; signes et numéros d'urgence : sante.fr
+> https://www.statpearls.com/point-of-care/695
+normal | Le cœur sain | Les artères coronaires apportent en continu l'oxygène au muscle cardiaque. L'artère interventriculaire antérieure dessert surtout la face avant et la cloison.
+occlusion | L'artère se bouche | Une plaque de graisse se rompt dans la paroi de l'artère. Un caillot se forme à cet endroit et arrête le sang.
+ischemie | Le muscle manque d'oxygène | En aval du caillot, le muscle souffre. La zone colorée est calculée d'après la distance à l'artère : elle est approximative. Une douleur dans la poitrine qui dure est un signe d'alerte : il faut appeler le 15 ou le 112.
+necrose | Des cellules meurent | Sans sang, les lésions deviennent irréversibles entre vingt minutes et deux heures environ, puis s'étendent.
+reperfusion | Rétablir le passage | Déboucher l'artère au plus vite, le plus souvent par une angioplastie, limite l'étendue des dégâts. La zone détruite devient peu à peu une cicatrice, qui ne se contracte plus.
+@avc | Accident vasculaire cérébral
+= StatPearls, « Middle Cerebral Artery Stroke », NBK556132 ; signes d'alerte : ministère de la Santé
+> https://www.ncbi.nlm.nih.gov/books/NBK556132/
+normal | Une région bien irriguée | L'artère cérébrale moyenne dessert une grande part de la face latérale du cerveau. Ici son territoire est montré à gauche, par régions entières : c'est une approximation.
+occlusion | Un caillot bloque l'artère | Dans un AVC ischémique, un caillot formé sur place, ou venu du cœur ou d'une autre artère, ferme le passage. Les artères du cerveau manquent dans ce modèle : seules les carotides, dans le cou, sont visibles.
+penombre | La zone à sauver | Au centre, les cellules sont vite perdues. Autour, la zone de pénombre souffre mais peut encore récupérer si le sang revient à temps. Le partage montré ici est illustratif.
+signes | Les signes | Chaque côté du cerveau commande le côté opposé du corps. Une atteinte à gauche peut affaiblir le visage et le bras droits, et troubler la parole.
+agir | Appeler tout de suite | Bouche déformée, bras ou jambe qui faiblit, parole troublée : si l'un de ces signes apparaît brutalement, appelez le 15 ou le 112. Certains traitements ne sont possibles que dans les premières heures.
+@fracture | Fracture et consolidation
+= StatPearls, « Fracture Healing Overview », NBK551678 ; durée du cal mou : Queen's University
+> https://www.ncbi.nlm.nih.gov/books/NBK551678/
+intact | L'os sain | Le tibia porte l'essentiel du poids du corps à la jambe. C'est un tissu vivant, parcouru de vaisseaux.
+fracture | La fracture | L'os se rompt et les fragments se décalent. Le trait et le déplacement sont dessinés pour l'exemple ; le péroné reste intact ici, ce qui n'est pas toujours le cas.
+hematome | L'hématome | Les vaisseaux rompus saignent aussitôt et un caillot se forme autour du trait. Il attire les cellules qui lancent la réparation.
+calmou | Le cal mou | Une fois les fragments remis en place, un tissu fibreux et cartilagineux les relie. Il s'installe dans les premières semaines et reste fragile.
+calosseux | Le cal osseux | Ce tissu est peu à peu remplacé par de l'os encore immature, qui solidarise les fragments.
+remodelage | Le remodelage | Pendant des mois, parfois des années, l'os se retouche : le surplus disparaît et sa forme se rapproche de celle d'origine.
+@calcul | Calcul rénal
+= StatPearls, « Ureterolithiasis » et « Hydronephrosis and Hydroureter », NBK563217
+> https://www.statpearls.com/articlelibrary/viewarticle/30818
+normal | L'urine s'écoule | Le rein produit l'urine, que l'uretère conduit jusqu'à la vessie.
+formation | Un calcul se forme | Quand certains sels sont trop concentrés dans l'urine, ils cristallisent. La plupart des calculs contiennent du calcium. Celui-ci est grossi pour être visible.
+migration | Il descend | Le calcul quitte le rein et s'engage dans l'uretère, un conduit de quelques millimètres.
+blocage | Il se coince | L'uretère a trois passages étroits : à la sortie du rein, au croisement des vaisseaux iliaques et à l'entrée de la vessie. Le calcul s'arrête ici au dernier.
+dilatation | La pression monte | L'urine s'accumule au-dessus de l'obstacle : l'uretère et le rein se dilatent. La douleur peut être intense. Avec de la fièvre, c'est une urgence.
+elimination | Il sort | Beaucoup de petits calculs sont éliminés avec l'urine. Les autres sont fragmentés ou retirés par un urologue.

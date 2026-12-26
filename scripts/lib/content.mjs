@@ -180,9 +180,9 @@ export async function tours(names) {
 }
 
 // Animations de physiologie : textes et sources. Le mouvement est decrit dans le code (features/physiology/).
-export async function physiology() {
+export async function physiology(file = 'physiologie_fr.txt') {
   const out = [];
-  for (const line of await lines('physiologie_fr.txt')) {
+  for (const line of await lines(file)) {
     if (line.startsWith('@')) {
       const [id, title] = line.slice(1).split('|').map(p => p.trim());
       out.push({ id, title, source: '', url: '', phases: [] });

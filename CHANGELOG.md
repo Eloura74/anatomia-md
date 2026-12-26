@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.8.0 (26/12/2026, branche `v3`)
+**Ajouts**
+- Comparer homme et femme : les deux corps côte à côte, à la même échelle, avec une seule caméra et sept sujets.
+- Vaisseaux de chaque organe : neuf organes, aussi depuis leur fiche (« Voir ses vaisseaux »).
+- La déglutition (corps masculin) : élévation de l'os hyoïde et du larynx, trajet du bol alimentaire.
+- Cas cliniques animés : infarctus, AVC, fracture, calcul rénal. Du corps sain à la lésion, puis à la réparation.
+
+**Contrôles et limites signalées**
+- Gauche et droite vérifiées par le calcul dans tous les modèles (693 paires) ; essai automatique ajouté.
+- Fiches du corps féminin : côtes gauches 6 à 11 incomplètes, avant-bras droit épaissi, sixième vertèbre lombaire réelle.
+
 ## 3.7.0 (26/12/2026, branche `v3`)
 **Corrections**
 - Animations : la vue ne tremble plus. Le travelling se faisait après la visée, qui avait donc une image de retard.

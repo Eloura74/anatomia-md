@@ -81,6 +81,7 @@
   <div id="physio-steps" aria-hidden="true"></div>
   <p id="physio-phase"></p>
   <p id="physio-text"></p>
+  <p id="physio-vessels" class="meta" hidden></p>
   <label id="physio-scrub-box" hidden>Position de l’articulation<input id="physio-scrub" type="range" min="0" max="1000" value="0"></label>
   <details id="physio-muscles" hidden><summary>Muscles en jeu</summary><ul></ul></details>
   <div id="physio-legend"></div>
@@ -228,3 +229,16 @@
   <div class="progress"><span id="tuto-bar"></span></div>
   <div class="row"><button id="tuto-prev">Précédent</button><button id="tuto-show">Montrez-moi</button><button id="tuto-sound" aria-pressed="true">Voix activée</button><button id="tuto-next" class="primary">Suivant</button></div>
 </section>
+
+<div id="compare-captions">
+  <p id="compare-label-mine" class="compare-label mine"></p><p id="compare-label-other" class="compare-label other"></p>
+  <p id="compare-name-mine" class="compare-name mine" role="status"></p><p id="compare-name-other" class="compare-name other" role="status"></p>
+</div>
+<div id="compare" class="panel" hidden role="group" aria-label="Comparaison homme et femme">
+  <div id="compare-topics"></div>
+  <div class="compare-words"><h3 id="compare-title"></h3><p id="compare-text"></p><p id="compare-measure" class="meta" hidden></p><p id="compare-source" class="meta"></p></div>
+  <div class="compare-tools">
+    <div id="compare-views" class="row"><button data-from="front">Face</button><button data-from="left">Profil</button><button data-from="back">Dos</button><button data-from="top">Dessus</button></div>
+    <div class="row"><button id="compare-switch"></button><button id="compare-quit" class="primary">Quitter</button></div>
+  </div>
+</div>
