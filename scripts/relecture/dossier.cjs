@@ -36,7 +36,7 @@ body.push(h('Annexe : vaisseaux, nerfs et variations', HeadingLevel.HEADING_1, {
 body.push(p(`Ces ${meta.supplies.length} fiches ont été relevées par une IA dans les pages citées. Une rubrique absente n’a pas été trouvée dans la page.`));
 body.push(table(meta.supplies.map(s => {
   const re = new RegExp(s.match), names = [...new Set(meta.parts.filter(x => re.test(x.en)).map(x => x.fr.replace(/ (droite?|gauche)s?$/, '')))];
-  const title = names.slice(0, 4).join(', ') + (names.length > 4 ? ` et ${names.length - 4} autres pièces` : '');
+  const title = names.slice(0, 4).join(', ') + (names.length > 4 ? (names.length === 5 ? ` et ${names[4]}` : ` et ${names.length - 4} autres pièces`) : '');
   return row(title[0].toUpperCase() + title.slice(1), [['Artères', s.arteries], ['Veines', s.veins], ['Innervation', s.nerves], ['Variations', s.variants], ['Source', s.source]].filter(x => x[1]).map(x => `${x[0]} : ${x[1]}`).join(' '));
 })));
 const F = 'Calibri', style = (size, before, after, color) => ({ run: { font: F, size, bold: true, color }, paragraph: { spacing: { before, after }, keepNext: true } });
