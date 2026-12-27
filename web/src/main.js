@@ -44,6 +44,8 @@ import { bindLearn } from './features/learn/panel.js';
 import { bindTutorial, startTutorial } from './features/tutorial/player.js';
 import { bindSlices, slicePoint, sliceState } from './features/slices/panel.js';
 import { bindProbe } from './features/probe/panel.js';
+import { bindLens } from './features/lens.js';
+import { bindPlate, openPlate } from './features/plate/panel.js';
 import { bindPrint } from './features/print.js';
 import { bindEditor } from './features/exam/editor.js';
 import { bindLinks } from './features/links.js';
@@ -75,6 +77,8 @@ function setupPrefs() {
 function applyLook(viewer, prefs, changed) {
   if (!changed || changed === 'stage') viewer.setStage(prefs.stage);
   if (!changed || changed === 'quality') viewer.setQuality(prefs.quality);
+  if (!changed || changed === 'light') viewer.setLight(prefs.light);
+  if (!changed || changed === 'lens') viewer.setLens(prefs.lens);
   if (!changed || changed === 'still') viewer.setStill(prefs.still === 'photo');
   if (!changed || changed === 'render') applyRender(prefs.render, [viewer]);
 }
@@ -103,6 +107,8 @@ function bindUi() {
   bindSlices();
   bindProbe();
   bindPrint();
+  bindLens();
+  bindPlate();
   bindEditor();
   bindPhysiology();
   bindHome();
@@ -188,7 +194,7 @@ async function main() {
   // Acces pour les essais automatises.
   window.atlas = {
     state, viewer: app.viewer, concepts, choose, startTour, startQuiz, preset, PRESETS, refresh, isolate, reset, sliceState, slicePoint,
-    studio: app.studio, setMode, quiz, account: app.account, prefs: app.prefs, startPhysiology, showNerve, startTutorial, startCompare, compareState, runMinute, sceneNow, meta: app.meta, startXR, xrSession,
+    studio: app.studio, setMode, quiz, account: app.account, prefs: app.prefs, startPhysiology, showNerve, startTutorial, startCompare, compareState, runMinute, sceneNow, openPlate, meta: app.meta, startXR, xrSession,
   };
 
   const inClass = bindClasse(); // seulement avec une adresse de classe

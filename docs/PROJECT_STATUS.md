@@ -1,4 +1,4 @@
-# État réel (26/12/2026)
+# État réel (27/12/2026)
 
 ## Version 3 (branche `v3`, à valider avant mise en ligne sur le site public)
 | Fonction | État |
@@ -6,7 +6,7 @@
 | Examen noté : composer (5 types de question, en 3D et sur les coupes), essayer, passer en classe, noter, corriger à la main, publier la correction, exporter en CSV | Essayé avec deux navigateurs sur le même ordinateur (professeur 1440 px, un élève 390 px). **Jamais essayé avec une classe, sur un vrai Wi-Fi ni au doigt** ; export jamais ouvert dans Excel |
 | Physiologie animée : cœur, circulation, respiration, digestion, « corps vivant » (battement et souffle ensemble), urine, voie visuelle ; particules dans les conduits | Essayée dans Chromium sans carte graphique. **Illustrative** : ni mesures, ni proportions, ni rythmes réels, non relue |
 | Dix mouvements : épaule, coude, avant-bras, poignet, doigts, cou, tronc, hanche, genou, cheville (côté droit pour les membres, corps masculin) : os qui pivotent, muscles qui se raccourcissent et gonflent, curseur de position, « Voir en mouvement » depuis une fiche de muscle | Essayés dans Chromium sans carte graphique (sens du mouvement, retour exact à la position de départ, captures). **Déformation calculée, pas une simulation** : axe fixe, pas de ligaments ni de glissement des surfaces, amplitudes choisies ; des muscles peuvent traverser un os ou un autre muscle. Scapula et clavicule : rapport moyen de 1 pour 2, sans glissement sur le thorax. Tronc : seule la région lombaire plie. **Non relue** |
-| Tutoriel interactif : 9 chapitres, 31 étapes, proposé au premier démarrage, relançable (accueil, aide, Ctrl + K) | Un essai automatique réalise toutes les étapes ; captures ordinateur et 390 px. **Jamais essayé avec un nouvel utilisateur ni au doigt** |
+| Tutoriel interactif : 9 chapitres, 40 étapes, proposé au premier démarrage, relançable (accueil, aide, Ctrl + K) | Un essai automatique réalise toutes les étapes ; captures ordinateur et 390 px. **Jamais essayé avec un nouvel utilisateur ni au doigt** |
 | Comparaison homme / femme (`features/compare/`) | Essayée dans Chromium sur les deux corps. Charge un second corps : mémoire plus élevée, **non mesurée** sur petite machine. Deux sujets précis, pas des moyennes |
 | Vaisseaux de chaque organe | Seuls les vaisseaux du modèle : ni artères vertébrales ou cérébrales, ni artères des membres ; veine porte absente chez l'homme |
 | Déglutition | Homme seulement. **Ni langue, ni pharynx, ni épiglotte** dans le modèle : trajet du bol dessiné, élévation du larynx choisie pour la lecture |
@@ -14,8 +14,14 @@
 | Qualité « Ultra » : ombres et occlusion en mouvement, relief et reflets humides des tissus, résolution supérieure | Captures contrôlées en rendu logiciel. **Fluidité jamais mesurée** sur carte graphique ; « Régler la qualité » ne la garde que si elle tient 50 images par seconde. Effet visuel : le relief et l'humidité ne sont pas des données du modèle |
 | « Côte à côte » : état sain et état malade dans la même vue | Essayé dans Chromium (images des deux moitiés comparées). Dessine la scène deux fois |
 | Export vidéo d'une animation (1920 × 1080, voix comprise, source et mention « non relue » incrustées) | Fichier MP4 H.264 et Opus produit et relu ici. Enregistrement en temps réel : la fenêtre doit rester visible. **Jamais essayé dans l'application Windows** ni ouvert dans PowerPoint |
-| Vaisseaux, nerfs et variations : 72 noms de structures (139 pièces du corps masculin) | Relevés par une IA dans huit pages StatPearls, **non relus**. Rubrique vide quand la page ne dit rien |
+| Vaisseaux, nerfs et variations : 81 noms de structures (148 pièces du corps masculin) | Relevés par une IA dans des pages StatPearls et un manuel de l'université d'État de Washington, **non relus**. Reins et os : pages inaccessibles, rubriques vides. Rubrique vide quand la page ne dit rien |
 | Dossier de relecture (`scripts/relecture/dossier.cjs`) | 24 pages Word, généré depuis les textes de l'application |
+| Rendu « Gravure » : teinte à plat, traits le long des fibres, contours par pièce | Captures contrôlées (corps, cœur, coupe, mouvement du coude) en rendu logiciel. **Style de dessin** : les traits ne sont pas des fibres mesurées. Dessine la scène deux fois ; fluidité **non mesurée** sur carte graphique |
+| Quatre éclairages ; flou d'arrière-plan sur l'image à l'arrêt | Essayés (images comparées). Le flou demande 96 passes : durée **non mesurée** sur carte graphique |
+| Surface de coupe dessinée (fascicules, mailles de l'os, grain) | Aspect **calculé, pas une histologie**. Là où deux pièces du modèle se chevauchent, la coupe montre des lambeaux de l'une dans l'autre |
+| Lentille : os, organes, vaisseaux, nerfs ou muscles sous la surface | Essayée à la souris dans Chromium. **Jamais essayée au doigt** |
+| Planche légendée (noms, numéros, muette avec corrigé ; A4 ou diapo ; PDF ou PNG) | Essayée sur le corps et le cœur ; PDF relu ici. **Jamais imprimée**, ni ouverte dans l'application Windows. Noms non relus, modifiables avant export |
+| Étiquettes à l'écran | Elles visent désormais un point visible de la pièce : contrôlé sur 25 noms |
 | Six voyages (sang, aliments, urine, vision, ordre moteur, de la peau à la colonne), mini-carte, « Explorer ici » puis reprise au même instant | Essayés sur les deux corps ; trajet contrôlé : la lueur reste à moins de 4 cm d'une structure montrée (1 à 2 cm hors estomac et rein), sauf passages annoncés comme absents. Capillaires, radiations optiques (homme), bras postérieur de la capsule interne, nerfs du bras : absents |
 | Studio de cours : vues, animations à un instant choisi, annotations sur les structures, question, plein écran, reprise des questions dans un examen | Parcours complet essayé dans Chromium. **Jamais essayé par un enseignant.** Annotations sur le corps entier seulement |
 | Révision ciblée (système, région, difficulté), bilan par système, questionnaires des cas | Essayés. Régions calculées par des repères simples sur le modèle : quelques structures de frontière peuvent être mal classées. Bilan tiré des seules réponses données sur l'appareil |

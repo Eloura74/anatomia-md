@@ -19,6 +19,7 @@
     <button id="btn-lessons" title="Mes cours : composer et présenter"><svg><use href="#i-lesson"/></svg><span>Cours</span></button>
     <button id="btn-share" title="Partager cette vue (lien et QR code)"><svg><use href="#i-share"/></svg><span>Partager</span></button>
     <button id="btn-capture" title="Enregistrer une image"><svg><use href="#i-capture"/></svg><span>Image</span></button>
+    <button id="btn-plate" title="Planche légendée à imprimer"><svg><use href="#i-plate"/></svg><span>Planche</span></button>
     <button id="btn-look" title="Apparence" aria-haspopup="true" aria-expanded="false"><svg><use href="#i-look"/></svg><span>Apparence</span></button>
     <button id="btn-help" title="Aide et crédits"><svg><use href="#i-help"/></svg><span>Aide</span></button>
     <button id="btn-account" title="Mon compte" hidden><svg><use href="#i-user"/></svg><span id="account-label">Compte</span></button>
@@ -27,9 +28,11 @@
 
 <div id="prefs" class="panel" hidden>
   <h2>Rendu 3D</h2>
-  <div class="seg" data-pref="render"><button data-value="classic">Classique</button><button data-value="lumiere">Lumière</button><button data-value="holo">Hologramme</button><button data-value="xray">Rayons X</button></div>
+  <div class="seg" data-pref="render"><button data-value="classic">Classique</button><button data-value="gravure" title="Planche gravée : traits et teintes à plat">Gravure</button><button data-value="lumiere">Lumière</button><button data-value="holo">Hologramme</button><button data-value="xray">Rayons X</button></div>
   <div class="row projections"><button data-projection="pyramid">Pyramide holographique</button><button data-projection="anaglyph">Lunettes 3D</button></div>
   <div id="xr-row" class="row projections" hidden><button id="xr-vr" hidden>Réalité virtuelle</button><button id="xr-ar" hidden>Réalité augmentée</button></div>
+  <h2>Éclairage</h2>
+  <div class="seg" data-pref="light"><button data-value="studio">Studio</button><button data-value="rasante" title="Lumière de côté : fait ressortir les reliefs">Rasante</button><button data-value="contre" title="Lumière venue de derrière : détache la silhouette">Contre-jour</button><button data-value="douce" title="Presque sans ombre : pour lire les couleurs">Douce</button></div>
   <h2>Interface</h2>
   <div class="seg" data-pref="ui"><button data-value="sombre">Sombre</button><button data-value="clair">Clair</button><button data-value="auto">Automatique</button></div>
   <h2>Fond de la vue 3D</h2>
@@ -38,6 +41,8 @@
   <div class="seg" data-pref="quality"><button data-value="auto">Automatique</button><button data-value="ultra" title="Ombres et relief en permanence, tissus humides : carte graphique récente">Ultra</button><button data-value="haute">Haute</button><button data-value="eco">Économe</button></div>
   <h2>Image à l'arrêt</h2>
   <div class="seg" data-pref="still"><button data-value="photo" title="Ombres douces calculées quand la vue est immobile">Studio photo</button><button data-value="simple">Simple</button></div>
+  <h2>Flou d’arrière-plan (studio photo)</h2>
+  <div class="seg" data-pref="lens"><button data-value="net">Net</button><button data-value="leger">Léger</button><button data-value="fort">Fort</button></div>
   <button id="perf-run" class="wide">Régler la qualité pour cet appareil</button>
   <button id="perf-minute" class="wide">Test de fluidité d’une minute</button>
   <div id="perf-result" role="status" hidden></div>

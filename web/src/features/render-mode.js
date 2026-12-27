@@ -5,7 +5,7 @@ import { toast } from '../core/toast.js';
 import { createCompass } from '../engine/compass.js';
 import { inStudio } from '../body/modes.js';
 
-export const RENDERS = { classic: 'Classique', holo: 'Hologramme', lumiere: 'Lumière', xray: 'Rayons X' };
+export const RENDERS = { classic: 'Classique', gravure: 'Gravure', holo: 'Hologramme', lumiere: 'Lumière', xray: 'Rayons X' };
 
 export const viewers = () => [app.viewer, app.studio?.viewer].filter(Boolean);
 export const activeViewer = () => (inStudio() ? app.studio.viewer : app.viewer);
@@ -16,12 +16,13 @@ export function applyRender(name, targets = viewers()) {
   root.dataset.render = name;
   for (const viewer of targets) viewer.setStyle(name);
   const button = $('btn-holo');
-  button.classList.toggle('on', name !== 'classic');
-  button.setAttribute('aria-pressed', name !== 'classic');
+  const night = !['classic', 'gravure'].includes(name);
+  button.classList.toggle('on', night);
+  button.setAttribute('aria-pressed', night);
 }
 
 export function toggleHolo() {
-  app.prefs.set('render', app.prefs.get().render === 'classic' ? 'holo' : 'classic');
+  app.prefs.set('render', ['classic', 'gravure'].includes(app.prefs.get().render) ? 'holo' : 'classic');
 }
 
 // ---- Projection : occupe tout l'ecran, on en sort avec Echap ou le bouton.

@@ -14,6 +14,7 @@ import { toggleHolo } from '../features/render-mode.js';
 import { scalpel, cut } from '../features/dissection.js';
 import { probing, probeAt } from '../features/probe/panel.js';
 import { exploreAt } from '../features/physiology/player.js';
+import { lensOn, lensPick, toggleLens } from '../features/lens.js';
 import { examMode } from '../features/exam/mode.js';
 
 const lookFrom = name => app.viewer.flyTo(app.viewer.visibleBox(), new THREE.Vector3(...VIEWS[name]));
@@ -26,6 +27,7 @@ function click(event) {
     return;
   }
   if (document.body.classList.contains('physiology') && exploreAt(app.viewer.pick(event.clientX, event.clientY)?.index)) return;
+  if (lensOn()) { const under = lensPick(event.clientX, event.clientY); if (under) select([under.index], conceptOfPart(under.index)); return; }
   if (probing()) { probeAt(event.clientX, event.clientY); return; }
   const hit = app.viewer.pick(event.clientX, event.clientY);
   if (state.measure) { if (hit) addMeasurePoint(hit.point); return; }
@@ -60,7 +62,7 @@ function bindPointer(canvas) {
     down = null;
     const now = performance.now(), twice = now - last < 320;
     last = now;
-    if (twice && !document.body.classList.contains('comparing') && !examMode.active && !state.measure && !quiz.active && !state.tour && !scalpel() && !probing()) { isolate(); return; }
+    if (twice && !document.body.classList.contains('comparing') && !examMode.active && !state.measure && !quiz.active && !state.tour && !scalpel() && !probing() && !lensOn()) { isolate(); return; }
     click(e);
   });
   canvas.addEventListener('pointermove', e => {
@@ -68,6 +70,7 @@ function bindPointer(canvas) {
     const tip = $('tip');
     if (e.buttons || performance.now() - hoverAt < 70) { if (e.buttons) tip.hidden = true; return; }
     hoverAt = performance.now();
+    if (lensOn()) { tip.hidden = true; return; }
     const hit = viewer.pick(e.clientX, e.clientY);
     viewer.setHover(hit ? hit.index : null);
     tip.hidden = !hit || quiz.active || examMode.active;
@@ -136,6 +139,7 @@ function bindKeyboard() {
     else if (key === 'h') hideSelection();
     else if (key === 'f') frameSelection();
     else if (key === 't') $('btn-labels').click();
+    else if (key === 'l') toggleLens();
     else if (key === 'm') $('btn-measure').click();
     else if (view) lookFrom(view);
     else if (key === ' ' && state.tour) { e.preventDefault(); showStep(state.tour.step + 1); }

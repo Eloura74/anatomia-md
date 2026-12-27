@@ -58,6 +58,13 @@ export class Still {
     const box = viewer.visibleBox(), sphere = box.getBoundingSphere(new THREE.Sphere());
     // Les ombres couvrent ce que voit la camera ; la profondeur couvre tout le modele, qui peut projeter la sienne.
     const { camera, controls } = viewer, far = camera.position.distanceTo(controls.target);
+    // Mise au point sur ce qui est au milieu de l'image, sinon sur le point autour duquel on tourne.
+    this.focus = 0;
+    if (viewer.aperture) {
+      viewer.raycaster.setFromCamera(new THREE.Vector2(viewer.inset?.x ? -viewer.inset.x : 0, viewer.inset?.y || 0), camera);
+      this.focus = viewer.firstHit()?.distance || far;
+    }
+    this.limit = this.focus ? 96 : SAMPLES;
     this.radius = Math.max(0.01, Math.min(sphere.radius, far * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 2.1));
     this.middle = this.radius < sphere.radius ? controls.target.clone() : sphere.center.clone();
     this.depth = sphere.radius + this.middle.distanceTo(sphere.center);
@@ -73,7 +80,7 @@ export class Still {
     const i = this.count + 1, u = halton(i, 2), v = halton(i, 3), soft = i % 2 === 0;
     // Une image sur deux : lampe principale etendue ; les autres : lumiere du ciel, tout autour.
     const toward = new THREE.Vector3();
-    if (soft) toward.copy(KEY).add(new THREE.Vector3(u - 0.5, v - 0.5, halton(i, 5) - 0.5).multiplyScalar(0.55));
+    if (soft) toward.copy(viewer.sunDir || KEY).add(new THREE.Vector3(u - 0.5, v - 0.5, halton(i, 5) - 0.5).multiplyScalar(0.55));
     else { const r = Math.sqrt(u), a = v * Math.PI * 2; toward.set(r * Math.cos(a), r * Math.sin(a) + 0.35, Math.sqrt(1 - u) + 0.15); }
     toward.normalize().applyQuaternion(camera.quaternion);
     sun.target.position.copy(this.middle);
@@ -83,7 +90,7 @@ export class Still {
     view.updateProjectionMatrix();
     sun.shadow.normalBias = this.radius / 1024 * 1.6;
     sun.shadow.bias = -0.0004;
-    sun.intensity = soft ? 5.6 : 3.8;
+    sun.intensity = (soft ? 5.6 : 3.8) * (viewer.light?.still ?? 1);
 
     const size = renderer.getSize(new THREE.Vector2()), environment = scene.environmentIntensity, [key, fill] = viewer.lamps;
     const before = [key.intensity, fill.intensity];
@@ -92,10 +99,21 @@ export class Still {
     key.shadow.autoUpdate = false; // la lampe eteinte n'a pas a recalculer son ombre
     fill.intensity = before[1] * 0.3;
     scene.environmentIntensity = environment * 0.2;
-    const { x = 0, y = 0 } = viewer.inset || {};
-    camera.setViewOffset(size.x, size.y, x * size.x / 2 + halton(i, 5) - 0.5, y * size.y / 2 + halton(i, 7) - 0.5, size.x, size.y);
+    // Objectif ouvert : l'oeil se deplace sur un disque, l'image est recalee sur le plan de mise au point ; le reste devient flou.
+    const eye = camera.position.clone();
+    let dx = halton(i, 5) - 0.5, dy = halton(i, 7) - 0.5;
+    if (this.focus) {
+      const turn = i * 2.399963, wide = Math.sqrt((i - 0.5) / this.limit) * viewer.aperture * this.focus, u = Math.cos(turn) * wide, v = Math.sin(turn) * wide;
+      const full = viewer.framing?.() || size.y, scale = full / 2 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) / this.focus;
+      camera.position.add(new THREE.Vector3(u, v, 0).applyQuaternion(camera.quaternion));
+      dx -= u * scale; dy += v * scale;
+    }
+    viewer.offset(dx, dy);
+    camera.updateMatrixWorld();
     renderer.setRenderTarget(sample);
     renderer.render(scene, camera);
+    camera.position.copy(eye);
+    camera.updateMatrixWorld();
     viewer.offset();
     [key.intensity, fill.intensity] = before;
     key.shadow.autoUpdate = true;

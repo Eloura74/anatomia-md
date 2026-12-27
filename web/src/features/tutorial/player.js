@@ -12,6 +12,7 @@ import { quiz } from '../quiz.js';
 import { stopPhysiology } from '../physiology/player.js';
 import { canSpeak, hush, narrate, setSound, soundOn } from '../speech.js';
 import { addCommands } from '../commands.js';
+import { stopLens } from '../lens.js';
 import { STEPS } from './steps.js';
 
 const KEY = 'anatomia.tutoriel';
@@ -30,6 +31,7 @@ function tidy() {
   stopPhysiology();
   for (const dialog of document.querySelectorAll('dialog[open]')) dialog.close();
   for (const [panel, close] of [['slices', 'slices-close'], ['probe', 'probe-close'], ['lesson', 'lesson-close'], ['exam-editor', 'exam-close-editor']]) if (!$(panel).hidden) $(close)?.click();
+  stopLens();
   $('prefs').hidden = true;
   $('btn-look').classList.remove('on');
   $('systems').classList.remove('open');

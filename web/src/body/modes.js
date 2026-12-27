@@ -7,7 +7,7 @@ import { refresh } from './visibility.js';
 import { female } from './sex.js';
 import { setMeasure, scheduleLabels } from './overlay.js';
 
-const POPOVERS = ['pop-clip', 'pop-explode', 'pop-dissect', 'pop-physio'];
+const POPOVERS = ['pop-clip', 'pop-lens', 'pop-explode', 'pop-dissect', 'pop-physio'];
 
 export function closePopovers(keep) {
   for (const id of POPOVERS) if (id !== keep) $(id).hidden = true;

@@ -461,3 +461,44 @@ body.splitting :is(#views, .compass) { display: none; }
 #film-stop { display: none; position: fixed; left: 50%; top: 14px; transform: translateX(-50%); z-index: 9; }
 body.filming #film-stop { display: block; }
 body.filming :is(#physio, #top, #dock, #views, .compass, #scene-map, #legal, #gpu-pill) { display: none !important; }
+
+/* ---------- Lentille ---------- */
+#lens { position: fixed; z-index: 3; border-radius: 50%; background: var(--stage-base); pointer-events: none; box-shadow: 0 0 0 2px var(--accent), 0 0 0 7px color-mix(in srgb, var(--solid) 55%, transparent), 0 18px 50px rgba(0,0,0,.45); }
+#lens-name { z-index: 4; pointer-events: none; padding: 4px 14px; font-weight: 600; }
+body.lensing #view { cursor: none; }
+#lens-show { margin-bottom: 10px; }
+#pop-lens { left: 14px; bottom: 14px; transform: none; width: 222px; }
+#pop-lens .hint { margin-top: 6px; }
+@media (min-width: 861px) { body.lensing #dock { left: calc(50% + 60px); } }
+@media (max-width: 860px) {
+  #pop-lens { left: 8px; right: 8px; bottom: 80px; width: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; }
+  #pop-lens > :is(#lens-show, .row) { grid-column: 1 / -1; margin: 0; }
+  #pop-lens .hint { display: none; }
+}
+[data-pref="render"] { flex-wrap: wrap; }
+[data-pref="render"] button { flex: 1 1 30%; }
+@media (pointer: coarse) { #lens { pointer-events: auto; touch-action: none; } }
+body:is(.studio, .physiology, .comparing, .projecting) :is(#lens, #lens-name) { display: none; }
+
+/* ---------- Planche legendee ---------- */
+#plate { width: min(1180px, calc(100vw - 30px)); height: min(860px, calc(100% - 30px)); padding: 0; overflow: hidden; }
+#plate[open] { display: grid; grid-template-rows: auto 1fr; }
+#plate > header { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px 10px; }
+#plate > header h3 { margin: 0; }
+#plate > header form { margin: 0; }
+#plate-work { display: grid; grid-template-columns: 1fr 320px; min-height: 0; border-top: 1px solid var(--line); }
+#plate-stage { position: relative; min-height: 0; min-width: 0; display: grid; place-items: center; padding: 18px; background: var(--chip); }
+#plate-canvas { position: absolute; inset: 18px; margin: auto; max-width: calc(100% - 36px); max-height: calc(100% - 36px); box-shadow: 0 6px 30px rgba(0,0,0,.35); }
+#plate-busy { position: relative; margin: 0; padding: 6px 14px; border-radius: 999px; background: var(--solid); color: var(--ink); }
+#plate-busy:empty { display: none; }
+#plate-side { overflow: auto; padding: 16px 20px; display: grid; gap: 8px; align-content: start; border-left: 1px solid var(--line); }
+.plate-label { margin: 4px 0 -2px !important; }
+#plate-list { list-style: none; display: grid; gap: 4px; }
+#plate-list li { display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: center; }
+#plate-list input[type="text"] { padding: 4px 8px; border-radius: 7px; }
+#plate-side .check { display: flex; gap: 8px; align-items: center; }
+@media (max-width: 860px) {
+  #plate[open] { height: calc(100% - 16px); }
+  #plate-work { grid-template-columns: 1fr; grid-template-rows: 44% 1fr; }
+  #plate-side { border-left: 0; border-top: 1px solid var(--line); }
+}

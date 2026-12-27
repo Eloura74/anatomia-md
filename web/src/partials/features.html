@@ -228,6 +228,31 @@
   <p id="probe-note" class="meta">Trajet géométrique dans ce modèle, un seul sujet, sans graisse ni fascias détaillés. Il ne sert pas à préparer un geste.</p>
 </section>
 
+<canvas id="lens" hidden aria-hidden="true"></canvas>
+<p id="lens-name" class="pill" hidden role="status"></p>
+
+<dialog id="plate" aria-labelledby="plate-heading">
+  <header><h3 id="plate-heading">Planche légendée</h3><form method="dialog"><button aria-label="Fermer">×</button></form></header>
+  <div id="plate-work">
+    <div id="plate-stage"><canvas id="plate-canvas" role="img" aria-label="Aperçu de la planche"></canvas><p id="plate-busy" role="status"></p></div>
+    <div id="plate-side">
+      <label>Titre<input id="plate-title" type="text" maxlength="90"></label>
+      <p class="plate-label">Légende</p>
+      <div class="seg" data-plate="mode"><button data-value="noms">Noms</button><button data-value="numeros">Numéros</button><button data-value="muette">Muette</button></div>
+      <p class="plate-label">Rendu</p>
+      <div class="seg" data-plate="look"><button data-value="gravure">Gravure</button><button data-value="classic">Photo</button></div>
+      <p class="plate-label">Format</p>
+      <div class="seg" data-plate="page"><button data-value="portrait">A4 portrait</button><button data-value="paysage">A4 paysage</button><button data-value="diapo">Diapo</button></div>
+      <label>Nombre de structures <output id="plate-number"></output><input id="plate-count" type="range" min="3" max="30" step="1"></label>
+      <p class="plate-label">Structures légendées</p>
+      <ul id="plate-list"></ul>
+      <label class="check"><input type="checkbox" id="plate-answers" checked> Ajouter le corrigé (planche muette)</label>
+      <div class="row"><button id="plate-png">Image PNG</button><button id="plate-pdf" class="primary">PDF</button></div>
+      <p class="meta">Les noms viennent du modèle et n’ont pas été relus par un professionnel. Vous pouvez les corriger ici avant d’enregistrer.</p>
+    </div>
+  </div>
+</dialog>
+
 <article id="print-sheet" aria-hidden="true"></article>
 
 <div id="tuto-ring" hidden aria-hidden="true"></div>

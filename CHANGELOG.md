@@ -1,5 +1,21 @@
 # Changelog
 
+## 4.2.0 (27/12/2026, branche `v3`)
+**Rendu**
+- « Gravure » : une planche anatomique gravée, traits le long des fibres et contours à l'encre, avec une interface claire assortie.
+- Quatre éclairages : studio, rasante, contre-jour, douce.
+- Flou d'arrière-plan sur l'image à l'arrêt, mise au point au centre de la vue.
+- Surfaces de coupe dessinées : muscle, os et organes ne sont plus une teinte unie.
+
+**Fonctions**
+- Lentille : voir les os, les organes ou les vaisseaux sous la surface, en promenant la souris (touche L).
+- Planche légendée : la vue devient une page A4 ou une diapo, en PDF ou en image, avec noms, numéros ou lignes à remplir et corrigé.
+- Étiquettes : chaque nom vise un point visible de sa structure.
+
+**Contenu**
+- Vaisseaux et nerfs du foie, du pancréas, de l'œsophage, de l'intestin grêle, du côlon, de l'appendice et du rectum.
+- Dossier de relecture : ces fiches sont en annexe.
+
 ## 4.1.0 (26/12/2026, branche `v3`)
 **Rendu**
 - Qualité « Ultra » : ombres et occlusion pendant le mouvement, relief fin des muscles et des os, tissus humides, lumière diffusée.

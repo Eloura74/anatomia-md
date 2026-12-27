@@ -1,7 +1,7 @@
 // Placement des noms sur deux colonnes, de part et d'autre du modele, sans recouvrement.
 import { el, svg } from '../core/dom.js';
 
-function stack(wanted, height, top, bottom) {
+export function stack(wanted, height, top, bottom) {
   const order = wanted.map((_, i) => i).sort((a, b) => wanted[a] - wanted[b]);
   const out = new Array(wanted.length);
   let next = top;

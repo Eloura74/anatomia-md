@@ -17,6 +17,7 @@ import { createProjector, holoBackdrop } from './holo/projector.js';
 import { createPyramid, createAnaglyph } from './projection.js';
 import { isSoftware, rendererName } from './gpu.js';
 import { Still } from './still.js';
+import { Tracer } from './tracer.js';
 import { lumenBackdrop, lumenMaterial, skinVeil } from './lumen.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
@@ -33,8 +34,14 @@ THREE.Mesh.prototype.raycast = acceleratedRaycast;
 const breathe = () => new Promise(done => setTimeout(done, 0));
 const idle = window.requestIdleCallback || (hook => setTimeout(() => hook({ timeRemaining: () => 8 }), 30));
 
-// Direction de la lampe principale, dans le repere de la camera.
-const SUN = new THREE.Vector3(-1.2, 1.3, 2.4).normalize();
+// Eclairages : place et force des trois lampes (repere de la camera), part de la lumiere d'ambiance, force du soleil de l'image finie.
+export const LIGHTS = {
+  studio: { label: 'Studio', key: [-1.2, 1.3, 1.4], sun: [-1.2, 1.3, 2.4], fill: [1.6, 0.1, 0.8], back: [0.9, 0.9, -1.6], power: [2.3, 0.7, 1.6], ambient: 1, still: 1 },
+  rasante: { label: 'Rasante', key: [-2.4, 0.7, 0.35], sun: [-2.4, 0.8, 0.9], fill: [1.6, -0.4, 0.8], back: [1.2, 0.8, -1.2], power: [3.4, 0.22, 1.1], ambient: 0.5, still: 1.05 },
+  contre: { label: 'Contre-jour', key: [-0.9, 1.5, 0.5], sun: [-0.9, 1.7, 1.0], fill: [1.4, 0, 1], back: [0.7, 1.0, -1.5], power: [1.5, 0.35, 6.5], ambient: 0.45, still: 0.55 },
+  douce: { label: 'Douce', key: [-0.5, 1.2, 1.8], sun: [-0.5, 1.2, 2.4], fill: [1.4, 0.4, 1.2], back: [0.9, 0.9, -1.6], power: [1.0, 0.8, 0.8], ambient: 1.5, still: 0.85 },
+};
+const NIGHTLY = new Set(['holo', 'xray', 'lumiere']);
 
 export class Viewer {
   constructor(canvas, meta) {
@@ -96,7 +103,7 @@ export class Viewer {
     this.lastChange = 0;
     this.flight = null;
     this.onFrame = [];
-    this.style = 'classic';       // 'classic' | 'holo' | 'xray'
+    this.style = 'classic';       // 'classic' | 'gravure' | 'holo' | 'xray' | 'lumiere'
     this.projection = null;       // null | 'pyramid' | 'anaglyph'
     this.shared = createShared();
     this.strength = { value: 0.8 };
@@ -133,9 +140,10 @@ export class Viewer {
 
   // Decale l'image pour laisser libre une part de l'ecran, a droite (x) ou en bas (y).
   shift(x = 0, y = 0) { this.inset = { x, y }; this.offset(); this.invalidate(); }
-  offset() {
+  // dx, dy : decalage de moins d'un pixel (lissage) ou de mise au point.
+  offset(dx = 0, dy = 0) {
     const { x = 0, y = 0 } = this.inset || {}, w = this.canvas.clientWidth || window.innerWidth, h = this.canvas.clientHeight || window.innerHeight;
-    if (x || y) this.camera.setViewOffset(w, h, x * w / 2, y * h / 2, w, h); else this.camera.clearViewOffset();
+    if (x || y || dx || dy) this.camera.setViewOffset(w, h, x * w / 2 + dx, y * h / 2 + dy, w, h); else this.camera.clearViewOffset();
   }
 
   invalidate() { this.dirty = true; this.lastChange = performance.now(); }
@@ -160,7 +168,7 @@ export class Viewer {
   setStage(name) {
     const stage = STAGES[name] || STAGES.graphite;
     this.stage = stage;
-    this.lift.value = stage.light ? 1 : 0;
+    this.lift.value = stage.light || this.style === 'gravure' ? 1 : 0;
     const floor = turntable(stage);
     floor.position.copy(this.floor.position);
     floor.visible = this.floor.visible;
@@ -191,6 +199,20 @@ export class Viewer {
     this.resize();
   }
 
+  setLight(name) {
+    const set = LIGHTS[name] || LIGHTS.studio, [key, fill, back] = this.lamps;
+    this.light = set;
+    this.ambient ??= this.scene.environmentIntensity;
+    this.scene.environmentIntensity = this.ambient * set.ambient;
+    [key, fill, back].forEach((lamp, i) => { lamp.intensity = set.power[i]; });
+    key.position.set(...set.key); key.target.position.set(0, 0, -1);
+    fill.position.set(...set.fill); back.position.set(...set.back);
+    this.sunDir = new THREE.Vector3(...set.sun).normalize();
+    this.invalidate();
+  }
+  // Flou des plans eloignes, sur l'image a l'arret seulement (part de la distance de mise au point).
+  setLens(name) { this.aperture = { leger: 0.015, fort: 0.04 }[name] || 0; this.invalidate(); }
+
   // Qualite Ultra : la lampe principale projette des ombres en permanence, pas seulement a l'arret.
   sunlight(on) {
     const [key] = this.lamps;
@@ -220,7 +242,7 @@ export class Viewer {
     camera.updateMatrixWorld();
     const at = camera.worldToLocal(middle.clone());
     key.target.position.copy(at);
-    key.position.copy(at).addScaledVector(SUN, depth);
+    key.position.copy(at).addScaledVector(this.sunDir ||= new THREE.Vector3(...LIGHTS.studio.sun).normalize(), depth);
     const view = key.shadow.camera;
     Object.assign(view, { left: -radius, right: radius, top: radius, bottom: -radius, near: 0.005, far: depth * 2 });
     view.updateProjectionMatrix();
@@ -294,7 +316,7 @@ export class Viewer {
   // Materiau d'une piece selon le rendu choisi.
   materialFor(index, ghost) {
     const item = this.parts[index];
-    if (this.style === 'classic') return ghost ? this.glassFor(index) : item.solid;
+    if (!NIGHTLY.has(this.style)) return ghost ? this.glassFor(index) : item.solid;
     if (this.style === 'lumiere') {
       item.holo ||= {};
       return item.holo[ghost ? 'aura' : 'lumen'] ||= lumenMaterial(item, this.meta.parts[index].cat, { ghost, shared: this.shared, planes: this.planes, fade: this.fade, crowd: this.crowd ||= { value: 1 } });
@@ -322,10 +344,10 @@ export class Viewer {
 
   // ---- Rendus holographique et rayons X
   setStyle(name) {
-    if (!['classic', 'holo', 'xray', 'lumiere'].includes(name) || name === this.style) return;
-    this.crossfade();
+    if (!['classic', 'gravure', 'holo', 'xray', 'lumiere'].includes(name) || name === this.style) return;
+    if (!this.quiet) this.crossfade();
     this.style = name;
-    const night = name !== 'classic', light = name === 'lumiere';
+    const night = NIGHTLY.has(name), light = name === 'lumiere';
     if (night && !light && !this.projector) {
       this.projector = createProjector(this.shared);
       this.backdropTexture = holoBackdrop();
@@ -334,7 +356,8 @@ export class Viewer {
     this.scene.background = light ? this.lumenTexture ||= lumenBackdrop() : night ? this.backdropTexture : null;
     this.renderer.toneMapping = light ? THREE.ACESFilmicToneMapping : night ? THREE.NoToneMapping : THREE.AgXToneMapping;
     if (this.projector) this.projector.visible = night && !light;
-    this.floor.visible = !night && !this.noFloor;
+    this.floor.visible = name === 'classic' && !this.noFloor;
+    this.lift.value = name === 'gravure' || this.stage.light ? 1 : 0;
     this.parts.forEach((item, i) => { if (item) { item.mesh.material = this.materialFor(i, item.ghost); this.order(item, i); } });
     this.refit();
     if (night) this.materialize();
@@ -367,7 +390,7 @@ export class Viewer {
     this.invalidate();
   }
 
-  get animated() { return this.style !== 'classic' && this.quality && !calm.matches; }
+  get animated() { return NIGHTLY.has(this.style) && this.quality && !calm.matches; }
 
   animate(now) {
     const { uTime, uSweep, uReveal } = this.shared;
@@ -398,7 +421,7 @@ export class Viewer {
   setStill(on) { this.photo = on; this.invalidate(); }
   get refining() { return this.photo && this.quality && !(this.auto && this.weak) && this.style === 'classic' && !this.flat; }
 
-  backdrop() { return this.style === 'classic' ? this.stage : NIGHT; }
+  backdrop() { return this.style === 'gravure' ? STAGES.ivoire : this.style === 'classic' ? this.stage : NIGHT; }
 
   holoRender(sharp) {
     if (!this.bloom) {
@@ -585,7 +608,16 @@ export class Viewer {
 
   render(sharp) {
     if (this.flat) return this.flat.render(this.projection === 'pyramid' ? [this.floor, this.projector].filter(o => o?.visible) : []);
-    if (this.style !== 'classic') return this.holoRender(sharp);
+    tissue.uInk.value = this.style === 'gravure' ? 1 : 0;
+    // Zone de la lentille (sa taille en pixels) : un dessin direct, sans passe d'ecran entier.
+    if (this.lensing) {
+      tissue.uInkScale.value = Math.max(1, this.ratio * 0.9);
+      this.renderer.render(this.scene, this.camera);
+      if (this.style === 'gravure') (this.lensTracer ||= new Tracer(this)).draw(this.lensing, this.lensing, tissue.uInkScale.value);
+      return;
+    }
+    if (NIGHTLY.has(this.style)) return this.holoRender(sharp);
+    if (this.style === 'gravure') return this.engrave(sharp);
     if (this.ultra) this.aimSun();
     if (sharp && this.refining) {
       // Demande d'image finie (capture, impression) : toutes les passes d'un coup.
@@ -597,6 +629,84 @@ export class Viewer {
     // L'occlusion ambiante ne s'applique qu'aux vues sans transparence.
     if ((sharp || this.ultra) && this.quality && !this.hasGhosts) this.composer.render();
     else this.renderer.render(this.scene, this.camera);
+  }
+
+  // Traits dans la matiere, puis contours. En qualite econome, les contours attendent l'arret de la vue.
+  engrave(sharp) {
+    const size = this.renderer.getDrawingBufferSize(new THREE.Vector2());
+    tissue.uInkScale.value = Math.max(1, (this.inkScale || this.ratio) * 0.9);
+    this.renderer.render(this.scene, this.camera);
+    if (sharp || this.quality) (this.tracer ||= new Tracer(this)).draw(size.x, size.y, tissue.uInkScale.value);
+  }
+
+  // Ce qui se voit, mesure sur une petite image (voir Tracer.census). points : ajoute la position dans l'espace.
+  census(width = 420, points = true) {
+    const { camera } = this, height = Math.max(2, Math.round(width / camera.aspect));
+    const found = (this.tracer ||= new Tracer(this)).census(width, height);
+    if (points) {
+      camera.updateMatrixWorld();
+      for (const f of found) {
+        const ray = new THREE.Vector3(f.x * 2 - 1, 1 - f.y * 2, 0.5).applyMatrix4(camera.projectionMatrixInverse);
+        f.point = ray.multiplyScalar(-f.far / ray.z).applyMatrix4(camera.matrixWorld);
+      }
+    }
+    return found;
+  }
+
+  // Image d'une part de l'ecran, a la definition voulue. box : { x, y, width, height } en pixels de la page, relatif au canevas ;
+  // elle est placee au milieu du cadre `inner` de l'image produite. Le reste de la scene deborde autour.
+  shoot(width, height, box, inner, style) {
+    const { renderer, camera, canvas } = this, w = canvas.clientWidth, h = canvas.clientHeight, before = this.style, { x = 0, y = 0 } = this.inset || {};
+    // Ce que le modele occupe, projete a plat, meme hors de l'ecran : le cadre s'y resserre, et ne montre pas de vide s'il peut l'eviter.
+    const all = this.visibleBox(), whole = { x: 0, y: 0, width: w, height: h };
+    if (!all.isEmpty()) {
+      const xs = [], ys = [], corner = new THREE.Vector3();
+      for (let i = 0; i < 8; i++) {
+        const p = this.project(corner.set(i & 1 ? all.max.x : all.min.x, i & 2 ? all.max.y : all.min.y, i & 4 ? all.max.z : all.min.z));
+        if (p.front) { xs.push(p.x); ys.push(p.y); }
+      }
+      if (xs.length === 8) Object.assign(whole, { x: Math.min(...xs), y: Math.min(...ys), width: Math.max(...xs) - Math.min(...xs), height: Math.max(...ys) - Math.min(...ys) });
+    }
+    const x1 = Math.max(box.x, whole.x), x2 = Math.min(box.x + box.width, whole.x + whole.width), y1 = Math.max(box.y, whole.y), y2 = Math.min(box.y + box.height, whole.y + whole.height);
+    if (x2 - x1 > 20 && y2 - y1 > 20) box = { x: x1, y: y1, width: x2 - x1, height: y2 - y1 };
+    const k = Math.min(inner.width / box.width, inner.height / box.height);
+    const middle = (start, length, first, size, room) => {
+      const span = room / k;
+      return size <= span ? first + size / 2 : Math.max(first + span / 2, Math.min(first + size - span / 2, start + length / 2));
+    };
+    const left = middle(box.x, box.width, whole.x, whole.width, inner.width) * k - (inner.x + inner.width / 2), top = middle(box.y, box.height, whole.y, whole.height, inner.height) * k - (inner.y + inner.height / 2);
+    const kept = this.quality;
+    // Pendant la prise de vue, le cadrage de l'image remplace celui de l'ecran, tremblement du lissage compris.
+    this.offset = (dx = 0, dy = 0) => camera.setViewOffset(w * k, h * k, left + x * w * k / 2 + dx, top + y * h * k / 2 + dy, width, height);
+    this.framing = () => h * k;
+    this.quiet = true;
+    this.quality = true;
+    if (style && style !== before) this.setStyle(style);
+    this.quiet = false;
+    renderer.setPixelRatio(1);
+    renderer.setSize(width, height, false);
+    this.composer.setPixelRatio(1);
+    this.composer.setSize(width, height);
+    this.inkScale = height / 1000;
+    this.offset();
+    const floor = this.floor.visible;
+    this.floor.visible = false;
+    this.render(true);
+    const picture = document.createElement('canvas');
+    picture.width = width; picture.height = height;
+    picture.getContext('2d').drawImage(canvas, 0, 0);
+    const seen = (this.tracer ||= new Tracer(this)).census(Math.round(width / 4), Math.round(height / 4));
+    this.floor.visible = floor;
+    delete this.offset;
+    this.framing = null;
+    this.inkScale = 0;
+    this.quality = kept;
+    this.quiet = true;
+    if (style && style !== before) this.setStyle(before);
+    this.quiet = false;
+    this.resize();
+    this.render(false);
+    return { picture, seen };
   }
 
   // Deux images consecutives espacees de plus de 45 ms, de facon repetee : l'appareil peine.
@@ -641,8 +751,9 @@ export class Viewer {
         this.dirty = false;
         this.still?.reset();
         this.watch(now);
+        this.loupe?.();
         if (this.twin) this.twin(); else this.render(false);
-        this.sharpPending = !this.twin && this.quality && this.style === 'classic' && !this.flat;
+        this.sharpPending = !this.twin && !this.flat && (this.quality && this.style === 'classic' || !this.quality && this.style === 'gravure');
       } else if (this.sharpPending && this.refining && now - this.lastChange > 200) {
         this.still ||= new Still(this);
         const more = this.still.step();

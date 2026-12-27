@@ -165,3 +165,48 @@ N Nerf tibial (L5, S1, S2).
 @ short head of (left|right) biceps femoris$
 N Nerf fibulaire commun : le seul ischiojambier que le nerf tibial ne commande pas.
 = StatPearls, « Thigh Muscles » | https://statpearls.com/point-of-care/24169
+; ---- Ajout du 27/12/2026, meme methode. Reins, uretere et os : pages non accessibles, rubriques laissees vides.
+; Page « Small Intestine » : l'origine de l'artere gastroduodenale y est decrite de travers (hepatique propre) et n'est pas reprise.
+@ ^liver$
+A Double apport : veine porte (75 à 80 % du sang) et artère hépatique propre (20 à 25 %), dans le territoire du tronc cœliaque.
+V Trois veines hépatiques vers la veine cave inférieure : la droite draine le lobe droit latéral, la moyenne la partie centrale, la gauche le lobe gauche.
+N Plexus hépatique, issu du plexus cœliaque (sympathique) et des troncs vagaux antérieur et postérieur (parasympathique).
+X Tronc commun de la branche droite de la veine porte absent chez 14,5 % des sujets. Variantes des conduits biliaires fréquentes.
+= StatPearls, « Anatomy, Abdomen and Pelvis: Liver » | https://www.statpearls.com/ArticleLibrary/viewarticle/24362
+@ ^pancreas$
+A Tête : artères pancréaticoduodénales, issues de la gastroduodénale et de la mésentérique supérieure. Corps et queue : branches de l'artère splénique.
+V Tête vers la veine mésentérique supérieure ; col et corps vers la veine splénique.
+N Parasympathique par le tronc vagal postérieur, qui stimule la sécrétion ; sympathique par les nerfs splanchniques et le plexus cœliaque.
+X Pancréas divisum chez 10 à 15 % des personnes : le conduit accessoire draine alors l'essentiel de la glande. Tissu pancréatique ectopique chez 3 à 5 %.
+= StatPearls, « Anatomy, Abdomen and Pelvis, Pancreas » | https://www.ncbi.nlm.nih.gov/sites/books/NBK532912/
+@ ^esophagus$
+A Partie cervicale : artère thyroïdienne inférieure. Partie thoracique : branches de l'aorte, avec un appoint bronchique et intercostal. Partie abdominale : artère gastrique gauche et phrénique gauche.
+V Veines thyroïdiennes inférieures en haut, azygos et hémiazygos au milieu, gastrique gauche en bas : cette dernière rejoint la veine porte.
+N Nerf vague pour les muscles et les glandes ; chaînes sympathiques cervicale et thoracique.
+X Variations peu courantes, surtout de taille et de longueur.
+= StatPearls, « Anatomy, Thorax, Esophagus » | https://www.ncbi.nlm.nih.gov/books/NBK482513/
+@ ^duodenum$
+A Artères pancréaticoduodénales supérieure (territoire cœliaque) et inférieure (mésentérique supérieure), qui communiquent entre elles.
+V Vers la veine mésentérique supérieure, qui forme la veine porte avec la splénique.
+N Nerf vague ; fibres sympathiques des nerfs splanchniques, autour de l'artère mésentérique supérieure.
+= StatPearls, « Anatomy, Abdomen and Pelvis, Small Intestine » | https://dev2.statpearls.com/articlelibrary/viewarticle/32127
+@ ^jejunum$|^ileum$
+A Branches de l'artère mésentérique supérieure : des arcades dans le mésentère, puis des vaisseaux droits jusqu'à la paroi.
+V Vers la veine mésentérique supérieure, qui forme la veine porte avec la splénique.
+N Nerf vague pour la sécrétion et la motricité ; fibres sympathiques autour de l'artère mésentérique supérieure.
+= StatPearls, « Anatomy, Abdomen and Pelvis, Small Intestine » | https://dev2.statpearls.com/articlelibrary/viewarticle/32127
+@ ^colon$
+A Artère mésentérique supérieure pour la partie droite et l'essentiel du transverse ; mésentérique inférieure pour la fin du transverse, le côlon descendant et le sigmoïde.
+V Veine mésentérique supérieure à droite, inférieure à gauche.
+N Parasympathique : nerf vague jusqu'aux deux tiers du transverse, puis nerfs splanchniques pelviens (S2 à S4). Sympathique : nerfs splanchniques, T8 à L2.
+X La position du transverse change avec la posture et le contenu. Un long mésocôlon sigmoïde expose au volvulus.
+= Université d'État de Washington, manuel d'anatomie, « Infracolic organs » | https://learning.medicine.wsu.edu/gross-anatomy/textbook/41-infracolic-organs
+@ ^appendix$
+A Artère appendiculaire, branche de l'iléocolique, souvent sans suppléance.
+X Base fixe, pointe variable : derrière le cæcum le plus souvent, parfois dans le pelvis. Longueur d'environ 2 à 23 cm.
+= Université d'État de Washington, manuel d'anatomie, « Infracolic organs » | https://learning.medicine.wsu.edu/gross-anatomy/textbook/41-infracolic-organs
+@ ^rectum$
+A Artère rectale supérieure, fin de la mésentérique inférieure ; artère rectale moyenne, issue de l'iliaque interne.
+V Veine rectale supérieure vers la mésentérique inférieure ; veines moyenne et inférieure vers le système cave.
+N Nerfs splanchniques pelviens (S2 à S4).
+= Université d'État de Washington, manuel d'anatomie, « Infracolic organs » | https://learning.medicine.wsu.edu/gross-anatomy/textbook/41-infracolic-organs

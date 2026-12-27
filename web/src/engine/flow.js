@@ -202,7 +202,7 @@ export class Flow {
     });
     for (const attribute of [position, tint, span]) attribute.needsUpdate = true;
     this.points.geometry.setDrawRange(0, this.particles.length);
-    const { viewer } = this, light = viewer.style === 'classic' && viewer.stage.light;
+    const { viewer } = this, light = viewer.backdrop().light;
     this.material.uniforms.uScale.value = viewer.renderer.domElement.height / (2 * Math.tan(THREE.MathUtils.degToRad(viewer.camera.fov / 2)));
     this.material.uniforms.uLight.value = light ? 1 : 0;
     const blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;

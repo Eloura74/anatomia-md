@@ -2,7 +2,7 @@
 import { STAGES } from '../engine/stages.js';
 
 const KEY = 'anatomia.prefs';
-const DEFAULTS = { ui: 'sombre', stage: 'graphite', quality: 'auto', text: 'normal', render: 'classic', still: 'photo' };
+const DEFAULTS = { ui: 'sombre', stage: 'graphite', quality: 'auto', text: 'normal', render: 'classic', still: 'photo', light: 'studio', lens: 'net' };
 const system = window.matchMedia('(prefers-color-scheme: light)');
 
 export function createPrefs({ onChange }) {
@@ -15,7 +15,7 @@ export function createPrefs({ onChange }) {
   function apply(changed) {
     const root = document.documentElement;
     // Les rendus lumineux imposent une interface sombre.
-    const theme = prefs.render !== 'classic' ? 'sombre' : prefs.ui === 'auto' ? (system.matches ? 'clair' : 'sombre') : prefs.ui;
+    const theme = prefs.render === 'gravure' ? 'clair' : prefs.render !== 'classic' ? 'sombre' : prefs.ui === 'auto' ? (system.matches ? 'clair' : 'sombre') : prefs.ui;
     root.dataset.theme = theme;
     root.dataset.stage = prefs.stage;
     root.dataset.text = prefs.text;

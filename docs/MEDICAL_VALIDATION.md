@@ -148,4 +148,4 @@ Dossier à remettre au relecteur : `node scripts/relecture/dossier.cjs sortie.do
 corrections dans `content/lexique/`, avec le nom du relecteur et la date, seulement s'il l'accepte.
 
 Le mode relecture liste chaque étape des cas et des voyages. Les rubriques « Comprendre » et les questions sont dans le dossier Word.
-Les fiches « Vaisseaux, nerfs, variations » (`vaisseaux_nerfs_fr.txt`) ne sont dans aucun des deux.
+Les fiches « Vaisseaux, nerfs, variations » (`vaisseaux_nerfs_fr.txt`) sont en annexe du dossier Word.

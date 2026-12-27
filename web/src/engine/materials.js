@@ -3,7 +3,8 @@ import * as THREE from 'three';
 import { EFFECT_PARS, partUniforms, wave } from './effects.js';
 
 // Qualite Ultra : relief fin, humidite et lumiere diffusee dans les tissus. Un effet visuel, pas un detail anatomique du modele.
-export const tissue = { uFine: { value: 0 } };
+// uInk : rendu « Gravure », uInkScale : taille des traits, en pixels.
+export const tissue = { uFine: { value: 0 }, uInk: { value: 0 }, uInkScale: { value: 1 } };
 
 // Categories dans l'ordre de l'enum anatomia::Category. Couleurs illustratives.
 const LOOKS = [
@@ -138,9 +139,92 @@ if (uAlpha < 0.999) {
 #include <opaque_fragment>
 `;
 
-// Faces arriere visibles pendant une coupe : teinte unie pour figurer la section.
+// Gravure : la teinte est posee a plat, l'ombre est faite de traits qui suivent la forme et s'epaississent dans le sombre.
+// Les traits courent le long des fibres pour les muscles, autour de la piece pour le reste. Style de dessin, pas une donnee.
+const INK_PARS = /* glsl */`
+uniform float uInk; uniform float uInkScale; uniform float uCut;
+const vec3 PAPER = vec3(0.968, 0.943, 0.890);
+// Traits d'ecartement constant a l'ecran : la trame double ou se divise quand on s'approche.
+float strokes(float c, float weight) {
+  float px = max(fwidth(c), 1e-7), level = log2(4.6 * uInkScale * px), period = exp2(floor(level)), blend = fract(level);
+  float a = (0.5 - abs(fract(c / (period * 2.0)) - 0.5)) * period * 2.0 / px, b = (0.5 - abs(fract(c / (period * 2.0) + 0.5) - 0.5)) * period * 2.0 / px;
+  float w = weight * uInkScale, soft = 0.75;
+  return max(1.0 - smoothstep(w - soft, w + soft, a), (1.0 - smoothstep(w - soft, w + soft, b)) * (1.0 - smoothstep(0.35, 0.95, blend)));
+}
+vec3 engraved(float lit, vec3 base, vec3 at, float facing) {
+  float tone = smoothstep(-0.25, 0.88, lit);
+  vec3 flat_ = pow(base, vec3(1.0 / 2.2));
+  // Aquarelle : la teinte se pose en transparence sur le papier, plus dense dans l'ombre.
+  vec3 wash = PAPER * mix(vec3(1.0), min(flat_ * 1.28, vec3(1.0)), mix(0.78, 0.50, tone));
+  vec3 one = vec3(0.22, 0.96, 0.17), two = vec3(0.92, -0.2, 0.33);
+  if (uFiber > 0.3) { one = normalize(cross(uAxis, abs(uAxis.y) < 0.8 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0))); two = cross(uAxis, one); }
+  vec3 n = normalize(cross(dFdx(at), dFdy(at)));
+  // Une famille de plans ne marque pas une surface qui lui est parallele : l'autre prend le relais.
+  float along = smoothstep(0.62, 0.86, abs(dot(n, one)));
+  float dark = 1.0 - tone, weight = mix(-0.7, 1.6, smoothstep(0.10, 1.0, dark));
+  float ink = mix(strokes(dot(at, one), weight), strokes(dot(at, two), weight), along);
+  ink = max(ink, strokes(dot(at, normalize(one + two)), mix(-0.9, 1.0, smoothstep(0.66, 1.0, dark))));
+  ink = max(ink, (1.0 - smoothstep(0.10, 0.30, facing)) * 0.75);
+  return mix(wash, mix(vec3(0.115, 0.085, 0.075), flat_ * 0.35, 0.45), ink * 0.88);
+}
+`;
+
+// Faces arriere visibles pendant une coupe : la matiere est dessinee dans le plan de coupe, la ou le regard le traverse.
+// Fascicules du muscle, mailles de l'os, grain des organes : aspect illustratif, calcule, pas une histologie.
+const CAP_PARS = /* glsl */`
+vec2 cells(vec3 p) {
+  vec3 i = floor(p), f = fract(p); float a = 9.0, b = 9.0;
+  for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) for (int z = -1; z <= 1; z++) {
+    vec3 g = vec3(float(x), float(y), float(z)), o = vec3(hash3(i + g), hash3(i + g + 17.3), hash3(i + g + 41.7));
+    float d = length(g + o * 0.85 - f);
+    if (d < a) { b = a; a = d; } else if (d < b) b = d;
+  }
+  return vec2(a, b);
+}
+vec3 section(vec3 base) {
+#if NUM_CLIPPING_PLANES > 0
+  vec4 plane = clippingPlanes[0]; vec3 ray = -vViewPosition;
+  float s = -plane.w / dot(ray, plane.xyz);
+  if (s <= 0.0 || s > 1.0) return base;
+  vec3 at = vObject + (vec4(ray * (s - 1.0), 0.0) * viewMatrix).xyz;
+  float size = length(fwidth(at)), light = 0.80 + 0.34 * clamp(dot(-plane.xyz, normalize(vec3(-0.45, 0.5, 0.74))), 0.0, 1.0);
+  float broad = noise3(at * 70.0) - 0.5;
+  if (uCut > 1.5 && uCut < 2.5) {
+    float web = noise3(at * 520.0) * 0.6 + noise3(at * 1250.0) * 0.4, keep = 1.0 - smoothstep(0.0009, 0.0024, size);
+    base *= 1.45 + broad * 0.2;
+    base = mix(base, base * vec3(0.52, 0.36, 0.30), smoothstep(0.50, 0.36, web) * keep * 0.9);
+  } else if (uCut > 0.5 && uCut < 1.5) {
+    vec3 across = at - uAxis * dot(at, uAxis) * 0.9;
+    vec3 bent = across + (vec3(noise3(at * 160.0), noise3(at * 160.0 + 9.0), noise3(at * 160.0 + 19.0)) - 0.5) * 0.004;
+    vec2 big = cells(bent * 330.0), thin = cells(bent * 900.0);
+    float keep = 1.0 - smoothstep(0.0005, 0.0014, size), fine = 1.0 - smoothstep(0.0002, 0.0006, size);
+    base *= 1.16 + broad * 0.45 + (noise3(at * 420.0) - 0.5) * 0.22;
+    base = mix(base, base * vec3(1.7, 1.75, 1.7) + 0.012, (1.0 - smoothstep(0.0, 0.10, big.y - big.x)) * keep * (0.35 + broad * 0.5));
+    base = mix(base, base * 0.78, (1.0 - smoothstep(0.0, 0.14, thin.y - thin.x)) * fine * 0.5);
+  } else {
+    float grain = noise3(at * 340.0) * 0.6 + noise3(at * 900.0) * 0.4 - 0.5;
+    base *= 1.10 + broad * 0.28 + grain * 0.34 * (1.0 - smoothstep(0.001, 0.003, size));
+  }
+  return base * light;
+#else
+  return base;
+#endif
+}
+`;
 const SURFACE_END = /* glsl */`
-if (!gl_FrontFacing) gl_FragColor = linearToOutputTexel(vec4(uCapColor, 1.0));
+if (!gl_FrontFacing) {
+  vec3 cap = uInk > 0.5 ? uCapColor : section(uCapColor);
+  if (uInk > 0.5) {
+    float line = strokes((gl_FragCoord.x + gl_FragCoord.y) * 0.01, 0.35);
+    gl_FragColor = vec4(mix(mix(PAPER, pow(uCapColor, vec3(1.0 / 2.2)), 0.62), vec3(0.115, 0.085, 0.075), line * 0.55), 1.0);
+  } else gl_FragColor = linearToOutputTexel(vec4(cap, 1.0));
+} else if (uInk > 0.5) {
+  vec3 base = marked(diffuse, vObject);
+  base = mix(base, uGlow.rgb * 0.8, clamp(uGlow.a, 0.0, 1.0) * 0.75);
+  base = mix(base, vec3(0.0, 0.42, 0.36), uSelected * 0.8);
+  base = mix(base, vec3(0.35, 0.55, 0.60), uHover * 0.35);
+  gl_FragColor.rgb = engraved(dot(normalize(normal), directionalLights[0].direction), base, vObject, abs(dot(normalize(normal), normalize(vViewPosition))));
+}
 #include <dithering_fragment>
 `;
 
@@ -154,7 +238,7 @@ export function surfaceMaterial(part, axis, planes) {
     color: look.color, roughness: look.rough, metalness: 0, side: THREE.DoubleSide, dithering: true,
     clippingPlanes: planes,
   });
-  decorate(material, { ...look, wet: WET[part.cat], bleed: BLEED[part.cat] }, axis);
+  decorate(material, { ...look, wet: WET[part.cat], bleed: BLEED[part.cat], cut: part.cat === 1 ? 1 : part.cat === 2 ? 2 : 0 }, axis);
   Object.assign(material.userData.uniforms, markUniforms(part.marks));
   return material;
 }
@@ -164,7 +248,7 @@ export function decorate(material, look, axis, extra) {
   const uniforms = {
     uAxis: { value: axis }, uFiber: { value: look.fiber || 0 }, uGrain: { value: look.grain || 0 },
     uWet: { value: look.wet ?? 0.45 }, uBleed: { value: new THREE.Vector3(...(look.bleed || [1.2, 0.75, 0.6])) },
-    uSelected: { value: 0 }, uHover: { value: 0 },
+    uCut: { value: look.cut ?? (look.fiber ? 1 : 0) }, uSelected: { value: 0 }, uHover: { value: 0 },
     uCapColor: { value: new THREE.Color(material.color).multiplyScalar(0.55) },
     ...partUniforms(), ...markUniforms(),
   };
@@ -175,7 +259,8 @@ export function decorate(material, look, axis, extra) {
       .replace('#include <common>', '#include <common>\nvarying vec3 vObject;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObject = position;');
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', '#include <common>\n' + SURFACE_PARS + RELIEF_PARS + MARK_PARS + EFFECT_PARS)
+      .replace('#include <common>', '#include <common>\n' + SURFACE_PARS + RELIEF_PARS + MARK_PARS + EFFECT_PARS + INK_PARS)
+      .replace('#include <clipping_planes_pars_fragment>', '#include <clipping_planes_pars_fragment>\n' + CAP_PARS)
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nif (uFine > 0.0) normal = relief(normal, vViewPosition, vObject);')
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, roughnessFactor * (1.0 - 0.38 * uWet), uFine);')
       .replace('#include <lights_fragment_end>', TISSUE_LIGHT)

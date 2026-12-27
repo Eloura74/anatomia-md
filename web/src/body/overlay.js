@@ -1,5 +1,4 @@
 // Etiquettes et mesure dessinees par-dessus la vue 3D.
-import * as THREE from 'three';
 import { app, state } from '../core/app.js';
 import { $, el, svg, isSmall } from '../core/dom.js';
 import { label } from '../core/text.js';
@@ -26,20 +25,15 @@ export function scheduleLabels() {
   timer = setTimeout(() => { compute(); draw(); }, 90);
 }
 
-// Les plus grandes pieces dont le centre est le plus proche de la camera, une par nom.
+// Les pieces qui occupent le plus de place a l'image, une par nom ; le trait vise un point visible, jamais une piece cachee.
 function compute() {
   items = [];
   const { viewer, meta } = app;
   if (!state.labels || quiz.active) return;
   const seen = new Set();
-  const candidates = viewer.parts.filter(p => p && p.mesh.visible && !p.ghost)
-    .map(p => ({ p, size: p.box.getSize(new THREE.Vector3()).lengthSq() / Math.max(0.2, viewer.camera.position.distanceTo(p.center)) }))
-    .sort((a, b) => b.size - a.size);
-  for (const { p } of candidates) {
-    if (items.length >= (isSmall() ? 10 : 28)) break;
-    const point = p.center.clone().add(p.offset);
-    if (viewer.plane.distanceToPoint(point) < 0) continue;
-    const name = label(meta.parts[p.index]);
+  for (const { index, point, area } of viewer.census()) {
+    if (items.length >= (isSmall() ? 10 : 28) || area < 1e-4) break;
+    const name = label(meta.parts[index]);
     if (seen.has(name)) continue;
     seen.add(name);
     items.push({ name, point });
