@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.4.1 (28/12/2026, branche `v3`)
+**Corrections**
+- **Captures, planches et images d'organe pouvaient sortir vides** juste après un changement de vue, sur une vraie carte graphique : la dissolution de la 4.4.0 était prise en cours de route. Trouvé par l'essai dans le simulateur d'iPhone.
+- Vue côte à côte : pas de dissolution, deux états y alternent à chaque image.
+- Essais : la batterie peut tourner avec la dissolution active (`DISSOUT=1`), et trois essais nouveaux la forcent.
+
 ## 4.4.0 (28/12/2026, branche `v3`)
 **Rendu**
 - Coupes pleines : os, muscles, cœur et poumons montrent une section nette, sans lambeaux d'une pièce dans l'autre.

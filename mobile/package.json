@@ -1,6 +1,6 @@
 {
   "name": "anatomia-md-mobile",
-  "version": "4.4.0",
+  "version": "4.4.1",
   "description": "Applications Android et iPhone d'Anatomia MD",
   "private": true,
   "engines": { "node": ">=24" },

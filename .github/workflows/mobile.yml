@@ -128,4 +128,4 @@ jobs:
           git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
           git checkout --orphan remise && git rm -rfq . && cp -R /tmp/remise/. .
           git add -A && git commit -qm "Paquets mobiles, essai ${{ github.run_id }}"
-          git push origin "HEAD:refs/heads/remise-mobile/${{ github.run_id }}"
+          git push origin "HEAD:refs/heads/remise-mobile/${{ github.run_id }}-${{ github.run_attempt }}"
