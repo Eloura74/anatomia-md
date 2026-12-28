@@ -1,0 +1,266 @@
+OK demarrage : 934 pieces, android, 412x839, Android Emulator OpenGL ES Translator (Google SwiftShader)
+VUE corps
+OK organes : 15 sur 15
+OK voix : 4098 textes, opus, 4.2 s, decode 4.2 s
+OK fichier : file:///storage/emulated/0/Documents/Anatomia%20MD/essai.txt
+OK organe : foie ouvert
+VUE foie
+OK gravure : choisie
+VUE gravure
+OK planche : 16 noms
+VUE planche
+OK animation : coude
+VUE animation
+FIN 0
+
+--- fin du journal
+W/PlatformConfigurator( 1279): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):207)
+W/PlatformConfigurator( 1279): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+W/PlatformConfigurator( 1279): 	at ajom.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+W/PlatformConfigurator( 1279): 	at pkf.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):70)
+W/PlatformConfigurator( 1279): 	at pke.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):152)
+W/PlatformConfigurator( 1279): 	at emsz.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+W/PlatformConfigurator( 1279): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/PlatformConfigurator( 1279): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/PlatformConfigurator( 1279): 	at java.lang.Thread.run(Thread.java:1012)
+W/PlatformConfigurator( 1279): Update for unknown DeviceConfig package com.google.android.gms.people [CONTEXT service_id=204 ]
+W/PlatformConfigurator( 1279): daaf: No package exists for config package: com.google.android.gms.people
+W/PlatformConfigurator( 1279): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):233)
+W/PlatformConfigurator( 1279): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):29)
+W/PlatformConfigurator( 1279): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):207)
+W/PlatformConfigurator( 1279): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+W/PlatformConfigurator( 1279): 	at ajom.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+W/PlatformConfigurator( 1279): 	at pkf.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):70)
+W/PlatformConfigurator( 1279): 	at pke.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):152)
+W/PlatformConfigurator( 1279): 	at emsz.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+W/PlatformConfigurator( 1279): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/PlatformConfigurator( 1279): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/PlatformConfigurator( 1279): 	at java.lang.Thread.run(Thread.java:1012)
+W/PlatformConfigurator( 1279): Update for unknown DeviceConfig package com.google.android.westworld [CONTEXT service_id=204 ]
+W/PlatformConfigurator( 1279): daaf: No package exists for config package: com.google.android.westworld
+W/PlatformConfigurator( 1279): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):233)
+W/PlatformConfigurator( 1279): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):29)
+W/PlatformConfigurator( 1279): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):207)
+W/PlatformConfigurator( 1279): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+W/PlatformConfigurator( 1279): 	at ajom.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+W/PlatformConfigurator( 1279): 	at pkf.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):70)
+W/PlatformConfigurator( 1279): 	at pke.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):152)
+W/PlatformConfigurator( 1279): 	at emsz.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+W/PlatformConfigurator( 1279): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/PlatformConfigurator( 1279): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/PlatformConfigurator( 1279): 	at java.lang.Thread.run(Thread.java:1012)
+W/PlatformConfigurator( 1279): Update for unknown DeviceConfig package com.google.android.gms.dtdi_logging#com.google.android.gms [CONTEXT service_id=204 ]
+W/PlatformConfigurator( 1279): daaf: No package exists for config package: com.google.android.gms.dtdi_logging#com.google.android.gms
+W/PlatformConfigurator( 1279): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):233)
+W/PlatformConfigurator( 1279): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):29)
+W/PlatformConfigurator( 1279): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):207)
+W/PlatformConfigurator( 1279): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+W/PlatformConfigurator( 1279): 	at ajom.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+W/PlatformConfigurator( 1279): 	at pkf.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):70)
+W/PlatformConfigurator( 1279): 	at pke.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):152)
+W/PlatformConfigurator( 1279): 	at emsz.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+W/PlatformConfigurator( 1279): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/PlatformConfigurator( 1279): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/PlatformConfigurator( 1279): 	at java.lang.Thread.run(Thread.java:1012)
+W/PlatformConfigurator( 1279): Update for unknown DeviceConfig package com.google.android.gms.security.fmd#com.google.android.gms [CONTEXT service_id=204 ]
+W/PlatformConfigurator( 1279): daaf: No package exists for config package: com.google.android.gms.security.fmd#com.google.android.gms
+W/PlatformConfigurator( 1279): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):233)
+W/PlatformConfigurator( 1279): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):29)
+W/PlatformConfigurator( 1279): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):207)
+W/PlatformConfigurator( 1279): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)
+W/PlatformConfigurator( 1279): 	at ajom.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+W/PlatformConfigurator( 1279): 	at pkf.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):70)
+W/PlatformConfigurator( 1279): 	at pke.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):152)
+W/PlatformConfigurator( 1279): 	at emsz.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+W/PlatformConfigurator( 1279): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/PlatformConfigurator( 1279): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/PlatformConfigurator( 1279): 	at java.lang.Thread.run(Thread.java:1012)
+D/ActivityManager(  557): freezing 1610 com.google.android.googlequicksearchbox:search
+I/netd    (  358): tetherGetStats() -> {[]} <0.41ms>
+D/OomAdjuster(  557): Not killing cached processes
+D/BoundBrokerSvc( 1525): onUnbind: Intent { act=com.google.android.gms.pay.service.BIND dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+I/netd    (  358): bandwidthSetGlobalAlert(2097152) <0.09ms>
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+I/GMS_MM_Logger( 2506): Memory Metric Logging not allowed. Stopping.
+D/InetDiagMessage(  557): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+D/InetDiagMessage(  557): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+D/InetDiagMessage(  557): Destroyed live tcp sockets for uids={10165} in 2ms
+D/InetDiagMessage(  557): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+D/InetDiagMessage(  557): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+D/InetDiagMessage(  557): Destroyed live tcp sockets for uids={20165} in 2ms
+I/netd    (  358): tetherGetStats() -> {[]} <5.28ms>
+I/netd    (  358): bandwidthSetGlobalAlert(2097152) <0.09ms>
+I/netd    (  358): bandwidthRemoveInterfaceQuota(eth0) <0.53ms>
+I/netd    (  358): bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <4.08ms>
+I/system_server(  557): Background concurrent mark compact GC freed 24MB AllocSpace bytes, 43(996KB) LOS objects, 47% free, 26MB/50MB, paused 1.917ms,4.193ms total 352.348ms
+I/BpBinder(  557): onLastStrongRef automatically unlinking death recipients: 
+I/BpBinder(  557): onLastStrongRef automatically unlinking death recipients: 
+W/system_server(  557): ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk' with 1 weak references
+W/system_server(  557): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/LatinIMEGooglePrebuilt/LatinIMEGooglePrebuilt.apk' with 1 weak references
+W/system_server(  557): ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/InputDevices/InputDevices.apk' with 1 weak references
+W/system_server(  557): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/GoogleTTS/GoogleTTS.apk' with 1 weak references
+W/system_server(  557): ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/DevicePersonalizationPrebuiltPixel2021-aiai_20240329.00_RC16/DevicePersonalizationPrebuiltPixel2021-aiai_20240329.00_RC16.apk' with 1 weak references
+W/system_server(  557): ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/app/AccessibilityMenu/AccessibilityMenu.apk' with 1 weak references
+W/system_server(  557): ApkAssets: Deleting an ApkAssets object '/product/overlay/AccessibilityMenu__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+W/system_server(  557): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/talkback/talkback.apk' with 1 weak references
+W/system_server(  557): ApkAssets: Deleting an ApkAssets object '/vendor/overlay/EmulatorTalkBackOverlay/EmulatorTalkBackOverlay.apk' with 1 weak references
+W/system_server(  557): ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/Velvet/Velvet.apk' with 1 weak references
+W/system_server(  557): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PrebuiltGmail/PrebuiltGmail.apk' with 1 weak references
+W/system_server(  557): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Drive/Drive.apk' with 1 weak references
+W/system_server(  557): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/CalendarGooglePrebuilt/CalendarGooglePrebuilt.apk' with 1 weak references
+I/netd    (  358): tetherGetStats() -> {[]} <0.35ms>
+I/netd    (  358): tetherGetStats() -> {[]} <0.36ms>
+I/netd    (  358): bandwidthSetGlobalAlert(2097152) <0.09ms>
+D/Capacitor( 2226): Handling local request: https://localhost/voice/q8511mrqif.opus?v=1
+I/netd    (  358): tetherGetStats() -> {[]} <0.28ms>
+I/netd    (  358): bandwidthSetGlobalAlert(2097152) <0.07ms>
+I/netd    (  358): bandwidthRemoveInterfaceQuota(eth0) <9.07ms>
+I/netd    (  358): bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <2.07ms>
+D/EGL_emulation( 2226): app_time_stats: avg=22599.32ms min=22599.32ms max=22599.32ms count=1
+I/HWUI    ( 2226): Davey! duration=8797ms; Flags=0, FrameTimelineVsyncId=36735, IntendedVsync=136816501834, Vsync=136816501834, InputEventId=0, HandleInputStart=136816758151, AnimationStart=136816758882, PerformTraversalsStart=136817022875, DrawStart=136817062018, FrameDeadline=136833168500, FrameInterval=136816750527, FrameStartTime=16666666, SyncQueued=136817176271, SyncStart=136817659775, Issue
+I/Capacitor/Console( 2226): File: https://localhost/probe.js - Line 4 - Msg: ESSAI VUE planche
+I/resolv  (  358): GetAddrInfoHandler::run: {102 102 102 983142 10209 0}
+I/resolv  (  358): res_nmkquery: (QUERY, IN, AAAA)
+I/resolv  (  358): res_nmkquery: (QUERY, IN, A)
+I/Choreographer( 2226): Skipped 525 frames!  The application may be doing too much work on its main thread.
+I/resolv  (  358): res_nsend: used send_dg 273 terrno: 0
+I/resolv  (  358): doQuery: rcode=0, ancount=8, return value=273
+I/resolv  (  358): res_nsend: used send_dg 177 terrno: 0
+I/resolv  (  358): doQuery: rcode=0, ancount=8, return value=177
+D/FileUtils(  557): Rounded bytes from 4110737408 to 8000000000
+W/BpBinder( 4316): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+W/ProcessState( 4316): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+D/ActivityManager(  557): freezing 3100 com.google.android.configupdater
+D/InetDiagMessage(  557): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+D/InetDiagMessage(  557): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+I/servicemanager(    0): Caller(pid=4316,uid=2000,sid=u:r:shell:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+I/hwservicemanager(  146): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+D/InetDiagMessage(  557): Destroyed live tcp sockets for uids={10137} in 3ms
+I/Gralloc4( 4316): mapper 4.x is not supported
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+I/netd    (  358): tetherGetStats() -> {[]} <0.31ms>
+D/TrafficStats( 1525): tagSocket(107) with statsTag=0x30001803, statsUid=-1
+I/netd    (  358): tetherGetStats() -> {[]} <0.42ms>
+I/netd    (  358): bandwidthSetGlobalAlert(2097152) <0.10ms>
+D/ActivityManager(  557): freezing 2174 com.google.android.tts
+D/InetDiagMessage(  557): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+D/InetDiagMessage(  557): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+D/InetDiagMessage(  557): Destroyed live tcp sockets for uids={10165} in 4ms
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+I/netd    (  358): tetherGetStats() -> {[]} <0.35ms>
+I/netd    (  358): bandwidthSetGlobalAlert(2097152) <0.09ms>
+I/netd    (  358): bandwidthRemoveInterfaceQuota(eth0) <0.64ms>
+I/netd    (  358): bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <1.19ms>
+D/OomAdjuster(  557): Not killing cached processes
+W/JobService( 1451): onNetworkChanged() not implemented in com.google.android.apps.miphone.aiai.common.superpacks.impl.AiAiPersistentDownloadJobService. Must override in a subclass.
+I/HttpGrpcBindableService( 1895): [pfd-write] DOWNLOAD COMPLETE: Downloaded 63360223 bytes from URL [https://storage.googleapis.com/captions/soda-en-US-v3056.zip].
+W/System.err( 1895): val in interceptor: null
+I/AstreaHttpConnection( 1451): DOWNLOAD COMPLETE: Downloaded unknown number of bytes from https://storage.googleapis.com/captions/soda-en-US-v3056.zip.
+I/SP.AiAi ( 1451): Download stopped: captions_i18n_v0_en-US:asr_en-US_v3056, succeeded, size: 63360223
+W/System.err( 1895): Seeding context with ref: 25715176
+I/HttpGrpcBindableService( 1895): Downloading requested for URL 'https://storage.googleapis.com/captions/input_predictions_en-US_v4.zip'
+I/SP.AiAi ( 1451): Scheduling: download stopped, 0 started, 0 paused, 0 scheduled, 6 pending: manifests:kg_collections_table-21051103 {W:C:I:l, bg}, manifests:text-classifier-annotator-272525175 {W:C:I:l, bg}, manifests:text-classifier-actions-1140547708 {W:C:I:l, bg}, manifests:text-classifier-langid-1941001461 {W:C:I:l, bg}, manifests:spelling_correction-22110320 {W:C:I:l, bg}, captions_i18n_v0_
+I/HttpGrpcBindableService( 1895): Responding with header information for URL 'https://storage.googleapis.com/captions/input_predictions_en-US_v4.zip'
+I/AstreaHttpConnection( 1451): Started download from url='https://storage.googleapis.com/captions/input_predictions_en-US_v4.zip'
+D/EGL_emulation( 2226): app_time_stats: avg=1441.95ms min=436.41ms max=2447.48ms count=2
+I/Choreographer( 2226): Skipped 117 frames!  The application may be doing too much work on its main thread.
+I/HWUI    ( 2226): Davey! duration=2048ms; Flags=0, FrameTimelineVsyncId=37073, IntendedVsync=146449834782, Vsync=146449834782, InputEventId=0, HandleInputStart=146450458552, AnimationStart=146450459424, PerformTraversalsStart=146454812092, DrawStart=146454868287, FrameDeadline=146466501448, FrameInterval=146450448302, FrameStartTime=16666666, SyncQueued=146455101933, SyncStart=146456689585, Issue
+I/AAudio  ( 2226): AAudioStreamBuilder_openStream() called ----------------------------------------
+I/AudioStreamBuilder( 2226): rate   =  48000, channels  = 1, channelMask = 0x80000001, format   = 5, sharing = SH, dir = OUTPUT
+I/AudioStreamBuilder( 2226): device =      0, sessionId = -1, perfMode = 11, callback: ON with frames = 4360
+I/AudioStreamBuilder( 2226): usage  =      1, contentType = 0, inputPreset = 0, allowedCapturePolicy = 0
+I/AudioStreamBuilder( 2226): privacy sensitive = false, opPackageName = (null), attributionTag = (null)
+D/AudioStreamBuilder( 2226): build() MMAP not used because AAUDIO_PERFORMANCE_MODE_LOW_LATENCY not requested.
+D/natomiamd.atlas( 2226): PlayerBase::PlayerBase()
+D/AudioStreamTrack( 2226): open(), request notificationFrames = 0, frameCount = 0
+W/AudioFlinger(  426): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000002)
+D/AudioFlinger(  426): Client defaulted notificationFrames to 2180 for frameCount 4360
+D/AudioStreamTrack( 2226): open() flags changed from 0x00000008 to 0x00000000
+D/AudioStreamTrack( 2226): open() perfMode changed from 11 to 10
+D/AAudioStream( 2226): setState(s#3) from 0 to 2
+I/AAudio  ( 2226): AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#3 ----------------
+D/AAudio  ( 2226): AAudioStream_requestStart(s#3) called --------------
+D/AAudioStream( 2226): setState(s#3) from 2 to 3
+D/audioserver(  426): logFgsApiBegin: FGS Logger Transaction failed, -129
+D/AAudio  ( 2226): AAudioStream_requestStart(s#3) returned 0 ---------
+D/AudioStreamLegacy( 2226): onAudioDeviceUpdate(deviceId = 2)
+I/MediaFocusControl(  557): requestAudioFocus() from uid/pid 10209/2226 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@d9875org.chromium.content.browser.AudioFocusDelegate@9bbc00a callingPack=fr.anatomiamd.atlas req=1 flags=0x0 sdk=37
+I/AS.FadeOutManager(  557): unfadeOutUid() uid:10209
+I/HttpGrpcBindableService( 1895): [pfd-write] DOWNLOAD COMPLETE: Downloaded 3142638 bytes from URL [https://storage.googleapis.com/captions/input_predictions_en-US_v4.zip].
+W/System.err( 1895): val in interceptor: null
+D/AAudioStream( 2226): setState(s#3) from 3 to 4
+I/AstreaHttpConnection( 1451): DOWNLOAD COMPLETE: Downloaded unknown number of bytes from https://storage.googleapis.com/captions/input_predictions_en-US_v4.zip.
+D/AudioFlinger(  426): mixer(0x729d3022b8e0) throttle end: throttle time(40)
+I/SP.AiAi ( 1451): <==== Finishing job {W:b:u:l, bg}, 10479 ms. elapsed since start
+I/SP.AiAi ( 1451): Download stopped: captions_i18n_v0_en-US:input_predictions_en-US_v4, succeeded, size: 3142638
+I/SP.AiAi ( 1451): Scheduling job with delay of 0s for {W:C:I:l, bg}, 5 candidates
+I/SP.AiAi ( 1451): Scheduling: download stopped, 0 started, 0 paused, 5 scheduled, 5 pending: manifests:kg_collections_table-21051103 * {W:C:I:l, bg}, manifests:text-classifier-annotator-272525175 * {W:C:I:l, bg}, manifests:text-classifier-actions-1140547708 * {W:C:I:l, bg}, manifests:text-classifier-langid-1941001461 * {W:C:I:l, bg}, manifests:spelling_correction-22110320 * {W:C:I:l, bg}
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+I/BugleRcsEngine( 3644): handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[253a54ab-2e1c]>Handler" thread_id=68 ]
+I/BugleRcsEngine( 3644): Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=60 ]
+I/ChimeraSrvcProxy( 1279): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+W/.gms.persistent( 1279): Large reply transaction of 1056768 bytes, interface descriptor , code 1
+I/BugleRcsEngine( 3644): No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=68 ]
+I/netd    (  358): tetherGetStats() -> {[]} <0.84ms>
+I/netd    (  358): tetherGetStats() -> {[]} <0.37ms>
+I/netd    (  358): bandwidthSetGlobalAlert(2097152) <0.06ms>
+I/SP.AiAi ( 1451): Sync for captions_i18n_v0_en-US succeeded in 11427 ms: {added: [asr_en-US_v3056, input_predictions_en-US_v4], removed: [asr_en-US_v3003], metadata: false
+I/SP.AiAi ( 1451): GC for 'captions_i18n_v0_en-US' (10) with ttl of 0 ms took 0 ms (0/0/0)
+I/AiAiNowPlaying( 1451): Superpacks changed. Refreshing FA controller
+I/AiAiCaptions( 1451): downloadSuperpack(): Sync of superpack 'captions_i18n_v0_en-US' version 20240604 was completed but currently using active version 20210623
+I/AiAiCaptions( 1451): downloadSuperpack(): Successfully downloaded superpack 'captions_i18n_v0_en-US' version 20240604.
+E/SP.Service.AiAi( 1451): captions_i18n_v0_en-US is opened by other clients. It will stay open until all clients close it.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+I/ChimeraPrvdrProxy( 1525): Shutting down chimera ContentProvider com.google.android.gms.reminders.provider.RemindersChimeraProvider
+I/Capacitor/Console( 2226): File: https://localhost/probe.js - Line 4 - Msg: ESSAI OK animation : coude
+I/netd    (  358): setProcSysNet(4, 2, wlan0, retrans_time_ms, 750) <0.04ms>
+I/netd    (  358): setProcSysNet(4, 2, wlan0, ucast_solicit, 10) <0.02ms>
+I/netd    (  358): setProcSysNet(6, 2, wlan0, retrans_time_ms, 750) <0.03ms>
+I/netd    (  358): setProcSysNet(6, 2, wlan0, ucast_solicit, 10) <0.07ms>
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+I/BugleRcsEngine( 3644): handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[253a54ab-2e1c]>Handler" thread_id=68 ]
+I/BugleRcsEngine( 3644): Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=60 ]
+I/BugleRcsEngine( 3644): No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=68 ]
+I/ChimeraSrvcProxy( 1279): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+W/.gms.persistent( 1279): Large reply transaction of 1056768 bytes, interface descriptor , code 1
+I/Capacitor/Console( 2226): File: https://localhost/probe.js - Line 4 - Msg: ESSAI VUE animation
+W/BpBinder( 4323): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+W/ProcessState( 4323): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+I/servicemanager(    0): Caller(pid=4323,uid=2000,sid=u:r:shell:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+I/hwservicemanager(  146): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+I/Gralloc4( 4323): mapper 4.x is not supported
+D/OomAdjuster(  557): Not killing cached processes
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+I/BugleRcsEngine( 3644): Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=60 ]
+I/BugleRcsEngine( 3644): handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[253a54ab-2e1c]>Handler" thread_id=68 ]
+I/ChimeraSrvcProxy( 1279): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+W/.gms.persistent( 1279): Large reply transaction of 1056768 bytes, interface descriptor , code 1
+I/BugleRcsEngine( 3644): No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=68 ]
+D/BoundBrokerSvc( 1525): onUnbind: Intent { act=com.google.android.gms.ocr.service.internal.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsInternalApiService }
+D/ActivityManager(  557): freezing 916 com.google.android.permissioncontroller
+D/InetDiagMessage(  557): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+D/InetDiagMessage(  557): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+D/InetDiagMessage(  557): Destroyed live tcp sockets for uids={10201} in 1ms
+I/BistoHotwordHelper( 1487): (REDACTED) getHotwordActive::active query: %s, watch: %s, devices connected: %s
+I/MediaFocusControl(  557): abandonAudioFocus() from uid/pid 10209/2226 clientId=android.media.AudioManager@d9875org.chromium.content.browser.AudioFocusDelegate@9bbc00a
+D/EGL_emulation( 2226): app_time_stats: avg=4444.50ms min=168.48ms max=8720.51ms count=2
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+I/BugleRcsEngine( 3644): Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=60 ]
+I/BugleRcsEngine( 3644): handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[253a54ab-2e1c]>Handler" thread_id=68 ]
+I/ChimeraSrvcProxy( 1279): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+W/.gms.persistent( 1279): Large reply transaction of 1056768 bytes, interface descriptor , code 1
+I/BugleRcsEngine( 3644): No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=68 ]
+I/Capacitor/Console( 2226): File: https://localhost/probe.js - Line 4 - Msg: ESSAI FIN 0
