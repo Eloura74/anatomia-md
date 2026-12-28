@@ -75,11 +75,7 @@ jobs:
 
   ios:
     defaults: { run: { shell: bash } } # bash de GitHub : -e et pipefail
-    # Deux sortes de Mac : GitHub en manque parfois, et abandonne au bout d'un quart d'heure d'attente. Un seul suffit.
-    strategy:
-      fail-fast: false
-      matrix: { mac: [macos-latest, macos-15-intel] }
-    runs-on: ${{ matrix.mac }}
+    runs-on: macos-latest # GitHub en manque parfois et abandonne au bout d'un quart d'heure : relancer. Le Mac Intel est trop lent.
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
@@ -116,7 +112,7 @@ jobs:
           node mobile/essai.mjs ios sortie/captures
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: 'AnatomiaMD-iPhone-${{ matrix.mac }}', path: sortie, retention-days: 30 }
+        with: { name: AnatomiaMD-iPhone, path: sortie, retention-days: 30 }
 
   # Branche de travail seulement : range les paquets et les captures dans une branche temporaire, effacee apres la livraison.
   remise:
