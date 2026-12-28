@@ -35,6 +35,17 @@
     const audio = await new AudioContext().decodeAudioData(await blob.arrayBuffer()).then(b => `decode ${b.duration.toFixed(1)} s`, e => `non decode par Web Audio (${e.name})`);
     return `${keys.length} textes, ${kind}, ${sound.duration.toFixed(1)} s, ${audio}`;
   });
+  for (const [file, types] of [['moi.caf', ['', 'audio/x-caf', 'audio/mp4']], ['ffmpeg.caf', ['', 'audio/x-caf']], ['opus.mp4', ['audio/mp4']], ['opus.webm', ['audio/webm']], ['aac.m4a', ['', 'audio/mp4']], ['ogg.opus', ['audio/ogg', 'audio/ogg; codecs=opus']]]) {
+    for (const type of [...types, 'direct', 'decode']) {
+      try {
+        const url = `essai-sons/${file}`, bytes = await (await fetch(url)).arrayBuffer();
+        if (type === 'decode') { say(`OK son ${file} decode ${(await new AudioContext().decodeAudioData(bytes)).duration}`); continue; }
+        const sound = new Audio(type === 'direct' ? url : URL.createObjectURL(new Blob([bytes], { type })));
+        await new Promise((done, fail) => { sound.onloadedmetadata = done; sound.onerror = () => fail(new Error(`erreur ${sound.error?.code}`)); setTimeout(() => fail(new Error('silence')), 8000); sound.load(); });
+        say(`OK son ${file} [${type}] ${sound.duration}`);
+      } catch (error) { say(`OK son ${file} [${type}] NON ${error.message || error.name}`); }
+    }
+  }
   await check('fichier', async () => {
     const ask = (method, options) => window.Capacitor.nativePromise('Filesystem', method, options);
     const at = { path: 'Anatomia MD/essai.txt', directory: window.Capacitor.getPlatform() === 'android' ? 'DOCUMENTS' : 'CACHE' };
