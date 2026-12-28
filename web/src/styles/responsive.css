@@ -51,5 +51,7 @@
   body:not(.studio) .compass { top: calc(110px * var(--zoom)); }
   #s-compass { left: auto; top: 116px; }
 }
-@media (max-width: 389px) { .actions button { padding: 6px 5px; } #top { gap: 6px; } }
+/* Telephones etroits : les deux groupes du haut tiennent sur une ligne. */
+@media (max-width: 411px) { .actions button { padding: 6px 5px; } #top { gap: 6px; } }
+@media (max-width: 389px) { .modes button { padding: 6px 7px; } .actions button { padding: 6px 3px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
