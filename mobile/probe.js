@@ -9,7 +9,7 @@
   };
   const until = async (test, what) => { for (let i = 0; i < 1500; i++) { if (test()) return; await wait(200); } throw new Error(what); };
   // Une capture du simulateur iPhone peut demander une demi-minute.
-  const view = async name => { await wait(2500); say(`VUE ${name}`); await wait(window.Capacitor.getPlatform() === 'ios' ? 40000 : 6000); };
+  const view = async name => { await wait(2500); say(`VUE ${name}`); await wait(window.Capacitor.getPlatform() === 'ios' ? 40000 : 15000); };
   window.addEventListener('error', e => { failed++; say(`ECHEC page : ${e.message}`); });
   window.addEventListener('unhandledrejection', e => { failed++; say(`ECHEC promesse : ${e.reason?.message || e.reason}`); });
   for (const [k, v] of [['anatomia.intro', '1'], ['anatomia.tutoriel', '{"vu":1}'], ['anatomia.corps.vu', '1']]) localStorage.setItem(k, v);
@@ -45,7 +45,19 @@
     if (atob(data) !== 'bonjour') throw new Error(`relu : ${data}`);
     return uri;
   });
-  await check('organe', async () => { await window.atlas.setMode('studio', 'foie'); await until(() => window.atlas.studio.organ?.id === 'foie', 'foie absent'); await until(() => document.getElementById('studio-loading').hidden, 'foie non charge'); return 'foie ouvert'; });
+  await check('organe', async () => { await window.atlas.setMode('studio', 'foie'); await until(() => window.atlas.studio.organ?.id === 'foie', 'foie absent'); await until(() => document.getElementById('studio-loading').hidden, 'foie non charge');
+    // Dessine pour de bon : part de l'image couverte par l'organe.
+    const { viewer } = window.atlas.studio;
+    await until(() => !viewer.flight, 'la vue bouge encore');
+    viewer.render(true);
+    const c = document.createElement('canvas'); c.width = 200; c.height = 200;
+    const g = c.getContext('2d'); g.drawImage(viewer.canvas, 0, 0, 200, 200);
+    const d = g.getImageData(0, 0, 200, 200).data; let n = 0;
+    for (let i = 3; i < d.length; i += 4) if (d[i] > 200) n++;
+    const share = Math.round(n / 400), title = document.getElementById('studio-title').textContent;
+    if (title !== 'Foie' || share < 8) throw new Error(`« ${title} », ${share} % de l'image`);
+    return `${title}, ${share} % de l'image`;
+  });
   await view('foie');
   await check('gravure', async () => { await window.atlas.setMode('body'); window.atlas.prefs.set('render', 'gravure'); return 'choisie'; });
   await view('gravure');
