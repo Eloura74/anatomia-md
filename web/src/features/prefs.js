@@ -2,7 +2,7 @@
 import { STAGES } from '../engine/stages.js';
 
 const KEY = 'anatomia.prefs';
-const DEFAULTS = { ui: 'sombre', stage: 'graphite', quality: 'auto', text: 'normal', render: 'classic', still: 'photo', light: 'studio', lens: 'net' };
+const DEFAULTS = { ui: 'sombre', stage: 'graphite', quality: 'auto', text: 'normal', render: 'classic', still: 'photo', light: 'studio', lens: 'net', names: 'fr' };
 const system = window.matchMedia('(prefers-color-scheme: light)');
 
 export function createPrefs({ onChange }) {

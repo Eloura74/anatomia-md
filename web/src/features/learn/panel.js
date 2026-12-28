@@ -18,6 +18,7 @@ import { openTab } from '../physiology/understand.js';
 import { openSlices } from '../slices/panel.js';
 import { addCommands } from '../commands.js';
 import { forget, mastered, mistakes, noteAnswer, noteStage, onProgress, progress } from './progress.js';
+import { bindSeance, renderSeance } from './seance.js';
 import { understanding } from './questions.js';
 
 const STAGES = [['decouvrir', 'Découvrir'], ['bouger', 'Voir bouger'], ['reconnaitre', 'Reconnaître'], ['comprendre', 'Comprendre']];
@@ -57,7 +58,7 @@ function questionsFor(path) {
   const all = app.meta.links.filter(Boolean);
   const boneName = base => {
     const part = conceptByName.get(`right ${base}`) || conceptByName.get(base) || conceptByName.get(base.replace(/ of foot$/, ' of right foot'));
-    return part ? label(part).replace(/ droite?$/, '') : null;
+    return part ? label(part).replace(/ droite?$|^Right /, '') : null;
   };
   const bones = [...new Set(all.flatMap(l => l.insertion))].filter(boneName);
   return understanding(items(path), { nerves: [...new Set(all.flatMap(l => l.nerves))], bones, boneName });
@@ -144,6 +145,7 @@ function caseRows(done) {
 function render() {
   const { structures: known, paths, cases } = progress();
   stats(known);
+  renderSeance();
   $('learn-cases').replaceChildren(...caseRows(cases));
   $('learn-paths-title').hidden = !app.meta.paths.length;
   $('learn-paths').replaceChildren(...app.meta.paths.map(p => pathRow(p, paths[p.id] || {})));
@@ -169,6 +171,7 @@ export function bindLearn() {
   $('learn-name').onclick = () => drill('name');
   $('learn-find').onclick = () => drill('find');
   $('learn-slices').onclick = () => { $('learn').close(); openSlices(); toast('Dans l’atlas de coupes, touchez « M’exercer sur cette coupe ».'); };
+  bindSeance(hooksFor);
   $('btn-learn').onclick = open;
   $('learn-review').onclick = async () => { $('learn').close(); await setMode('body'); startRevision(); };
   $('learn-forget').onclick = e => {

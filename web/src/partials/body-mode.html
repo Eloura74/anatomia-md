@@ -9,7 +9,19 @@
 
 <aside id="info" class="panel">
   <button id="info-close" class="close" aria-label="Fermer la fiche">×</button>
+  <div id="answer" hidden aria-live="polite">
+    <form id="answer-form" class="ask"><input id="answer-q" type="text" autocomplete="off" enterkeyhint="search" aria-label="Votre question"><button class="primary" aria-label="Poser la question">Demander</button></form>
+    <h3 id="answer-title"></h3>
+    <div id="answer-lines"></div>
+    <p id="answer-note" class="hint"></p>
+    <div id="answer-others" class="chips"></div>
+    <p id="answer-source" class="source"></p>
+    <p id="answer-origin" class="meta">Réponse tirée mot pour mot des fiches de l’application, non relues par un professionnel de santé.</p>
+    <button id="answer-close" class="wide">Revenir au corps entier</button>
+  </div>
   <div id="welcome">
+    <form id="ask-form" class="ask"><input id="ask-q" type="text" autocomplete="off" enterkeyhint="search" placeholder="Votre question…" aria-label="Poser une question d’anatomie"><button class="primary">Demander</button></form>
+    <div id="ask-examples" class="chips"></div>
     <div id="home-tabs" role="tablist" aria-label="Que voulez-vous faire ?">
       <button role="tab" id="tab-explorer" aria-controls="home-explorer" data-home="explorer"><strong>Explorer</strong><small>Visites, coupes, comparaison</small></button>
       <button role="tab" id="tab-mouvement" aria-controls="home-mouvement" data-home="mouvement"><strong>Voir en mouvement</strong><small>Fonctions et articulations</small></button>
@@ -45,7 +57,8 @@
     </section>
     <section id="home-apprendre" role="tabpanel" aria-labelledby="tab-apprendre" hidden>
       <div class="stack">
-        <button id="btn-learn" class="wide primary">Parcours et progression</button>
+        <button id="btn-seance" class="wide primary">Séance du jour</button>
+        <button id="btn-learn" class="wide">Parcours et progression</button>
         <button id="btn-revision" class="wide" hidden></button>
         <button id="btn-quiz-find" class="wide">Localiser une structure</button>
         <button id="btn-quiz-name" class="wide">Nommer la structure montrée</button>

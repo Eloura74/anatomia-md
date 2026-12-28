@@ -9,7 +9,9 @@ import { Viewer } from './engine/viewer.js';
 import { buildConcepts, concepts } from './body/concepts.js';
 import { refresh } from './body/visibility.js';
 import { bindSystems, preset } from './body/systems.js';
-import { bindSheet, choose, isolate, reset } from './body/selection.js';
+import { names } from './core/text.js';
+import { bindBackup } from './features/backup.js';
+import { bindSheet, showSheet, choose, isolate, reset } from './body/selection.js';
 import { bindSearch } from './body/search.js';
 import { bindTours, startTour } from './body/tours.js';
 import { bindExercises, startQuiz } from './body/exercise.js';
@@ -40,6 +42,7 @@ import { bindXR, startXR, xrSession } from './features/xr/session.js';
 import { bindRevision } from './features/revision.js';
 import { bindSpeech } from './features/speech.js';
 import { bindRelations, showNerve } from './features/relations.js';
+import { bindAsk, ask } from './features/ask/panel.js';
 import { bindLearn } from './features/learn/panel.js';
 import { bindTutorial, startTutorial } from './features/tutorial/player.js';
 import { bindSlices, slicePoint, sliceState } from './features/slices/panel.js';
@@ -70,10 +73,19 @@ function setupPrefs() {
   app.prefs = createPrefs({
     onChange(prefs, changed) {
       for (const v of viewers()) applyLook(v, prefs, changed);
+      names.en = prefs.names === 'en';
+      if (changed === 'names') renamed();
       if (changed === 'text') { scheduleLabels(); app.studio?.scheduleLabels(); }
     },
   });
   app.prefs.apply();
+}
+// Changement de langue des noms : ce qui est affiche est reecrit sur place.
+function renamed() {
+  document.documentElement.dataset.names = names.en ? 'en' : 'fr';
+  if (state.concept) showSheet(state.concept);
+  scheduleLabels();
+  app.studio?.renamed();
 }
 function applyLook(viewer, prefs, changed) {
   if (!changed || changed === 'stage') viewer.setStage(prefs.stage);
@@ -117,10 +129,12 @@ function bindUi() {
   bindLinks();
   bindCompare();
   bindRelations();
+  bindAsk();
   bindLearn();
   bindTutorial();
   bindPerformance();
   bindMinute();
+  bindBackup();
   $('btn-capture').onclick = capture;
   $('btn-help').onclick = () => $('help').showModal();
   $('btn-share').onclick = shareCurrentView;
@@ -206,7 +220,7 @@ async function main() {
   // Acces pour les essais automatises.
   window.atlas = {
     state, viewer: app.viewer, concepts, choose, startTour, startQuiz, preset, PRESETS, refresh, isolate, reset, sliceState, slicePoint,
-    studio: app.studio, setMode, quiz, account: app.account, prefs: app.prefs, startPhysiology, showNerve, startTutorial, startCompare, compareState, runMinute, sceneNow, openPlate, meta: app.meta, startXR, xrSession,
+    studio: app.studio, setMode, quiz, account: app.account, prefs: app.prefs, startPhysiology, showNerve, ask, startTutorial, startCompare, compareState, runMinute, sceneNow, openPlate, meta: app.meta, startXR, xrSession,
   };
 
   const inClass = bindClasse(); // seulement avec une adresse de classe

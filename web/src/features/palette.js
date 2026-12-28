@@ -4,6 +4,8 @@ import { fold, label, score } from '../core/text.js';
 import { setMode } from '../body/modes.js';
 import { choose } from '../body/selection.js';
 import { rank } from '../body/search.js';
+import { looksAsked } from './ask/answer.js';
+import { ask } from './ask/panel.js';
 import { allCommands } from './commands.js';
 
 let shown = [], cursor = 0;
@@ -15,7 +17,8 @@ function matches(query) {
   const found = commands.map(c => [Math.max(score(fold(c.title), q), score(fold(`${c.group} ${c.keywords || ''} ${c.title}`), q) - 0.5), c])
     .filter(([value]) => value > 0).sort((a, b) => b[0] - a[0]).map(r => r[1]);
   const structures = rank(query, 8).map(c => ({ group: 'Structure', title: label(c), run: async () => { await setMode('body'); choose(c); } }));
-  return [...found.slice(0, 20), ...structures];
+  const asked = looksAsked(query) ? [{ group: 'Question', title: `Demander : ${query.trim()}`, run: () => ask(query) }] : [];
+  return [...asked, ...found.slice(0, 20), ...structures];
 }
 
 function render() {

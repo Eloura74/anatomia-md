@@ -140,7 +140,7 @@ export function narrate(items) {
   });
 }
 
-const nameItems = node => nameParts(node.textContent).map(text => ({ text, node }));
+const nameItems = node => nameParts(node.dataset.fr || node.textContent).map(text => ({ text, node }));
 const cardItems = () => [...nameItems($('name')), ...[...$('card').querySelectorAll('.lead, dt, dd, li')].map(node => ({ text: node.textContent, node }))];
 
 export function bindSpeech() {

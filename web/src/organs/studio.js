@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { anatomyCard, anatomyNodes } from '../body/fiche.js';
 import { $, isSmall } from '../core/dom.js';
-import { fold, label as nameOf } from '../core/text.js';
+import { fold, french, label as nameOf, names } from '../core/text.js';
 import { spread } from '../engine/layout.js';
 import { drawLabels as placeLabels } from '../engine/labels.js';
 import { StudioViewer } from './viewer.js';
@@ -187,8 +187,9 @@ export function createStudio({ catalog, cards, loadOrgan, toast, save, quiz, loc
     if (first === undefined) return;
     const part = organ.parts[first];
     $('picked-name').textContent = state.selection.size > 1 ? `${state.selection.size} structures` : nameOf(part);
+    $('picked-name').dataset.fr = state.selection.size > 1 ? '' : french(part);
     $('picked-latin').textContent = state.selection.size > 1 ? '' : part.unverified
-      ? `Le modèle source la nomme « ${part.origin} », ce que sa position contredit. Nom à faire valider.` : part.en;
+      ? `Le modèle source la nomme « ${part.origin} », ce que sa position contredit. Nom à faire valider.` : names.en ? french(part) : part.en;
     const card = state.selection.size === 1 ? anatomyCard(part.en) : null;
     $('picked-card').replaceChildren(...(card ? anatomyNodes(card) : []));
   }
@@ -414,6 +415,7 @@ export function createStudio({ catalog, cards, loadOrgan, toast, save, quiz, loc
 
   return {
     snapshot, restore, subject, renderList, scheduleLabels,
+    renamed() { if (organ) { renderParts(); refresh(); showPicked(); scheduleLabels(); } },
     watch(next) { watcher = next; if (organ) { watcher.organ(organ); showPicked(); } },
     show() {
       ensureViewer();

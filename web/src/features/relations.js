@@ -17,7 +17,7 @@ const sideOf = en => en.match(/\b(left|right)\b/)?.[1] || '';
 const chip = c => el('button', label(c), { onclick: () => choose(c) });
 let muscles = null; // concepts musculaires, avec le numero de leur fiche
 
-function allMuscles() {
+export function allMuscles() {
   if (muscles) return muscles;
   const { index } = app.meta.muscles;
   muscles = concepts.flatMap(concept => {

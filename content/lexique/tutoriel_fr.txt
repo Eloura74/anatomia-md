@@ -11,6 +11,7 @@ relations | Suivez les relations | Os d'attache, nerf, mouvement : cliquez sur u
 isoler | Isolez-la | « Isoler » ne garde que la structure choisie. Un double clic sur le corps fait la même chose.
 focus | Gardez les voisines | « Focus » montre la structure pleine et ses voisines immédiates en transparence. « Sur une coupe » ouvre la tranche à sa hauteur.
 chercher | Cherchez par le nom | Écrivez un nom en français ou en anglais, par exemple « fémur ». La recherche regarde aussi dans le texte des fiches.
+demander | Posez une question | « Qui fléchit le genou ? », « Quel nerf commande le deltoïde ? » : la réponse vient des fiches et se montre sur le corps.
 @interieur | Voir à l'intérieur
 systemes | Changez de système | Squelette, organes, vaisseaux : choisissez une vue toute faite, ou réglez chaque système dans la liste.
 couper | Coupez le corps | Ouvrez « Coupe », choisissez un plan, puis déplacez et inclinez la coupe.
@@ -35,6 +36,7 @@ atelier-outils | Les outils de l'atelier | Rendez les enveloppes transparentes, 
 @apprendre | Apprendre
 parcours | Suivez un parcours | Six parcours en quatre étapes : découvrir, voir bouger, reconnaître, comprendre. Votre progression reste sur cet appareil.
 exercice | Exercez-vous | Localisez ou nommez dix structures. Vos erreurs reviennent plus tard, de moins en moins souvent.
+seance | Faites la séance du jour | Dix questions choisies pour vous : ce qui est à revoir, vos erreurs, puis des structures nouvelles.
 reviser | Ciblez vos révisions | Dans « Parcours et progression », choisissez un système, une région et une difficulté. Le bilan ne compte que vos vraies réponses.
 @rendu | Changer de rendu
 hologramme | Passez en hologramme | Ce bouton, ou la touche O, change tout le rendu.
@@ -43,6 +45,7 @@ apparence | Réglez l'image | Gravure, rayons X, éclairage, fond, taille du tex
 cours | Composez un cours | Enregistrez des vues, ajoutez-y une animation, des annotations ou une question, puis présentez-les en plein écran.
 partager | Partagez une vue | Un lien ou un QR code rouvre exactement ce que vous voyez.
 image | Gardez une image | Enregistrez l'image affichée. Une fiche peut aussi s'imprimer ou devenir un PDF.
+donnees | Emportez vos données | Dans « Apparence », enregistrez votre progression et vos notes dans un fichier, puis restaurez-le sur un autre appareil.
 planche | Imprimez une planche | La vue du moment devient une page légendée, en PDF ou en image. La version muette remplace les noms par des lignes à remplir, avec le corrigé.
 examen | Préparez un examen | Composez un sujet, puis lancez-le en classe : les élèves rejoignent avec un QR code, sur le même réseau.
 @plus | Aller plus loin

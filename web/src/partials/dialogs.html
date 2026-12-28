@@ -50,13 +50,14 @@
   <dl>
     <dt>Glisser</dt><dd>tourner</dd><dt>Clic droit + glisser, ou deux doigts</dt><dd>déplacer</dd>
     <dt>Molette ou pincement</dt><dd>zoomer vers le curseur</dd><dt>Clic · Ctrl + clic</dt><dd>sélectionner · ajouter</dd>
-    <dt>Double clic</dt><dd>isoler</dd><dt>/ </dt><dd>rechercher</dd><dt>I · H · F</dt><dd>isoler · masquer · centrer</dd>
+    <dt>Double clic</dt><dd>isoler</dd><dt>/ </dt><dd>rechercher ou poser une question</dd><dt>I · H · F</dt><dd>isoler · masquer · centrer</dd>
     <dt>T · M</dt><dd>étiquettes · mesurer</dd><dt>1 à 5</dt><dd>face, dos, profils, dessus</dd>
     <dt>O</dt><dd>hologramme</dd><dt>Ctrl + K</dt><dd>toutes les commandes</dd>
     <dt>Espace · Échap</dt><dd>étape suivante · quitter</dd><dt>Ctrl + Z</dt><dd>annuler</dd>
     <dt>Tranches</dt><dd>molette : changer de niveau · Maj + molette : loupe</dd><dt>Sonde</dt><dd>toucher un point : ce qu’on traverse dans l’axe du regard</dd>
   </dl>
   <h3>Sources et limites</h3>
+  <p>Questions : l’application reconnaît une structure, un nerf ou un mouvement, puis recopie la phrase de la fiche. Elle ne rédige pas de réponse et n’envoie rien. Sans fiche, elle le dit.</p>
   <p>Fiches de muscles : relevées automatiquement de H. Gray, <i>Anatomy of the Human Body</i> (1918, domaine public), traduites, comparées par une IA à des sources modernes citées sur la fiche et corrigées au besoin, et non relues par un professionnel. Fiches d'anatomie : rédigées par une IA d'après le manuel OpenStax <i>Anatomy and Physiology 2e</i> et l'ontologie Uberon, sources citées sur chaque fiche, non relues. Animations et fiches d'organes : comparées par une IA à StatPearls. Repères et voisins : mesurés sur le modèle 3D. Physiologie : illustration simplifiée.</p>
   <p>Modèles : <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">BodyParts3D</a> version 3.0, © The Database Center for Life Science, licence
   <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC BY-SA 2.1 Japon</a>, copie obtenue via
@@ -82,6 +83,7 @@
 <dialog id="learn" aria-labelledby="learn-title">
   <h3 id="learn-title">Apprendre</h3>
   <p id="learn-summary"></p>
+  <div class="row" id="learn-day"><button id="learn-seance" class="primary">Séance du jour</button><p id="learn-seance-text"></p></div>
   <button id="learn-review" class="primary" hidden></button>
   <h4>Réviser un système</h4>
   <div class="row" id="learn-target"><select id="learn-system" aria-label="Système à réviser"></select><select id="learn-side" aria-label="Région"><option value="">Tout le corps</option><option value="haut">Tête et cou</option><option value="tronc">Tronc</option><option value="bras">Membres supérieurs</option><option value="jambe">Membres inférieurs</option></select><select id="learn-level" aria-label="Difficulté"><option value="2">Facile</option><option value="3" selected>Moyen</option><option value="5">Difficile</option></select></div>

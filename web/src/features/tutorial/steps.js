@@ -9,6 +9,7 @@ import { preset } from '../../body/systems.js';
 import { refresh } from '../../body/visibility.js';
 import { inStudio, popover, setMode, syncClip } from '../../body/modes.js';
 import { PRESETS } from '../../core/app.js';
+import { ask } from '../ask/panel.js';
 import { quiz } from '../quiz.js';
 import { startPhysiology } from '../physiology/player.js';
 import { startCompare } from '../compare/panel.js';
@@ -37,6 +38,7 @@ export const STEPS = {
     target: '.search', before: s => { s.concept = state.concept; }, done: s => state.concept && state.concept !== s.concept && !$('q').matches(':focus'),
     show: () => { $('q').value = 'fémur'; $('q').dispatchEvent(new Event('input')); setTimeout(() => pick('right femur'), 900); },
   },
+  demander: { target: '#q', before: () => { if (!isSmall()) { $('answer').hidden = true; } }, done: () => !$('answer').hidden, show: () => ask('Qui fléchit le genou ?') },
   systemes: { target: '#presets', before: s => { if (isSmall()) $('systems').classList.add('open'); s.layers = state.layers.join(); }, done: s => state.layers.join() !== s.layers, show: () => preset(PRESETS[1]) },
   couper: { target: '#btn-clip', done: () => !!state.clip.axis, show: () => { if ($('pop-clip').hidden) popover('pop-clip'); state.clip.axis = 2; syncClip(); refresh(); } },
   tranches: { target: '#btn-slices', done: shown('slices'), show: click('btn-slices') },
@@ -60,12 +62,14 @@ export const STEPS = {
   'atelier-outils': { target: '#studio-dock', studio: true, before: () => { if (!inStudio()) return setMode('studio'); } },
   parcours: { target: '#btn-learn', before: home, done: opened('learn'), show: click('btn-learn') },
   exercice: { target: '#btn-quiz-find', before: home, done: () => quiz.active, show: click('btn-quiz-name') },
+  seance: { target: '#btn-seance', before: home, done: () => quiz.active, show: click('btn-seance') },
   reviser: { target: '#btn-learn', before: home, done: opened('learn'), show: click('btn-learn') },
   hologramme: { target: '#btn-holo', before: s => { s.render = app.prefs.get().render; }, done: s => app.prefs.get().render !== s.render, show: click('btn-holo'), after: s => app.prefs.set('render', s.render) },
   apparence: { target: '#btn-look', done: shown('prefs'), show: click('btn-look') },
   cours: { target: '#btn-lessons', done: shown('lesson'), show: click('btn-lessons') },
   partager: { target: '#btn-share', done: opened('share'), show: click('btn-share') },
   image: { target: '#btn-capture' },
+  donnees: { target: '#btn-look', before: () => { if ($('prefs').hidden) $('btn-look').click(); $('data-save').scrollIntoView({ block: 'center' }); } },
   planche: { target: '#btn-plate', done: opened('plate'), show: click('btn-plate') },
   examen: { target: '#open-exam', before: home, done: shown('exam-editor'), show: click('open-exam') },
   corps: { target: '.sexes' },

@@ -53,12 +53,19 @@ export function searchCards(query, skip = new Set(), limit = 8) {
   return found.sort((a, b) => b.count - a.count || a.concept.els.length - b.concept.els.length).slice(0, limit);
 }
 
-let ranked = [], snippets = [], cursor = 0;
+// Une question ne se cherche pas, elle se pose : features/ask le branche ici.
+let asker = null;
+export const onQuestion = fn => { asker = fn; };
+
+let ranked = [], snippets = [], cursor = 0, question = '';
 function search(query) {
   const named = rank(query);
   const inText = searchCards(query, new Set(named.map(c => c.en)));
   ranked = [...named, ...inText.map(t => t.concept)];
   snippets = [...named.map(() => null), ...inText.map(t => t.line)];
+  question = asker?.test(query) ? query.trim() : '';
+  // Entree pose la question ; les structures trouvees restent dessous.
+  if (question) { ranked.unshift(null); snippets.unshift(null); }
   cursor = 0;
   render(query.trim());
 }
@@ -69,7 +76,8 @@ function render(query) {
     const item = el('li', null, { onmousedown: e => { e.preventDefault(); pick(n); } });
     item.setAttribute('role', 'option');
     item.setAttribute('aria-selected', n === cursor);
-    if (snippets[n]) {
+    if (!c) { item.className = 'question'; item.append(el('span', `Demander : ${question}`), el('small', 'Réponse tirée des fiches')); }
+    else if (snippets[n]) {
       item.className = 'in-card';
       item.append(el('span', label(c)), el('small', snippets[n]));
     } else item.append(el('span', label(c)), el('small', c.fr ? c.en : ''));
@@ -82,6 +90,7 @@ function render(query) {
 }
 function pick(n) {
   const concept = ranked[n];
+  if (question && n === 0) { $('results').hidden = true; asker.run(question); return; }
   if (!concept) return;
   $('results').hidden = true;
   $('q').value = label(concept);

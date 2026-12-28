@@ -9,7 +9,7 @@
     <button data-sex="f" title="Corps féminin (partiel)">Femme</button>
   </div>
   <div class="search">
-    <input id="q" type="search" placeholder="Rechercher : cœur, fémur, grand pectoral…" autocomplete="off" aria-label="Rechercher une structure">
+    <input id="q" type="search" placeholder="Rechercher ou demander…" autocomplete="off" aria-label="Rechercher une structure ou poser une question">
     <kbd>/</kbd>
     <ul id="results" role="listbox" hidden></ul>
   </div>
@@ -48,6 +48,14 @@
   <div id="perf-result" role="status" hidden></div>
   <h2>Taille du texte</h2>
   <div class="seg" data-pref="text"><button data-value="normal">Normale</button><button data-value="grand">Grande</button><button data-value="amphi">Amphi</button></div>
+  <h2>Noms des structures</h2>
+  <div class="seg" data-pref="names"><button data-value="fr">Français</button><button data-value="en" title="Noms du jeu de données d’origine ; les fiches restent en français">Anglais</button></div>
+  <h2>Mes données</h2>
+  <p class="hint">Progression, notes, cours, examens et réglages, dans un fichier à ouvrir sur un autre appareil.</p>
+  <div class="row"><button id="data-save">Enregistrer</button><button id="data-open">Restaurer…</button></div>
+  <input id="data-file" type="file" accept=".json,application/json" hidden aria-label="Fichier de sauvegarde">
+  <div id="data-confirm" hidden><p id="data-text"></p><div class="row"><button id="data-yes" class="primary">Remplacer mes données</button><button id="data-no">Annuler</button></div></div>
+  <button id="data-undo" class="link" hidden>Revenir aux données d’avant la restauration</button>
   <button id="btn-install" class="wide" hidden>Installer l'application</button>
   <p class="hint">Ces réglages restent sur cet appareil.</p>
 </div>
