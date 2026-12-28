@@ -3,10 +3,13 @@
 // Rien n'est envoye a un serveur : les voix hebergees en ligne sont ecartees.
 import { $, el } from '../core/dom.js';
 import { read, write } from '../core/store.js';
+import { platform } from '../core/native.js';
 import { sheetExtensions } from '../body/selection.js';
 import { nameParts, voiceKey, spoken } from '../../../shared/voice-key.mjs';
 
 const KEY = 'anatomia.voix';
+// iOS ne lit l'Opus que dans son propre conteneur : l'application iPhone emporte les memes sons, reemballes.
+const EXT = platform === 'ios' ? 'caf' : 'opus';
 const RATES = [1, 1.25, 1.5, 0.85];
 const synth = window.speechSynthesis;
 const settings = { rate: 1, sound: true, ...read(KEY, {}) };
@@ -79,7 +82,7 @@ export function voiceTrack() {
 
 // Le fichier est lu en entier puis joue : le cache hors ligne ne garde pas les lectures partielles.
 async function clip(key, mine) {
-  const response = await fetch(`voice/${key}.opus?v=1`);
+  const response = await fetch(`voice/${key}.${EXT}?v=1`);
   if (!response.ok) throw new Error(`son ${response.status}`);
   const blob = await response.blob();
   if (mine !== turn) return;

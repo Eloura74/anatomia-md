@@ -2,22 +2,14 @@
 import { female } from '../body/sex.js';
 import { app } from '../core/app.js';
 import { el } from '../core/dom.js';
+import { saveBlob } from '../core/save.js';
 import { toast } from '../core/toast.js';
 import { inStudio } from '../body/modes.js';
 
 // Enregistre un fichier, dans l'application comme dans le navigateur.
 export async function saveFile(blob, filename, done) {
   try {
-    if (window.claude) {
-      const downloads = await window.claude.use('downloads');
-      if (!downloads) return toast('Le téléchargement n’est pas disponible dans cette vue.');
-      await downloads.save({ filename, data: blob });
-    } else {
-      const url = URL.createObjectURL(blob);
-      el('a', null, { href: url, download: filename }).click();
-      setTimeout(() => URL.revokeObjectURL(url), 4000);
-    }
-    toast(done);
+    if (await saveBlob(blob, filename)) toast(done);
   } catch {
     toast('Fichier non enregistré.');
   }

@@ -1,6 +1,6 @@
 // Liens de vue : tout l'affichage tient dans le fragment de l'adresse, rien n'est envoye a un serveur.
 import qrcode from 'qrcode-generator';
-import { desktop } from '../data/loader.js';
+import { installed } from '../data/loader.js';
 
 const round = n => Math.round(n * 1000) / 1000;
 
@@ -33,7 +33,7 @@ export function drawQr(canvas, text) {
 
 export function showShare(view, toast, description) {
   const dialog = document.getElementById('share');
-  const online = !desktop && (location.protocol === 'https:' || location.protocol === 'http:');
+  const online = !installed && (location.protocol === 'https:' || location.protocol === 'http:');
   const url = `${location.href.split('#')[0]}#${encodeView(view)}`;
   const input = document.getElementById('share-url');
   input.value = url;
@@ -47,7 +47,7 @@ export function showShare(view, toast, description) {
     try { drawQr(document.getElementById('qr'), url); } catch { document.getElementById('qr').hidden = true; }
   }
   document.getElementById('share-note').textContent = !online
-    ? 'Version installée : ce lien ne fonctionne que sur cet ordinateur. Utilisez la version en ligne pour partager avec une classe.'
+    ? 'Version installée : ce lien ne fonctionne que sur cet appareil. Utilisez la version en ligne pour partager avec une classe.'
     : scannable ? '' : 'Lien trop long pour un QR code : copiez-le ou exportez le cours en fichier.';
   document.getElementById('share-copy').onclick = async () => {
     try { await navigator.clipboard.writeText(url); } catch { input.select(); document.execCommand('copy'); }

@@ -1,5 +1,6 @@
 // Cours : une suite de vues commentees. L'enseignant compose, presente, partage par lien ou fichier.
 import { $, el } from '../core/dom.js';
+import { saveBlob } from '../core/save.js';
 import { read, write } from '../core/store.js';
 import { toast } from '../core/toast.js';
 import { closePopovers, leaveModes, inStudio } from '../body/modes.js';
@@ -195,9 +196,7 @@ export async function receiveLink(code) {
 
 function exportFile() {
   const blob = new Blob([JSON.stringify(lesson(), null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  el('a', null, { href: url, download: `cours-${lesson().title.replace(/[^\p{L}\p{N}]+/gu, '-').toLowerCase()}.json` }).click();
-  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  saveBlob(blob, `cours-${lesson().title.replace(/[^\p{L}\p{N}]+/gu, '-').toLowerCase()}.json`);
 }
 
 export function bindLessons() {

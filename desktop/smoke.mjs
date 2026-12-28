@@ -51,6 +51,14 @@ note('Corps feminin', `${female.parts} pieces`);
 await page.waitForTimeout(3000);
 await shot('2-femme');
 
+// Chaque organe doit etre dans l'application : jusqu'a la 4.2.0, douze sur quinze n'etaient pas copies.
+const organs = await page.evaluate(async () => {
+  const list = (await (await fetch('data/organs.json')).json()).organs, missing = [];
+  for (const o of list) { const r = await fetch(o.premium ? `api/organ?id=${o.id}` : `data/organ_${o.id}.bin`); if (!r.ok || (await r.arrayBuffer()).byteLength < 50_000) missing.push(o.id); }
+  return { total: list.length, missing };
+});
+assert.deepEqual(organs.missing, [], 'organes absents de l’application');
+note('Organes', `${organs.total} sur ${organs.total}`);
 await page.evaluate(() => window.atlas.setMode('studio', 'coeur'));
 await page.waitForFunction(() => window.atlas.studio.organ?.id === 'coeur', null, { timeout: 180_000 });
 await page.waitForTimeout(3000);

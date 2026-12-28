@@ -1,0 +1,11 @@
+{
+  "appId": "fr.anatomiamd.atlas",
+  "appName": "Anatomia MD",
+  "webDir": "www",
+  "backgroundColor": "#0a0e14",
+  "server": { "errorPath": "ancien.html" },
+  "android": { "minWebViewVersion": 100 },
+  "plugins": {
+    "SystemBars": { "insetsHandling": "native", "style": "DARK" }
+  }
+}

@@ -1,3 +1,5 @@
+import { native } from '../core/native.js';
+
 // Comptes et offres. Rien n'apparait tant que le serveur ne declare pas ces fonctions.
 const SESSION = 'anatomia.session';
 const $ = id => document.getElementById(id);
@@ -23,7 +25,7 @@ const MESSAGES = {
 
 export async function createAccount({ toast, onPlan }) {
   const off = { config: { accounts: false, paid: false, contact: null }, plan: 'free', locked: () => false, open() {}, offers() {} };
-  if (!location.protocol.startsWith('http') || document.getElementById('data-atlas')) return off;
+  if (native || !location.protocol.startsWith('http') || document.getElementById('data-atlas')) return off;
   let config;
   try {
     const response = await fetch('api/config', { headers: { accept: 'application/json' } });

@@ -46,6 +46,7 @@ import { bindSlices, slicePoint, sliceState } from './features/slices/panel.js';
 import { bindProbe } from './features/probe/panel.js';
 import { bindLens } from './features/lens.js';
 import { bindPlate, openPlate } from './features/plate/panel.js';
+import { bindNative } from './features/native.js';
 import { bindPrint } from './features/print.js';
 import { bindEditor } from './features/exam/editor.js';
 import { bindLinks } from './features/links.js';
@@ -109,6 +110,7 @@ function bindUi() {
   bindPrint();
   bindLens();
   bindPlate();
+  bindNative();
   bindEditor();
   bindPhysiology();
   bindHome();

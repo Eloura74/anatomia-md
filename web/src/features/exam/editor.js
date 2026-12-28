@@ -1,6 +1,7 @@
 // Preparer un examen : le professeur regle la vue, choisit une structure, ajoute la question.
 import { app, state } from '../../core/app.js';
 import { $, el } from '../../core/dom.js';
+import { saveBlob } from '../../core/save.js';
 import { read, write } from '../../core/store.js';
 import { toast } from '../../core/toast.js';
 import { label } from '../../core/text.js';
@@ -218,9 +219,7 @@ function tryIt() {
 }
 
 function exportFile() {
-  const url = URL.createObjectURL(new Blob([JSON.stringify(exam(), null, 2)], { type: 'application/json' }));
-  el('a', null, { href: url, download: `examen-${exam().title.replace(/[^\p{L}\p{N}]+/gu, '-').toLowerCase()}.json` }).click();
-  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  saveBlob(new Blob([JSON.stringify(exam(), null, 2)], { type: 'application/json' }), `examen-${exam().title.replace(/[^\p{L}\p{N}]+/gu, '-').toLowerCase()}.json`);
   toast('Ce fichier contient les réponses : gardez-le pour vous.');
 }
 

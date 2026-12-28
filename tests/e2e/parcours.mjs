@@ -8,11 +8,12 @@ const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const ARGS = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
 
-export async function session({ width = 1100, height = 720 } = {}) {
+export async function session({ width = 1100, height = 720, touch = false, init } = {}) {
   const server = createServer({});
   await new Promise(done => server.listen(0, done));
   const browser = await chromium.launch({ args: ARGS });
-  const context = await browser.newContext({ viewport: { width, height } });
+  const context = await browser.newContext({ viewport: { width, height }, hasTouch: touch });
+  if (init) await context.addInitScript(init);
   // Qualite economique : le rendu logiciel des essais est lent.
   await context.addInitScript(() => { try { if (!localStorage.getItem('anatomia.prefs')) localStorage.setItem('anatomia.prefs', '{"quality":"eco"}'); } catch {} });
   const page = await context.newPage();

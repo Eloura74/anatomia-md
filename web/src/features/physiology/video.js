@@ -2,6 +2,7 @@
 // sur l'appareil pendant la lecture. Rien n'est envoye.
 import { app } from '../../core/app.js';
 import { $, el } from '../../core/dom.js';
+import { saveBlob } from '../../core/save.js';
 import { toast } from '../../core/toast.js';
 import { inStudio } from '../../body/modes.js';
 import { female } from '../../body/sex.js';
@@ -80,10 +81,9 @@ export async function record() {
   if (currentTitle()) clearPanel();
   button.textContent = 'Vidéo'; button.setAttribute('aria-pressed', 'false');
   if (mine.drop || !chunks.length) return toast('Enregistrement abandonné.');
-  const blob = new Blob(chunks, { type }), url = URL.createObjectURL(blob), name = (currentTitle()?.title || 'animation').toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const blob = new Blob(chunks, { type }), name = (currentTitle()?.title || 'animation').toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   record.last = { size: blob.size, type };
-  el('a', null, { href: url, download: `anatomia-${name}.${type.includes('mp4') ? 'mp4' : 'webm'}` }).click();
-  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  saveBlob(blob, `anatomia-${name}.${type.includes('mp4') ? 'mp4' : 'webm'}`);
   toast(whole ? 'Vidéo enregistrée.' : 'Vidéo enregistrée jusqu’à l’arrêt.');
 }
 // drop : l'animation a ete quittee, la video n'est pas gardee.

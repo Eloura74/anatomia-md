@@ -2,6 +2,7 @@
 // Rien n'est valide ni modifie dans l'application : les avis restent sur l'appareil jusqu'a l'export.
 import { app } from '../../core/app.js';
 import { $, el } from '../../core/dom.js';
+import { saveBlob } from '../../core/save.js';
 import { label } from '../../core/text.js';
 import { read, write } from '../../core/store.js';
 import { toast } from '../../core/toast.js';
@@ -147,9 +148,7 @@ function openSummary() {
 }
 
 function download(name, type, content) {
-  const url = URL.createObjectURL(new Blob([content], { type }));
-  el('a', null, { href: url, download: name }).click();
-  setTimeout(() => URL.revokeObjectURL(url), 10_000);
+  saveBlob(new Blob([content], { type }), name);
 }
 
 function exportAs(format) {

@@ -2,6 +2,7 @@
 import { app } from '../../core/app.js';
 import { female } from '../../body/sex.js';
 import { $, el } from '../../core/dom.js';
+import { saveBlob } from '../../core/save.js';
 import { label } from '../../core/text.js';
 import { read, write } from '../../core/store.js';
 import { toCsv, finds, typed, solution } from '../../../../shared/exam.mjs';
@@ -14,9 +15,7 @@ export const savedResults = () => read(KEY, null);
 export const forgetResults = () => { try { localStorage.removeItem(KEY); } catch { /* rien a effacer */ } };
 
 export function downloadResults(results) {
-  const url = URL.createObjectURL(new Blob([toCsv(results)], { type: 'text/csv;charset=utf-8' }));
-  el('a', null, { href: url, download: `notes-${results.title.replace(/[^\p{L}\p{N}]+/gu, '-').toLowerCase()}.csv` }).click();
-  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  saveBlob(new Blob([toCsv(results)], { type: 'text/csv;charset=utf-8' }), `notes-${results.title.replace(/[^\p{L}\p{N}]+/gu, '-').toLowerCase()}.csv`);
 }
 
 // Le nom de la piece touchee est relu ici : celui qu'envoie l'appareil d'un eleve n'est pas repris.

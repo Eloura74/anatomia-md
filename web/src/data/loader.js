@@ -1,7 +1,11 @@
 // La version hors ligne embarque les donnees dans la page ; la version web les charge a cote.
 /* global BUILD */
+import { native } from '../core/native.js';
+
 // Vrai dans l'application Windows (dossier desktop/).
 export const desktop = navigator.userAgent.includes('Electron');
+// Application installee, ordinateur ou telephone : pas de serveur, pas d'adresse a partager.
+export const installed = desktop || native;
 export const VERSION = typeof BUILD === 'undefined' ? '' : `?v=${BUILD}`;
 export const embedded = name => document.getElementById('data-' + name);
 

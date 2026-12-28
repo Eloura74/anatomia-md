@@ -5,6 +5,7 @@ import { inStudio } from '../body/modes.js';
 import { BODY_CREDIT } from '../body/sex.js';
 import { sheetExtensions } from '../body/selection.js';
 import { addCommands } from './commands.js';
+import { native } from '../core/native.js';
 import { toast } from '../core/toast.js';
 
 // Le canevas 3D est transparent : la vue est posee sur le fond sombre du rendu choisi, comme a l'ecran.
@@ -49,6 +50,8 @@ async function printSheet() {
 }
 
 export function bindPrint() {
+  // Les applications mobiles n'ont pas de boite d'impression : la planche legendee en PDF la remplace.
+  if (native) return;
   $('print-card').onclick = printSheet;
   $('print-picked').onclick = printSheet;
   sheetExtensions.push(concept => { $('print-card').hidden = !concept; });
