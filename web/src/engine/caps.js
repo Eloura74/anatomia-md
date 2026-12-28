@@ -9,12 +9,15 @@ const counter = (side, op) => new THREE.MeshBasicMaterial({
   stencilFail: op, stencilZFail: op, stencilZPass: op,
 });
 
+const view = new THREE.Vector4(), eq = new THREE.Vector4(), clip = new THREE.Matrix4();
+
 export class Caps {
   constructor(viewer) {
     this.viewer = viewer;
     this.group = new THREE.Group();
     this.group.name = 'caps';
     this.entries = new Map();
+    this.depth = new THREE.Vector3();
     this.back = counter(THREE.BackSide, THREE.IncrementWrapStencilOp);
     this.front = counter(THREE.FrontSide, THREE.DecrementWrapStencilOp);
     this.back.clippingPlanes = this.front.clippingPlanes = viewer.planes;
@@ -30,10 +33,9 @@ export class Caps {
     const rank = RANK[part.cat] ?? 3;
     const face = new THREE.Mesh(quad, new THREE.ShaderMaterial({
       ...CAP_SHADER, side: THREE.DoubleSide, toneMapped: false,
-      uniforms: { uCapColor: uniforms.uCapColor, uAxis: uniforms.uAxis, uCut: uniforms.uCut, uSelected: uniforms.uSelected, uHover: uniforms.uHover, uShift: { value: item.mesh.position }, uNormal: { value: this.viewer.plane.normal } },
+      uniforms: { uCapColor: uniforms.uCapColor, uAxis: uniforms.uAxis, uCut: uniforms.uCut, uSelected: uniforms.uSelected, uHover: uniforms.uHover, uShift: { value: item.mesh.position }, uNormal: { value: this.viewer.plane.normal }, uPlaneDepth: { value: this.depth } },
       stencilWrite: true, stencilRef: 0, stencilFunc: THREE.NotEqualStencilFunc,
       stencilFail: THREE.ZeroStencilOp, stencilZFail: THREE.ZeroStencilOp, stencilZPass: THREE.ZeroStencilOp,
-      polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -8 - rank * 8 - item.index % 4,
     }));
     const counts = [this.back, this.front].map(material => {
       const mesh = new THREE.Mesh(item.mesh.geometry, material);
@@ -42,10 +44,22 @@ export class Caps {
       return mesh;
     });
     for (const mesh of [...counts, face]) { mesh.frustumCulled = false; mesh.castShadow = false; mesh.receiveShadow = false; }
-    entry = { item, face, counts, all: [...counts, face] };
+    face.onBeforeRender = (renderer, scene, camera) => this.setDepth(renderer, camera);
+    entry = { item, rank, face, counts, all: [...counts, face] };
     this.group.add(...entry.all);
     this.entries.set(item, entry);
     return entry;
+  }
+
+  // Le plan de coupe vu par la camera : profondeur = a x + b y + c, x et y en pixels.
+  setDepth(renderer, camera) {
+    renderer.getCurrentViewport(view);
+    clip.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).invert().transpose();
+    const { normal, constant } = this.viewer.plane;
+    eq.set(normal.x, normal.y, normal.z, constant).applyMatrix4(clip);
+    const steep = Math.abs(eq.z) < 1e-9 ? 1e-9 : eq.z, a = -eq.x / steep, b = -eq.y / steep, c = -eq.w / steep;
+    // Un souffle devant la tranche des surfaces coupees.
+    this.depth.set(a / view.z, b / view.w, 0.5 * (c - a - b + 1) - a * view.x / view.z - b * view.y / view.w - 6e-7);
   }
 
   // Avant chaque dessin : quelles pieces le plan traverse, et ou poser leur rectangle.
@@ -57,9 +71,12 @@ export class Caps {
     if (Math.abs(normal.x) > 0.8) u.set(0, 1, 0);
     u.addScaledVector(normal, -u.dot(normal)).normalize();
     const v = new THREE.Vector3().crossVectors(normal, u), origin = plane.coplanarPoint(new THREE.Vector3()), box = new THREE.Box3(), p = new THREE.Vector3();
+    // La plus dure en dernier : a profondeur egale, la derniere dessinee reste.
+    const rankOf = item => RANK[viewer.meta.parts[item.index].cat] ?? 3;
+    const sorted = viewer.parts.filter(Boolean).sort((a, b) => rankOf(a) - rankOf(b) || a.index - b.index);
     let order = 0.5;
-    for (const item of viewer.parts) {
-      const wanted = item && item.mesh.visible && !item.ghost && viewer.meta.parts[item.index].mesh.closed && item.solid.userData.uniforms.uCut
+    for (const item of sorted) {
+      const wanted = item.mesh.visible && !item.ghost && viewer.meta.parts[item.index].mesh.closed && item.solid.userData.uniforms.uCut
         // Une animation qui remplace la geometrie d'une piece peut l'ouvrir : pas de section pleine pour elle.
         && (!item.base || item.mesh.geometry === item.base) && box.copy(item.box).translate(item.mesh.position).intersectsPlane(plane);
       const known = this.entries.get(item);

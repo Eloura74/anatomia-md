@@ -149,3 +149,6 @@ corrections dans `content/lexique/`, avec le nom du relecteur et la date, seulem
 
 Le mode relecture liste chaque étape des cas et des voyages. Les rubriques « Comprendre » et les questions sont dans le dossier Word.
 Les fiches « Vaisseaux, nerfs, variations » (`vaisseaux_nerfs_fr.txt`) sont en annexe du dossier Word.
+
+## Réponses aux questions (4.4.0)
+Le moteur de questions n'écrit rien : il recopie une rubrique des fiches, ou une mesure du modèle. Relire les fiches, c'est donc relire les réponses. Reste à contrôler par un professionnel : le classement des muscles par mouvement (`musclesMoving`), déduit automatiquement du texte « Action ».

@@ -526,3 +526,4 @@ body.native :is(#print-card, #print-picked, #btn-install) { display: none !impor
 #answer .meta { margin-bottom: 8px; }
 @media (max-width: 900px) { #answer-form { padding-right: 30px; } }
 .search #results { min-width: min(340px, 92vw); }
+#q:placeholder-shown, .ask input:placeholder-shown { text-overflow: ellipsis; }

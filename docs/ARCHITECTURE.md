@@ -165,3 +165,12 @@ démarrage. Aucun nom, aucune trace.
 Le modèle n'est pas déplacé : c'est l'observateur (caméra et mains, dans un même groupe) qui est posé autour de lui
 (`features/xr/placement.js`). La sélection, la coupe et les animations fonctionnent donc sans changement. Pendant la
 session, `Viewer.tick()` est appelé par la boucle du casque.
+
+## Ajouts de la 4.4.0
+- `scripts/lib/lod.mjs` : au build, trois niveaux d'index allégés par pièce (`data/lod*.bin`), mêmes sommets ; marque aussi `mesh.closed` (surface fermée).
+- `engine/lod.js` : `thin()` échange les géométries le temps d'un dessin non définitif. Partout ailleurs `item.mesh.geometry` est le maillage complet (clic, mesures, impression).
+- `engine/caps.js` : sections pleines. Par pièce fermée coupée : deux passes de comptage dans le stencil, puis un rectangle dans le plan. Toutes les sections ont la même profondeur (`setDepth`) ; l'ordre de dessin (`RANK`, materials.js) décide. Tout tampon où l'on dessine la scène doit avoir `stencilBuffer: true`.
+- `features/ask/` : `parse.js` (question vers rubrique et structure, sans navigateur), `answer.js` (lignes copiées des fiches), `panel.js`. Ne jamais y rédiger de contenu médical.
+- `features/learn/seance-rules.js` (règles, testées) et `seance.js`.
+- `core/backup.js` : format `anatomia-sauvegarde` version 1. Toute nouvelle clé `anatomia.*` est emportée d'office, sauf `PRIVATE`.
+- `core/text.js` : `label()` suit la langue choisie, `french()` donne toujours le nom français.

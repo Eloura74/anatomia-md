@@ -1,5 +1,18 @@
 # Changelog
 
+## 4.4.0 (28/12/2026, branche `v3`)
+**Rendu**
+- Coupes pleines : os, muscles, cœur et poumons montrent une section nette, sans lambeaux d'une pièce dans l'autre.
+- Maillages allégés pendant le mouvement, complets à l'arrêt : huit fois moins de triangles sur le corps entier.
+- Dissection et systèmes : les couches se dissolvent au lieu de disparaître d'un coup.
+
+**Fonctions**
+- Poser une question en français, depuis l'accueil, la recherche ou Ctrl + K : la réponse recopie les fiches et se montre sur le corps.
+- Séance du jour : dix questions choisies d'après vos révisions et vos erreurs, et votre série de jours.
+- Noms des structures en anglais, au choix.
+- Mes données : enregistrer sa progression et ses notes dans un fichier, les restaurer sur un autre appareil, revenir en arrière.
+- Trois étapes de plus dans le tutoriel, avec leur voix.
+
 ## 4.3.0 (28/12/2026, branche `v3`)
 **Mobile**
 - Application Android (APK) et paquet iPhone (IPA, à signer), entièrement hors ligne : les deux corps, les quinze organes, les voix.

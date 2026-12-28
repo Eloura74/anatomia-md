@@ -222,7 +222,7 @@ const MATTER = CAP_PARS.slice(CAP_PARS.indexOf('vec2 cells'), CAP_PARS.indexOf('
 export const CAP_SHADER = {
   vertexShader: 'varying vec3 vAt; void main() { vAt = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
   fragmentShader: /* glsl */`
-    uniform vec3 uCapColor; uniform vec3 uAxis; uniform vec3 uShift; uniform vec3 uNormal; uniform float uCut; uniform float uSelected; uniform float uHover; varying vec3 vAt;
+    uniform vec3 uPlaneDepth; uniform vec3 uCapColor; uniform vec3 uAxis; uniform vec3 uShift; uniform vec3 uNormal; uniform float uCut; uniform float uSelected; uniform float uHover; varying vec3 vAt;
     ${NOISE}
     ${MATTER}
     void main() {
@@ -232,6 +232,8 @@ export const CAP_SHADER = {
       base = mix(base, vec3(0.02, 0.62, 0.52), uSelected * 0.55);
       base += vec3(0.05, 0.09, 0.09) * uHover;
       gl_FragColor = vec4(base, 1.0);
+      // Profondeur du plan, lue dans la position a l'ecran : la meme au bit pres pour toutes les pieces, l'ordre de dessin les departage.
+      gl_FragDepth = clamp(dot(uPlaneDepth, vec3(gl_FragCoord.xy, 1.0)), 0.0, 1.0);
       #include <colorspace_fragment>
     }`,
 };
