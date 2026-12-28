@@ -84,7 +84,8 @@ export function voiceTrack() {
 async function clip(key, mine) {
   const response = await fetch(`voice/${key}.${EXT}?v=1`);
   if (!response.ok) throw new Error(`son ${response.status}`);
-  const blob = await response.blob();
+  // Sans type reconnu, l'iPhone refuse un son pourtant lisible.
+  const blob = new Blob([await response.arrayBuffer()], { type: EXT === 'caf' ? 'audio/x-caf' : 'audio/ogg' });
   if (mine !== turn) return;
   url = URL.createObjectURL(blob);
   audio = new Audio(url);

@@ -29,7 +29,7 @@
   });
   await check('voix', async () => {
     const { keys } = await (await fetch('voice/index.json')).json(), kind = window.Capacitor.getPlatform() === 'ios' ? 'caf' : 'opus';
-    const blob = await (await fetch(`voice/${keys[0]}.${kind}`)).blob(), sound = new Audio(URL.createObjectURL(blob));
+    const blob = new Blob([await (await fetch(`voice/${keys[0]}.${kind}`)).arrayBuffer()], { type: kind === 'caf' ? 'audio/x-caf' : 'audio/ogg' }), sound = new Audio(URL.createObjectURL(blob));
     await new Promise((done, fail) => { sound.onloadedmetadata = done; sound.onerror = () => fail(new Error(`${kind} illisible (${sound.error?.code})`)); sound.load(); });
     // Sans geste de la personne, la lecture peut etre refusee : seul le decodage est juge ici.
     const audio = await new AudioContext().decodeAudioData(await blob.arrayBuffer()).then(b => `decode ${b.duration.toFixed(1)} s`, e => `non decode par Web Audio (${e.name})`);
