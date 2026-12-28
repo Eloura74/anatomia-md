@@ -13,7 +13,7 @@ export class Still {
     this.viewer = viewer;
     this.count = 0;
     this.limit = SAMPLES;
-    const target = () => new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType });
+    const target = () => new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, stencilBuffer: true });
     this.sample = target();
     this.total = target();
     this.sun = new THREE.DirectionalLight('#fff4e6', 0);

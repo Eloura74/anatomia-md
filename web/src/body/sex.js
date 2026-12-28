@@ -7,7 +7,7 @@ function stored() {
 }
 export const female = stored();
 
-export const BODY_FILES = female ? { atlas: 'atlas_f', layer: n => `f_layer${n}` } : { atlas: 'atlas', layer: n => `layer${n}` };
+export const BODY_FILES = female ? { atlas: 'atlas_f', layer: n => `f_layer${n}`, light: n => `f_lod${n}` } : { atlas: 'atlas', layer: n => `layer${n}`, light: n => `lod${n}` };
 export const BODY_SOURCE = female ? 'Human Reference Atlas 2.0' : 'BodyParts3D 3.0';
 // Pieces du corps feminin venues d'ailleurs que l'atlas (champ src de la piece) : origine, et ce qu'il faut en dire.
 export const PART_SOURCES = {

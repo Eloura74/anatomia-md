@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import * as esbuild from 'esbuild';
 import { PATHS } from './lib/paths.mjs';
 import { anatomy, cards, correct, INCOMPLETE, muscles, paths, physiology, supplies, tours, tutorial } from './lib/content.mjs';
+import { lighten } from './lib/lod.mjs';
 import { licences } from './lib/licences.mjs';
 import { muscleLinks } from './lib/muscle-links.mjs';
 import { relations } from './lib/relations.mjs';
@@ -87,6 +88,9 @@ export async function build({ offline = true } = {}) {
   const organFile = organ => path.join(PATHS.organs, `organ_${organ.id}.bin`);
   const thumb = organ => path.join(PATHS.organs, 'thumbs', `${organ.id}.jpg`);
 
+  const heavy = async list => Object.fromEntries(await Promise.all(list.map(async ([layer, file]) => [layer, await readFile(file)])));
+  const light = await lighten(meta, await heavy(layers)), femaleLight = await lighten(female, await heavy(femaleLayers));
+
   // L'empreinte des sources et des donnees sert de numero de version au cache.
   const digest = createHash('sha256');
   for (const file of [...await walk(PATHS.src), ...layers.map(l => l[1]), ...femaleLayers.map(l => l[1]), ...catalog.organs.map(organFile)]) digest.update(await readFile(file));
@@ -105,6 +109,8 @@ export async function build({ offline = true } = {}) {
   await mkdir(out('data', 'thumbs'), { recursive: true });
   await writeFile(out('data', 'atlas.json'), JSON.stringify(meta));
   for (const [layer, file] of layers) await cp(file, out('data', `layer${layer}.bin`));
+  for (const [layer, bytes] of Object.entries(light)) await writeFile(out('data', `lod${layer}.bin`), bytes);
+  for (const [layer, bytes] of Object.entries(femaleLight)) await writeFile(out('data', `f_lod${layer}.bin`), bytes);
   await writeFile(out('data', 'atlas_f.json'), JSON.stringify(female));
   for (const [layer, file] of femaleLayers) await cp(file, out('data', `f_layer${layer}.bin`));
   const web = structuredClone(catalog);

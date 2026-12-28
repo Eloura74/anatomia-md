@@ -18,6 +18,8 @@ import { createPyramid, createAnaglyph } from './projection.js';
 import { isSoftware, rendererName } from './gpu.js';
 import { Still } from './still.js';
 import { Tracer } from './tracer.js';
+import { Caps } from './caps.js';
+import { addLevels, thin } from './lod.js';
 import { lumenBackdrop, lumenMaterial, skinVeil } from './lumen.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
@@ -47,7 +49,7 @@ export class Viewer {
   constructor(canvas, meta) {
     this.canvas = canvas;
     this.meta = meta;
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, stencil: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
     this.renderer.setClearColor(0x000000, 0);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.AgXToneMapping;
@@ -114,7 +116,7 @@ export class Viewer {
   }
 
   setupComposer() {
-    const target = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 });
+    const target = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4, stencilBuffer: true });
     this.composer = new EffectComposer(this.renderer, target);
     this.composer.addPass(new RenderPass(this.scene, this.camera));
     this.ao = new GTAOPass(this.scene, this.camera, 4, 4);
@@ -129,10 +131,10 @@ export class Viewer {
     // Le socle est exclu de la passe des normales, sinon il y apparait comme une paroi.
     const override = this.ao.renderOverride.bind(this.ao);
     this.ao.renderOverride = (...args) => {
-      const floor = this.floor.visible;
-      this.floor.visible = false;
+      const hidden = [this.floor, this.caps?.group].filter(o => o?.visible);
+      for (const o of hidden) o.visible = false;
       override(...args);
-      this.floor.visible = floor;
+      for (const o of hidden) o.visible = true;
     };
     this.composer.addPass(this.ao);
     this.composer.addPass(new OutputPass());
@@ -278,6 +280,8 @@ export class Viewer {
     this.invalidate();
     this.prepareIndex();
   }
+
+  addLevels(layer, bytes) { return addLevels(this, layer, bytes).then(() => this.invalidate()); }
 
   // Index de selection construit pendant les temps morts, pour que le premier clic soit immediat.
   prepareIndex() {
@@ -427,7 +431,7 @@ export class Viewer {
     if (!this.bloom) {
       const size = new THREE.Vector2();
       this.renderer.getSize(size);
-      this.glow = new EffectComposer(this.renderer, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 }));
+      this.glow = new EffectComposer(this.renderer, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4, stencilBuffer: true }));
       this.glow.addPass(new RenderPass(this.scene, this.camera));
       this.bloom = new UnrealBloomPass(size, 0.42, 0.45, 0.42);
       this.glow.addPass(this.bloom);
@@ -445,14 +449,16 @@ export class Viewer {
   // states : par piece, { shown, ghost, selected }.
   apply(states) {
     let ghosts = false, chosen = false;
+    const lively = this.lively;
     this.parts.forEach((item, i) => {
       if (!item) return;
-      const s = states(i);
+      const s = states(i), was = item.mesh.visible && !item.ghost ? 1 : 0;
       item.mesh.visible = s.shown;
       item.ghost = s.ghost;
       item.solid.userData.uniforms.uSelected.value = s.selected ? 1 : 0;
       item.mesh.material = this.materialFor(i, s.ghost);
       this.order(item, i);
+      if (lively && was !== (s.shown && !s.ghost ? 1 : 0) && !(s.shown && s.ghost)) this.dissolve(item, !s.shown);
       ghosts ||= s.shown && s.ghost;
       chosen ||= s.shown && s.selected;
     });
@@ -461,6 +467,41 @@ export class Viewer {
     this.hasGhosts = ghosts;
     this.sunStale = true;
     if (this.style !== 'classic') this.refit();
+    this.invalidate();
+  }
+
+  // Une couche qu'on retire ou qu'on remet se dissout, au lieu de disparaitre d'un coup. L'etat, lui, change aussitot :
+  // la piece qui s'en va n'est plus qu'une image, ni cliquable ni comptee.
+  get lively() {
+    return !this.loading && !calm.matches && !document.hidden && !NIGHTLY.has(this.style) && !this.flat
+      && (this.dissolves ?? (this.quality && !this.software));
+  }
+  dissolve(item, leaving) {
+    const uniform = item.solid.userData.uniforms.uGone;
+    if (!uniform) return;
+    const now = performance.now(), from = item.gone ? uniform.value : leaving ? 0 : 1;
+    if (leaving && !item.leaver) {
+      item.leaver = new THREE.Mesh(item.mesh.geometry, item.solid);
+      item.leaver.position.copy(item.mesh.position);
+      item.leaver.quaternion.copy(item.mesh.quaternion);
+      this.scene.add(item.leaver);
+    } else if (!leaving && item.leaver) { item.leaver.removeFromParent(); item.leaver = null; }
+    uniform.value = from;
+    item.gone = { from, to: leaving ? 1 : 0, start: now };
+    (this.going ||= new Set()).add(item);
+  }
+  stepDissolve(now) {
+    if (!this.going?.size) return;
+    for (const item of this.going) {
+      const { from, to, start } = item.gone, t = Math.max(0, Math.min(1, (now - start) / 420)), uniform = item.solid.userData.uniforms.uGone;
+      uniform.value = from + (to - from) * t * t * (3 - 2 * t);
+      if (t < 1) continue;
+      uniform.value = 0;
+      item.gone = undefined;
+      item.leaver?.removeFromParent();
+      item.leaver = null;
+      this.going.delete(item);
+    }
     this.invalidate();
   }
 
@@ -539,6 +580,7 @@ export class Viewer {
 
   // Coupe : axis 0 aucune, 1 axiale, 2 coronale, 3 sagittale.
   setClip(axis, position, flip, tilt) {
+    this.cutting = !!axis;
     if (!axis) { this.plane.set(new THREE.Vector3(0, -1, 0), 100); this.invalidate(); return; }
     const box = this.visibleBox();
     if (box.isEmpty()) return;
@@ -607,6 +649,14 @@ export class Viewer {
   }
 
   render(sharp) {
+    if (this.cutting || this.caps?.group.visible) (this.caps ||= new Caps(this)).update();
+    // Vue en mouvement : maillages alleges, a un ecart invisible. L'image a l'arret et les captures gardent tout.
+    if (sharp || this.plain) return this.draw(sharp);
+    const restore = thin(this, this.lensing || this.renderer.domElement.height, this.quality ? 0.5 : 1);
+    try { this.draw(sharp); } finally { restore(); }
+  }
+
+  draw(sharp) {
     if (this.flat) return this.flat.render(this.projection === 'pyramid' ? [this.floor, this.projector].filter(o => o?.visible) : []);
     tissue.uInk.value = this.style === 'gravure' ? 1 : 0;
     // Zone de la lentille (sa taille en pixels) : un dessin direct, sans passe d'ecran entier.
@@ -733,6 +783,7 @@ export class Viewer {
       moving = true;
     }
     if (moving) this.invalidate();
+    this.stepDissolve(now);
     for (const hook of this.onFrame) hook(now);
     // Animations holographiques a 30 images par seconde au plus, pour menager la batterie.
     if (this.animated && now - (this.animatedAt || 0) > 32) { this.animatedAt = now; this.animate(now); }

@@ -11,6 +11,7 @@ import { preset } from '../../body/systems.js';
 import { inStudio } from '../../body/modes.js';
 import { addCommands } from '../commands.js';
 import { activeViewer } from '../render-mode.js';
+import { thin } from '../../engine/lod.js';
 import { rigFor, inRoom, startPose, clampSize } from './placement.js';
 import { createPanel, createTag } from './panel3d.js';
 
@@ -278,7 +279,10 @@ async function run(session, viewer, ar, overlay) {
       if (mesh?.visible) mesh.lookAt(head.getWorldPosition(new THREE.Vector3()));
     }
     viewer.tick(now);
+    // Un casque montre environ 20 pixels par degre : l'ecart admis est calcule pour une image de 2000 points de haut.
+    const restore = thin(viewer, 2000, 0.7);
     renderer.render(scene, camera);
+    restore();
   });
 
   const finish = () => {

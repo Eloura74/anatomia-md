@@ -4,7 +4,7 @@ import { BODY_FILES, bindSex } from './body/sex.js';
 import { app, state, LAYERS, PRESETS } from './core/app.js';
 import { $ } from './core/dom.js';
 import { toast } from './core/toast.js';
-import { readJson, readBinary, VERSION, desktop } from './data/loader.js';
+import { readJson, readBinary, embedded, VERSION, desktop } from './data/loader.js';
 import { Viewer } from './engine/viewer.js';
 import { buildConcepts, concepts } from './body/concepts.js';
 import { refresh } from './body/visibility.js';
@@ -161,6 +161,15 @@ async function streamBody() {
   if (!moved) viewer.flyTo(viewer.visibleBox(), front);
 }
 
+// Maillages alleges : un confort, charge apres tout le reste. La page autonome ne les a pas et s'en passe.
+async function streamLight() {
+  if (embedded('atlas')) return;
+  try {
+    for (const layer of Object.keys(app.meta.files)) await app.viewer.addLevels(Number(layer), await readBinary(BODY_FILES.light(layer)));
+    app.viewer.lightened = true;
+  } catch (error) { console.info('Maillages allégés absents :', error.message); }
+}
+
 async function loadStudio() {
   app.catalog = await readJson('organs');
   app.account = await createAccount({ toast, onPlan: () => app.studio?.renderList() });
@@ -192,6 +201,7 @@ async function main() {
   await loadStudio();
   bindReview(); // apres l'atelier : il suit l'organe ouvert
   bindXR();
+  streamLight();
 
   // Acces pour les essais automatises.
   window.atlas = {

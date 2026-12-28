@@ -56,6 +56,7 @@ uniform float uFine; uniform float uWet; uniform vec3 uBleed;
 uniform float uSelected;
 uniform float uHover;
 uniform vec3 uCapColor;
+uniform float uGone;
 varying vec3 vObject;
 float hash3(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 float noise3(vec3 x) {
@@ -181,18 +182,13 @@ vec2 cells(vec3 p) {
   }
   return vec2(a, b);
 }
-vec3 section(vec3 base) {
-#if NUM_CLIPPING_PLANES > 0
-  vec4 plane = clippingPlanes[0]; vec3 ray = -vViewPosition;
-  float s = -plane.w / dot(ray, plane.xyz);
-  if (s <= 0.0 || s > 1.0) return base;
-  vec3 at = vObject + (vec4(ray * (s - 1.0), 0.0) * viewMatrix).xyz;
-  float size = length(fwidth(at)), light = 0.80 + 0.34 * clamp(dot(-plane.xyz, normalize(vec3(-0.45, 0.5, 0.74))), 0.0, 1.0);
+// La matiere d'une section, au point at (repere de la piece) ; size : taille d'un pixel a cet endroit.
+vec3 matter(vec3 base, vec3 at, float size) {
   float broad = noise3(at * 70.0) - 0.5;
   if (uCut > 1.5 && uCut < 2.5) {
-    float web = noise3(at * 520.0) * 0.6 + noise3(at * 1250.0) * 0.4, keep = 1.0 - smoothstep(0.0009, 0.0024, size);
-    base *= 1.45 + broad * 0.2;
-    base = mix(base, base * vec3(0.52, 0.36, 0.30), smoothstep(0.50, 0.36, web) * keep * 0.9);
+    float web = noise3(at * 900.0) * 0.6 + noise3(at * 2100.0) * 0.4, keep = 1.0 - smoothstep(0.0004, 0.0013, size);
+    base *= 1.62 + broad * 0.16;
+    base = mix(base, base * vec3(0.66, 0.50, 0.42), smoothstep(0.52, 0.34, web) * keep * 0.8);
   } else if (uCut > 0.5 && uCut < 1.5) {
     vec3 across = at - uAxis * dot(at, uAxis) * 0.9;
     vec3 bent = across + (vec3(noise3(at * 160.0), noise3(at * 160.0 + 9.0), noise3(at * 160.0 + 19.0)) - 0.5) * 0.004;
@@ -205,12 +201,48 @@ vec3 section(vec3 base) {
     float grain = noise3(at * 340.0) * 0.6 + noise3(at * 900.0) * 0.4 - 0.5;
     base *= 1.10 + broad * 0.28 + grain * 0.34 * (1.0 - smoothstep(0.001, 0.003, size));
   }
-  return base * light;
+  return base;
+}
+vec3 section(vec3 base) {
+#if NUM_CLIPPING_PLANES > 0
+  vec4 plane = clippingPlanes[0]; vec3 ray = -vViewPosition;
+  float s = -plane.w / dot(ray, plane.xyz);
+  if (s <= 0.0 || s > 1.0) return base;
+  vec3 at = vObject + (vec4(ray * (s - 1.0), 0.0) * viewMatrix).xyz;
+  float size = length(fwidth(at)), light = 0.80 + 0.34 * clamp(dot(-plane.xyz, normalize(vec3(-0.45, 0.5, 0.74))), 0.0, 1.0);
+  return matter(base, at, size) * light;
 #else
   return base;
 #endif
 }
 `;
+// Section pleine (engine/caps.js) : la meme matiere, dessinee dans le plan de coupe.
+const NOISE = SURFACE_PARS.slice(SURFACE_PARS.indexOf('float hash3'));
+const MATTER = CAP_PARS.slice(CAP_PARS.indexOf('vec2 cells'), CAP_PARS.indexOf('vec3 section'));
+export const CAP_SHADER = {
+  vertexShader: 'varying vec3 vAt; void main() { vAt = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+  fragmentShader: /* glsl */`
+    uniform vec3 uCapColor; uniform vec3 uAxis; uniform vec3 uShift; uniform vec3 uNormal; uniform float uCut; uniform float uSelected; uniform float uHover; varying vec3 vAt;
+    ${NOISE}
+    ${MATTER}
+    void main() {
+      vec3 at = vAt - uShift, base = matter(uCapColor, at, length(fwidth(at)));
+      vec3 n = normalize((viewMatrix * vec4(-uNormal, 0.0)).xyz);
+      base *= 0.86 + 0.30 * clamp(dot(n, normalize(vec3(-0.45, 0.5, 0.74))), 0.0, 1.0);
+      base = mix(base, vec3(0.02, 0.62, 0.52), uSelected * 0.55);
+      base += vec3(0.05, 0.09, 0.09) * uHover;
+      gl_FragColor = vec4(base, 1.0);
+      #include <colorspace_fragment>
+    }`,
+};
+
+// Dissolution d'une piece qu'on retire (uGone de 0 a 1), par grains de quelques millimetres.
+const DISSOLVE = /* glsl */`
+#include <clipping_planes_fragment>
+if (uGone > 0.0 && noise3(vObject * 140.0) * 0.65 + noise3(vObject * 420.0) * 0.35 < mix(0.12, 0.88, uGone)) discard;
+`;
+// Qui l'emporte quand deux sections se chevauchent : os, cartilage, vaisseaux, organes, muscles, peau.
+export const RANK = { 2: 6, 3: 5, 5: 4, 6: 4, 7: 4, 1: 1, 0: 0 };
 const SURFACE_END = /* glsl */`
 if (!gl_FrontFacing) {
   vec3 cap = uInk > 0.5 ? uCapColor : section(uCapColor);
@@ -249,6 +281,7 @@ export function decorate(material, look, axis, extra) {
     uAxis: { value: axis }, uFiber: { value: look.fiber || 0 }, uGrain: { value: look.grain || 0 },
     uWet: { value: look.wet ?? 0.45 }, uBleed: { value: new THREE.Vector3(...(look.bleed || [1.2, 0.75, 0.6])) },
     uCut: { value: look.cut ?? (look.fiber ? 1 : 0) }, uSelected: { value: 0 }, uHover: { value: 0 },
+    uGone: { value: 0 },
     uCapColor: { value: new THREE.Color(material.color).multiplyScalar(0.55) },
     ...partUniforms(), ...markUniforms(),
   };
@@ -260,6 +293,7 @@ export function decorate(material, look, axis, extra) {
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObject = position;');
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', '#include <common>\n' + SURFACE_PARS + RELIEF_PARS + MARK_PARS + EFFECT_PARS + INK_PARS)
+      .replace('#include <clipping_planes_fragment>', DISSOLVE)
       .replace('#include <clipping_planes_pars_fragment>', '#include <clipping_planes_pars_fragment>\n' + CAP_PARS)
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nif (uFine > 0.0) normal = relief(normal, vViewPosition, vObject);')
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, roughnessFactor * (1.0 - 0.38 * uWet), uFine);')
