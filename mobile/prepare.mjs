@@ -1,12 +1,11 @@
 // Prepare le projet natif a partir du site construit (npm run build a la racine).
 // usage : node prepare.mjs android|ios [--essai]     (--essai : ajoute les controles automatiques de probe.js)
 // Les dossiers android/ et ios/ sont fabriques a chaque fois : tout ce qui nous appartient est dans natif/ et icones/.
-import { execFile, execFileSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
-import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { promisify } from 'node:util';
+import { oggToCaf } from './caf.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url)), root = path.join(here, '..'), at = (...p) => path.join(here, ...p);
 const target = process.argv[2], trial = process.argv.includes('--essai');
@@ -42,15 +41,13 @@ await edit(at('www', 'index.html'), [
 ]);
 if (trial) await cp(at('probe.js'), at('www', 'probe.js'));
 
-// iOS ne lit pas l'Opus dans un fichier Ogg avant iOS 18 ; le meme son, sans reencodage, passe dans un fichier CAF.
+// Memes sons, dans un conteneur que tous les iPhone lisent.
 if (target === 'ios') {
-  const voice = at('www', 'voice'), names = (await readdir(voice)).filter(n => n.endsWith('.opus')), run = promisify(execFile);
-  await Promise.all(Array.from({ length: os.cpus().length * 2 }, async () => {
-    for (let name; (name = names.pop());) {
-      await run('ffmpeg', ['-v', 'error', '-y', '-i', path.join(voice, name), '-map_metadata', '-1', '-c', 'copy', path.join(voice, name.replace(/opus$/, 'caf'))]);
-      await rm(path.join(voice, name));
-    }
-  }));
+  const voice = at('www', 'voice');
+  for (const name of (await readdir(voice)).filter(n => n.endsWith('.opus'))) {
+    await writeFile(path.join(voice, name.replace(/opus$/, 'caf')), oggToCaf(await readFile(path.join(voice, name))));
+    await rm(path.join(voice, name));
+  }
 }
 
 // ---- Le projet natif

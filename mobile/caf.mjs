@@ -37,9 +37,9 @@ export function oggToCaf(ogg) {
   const desc = Buffer.alloc(32);
   desc.writeDoubleBE(48000, 0); desc.write('opus', 8, 'latin1');
   desc.writeUInt32BE(length, 20); desc.writeUInt32BE(channels, 24);
-  const valid = total - skip, info = Buffer.alloc(24);
+  const valid = Math.min(total, sound.length * length) - skip, info = Buffer.alloc(24);
   info.writeBigInt64BE(BigInt(sound.length), 0); info.writeBigInt64BE(BigInt(valid), 8);
-  info.writeInt32BE(skip, 16); info.writeInt32BE(Math.max(0, sound.length * length - skip - valid), 20);
+  info.writeInt32BE(skip, 16); info.writeInt32BE(sound.length * length - skip - valid, 20);
   return Buffer.concat([Buffer.from([0x63, 0x61, 0x66, 0x66, 0, 1, 0, 0]), chunk('desc', desc),
     chunk('pakt', Buffer.concat([info, ...sound.map(p => size(p.length))])), chunk('data', Buffer.concat([Buffer.alloc(4), ...sound]))]);
 }
