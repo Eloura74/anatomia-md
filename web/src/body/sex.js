@@ -1,11 +1,14 @@
 // Corps affiche : masculin (BodyParts3D) ou feminin (composite de trois sources issues du Visible Human Female).
 // Changer de corps recharge la page : tout ce qui en depend repart proprement.
+import { child } from '../core/level.js';
+
 const KEY = 'anatomia.corps';
 
 function stored() {
   try { return localStorage.getItem(KEY) === 'f'; } catch { return false; }
 }
-export const female = stored();
+// En primaire, seul le corps complet est propose.
+export const female = !child && stored();
 
 export const BODY_FILES = female ? { atlas: 'atlas_f', layer: n => `f_layer${n}`, light: n => `f_lod${n}` } : { atlas: 'atlas', layer: n => `layer${n}`, light: n => `lod${n}` };
 export const BODY_SOURCE = female ? 'Human Reference Atlas 2.0' : 'BodyParts3D 3.0';

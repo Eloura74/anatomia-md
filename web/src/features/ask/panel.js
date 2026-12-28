@@ -6,6 +6,7 @@ import { setMode } from '../../body/modes.js';
 import { choose, select, sheetExtensions } from '../../body/selection.js';
 import { showGroup } from '../relations.js';
 import { addCommands } from '../commands.js';
+import { school } from '../../core/level.js';
 import { onQuestion } from '../../body/search.js';
 import { answer, answerable, EXAMPLES, looksAsked } from './answer.js';
 
@@ -24,7 +25,7 @@ function render(question, found) {
   const source = $('answer-source');
   source.replaceChildren(...found.sources.flatMap(([title, href], n) => [n ? ' ; ' : 'D’après ', el('a', title, { href, target: '_blank', rel: 'noopener' })]));
   source.hidden = !found.sources.length;
-  $('answer-origin').hidden = !found.concept && !found.group;
+  $('answer-origin').hidden = school || (!found.concept && !found.group);
   $('answer-others').hidden = !found.others?.length;
   $('answer-others').replaceChildren(el('span', 'Vous pensiez à : '), ...(found.others || []).map(chip));
   $('info').classList.add('open');

@@ -1,0 +1,24 @@
+@manger | Je mange
+= Où va ma pomme ? De la bouche jusqu'à la sortie.
+* digestion
+esophagus ; stomach ; small intestine ; colon ; liver ; pancreas
+@respirer | Je respire, mon cœur bat
+= Comment l'air et le sang voyagent dans mon corps.
+* respiration ; coeur ; circulation ; pouls
+heart ; lung ; trachea ; diaphragm ; aorta ; superior vena cava
+@bouger | Je bouge
+= Les os et les muscles qui travaillent quand je joue.
+* coude ; genou ; epaule ; main ; cheville
+biceps brachii ; triceps brachii ; deltoid ; quadriceps femoris ; triceps surae ; gluteus maximus
+@squelette | Mon squelette
+= Les grands os et ce qu'ils protègent.
+* hanche ; avantbras
+skull ; vertebral column ; rib cage ; humerus ; femur ; patella ; bony pelvis
+@penser | Je vois et je pense
+= Mon cerveau et mes yeux.
+* vision ; cerveau ; cou
+brain ; eyeball ; ear ; mandible
+@nettoyer | Mon corps se nettoie
+= D'où vient l'urine, et qui me défend contre les microbes.
+* urine
+kidney ; urinary bladder ; spleen ; thymus

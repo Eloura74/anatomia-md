@@ -1,0 +1,242 @@
+; Niveau PRIMAIRE (environ 8 a 11 ans). Phrases courtes, un seul mot nouveau a la fois. Redige par une IA, a faire relire par un enseignant.
+; @ Titre | noms anglais du modele (sans left / right) ; D c'est quoi, R a quoi ca sert, S le sais-tu, Q question | juste | faux | faux
+@ Le cœur | heart ; wall of heart ; mitral valve ; tricuspid valve ; pulmonary valve ; ~papillary muscle|interventricular septum
+D Le cœur est un muscle creux, à peu près gros comme ton poing. Il est entre les deux poumons.
+R Il pousse le sang dans tout le corps, comme une pompe. Il ne s'arrête jamais, même quand tu dors.
+S Quand tu cours, ton cœur bat plus vite : tes muscles ont besoin de plus de sang.
+Q À quoi sert le cœur ? | À pousser le sang dans tout le corps | À digérer les aliments | À respirer
+@ Les poumons | lung ; upper lobe of lung ; lower lobe of lung ; middle lobe of lung
+D Tu as deux poumons, dans la poitrine, bien protégés par les côtes. Ils sont légers et pleins d'air, comme une éponge.
+R Quand tu inspires, l'air entre dans les poumons. Le sang y prend l'oxygène dont le corps a besoin.
+S Le poumon gauche est un peu plus petit que le droit : il laisse de la place au cœur.
+Q Que prend le sang dans les poumons ? | De l'oxygène | De l'eau | De la nourriture
+@ La trachée et les bronches | trachea ; bronchus ; thyroid cartilage
+D La trachée est le tuyau qui descend dans ton cou. En bas, elle se partage en deux bronches, une pour chaque poumon.
+R L'air passe par là pour aller dans les poumons, puis pour ressortir.
+S Quand tu avales, l'entrée de la trachée se ferme. Si une goutte passe quand même, tu tousses !
+Q Qu'est-ce qui passe dans la trachée ? | De l'air | Des aliments | Du sang
+@ Le diaphragme | diaphragm
+D Le diaphragme est un grand muscle en forme de dôme, sous les poumons.
+R Quand il descend, l'air entre dans les poumons. Quand il remonte, l'air sort.
+S Le hoquet, c'est ton diaphragme qui se serre d'un coup, sans te demander !
+Q Quel muscle te fait respirer ? | Le diaphragme | Le biceps | La langue
+@ L'œsophage | esophagus
+D L'œsophage est un tuyau souple qui va de la gorge à l'estomac.
+R Il pousse les aliments vers le bas en se serrant petit à petit.
+S Il pousse si bien que tu pourrais avaler même la tête en bas. Mais n'essaie pas : tu risquerais de t'étouffer.
+Q Où mène l'œsophage ? | À l'estomac | Aux poumons | Au cœur
+@ L'estomac | stomach
+D L'estomac est une poche, en haut du ventre, un peu à gauche.
+R Il mélange les aliments avec un liquide acide. Ils deviennent une sorte de bouillie.
+S Les gargouillis du ventre, ce sont l'estomac et l'intestin qui bougent, avec de l'air et du liquide dedans.
+Q Que fait l'estomac ? | Il mélange les aliments | Il pompe le sang | Il fabrique l'urine
+@ L'intestin grêle | small intestine ; duodenum ; jejunum ; ileum
+D L'intestin grêle est un très long tuyau, tout replié dans ton ventre.
+R C'est là que les bonnes choses des aliments passent dans le sang, pour nourrir tout le corps.
+S Déplié, il mesure plusieurs mètres : bien plus long que toi !
+Q Où les bonnes choses des aliments passent-elles dans le sang ? | Dans l'intestin grêle | Dans la bouche | Dans la vessie
+@ Le gros intestin | colon ; large intestine ; rectum ; appendix ; free taenia ; mesocolic taenia ; omental taenia
+D Le gros intestin fait le tour du ventre. Il est plus court et plus large que l'intestin grêle.
+R Il récupère l'eau. Ce qui n'a pas été digéré devient le caca, qui sort aux toilettes.
+S Il y a dans ton intestin des milliards de microbes utiles, qui t'aident à digérer.
+Q Que récupère le gros intestin ? | De l'eau | De l'air | De la lumière
+@ Le foie | liver ; gallbladder
+D Le foie est un gros organe brun-rouge, à droite, sous les côtes.
+R Il garde des réserves de sucre, nettoie le sang et fabrique la bile, un liquide qui aide à digérer le gras.
+S C'est l'organe le plus lourd à l'intérieur de ton corps.
+Q De quel côté est surtout ton foie ? | À droite | À gauche | Dans le dos
+@ Le pancréas | pancreas ; pancreatic duct
+D Le pancréas est un organe allongé, caché derrière l'estomac.
+R Il fabrique un liquide pour digérer. Il aide aussi à régler le sucre dans le sang.
+S On ne le sent jamais, et pourtant il travaille à chaque repas.
+Q Où est caché le pancréas ? | Derrière l'estomac | Dans la tête | Dans la jambe
+@ La rate | spleen
+D La rate est un organe mou, violet, à gauche sous les côtes.
+R Elle trie les vieilles cellules du sang et aide le corps à se défendre contre les microbes.
+S Elle a à peu près la taille d'un poing d'adulte.
+Q Contre quoi la rate aide-t-elle le corps à se défendre ? | Les microbes | Le froid | Le bruit
+@ Les reins | kidney ; adrenal gland
+D Tu as deux reins, dans le dos, de chaque côté de la colonne vertébrale. Ils ont la forme d'un haricot.
+R Ils nettoient le sang. Ce dont le corps ne veut plus part dans l'urine, le pipi.
+S On peut vivre avec un seul rein.
+Q Que fabriquent les reins en nettoyant le sang ? | L'urine | La salive | Les larmes
+@ La vessie | urinary bladder ; ureter
+D La vessie est une poche, tout en bas du ventre. Deux petits tuyaux y amènent l'urine depuis les reins.
+R Elle garde l'urine. Quand elle est bien remplie, tu as envie d'aller aux toilettes.
+S Elle s'étire comme un ballon quand elle se remplit.
+Q Que garde la vessie ? | L'urine | Le sang | L'air
+@ Le cerveau | brain ; cerebellum ; midbrain ; pons ; medulla oblongata ; ~gyrus|gyri|(lateral|third|fourth) ventricle$|commissure|callosum|thalam|nucleus|geniculate|lobule|precuneus|insula|capsule|fornix|putamen|pallidus|habenula|pineal|mammillary|cinereum|chiasm|optic tract|terminalis|medullaris|central canal|septum pellucidum|choroid plexus|amygdala|white matter|interpeduncular|interventricular foramen|colliculus|pituitary|cerebral aqueduct|hippocampus|occipital lobe|peduncle
+D Le cerveau est dans ta tête, bien protégé par le crâne. Il est mou et tout plissé.
+R Il te permet de penser, de te souvenir, de parler et de bouger. Il reçoit aussi ce que tu vois et ce que tu entends.
+S Ton cerveau travaille même la nuit. Bien dormir l'aide à retenir ce que tu as appris.
+Q Qu'est-ce qui protège ton cerveau ? | Le crâne | Les côtes | Le bassin
+@ Les yeux | eyeball ; optic nerve ; ~retina|fovea|macula|optic disc|conjunctiva|sclera|pupil$|ciliary|suspensory ligament of lens|\blens$|ora serrata|corneo|schlemm|aqueous|trabecular|\biris$|cornea|vitreous|optic choroid
+D Tu as deux yeux : deux petites boules bien à l'abri dans le crâne.
+R Ils reçoivent la lumière et envoient ce qu'ils voient au cerveau, par un nerf.
+S C'est ton cerveau qui comprend l'image. Les yeux, eux, captent la lumière.
+Q Que captent les yeux ? | La lumière | Les sons | Les odeurs
+@ Les oreilles | ear
+D Ce que tu vois de l'oreille, c'est son pavillon. Le reste est caché dans la tête.
+R Les oreilles captent les sons. Au fond, elles t'aident aussi à garder l'équilibre.
+S Un son trop fort peut abîmer les oreilles pour toujours : baisse le volume du casque.
+Q À quoi d'autre servent les oreilles ? | À garder l'équilibre | À respirer | À digérer
+@ Les dents et la bouche | crown of tooth ; gingiva ; labial part of mouth ; ~tooth$|gingiva
+D Les dents sont plantées dans les mâchoires. Les gencives, roses, les entourent.
+R Les dents de devant coupent, les canines déchirent, et celles du fond écrasent les aliments.
+S Tu auras deux séries de dents : 20 dents de lait, puis jusqu'à 32 dents d'adulte. Brosse-les deux fois par jour.
+Q Que font les dents du fond ? | Elles écrasent les aliments | Elles coupent les ongles | Elles goûtent
+@ Les artères | artery ; aorta ; ~artery$|aorta$|branch of
+D Les artères sont les tuyaux qui partent du cœur. Ici, elles sont en rouge.
+R Elles emmènent le sang du cœur vers tout le corps.
+S Pose deux doigts sur ton poignet : les petits coups que tu sens, c'est ton pouls. Chaque coup est un battement du cœur.
+Q Dans quel sens va le sang dans les artères ? | Du cœur vers le corps | Du corps vers le cœur | Il ne bouge pas
+@ Les veines | vein ; coronary sinus ; ~vein$|vena cava$
+D Les veines sont les tuyaux qui reviennent vers le cœur. Ici, elles sont en bleu.
+R Elles ramènent le sang au cœur, pour qu'il reparte.
+S Le bleu sert seulement à les reconnaître : dans les veines, le sang est rouge foncé.
+Q De quelle couleur est vraiment le sang des veines ? | Rouge foncé | Bleu | Vert
+@ Le crâne | skull ; neurocranium ; viscerocranium ; ~^(frontal|occipital|parietal|temporal|sphenoid|nasal|lacrimal|palatine|zygomatic) bone$|^ethmoid$|^vomer$|^maxilla$|nasal concha|nasal cartilages
+D Le crâne, ce sont les os de la tête. Presque tous sont soudés ensemble.
+R Il protège le cerveau, comme un casque. Il donne aussi sa forme à ton visage.
+S Le crâne d'un bébé a des parties molles, pour laisser grandir le cerveau.
+Q À quoi ressemble le rôle du crâne ? | À un casque | À une pompe | À un ressort
+@ La mâchoire | mandible ; hyoid bone
+D La mâchoire du bas s'appelle la mandibule. C'est l'os de la tête qui bouge le plus.
+R Elle monte et descend pour parler et pour mâcher.
+S Pose tes doigts devant tes oreilles et ouvre la bouche : tu sens la mâchoire bouger !
+Q Quel os de la tête bouge quand tu manges ? | La mandibule | Le fémur | Le front
+@ La colonne vertébrale | vertebral column ; vertebra ; atlas ; axis ; intervertebral disk ; sacrum ; ~vertebra|intervertebral disk
+D La colonne vertébrale est une pile d'os, les vertèbres, au milieu du dos. Entre elles, il y a de petits coussins.
+R Elle te tient droit et te laisse te pencher. Elle protège aussi la moelle, un gros câble de nerfs.
+S Le soir, tu es un tout petit peu plus petit que le matin : les coussins se sont tassés dans la journée.
+Q Comment s'appellent les os de la colonne ? | Les vertèbres | Les côtes | Les phalanges
+@ Les côtes et le sternum | rib cage ; rib ; costal cartilage ; sternum ; manubrium ; body of sternum ; xiphoid process ; linea alba ; ~rib$|costal cartilage$
+D Les côtes sont des os courbés. Devant, la plupart rejoignent un os plat, le sternum.
+R Elles forment une cage qui protège le cœur et les poumons.
+S Tu as 12 paires de côtes, donc 24 côtes, que tu sois une fille ou un garçon.
+Q Qu'est-ce que les côtes protègent ? | Le cœur et les poumons | Le cerveau | Les genoux
+@ L'épaule : clavicule et omoplate | clavicle ; scapula
+D La clavicule est l'os que tu sens en haut de la poitrine. L'omoplate, ou scapula, est l'os plat derrière l'épaule.
+R Elles relient le bras au reste du corps et le laissent bouger dans presque tous les sens.
+S Lève le bras : ton omoplate glisse dans ton dos.
+Q Où se trouve l'omoplate ? | Dans le dos, derrière l'épaule | Dans le pied | Dans la tête
+@ L'humérus, l'os du bras | humerus
+D L'humérus est l'os du haut du bras, entre l'épaule et le coude.
+R Il sert de levier : les muscles tirent dessus pour bouger le bras.
+S Quand on se cogne le coude, ça picote ! Ce n'est pas l'os : c'est un nerf, juste sous la peau.
+Q Où est l'humérus ? | Entre l'épaule et le coude | Dans la main | Dans la cuisse
+@ Les os de l'avant-bras | radius ; ulna ; interosseous membrane of forearm
+D Il y a deux os côte à côte : le radius, du côté du pouce, et l'ulna, du côté du petit doigt.
+R Quand tu tournes la main, le radius tourne autour de l'ulna.
+S Tourne ta main comme pour ouvrir une porte : tu le fais grâce à ces deux os.
+Q Combien d'os y a-t-il dans l'avant-bras ? | Deux | Un | Dix
+@ Les os de la main | set of fingers ; set of carpal bones ; set of metacarpal bones ; ~^(scaphoid|lunate|triquetral|pisiform|trapezium|trapezoid|capitate|hamate)$|metacarpal|phalanx of .*(finger|thumb)
+D Une main a 27 os ! Les os des doigts s'appellent les phalanges.
+R Tous ces petits os te permettent d'attraper, d'écrire et de jouer.
+S Le pouce a seulement deux phalanges. Les autres doigts en ont trois.
+Q Combien de phalanges a ton pouce ? | Deux | Trois | Cinq
+@ Le bassin | bony pelvis ; hip bone ; inguinal ligament
+D Le bassin est un anneau d'os très solide, en bas du dos.
+R Il porte le haut du corps et tient les jambes.
+S Quand tu es assis, tu es assis sur deux bosses de ton bassin.
+Q Que tient le bassin ? | Les jambes | Les bras | Les oreilles
+@ Le fémur, l'os de la cuisse | femur
+D Le fémur est l'os de la cuisse, entre la hanche et le genou.
+R Il porte le poids du corps quand tu marches, cours ou sautes.
+S C'est l'os le plus long de ton corps.
+Q Quel est l'os le plus long du corps ? | Le fémur | Le radius | La rotule
+@ La rotule | patella ; knee
+D La rotule est un petit os rond, devant le genou. On l'appelle aussi patella.
+R Elle protège le genou et aide la jambe à se tendre.
+S Assieds-toi, détends la jambe et touche ta rotule : tu peux la faire bouger un peu.
+Q Devant quoi est la rotule ? | Devant le genou | Devant le coude | Devant l'oreille
+@ Les os de la jambe | tibia ; fibula ; interosseous membrane of leg ; tibiofibular joint
+D Sous le genou, il y a deux os : le tibia, gros et solide, et la fibula, toute fine.
+R Le tibia porte presque tout le poids. La fibula tient la cheville et sert d'attache aux muscles.
+S L'os que tu sens devant la jambe, juste sous la peau, c'est le tibia.
+Q Quel os de la jambe porte presque tout le poids ? | Le tibia | La fibula | La clavicule
+@ Les os du pied | skeleton of foot ; set of toes ; set of tarsal bones ; set of metatarsal bones ; calcaneus ; talus ; calcaneal tendon ; ~cuneiform|cuboid|navicular|metatarsal|sesamoid bone of foot|plantar ligament|phalanx of .*toe
+D Le pied a 26 os. L'os du talon s'appelle le calcanéus.
+R Le pied fait un petit pont qui s'écrase un peu à chaque pas, comme un ressort.
+S Regarde la trace de ton pied mouillé : au milieu, le petit pont ne touche presque pas le sol.
+Q Quel os forme le talon ? | Le calcanéus | Le crâne | Le sternum
+@ Les muscles du visage | musculature of head ; masseter ; temporalis ; ~orbicularis|labii|anguli oris|masseter|pterygoid
+D Sous la peau du visage, il y a des dizaines de petits muscles.
+R Ils te font sourire, froncer les sourcils, fermer les yeux et mâcher.
+S Serre les dents et touche ta joue : le muscle dur qui gonfle, c'est le masséter.
+Q Que font les muscles du visage ? | Ils te font sourire | Ils pompent le sang | Ils digèrent
+@ Les muscles du cou | musculature of neck ; sternocleidomastoid
+D Ces muscles vont de la tête aux épaules et au dos.
+R Ils tiennent ta tête et la font tourner pour dire non, ou se baisser pour dire oui.
+S Ta tête est lourde : reste bien droit devant un écran pour ne pas fatiguer ton cou.
+Q Que font les muscles du cou ? | Ils font bouger la tête | Ils font bouger les orteils | Ils font battre le cœur
+@ Les muscles du dos | musculature of back ; trapezius ; latissimus dorsi
+D Ces muscles couvrent tout le dos, de la nuque au bassin.
+R Ils te tiennent debout et te redressent quand tu te penches.
+S Pour porter ton cartable sans te fatiguer, mets les deux bretelles.
+Q À quoi servent les muscles du dos ? | À te tenir droit | À voir | À entendre
+@ Les muscles de la poitrine | musculature of thorax ; pectoralis major ; pectoralis minor ; ~pectoralis|intercostal|serratus|subclavius|transversus thoracis
+D Les pectoraux sont les grands muscles à l'avant de la poitrine. Entre les côtes, il y en a de plus petits.
+R Les pectoraux ramènent le bras devant toi. Ceux entre les côtes aident à respirer.
+S Quand tu fais des pompes, ce sont surtout les pectoraux et les triceps qui travaillent.
+Q Quels muscles travaillent quand tu fais des pompes ? | Les pectoraux | Les mollets | Les paupières
+@ Les muscles du ventre | musculature of abdomen ; ~abdominis|external oblique|internal oblique|quadratus lumborum|pyramidalis
+D Les abdominaux couvrent le ventre, devant et sur les côtés.
+R Ils te font te pencher en avant et protègent les organes du ventre.
+S Tu les utilises aussi pour rire, tousser et souffler les bougies.
+Q Quand utilises-tu tes abdominaux ? | Quand tu tousses | Quand tu clignes des yeux | Quand tu écoutes
+@ Le deltoïde, le muscle de l'épaule | deltoid ; ~deltoid|spinatus|teres (major|minor)|subscapularis|levator scapulae|rhomboid
+D Le deltoïde fait la forme ronde de l'épaule. D'autres petits muscles l'aident.
+R Il lève le bras sur le côté.
+S Fais l'avion avec tes bras : au bout d'une minute, tes deltoïdes brûlent !
+Q Que fait le deltoïde ? | Il lève le bras | Il plie le genou | Il ouvre la bouche
+@ Le biceps | biceps brachii ; brachialis ; coracobrachialis ; anterior compartment of arm
+D Le biceps est le muscle à l'avant du bras.
+R Quand il se raccourcit, il plie le coude.
+S Plie le bras : le biceps devient plus court et plus gros. Tu peux le voir gonfler !
+Q Que fait le biceps ? | Il plie le coude | Il tend la jambe | Il ferme les yeux
+@ Le triceps | triceps brachii ; anconeus ; posterior compartment of arm
+D Le triceps est le muscle à l'arrière du bras.
+R Il tend le bras. Quand le biceps se serre, le triceps se détend, et l'inverse.
+S Un muscle sait tirer, mais pas pousser. C'est pour ça que beaucoup de muscles travaillent à deux.
+Q Que fait le triceps ? | Il tend le bras | Il plie le bras | Il tourne la tête
+@ Les muscles de l'avant-bras | anterior compartment of forearm ; posterior compartment of forearm ; ~carpi|pronator|supinator|brachioradialis|palmaris longus|digitorum (superficialis|profundus)$|pollicis longus|extensor (digitorum|indicis|digiti minimi)$|pollicis brevis$
+D Ces muscles sont entre le coude et la main. De longs fils solides, les tendons, les relient aux doigts.
+R Ils tirent sur les tendons pour ouvrir et fermer la main.
+S Bouge tes doigts en regardant le dos de ta main : les cordes qui bougent sont les tendons.
+Q Comment s'appellent les fils qui relient les muscles aux os ? | Les tendons | Les veines | Les nerfs
+@ Les muscles de la main | palm ; thenar eminence ; hypothenar eminence ; hand ; ~of hand$
+D Il y a de petits muscles dans la main, surtout à la base du pouce.
+R Ils servent aux gestes précis : tenir un crayon, boutonner un manteau.
+S La boule charnue sous ton pouce, c'est un groupe de muscles.
+Q À quoi servent les muscles de la main ? | Aux gestes précis | À sauter | À respirer
+@ Les fessiers et la hanche | gluteus maximus ; gluteus medius ; gluteus minimus ; iliopsoas ; ~gluteus|psoas|iliacus|piriformis|obturator|gemellus|quadratus femoris|coccygeus|levator ani|pubo|iliococcygeus|tensor fasciae|sphincter
+D Le grand fessier est l'un des plus gros muscles du corps.
+R Il te relève quand tu es assis et te pousse quand tu montes un escalier.
+S Un muscle caché devant la hanche, lui, lève la cuisse.
+Q Quand le grand fessier travaille-t-il beaucoup ? | Quand tu montes un escalier | Quand tu lis | Quand tu dors
+@ Le quadriceps | quadriceps femoris ; sartorius ; anterior compartment of thigh ; ~vastus|rectus femoris
+D Le quadriceps est le gros muscle à l'avant de la cuisse. Il est fait de quatre parties.
+R Il tend la jambe : c'est lui qui tape dans le ballon.
+S « Quadri » veut dire quatre.
+Q Quel muscle tend la jambe pour tirer dans un ballon ? | Le quadriceps | Le biceps | Le diaphragme
+@ Les muscles derrière la cuisse | posterior compartment of thigh ; medial compartment of thigh ; ~adductor (longus|brevis|magnus|minimus)|gracilis|pectineus|semitendinosus|semimembranosus|biceps femoris
+D Ces muscles sont à l'arrière et à l'intérieur de la cuisse.
+R Ceux de derrière plient le genou. Ceux de l'intérieur serrent les jambes.
+S Ils se blessent parfois quand on court très vite sans s'être échauffé.
+Q Que font les muscles derrière la cuisse ? | Ils plient le genou | Ils plient le coude | Ils font sourire
+@ Le mollet | triceps surae ; gastrocnemius ; soleus ; plantaris ; popliteus
+D Le mollet est le muscle à l'arrière de la jambe. En bas, il tient au talon par un gros tendon.
+R Il te met sur la pointe des pieds et te fait sauter.
+S Ce tendon, le tendon d'Achille, est le plus gros du corps.
+Q Que fait le mollet ? | Il te met sur la pointe des pieds | Il lève le bras | Il ferme la bouche
+@ Les muscles de la jambe et du pied | anterior compartment of leg ; foot ; ~tibialis|fibularis|hallucis|digitorum longus|digitorum brevis|of foot$|flexor accessorius
+D Ces muscles sont devant et sur les côtés de la jambe, et sous le pied.
+R Ils relèvent le pied et bougent les orteils. Ils t'empêchent de tomber sur un terrain qui bouge.
+S Tiens-toi sur une jambe : tu sens tous ces petits muscles travailler.
+Q Quand ces muscles travaillent-ils ? | Quand tu gardes l'équilibre | Quand tu manges | Quand tu penses
+@ Le thymus | thymus ; lobe of thymus
+D Le thymus est un petit organe, juste derrière le sternum.
+R Il aide à former les défenses du corps contre les microbes.
+S Il est plus gros chez les enfants que chez les adultes !
+Q Chez qui le thymus est-il le plus gros ? | Chez les enfants | Chez les adultes | Chez les personnes âgées

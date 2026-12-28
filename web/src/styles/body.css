@@ -12,9 +12,9 @@ li.off span { color: var(--faint); }
 #info { top: 70px; right: 14px; width: 312px; max-height: calc((100% - 130px) / var(--zoom)); overflow: auto; padding: 18px; z-index: 3; }
 #info p { color: var(--muted); }
 .close { display: none; position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; padding: 0; }
-#tour-list { display: grid; gap: 6px; }
-#tour-list button { text-align: left; display: flex; justify-content: space-between; gap: 8px; padding: 10px 12px; }
-#tour-list small { color: var(--faint); white-space: nowrap; }
+#tour-list, #home-paths-list { display: grid; gap: 6px; }
+:is(#tour-list, #home-paths-list) button { text-align: left; display: flex; justify-content: space-between; gap: 8px; padding: 10px 12px; }
+:is(#tour-list, #home-paths-list) small { color: var(--faint); white-space: nowrap; }
 #name { font: 400 23px/1.2 var(--serif); padding-right: 24px; text-wrap: balance; }
 #latin { font: italic 13px var(--serif); margin: 2px 0 12px; }
 #act-studio { margin-top: 8px; }

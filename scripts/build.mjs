@@ -9,6 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as esbuild from 'esbuild';
 import { PATHS } from './lib/paths.mjs';
+import { levels } from './lib/levels.mjs';
 import { anatomy, cards, correct, INCOMPLETE, muscles, paths, physiology, supplies, tours, tutorial } from './lib/content.mjs';
 import { lighten } from './lib/lod.mjs';
 import { licences } from './lib/licences.mjs';
@@ -74,6 +75,7 @@ async function load() {
   if (unused.length) throw new Error(`content/lexique/anatomie_fr.txt : noms sans structure : ${unused.join(' ; ')}`);
   meta.anatomy = female.anatomy = { list, index };
   meta.supplies = female.supplies = await supplies(named.map(s => s.en));
+  await levels(meta, female, catalog);
   meta.near = (await relations(meta, PATHS.body)).near;
   female.near = (await relations(female, PATHS.female)).near;
   const unknown = plans.free_organs.filter(id => !catalog.organs.some(o => o.id === id));

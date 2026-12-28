@@ -39,6 +39,12 @@ add('fiches', male.anatomy.list.flatMap(c => [c.what.join(' '), c.where || [], c
 for (const set of [male.parts, male.groups, female.parts, female.groups, ...organs.organs.map(o => o.parts)]) add('noms', set.flatMap(p => (p.fr ? nameParts(cap(p.fr)) : [])));
 add('noms', organs.organs.map(o => o.fr));
 
+// Niveaux scolaires (scripts/lib/levels.mjs).
+for (const { cards, animations } of Object.values(male.levels)) {
+  add('niveaux', 'À quoi ça sert ?', 'Le sais-tu ?', cards.flatMap(c => [...nameParts(cap(c.title)), c.what, c.role, c.fact].filter(Boolean)));
+  add('niveaux', animations.flatMap(a => [...a.phases.map(p => p.text), ...(a.facts || []).flatMap(f => [f.title, f.text])]));
+}
+
 const list = [...out.values()];
 await writeFile(process.argv[2] || 'textes-voix.json', JSON.stringify(list, null, 1));
 const count = list.reduce((sum, item) => ({ ...sum, [item.group]: (sum[item.group] || 0) + 1 }), {});

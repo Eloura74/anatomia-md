@@ -19,6 +19,7 @@ import { openSlices } from '../slices/panel.js';
 import { addCommands } from '../commands.js';
 import { forget, mastered, mistakes, noteAnswer, noteStage, onProgress, progress } from './progress.js';
 import { bindSeance, renderSeance } from './seance.js';
+import { child, mains, questionOf, school } from '../../core/level.js';
 import { understanding } from './questions.js';
 
 const STAGES = [['decouvrir', 'Découvrir'], ['bouger', 'Voir bouger'], ['reconnaitre', 'Reconnaître'], ['comprendre', 'Comprendre']];
@@ -26,6 +27,7 @@ let running = null; // { path, stage } de l'exercice en cours
 
 // L'essentiel d'une fiche, dans ses propres mots.
 function essentials(concept) {
+  if (school && concept.card) return [['', concept.card.what], ['À quoi ça sert ?', concept.card.role], ...(concept.card.fact ? [['Le sais-tu ?', concept.card.fact]] : [])];
   const muscle = muscleFor(concept);
   if (muscle) return [['Origine', muscle.origin], ['Terminaison', muscle.insertion], ['Action', muscle.action]].filter(([, text]) => text);
   const own = cardFor(concept), anatomy = anatomyCard(concept.en);
@@ -55,6 +57,7 @@ const hooksFor = pool => ({
 });
 
 function questionsFor(path) {
+  if (school) return items(path).map(questionOf).filter(Boolean);
   const all = app.meta.links.filter(Boolean);
   const boneName = base => {
     const part = conceptByName.get(`right ${base}`) || conceptByName.get(base) || conceptByName.get(base.replace(/ of foot$/, ' of right foot'));
@@ -70,7 +73,7 @@ async function begin(path, stage, animation) {
   running = { path, stage };
   if (stage === 'decouvrir') {
     startTour({
-      title: path.title, source: 'Textes des fiches, sources sur chaque fiche',
+      title: path.title, source: school ? 'Textes du niveau' : 'Textes des fiches, sources sur chaque fiche',
       steps: structures(path).map(c => ({ names: [c.en], heading: label(c), lines: essentials(c), text: essentials(c).map(([, t]) => t).join(' '), note: '' })),
       onEnd: () => { noteStage(path.id, stage); open(); },
     });
@@ -113,7 +116,7 @@ function regionOf(concept) {
 }
 function targets() {
   const layer = $('learn-system').value, region = $('learn-side').value;
-  return concepts.filter(c => c.fr && c.els.length <= 4 && layerOf(c) > 0 && (!layer || layerOf(c) === Number(layer)) && (!region || regionOf(c) === region))
+  return (school ? mains(concepts) : concepts.filter(c => c.fr && c.els.length <= 4)).filter(c => layerOf(c) > 0 && (!layer || layerOf(c) === Number(layer)) && (!region || regionOf(c) === region))
     .map(concept => ({ name: label(concept), ids: concept.set, group: layerOf(concept), concept }));
 }
 async function drill(kind) {
@@ -172,6 +175,13 @@ export function bindLearn() {
   $('learn-find').onclick = () => drill('find');
   $('learn-slices').onclick = () => { $('learn').close(); openSlices(); toast('Dans l’atlas de coupes, touchez « M’exercer sur cette coupe ».'); };
   bindSeance(hooksFor);
+  // Aux niveaux scolaires, les parcours sont la premiere chose proposee.
+  $('home-paths').hidden = !school || !app.meta.paths.length;
+  if (school) $('home-paths-list').replaceChildren(...app.meta.paths.map(p => {
+    const button = el('button', null, { onclick: () => begin(p, 'decouvrir') });
+    button.append(el('span', p.title), el('small', `${p.structures.length} étapes`));
+    return button;
+  }));
   $('btn-learn').onclick = open;
   $('learn-review').onclick = async () => { $('learn').close(); await setMode('body'); startRevision(); };
   $('learn-forget').onclick = e => {

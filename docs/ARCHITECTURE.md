@@ -174,3 +174,9 @@ session, `Viewer.tick()` est appelé par la boucle du casque.
 - `features/learn/seance-rules.js` (règles, testées) et `seance.js`.
 - `core/backup.js` : format `anatomia-sauvegarde` version 1. Toute nouvelle clé `anatomia.*` est emportée d'office, sauf `PRIVATE`.
 - `core/text.js` : `label()` suit la langue choisie, `french()` donne toujours le nom français.
+
+## Niveaux scolaires (4.5.0)
+- Textes : `content/niveaux/` (fiches `D` quoi, `R` à quoi ça sert, `S` le sais-tu, `Q` question ; animations ; parcours). `scripts/lib/levels.mjs` les rattache aux structures et fait échouer la construction si un nom, une étape ou une question manque.
+- `core/level.js` : lu au démarrage. `applyLevel(meta)` remplace animations et parcours avant tout le reste ; `markConcepts` pose `concept.card` et `concept.main` (la structure qui représente la fiche dans les listes et les exercices). Changer de niveau recharge la page.
+- Primaire : `part.skip` empêche le chargement d'une pièce. Ne jamais remplacer cela par un simple masquage.
+- Nouveau niveau : ajouter ses trois fichiers, son nom dans `LEVELS` des deux modules, et relire l'audit de `tests/unit/niveaux.test.mjs`.

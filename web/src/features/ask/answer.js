@@ -4,11 +4,12 @@ import { baseName, french, label } from '../../core/text.js';
 import { cardFor, conceptByName, concepts, contained, muscleFor } from '../../body/concepts.js';
 import { anatomyCard, measures, neighbours } from '../../body/fiche.js';
 import { allMuscles, musclesOfNerve, musclesOnBone } from '../relations.js';
-import { movementTitle, musclesMoving, parse, vocabulary } from './parse.js';
+import { CREDIT, child, school } from '../../core/level.js';
+import { movementTitle, movesIn, musclesMoving, parse, vocabulary } from './parse.js';
 
 let words = null;
 const nerveNames = () => [...new Set(app.meta.links.flatMap(l => l?.nerves || []))];
-const prepared = () => words ||= { nerves: nerveNames(), ...vocabulary(concepts.map(c => ({ key: c.en, text: c.fr })), nerveNames()) };
+const prepared = () => words ||= { nerves: nerveNames(), ...vocabulary((school ? concepts.filter(c => c.card) : concepts).flatMap(c => [{ key: c.en, text: c.plain || c.fr }, ...(c.main ? [{ key: c.en, text: c.fr }] : [])]), nerveNames()) };
 
 const FIELD = { nerves: 'Innervation', arteries: 'Artères', veins: 'Veines', variants: 'Variations', origin: 'Origine', insertion: 'Terminaison', role: 'Rôle', where: 'Situation', clinic: 'En clinique', what: 'Définition' };
 const supplyOf = concept => app.meta.supplies?.find(c => (c.test ||= new RegExp(c.match)).test(concept.en));
@@ -76,6 +77,37 @@ const quotes = found => {
 
 // { title, lines: [[rubrique, texte]], note, sources, concept | group, others }
 export function answer(question) {
+  const found = school ? schoolAnswer(question) : fullAnswer(question);
+  return found;
+}
+
+// Aux niveaux scolaires, la reponse vient des textes du niveau. Une question trop savante est dite telle.
+function schoolAnswer(question) {
+  const { nerves, ...vocab } = prepared(), asked = parse(question, vocab, nerves), { intent, side } = asked;
+  if (intent === 'symptom') return fullAnswer(question);
+  if (intent === 'unknown') return { title: 'Je n’ai pas reconnu cette partie du corps', lines: [['', 'Essaie avec un nom, par exemple « à quoi sert le cœur ? » ou « qui plie le coude ? ».']], sources: [] };
+  if (intent === 'movement') {
+    const list = allMuscles().filter(m => !m.side || m.side === side).map(m => ({ concept: m.concept, ...app.meta.muscles.list[m.card] }));
+    const found = [...new Set(musclesMoving(list, asked.move, asked.place).map(m => m.concept))], all = [...new Set(found.map(c => c.card).filter(Boolean))];
+    // Une fiche regroupe plusieurs muscles : on ne garde que celles dont le texte parle de ce mouvement.
+    const told = all.filter(c => movesIn(c.role).some(([m, places]) => m === asked.move && (!asked.place || places.includes(asked.place)))), cards = told.length ? told : all;
+    if (cards.length) return { title: movementTitle(asked.move, asked.place), group: found.filter(c => cards.includes(c.card)), lines: cards.map(c => [c.title, c.role]), note: CREDIT, sources: [] };
+    return { title: movementTitle(asked.move, asked.place), lines: [['', 'Je n’ai pas d’explication pour ce mouvement à ce niveau.']], sources: [] };
+  }
+  if (intent === 'nerve') {
+    if (child) return { title: asked.nerve, lines: [['', 'Un nerf porte les messages du cerveau vers les muscles. Celui-ci n’est pas dessiné ici.']], sources: [] };
+    return fullAnswer(question);
+  }
+  const concept = sided(asked.key, side), { card } = concept;
+  if (!card) return fullAnswer(question);
+  const others = (asked.others || []).map(k => sided(k, side)).filter((c, n, all) => c?.card && c.card !== card && all.findIndex(o => o.card === c.card) === n);
+  const lines = [['C’est quoi ?', card.what], ['À quoi ça sert ?', card.role], ...(card.fact ? [['Le sais-tu ?', card.fact]] : [])];
+  if (intent === 'role') lines.splice(0, 1);
+  if (!['what', 'role', 'where', 'near'].includes(intent)) lines.unshift(['', 'Ce détail n’est pas expliqué à ce niveau. Voici l’essentiel.']);
+  return { title: card.title, concept, others, lines, note: CREDIT, sources: [] };
+}
+
+function fullAnswer(question) {
   const { nerves, ...vocab } = prepared(), asked = parse(question, vocab, nerves), { intent, side } = asked;
   const where = side === 'left' ? 'gauche' : 'droit';
   if (intent === 'symptom') return { title: 'Cette application ne répond pas aux questions de santé', lines: [['', 'Elle décrit l’anatomie ; elle ne pose pas de diagnostic et ne conseille aucun traitement. Pour une douleur ou une inquiétude, parlez-en à un médecin ; en cas d’urgence en France, appelez le 15 ou le 112.']], sources: [] };
@@ -114,7 +146,8 @@ export function answer(question) {
 }
 
 // Exemples proposes a l'accueil : seulement des questions auxquelles le corps affiche sait repondre.
-export const EXAMPLES = ['Quels muscles innerve le nerf médian ?', 'Qui fléchit le genou ?', 'Quels muscles s’attachent sur la scapula ?', 'À quoi sert le pancréas ?', 'Qu’y a-t-il autour du rein gauche ?', 'Quelles artères irriguent le cœur ?'];
+const YOUNG = ['À quoi sert le cœur ?', 'Qui plie le coude ?', 'C’est quoi le diaphragme ?', 'Où est le foie ?'], TEEN = ['À quoi sert le pancréas ?', 'Qui fléchit le genou ?', 'Où est l’hippocampe ?', 'Quel est le rôle des valves du cœur ?'];
+export const EXAMPLES = child ? YOUNG : school ? TEEN : ['Quels muscles innerve le nerf médian ?', 'Qui fléchit le genou ?', 'Quels muscles s’attachent sur la scapula ?', 'À quoi sert le pancréas ?', 'Qu’y a-t-il autour du rein gauche ?', 'Quelles artères irriguent le cœur ?'];
 export const answerable = question => { const found = answer(question); return !!(found.concept || found.group?.length) && !found.missing; };
 // Une phrase, et non un nom : la recherche propose alors de poser la question.
 export const looksAsked = text => /\?|^\s*(?:qu|o[uù] |[aà] quoi|comment|c.est quoi|r[oô]le|nerf|origine|action|art[eè]res? d|muscles? (?:de|du|qui))/i.test(text) && text.trim().split(/\s+/).length > 1;

@@ -2,7 +2,7 @@
 import { STAGES } from '../engine/stages.js';
 
 const KEY = 'anatomia.prefs';
-const DEFAULTS = { ui: 'sombre', stage: 'graphite', quality: 'auto', text: 'normal', render: 'classic', still: 'photo', light: 'studio', lens: 'net', names: 'fr' };
+const DEFAULTS = { ui: 'sombre', stage: 'graphite', quality: 'auto', text: 'normal', render: 'classic', still: 'photo', light: 'studio', lens: 'net', names: 'fr', level: 'universite' };
 const system = window.matchMedia('(prefers-color-scheme: light)');
 
 export function createPrefs({ onChange }) {
@@ -57,7 +57,7 @@ export function createPrefs({ onChange }) {
     button.setAttribute('aria-expanded', 'true');
     button.classList.add('on');
   });
-  document.addEventListener('pointerdown', e => { if (!panel.hidden && !panel.contains(e.target) && !button.contains(e.target)) close(); });
+  document.addEventListener('pointerdown', e => { if (!panel.hidden && !panel.contains(e.target) && !button.contains(e.target) && !e.target.closest('dialog')) close(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   system.addEventListener('change', () => { if (prefs.ui === 'auto') apply('ui'); });
 

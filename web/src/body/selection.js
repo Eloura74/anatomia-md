@@ -4,6 +4,7 @@ import { app, state, initialState } from '../core/app.js';
 import { female, notesOf, PART_SOURCES, sourcesOf } from './sex.js';
 import { $, el } from '../core/dom.js';
 import { french, label, names } from '../core/text.js';
+import { CREDIT, child, school, titleOf } from '../core/level.js';
 import { cardFor, containing, contained, muscleFor } from './concepts.js';
 import { anatomyCard, anatomyNodes, hasDetails, supplyNodes, measures, neighbours } from './fiche.js';
 import { refresh, remember, frameSelection } from './visibility.js';
@@ -29,6 +30,20 @@ function muscleBlock(muscle) {
   }
   nodes.push(el('p', 'Relevé et traduit automatiquement d’un ouvrage ancien, non relu par un professionnel de santé.', { className: 'meta' }));
   if (muscle.shared) nodes.unshift(el('p', `Fiche commune : ${muscle.title}`, { className: 'meta' }));
+  return nodes;
+}
+
+// Fiche d'un niveau scolaire. « Voir la fiche complète » (college) ouvre celle de l'universite, une fois.
+let complete = null;
+function schoolSheet(concept) {
+  const { card } = concept, nodes = [];
+  if (card) {
+    const list = el('dl', null, { className: 'fiche ecole' });
+    list.append(el('dt', 'À quoi ça sert ?'), el('dd', card.role));
+    if (card.fact) list.append(el('dt', 'Le sais-tu ?'), el('dd', card.fact, { className: 'fact' }));
+    nodes.push(el('p', card.what, { className: 'lead' }), list, el('p', CREDIT, { className: 'meta' }));
+  } else nodes.push(el('p', 'Cet ensemble n’a pas encore d’explication à ce niveau. Touche une partie plus petite.', { className: 'lead' }));
+  if (!child) nodes.push(el('button', 'Voir la fiche complète', { className: 'link', onclick: () => { complete = concept; showSheet(concept); } }));
   return nodes;
 }
 
@@ -64,12 +79,22 @@ export function showSheet(concept) {
   $('info').classList.toggle('open', !!concept);
   for (const extend of sheetExtensions) extend(concept);
   if (!concept) return;
-  $('name').textContent = label(concept);
+  const simple = school && complete !== concept;
+  if (complete !== concept) complete = null;
+  document.body.classList.toggle('simple', simple);
+  $('name').textContent = simple ? titleOf(concept) || label(concept) : label(concept);
   // La voix lit toujours le nom francais ; la ligne du dessous donne le nom dans l'autre langue.
   $('name').dataset.fr = concept.fr ? french(concept) : '';
   $('latin').textContent = !concept.fr ? 'nom français non disponible' : names.en ? french(concept) : concept.en;
   const card = $('card');
   card.replaceChildren();
+  if (simple) {
+    $('name').dataset.fr = $('name').textContent;
+    card.append(...schoolSheet(concept));
+    $('act-studio').hidden = child || !studioOf(concept);
+    $('info').scrollTop = 0;
+    return;
+  }
   const muscle = muscleFor(concept), anatomy = anatomyCard(concept.en);
   let found = cardFor(concept);
   // La fiche precise de la structure ou du muscle prime sur celle d'un ensemble plus large.

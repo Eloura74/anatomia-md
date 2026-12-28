@@ -259,7 +259,7 @@ export class Viewer {
     let since = performance.now();
     for (let index = 0; index < this.meta.parts.length; index++) {
       const part = this.meta.parts[index];
-      if (part.layer !== layer) continue;
+      if (part.layer !== layer || part.skip) continue;
       // La main est rendue sans redessiner : un rendu par tranche ralentirait les petites machines.
       if (performance.now() - since > 40) {
         await breathe();

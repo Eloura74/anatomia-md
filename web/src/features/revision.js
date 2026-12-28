@@ -4,6 +4,7 @@ import { app, state } from '../core/app.js';
 import { $ } from '../core/dom.js';
 import { label } from '../core/text.js';
 import { read, write } from '../core/store.js';
+import { mains, school } from '../core/level.js';
 import { conceptByName, concepts } from '../body/concepts.js';
 import { bodyHooks, startQuiz } from '../body/exercise.js';
 import { setMode } from '../body/modes.js';
@@ -15,7 +16,7 @@ const DAYS = [0, 1, 3, 7, 16, 35];
 const DAY = 86_400_000;
 
 const all = () => read(KEY, {});
-export const due = (now = Date.now()) => Object.entries(all()).filter(([name, e]) => e.due <= now && conceptByName.has(name)).map(([name]) => conceptByName.get(name));
+export const due = (now = Date.now()) => Object.entries(all()).filter(([name, e]) => e.due <= now && conceptByName.has(name) && (!school || conceptByName.get(name).main)).map(([name]) => conceptByName.get(name));
 
 export function record(concept, right, now = Date.now()) {
   const cards = all(), card = cards[concept.en];
@@ -33,7 +34,7 @@ const hooks = {
   ...bodyHooks,
   pool: () => due().map(item),
   // Les propositions fausses viennent de toutes les structures du meme systeme.
-  others: () => concepts.filter(c => c.fr && c.els.length <= 4).map(item),
+  others: () => (school ? mains(concepts) : concepts.filter(c => c.fr && c.els.length <= 4)).map(item),
   ask(target, kind) {
     for (const i of target.ids) {
       const layer = app.meta.parts[i].layer;

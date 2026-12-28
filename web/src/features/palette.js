@@ -4,6 +4,7 @@ import { fold, label, score } from '../core/text.js';
 import { setMode } from '../body/modes.js';
 import { choose } from '../body/selection.js';
 import { rank } from '../body/search.js';
+import { child } from '../core/level.js';
 import { looksAsked } from './ask/answer.js';
 import { ask } from './ask/panel.js';
 import { allCommands } from './commands.js';
@@ -67,7 +68,7 @@ export function bindPalette() {
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
   $('btn-commands').onclick = openPalette;
   window.addEventListener('keydown', e => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    if (!child && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
       if (dialog.open) dialog.close(); else openPalette();
     }

@@ -2,6 +2,7 @@
 import { app } from '../core/app.js';
 import { female } from './sex.js';
 import { fold } from '../core/text.js';
+import { markConcepts, schoolConcept } from '../core/level.js';
 
 export const concepts = [];
 export const conceptByName = new Map();
@@ -9,18 +10,17 @@ export const conceptByName = new Map();
 export function buildConcepts(meta) {
   const seen = new Map();
   for (const g of meta.groups) seen.set(g.en, { ...g, els: g.els.slice() });
-  meta.parts.forEach((p, i) => { if (!seen.has(p.en)) seen.set(p.en, { id: p.id, en: p.en, fr: p.fr, els: [i] }); });
+  meta.parts.forEach((p, i) => { if (!p.skip && !seen.has(p.en)) seen.set(p.en, { id: p.id, en: p.en, fr: p.fr, els: [i] }); });
   concepts.push(...[...seen.values()].filter(c => c.els.length).sort((a, b) => a.els.length - b.els.length));
-  for (const c of concepts) {
-    c.search = [fold(c.fr || ''), fold(c.en)];
-    c.set = new Set(c.els);
-    conceptByName.set(c.en, c);
-  }
+  for (const c of concepts) { c.set = new Set(c.els); conceptByName.set(c.en, c); }
+  markConcepts(concepts, conceptByName);
+  for (const c of concepts) c.search = [fold(c.fr || ''), fold(c.plain || ''), fold(c.en)];
 }
 
 export function conceptOfPart(i) {
   const part = app.meta.parts[i];
-  return conceptByName.get(part.en) || { id: part.id, en: part.en, fr: part.fr, els: [i], set: new Set([i]) };
+  const known = conceptByName.get(part.en);
+  return known ? schoolConcept(known, concepts) : { id: part.id, en: part.en, fr: part.fr, els: [i], set: new Set([i]) };
 }
 
 export function cardFor(concept) {

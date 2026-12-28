@@ -1,0 +1,378 @@
+; Niveau COLLEGE (environ 12 a 15 ans). La fonction d'abord, le vocabulaire scientifique explique a sa premiere apparition. Redige par une IA, a faire relire.
+@ Le cœur | heart
+D Le cœur est un muscle creux divisé en deux moitiés séparées par une cloison. Chaque moitié a une oreillette, qui reçoit le sang, et un ventricule, qui l'éjecte.
+R La moitié droite envoie le sang vers les poumons, la moitié gauche vers les autres organes. Le sang circule ainsi dans un double circuit.
+S Pendant un effort, la fréquence cardiaque augmente : les muscles reçoivent plus de dioxygène et de glucose.
+Q Vers où la moitié droite du cœur envoie-t-elle le sang ? | Vers les poumons | Vers le cerveau | Vers les reins
+@ La paroi du cœur (myocarde) | wall of heart ; ~papillary muscle|interventricular septum
+D La paroi du cœur est faite d'un muscle particulier, le myocarde. Celle du ventricule gauche est la plus épaisse.
+R Elle se contracte de façon automatique et rythmée. Le ventricule gauche doit pousser le sang dans tout le corps, d'où sa paroi épaisse.
+S Le cœur bat environ 100 000 fois par jour.
+Q Pourquoi la paroi du ventricule gauche est-elle plus épaisse ? | Il pousse le sang dans tout le corps | Il contient plus d'air | Il digère
+@ Les valves du cœur | mitral valve ; tricuspid valve ; pulmonary valve ; anatomical valve
+D Les valves sont des clapets souples placés à l'entrée et à la sortie des ventricules.
+R Elles s'ouvrent et se ferment sous la pression du sang et l'empêchent de reculer. Le sang va donc toujours dans le même sens.
+S Le « poum-tac » entendu au stéthoscope correspond à la fermeture des valves.
+Q Quel est le rôle des valves ? | Imposer un sens unique au sang | Fabriquer le sang | Réchauffer le sang
+@ Les artères coronaires | coronary artery ; ~coronary artery
+D Ce sont les artères qui nourrissent le cœur lui-même. Elles naissent au tout début de l'aorte.
+R Elles apportent au muscle cardiaque le dioxygène et le glucose dont il a besoin pour battre.
+S Si l'une d'elles se bouche, une partie du cœur ne reçoit plus de dioxygène : c'est l'infarctus.
+Q Que nourrissent les artères coronaires ? | Le muscle du cœur | Le cerveau | Les reins
+@ L'aorte | aorta ; ascending aorta ; arch of aorta ; descending aorta ; thoracic aorta ; ~aortic arch|(descending|ascending) aorta
+D L'aorte est la plus grosse artère du corps. Elle part du ventricule gauche, forme une crosse, puis descend devant la colonne vertébrale.
+R Elle distribue le sang riche en dioxygène à toutes les autres artères de la circulation générale.
+S Sa paroi est élastique : elle se gonfle à chaque battement, puis revient et pousse encore le sang.
+Q De quelle cavité part l'aorte ? | Du ventricule gauche | De l'oreillette droite | Du ventricule droit
+@ Les artères | artery ; ~^(?!.*vein).*(artery( \w+)*$|branch of)|celiac trunk|pulmonary trunk
+D Une artère est un vaisseau qui part du cœur. Sa paroi est épaisse et élastique.
+R Les artères amènent le sang aux organes. Elles s'y ramifient jusqu'aux capillaires, des vaisseaux très fins où se font les échanges.
+S Les artères pulmonaires font exception : elles transportent du sang pauvre en dioxygène, du cœur vers les poumons.
+Q Où se font les échanges entre le sang et les organes ? | Dans les capillaires | Dans l'aorte | Dans les veines caves
+@ Les veines | vein ; coronary sinus ; ~vein( \w+)*$|vein of ventricle
+D Une veine est un vaisseau qui ramène le sang au cœur. Sa paroi est plus mince que celle d'une artère.
+R Les veines rapportent un sang appauvri en dioxygène et chargé en dioxyde de carbone, sauf celles qui viennent des poumons.
+S Dans les jambes, de petites valves empêchent le sang de redescendre.
+Q Que contient surtout le sang qui revient des muscles ? | Plus de dioxyde de carbone | Plus de dioxygène | De l'air
+@ Les veines caves | superior vena cava ; inferior vena cava ; ~vena cava
+D Ce sont les deux plus grosses veines du corps. La supérieure vient de la tête et des bras, l'inférieure du reste du corps.
+R Elles ramènent à l'oreillette droite le sang de presque tous les organes.
+Q Où arrivent les veines caves ? | Dans l'oreillette droite | Dans le ventricule gauche | Dans les poumons
+@ Les poumons | lung ; upper lobe of lung ; lower lobe of lung ; middle lobe of lung ; ~bronchopulmonary|^lung|lobe of .*lung
+D Les poumons sont formés de tubes de plus en plus fins qui se terminent par des millions de petits sacs, les alvéoles.
+R À travers la paroi très fine des alvéoles, le dioxygène passe dans le sang et le dioxyde de carbone en sort.
+S La surface d'échange de tous ces petits sacs, dépliée, couvrirait plusieurs dizaines de mètres carrés.
+Q Où se font les échanges entre l'air et le sang ? | Dans les alvéoles | Dans la trachée | Dans le nez
+@ La trachée et les bronches | trachea ; bronchus ; ~bronch(us|i)$|carina
+D La trachée est un conduit maintenu ouvert par des anneaux de cartilage. Elle se divise en deux bronches, puis en bronchioles.
+R Ces voies conduisent l'air. Leur paroi porte du mucus et des cils qui piègent et repoussent les poussières.
+S La fumée de tabac abîme ces cils : les poussières restent, d'où la toux du fumeur.
+Q À quoi servent les cils des bronches ? | À repousser les poussières | À digérer | À entendre
+@ Le larynx | thyroid cartilage ; hyoid bone ; ~arytenoid|corniculate|cricoid|epiglot|vocal|thyrohyoid membrane|larynx
+D Le larynx est au-dessus de la trachée. Son cartilage principal forme la « pomme d'Adam ». L'os hyoïde est juste au-dessus.
+R Il contient les cordes vocales : l'air qui passe les fait vibrer, ce qui produit la voix.
+S À la puberté, le larynx grandit : la voix mue, surtout chez les garçons.
+Q Que contient le larynx ? | Les cordes vocales | Les alvéoles | Les reins
+@ Le diaphragme | diaphragm
+D Le diaphragme est un muscle plat, en dôme, qui sépare la poitrine du ventre.
+R En se contractant, il s'abaisse : le volume de la cage thoracique augmente et l'air entre. Quand il se relâche, l'air sort.
+S L'inspiration demande un effort musculaire ; au repos, l'expiration n'en demande presque pas.
+Q Que se passe-t-il quand le diaphragme s'abaisse ? | L'air entre dans les poumons | L'air sort des poumons | Le cœur s'arrête
+@ L'œsophage | esophagus
+D L'œsophage est un tube musculaire d'environ 25 cm qui relie la gorge à l'estomac, derrière la trachée.
+R Ses contractions successives font avancer les aliments. Elles sont automatiques.
+Q Comment avancent les aliments dans l'œsophage ? | Par des contractions du tube | Seulement par leur poids | Poussés par l'air
+@ L'estomac | stomach
+D L'estomac est une poche musculaire. Sa paroi produit un suc très acide.
+R Il brasse les aliments. L'acide tue beaucoup de microbes, et des enzymes, molécules qui découpent les aliments, commencent à digérer les protéines.
+S Une couche de mucus protège la paroi de l'estomac de son propre acide.
+Q Que commence à digérer l'estomac ? | Les protéines | L'eau | Le dioxygène
+@ L'intestin grêle | small intestine ; duodenum ; jejunum ; ileum
+D C'est un long tube replié. Sa paroi interne porte des millions de replis microscopiques, les villosités, qui agrandissent sa surface.
+R Les enzymes y finissent de transformer les aliments en nutriments. Les nutriments traversent la paroi et passent dans le sang : c'est l'absorption.
+S Une grande surface, une paroi fine, beaucoup de vaisseaux : comme dans les poumons, tout favorise les échanges.
+Q Comment appelle-t-on le passage des nutriments dans le sang ? | L'absorption | La respiration | La filtration
+@ Le gros intestin | colon ; large intestine ; rectum ; ~taenia
+D Le gros intestin, ou côlon, encadre l'intestin grêle. Il se termine par le rectum.
+R Il absorbe l'eau restante. Ses bactéries, le microbiote, transforment une partie des fibres. Le reste forme les excréments.
+S Le microbiote compte des milliards de bactéries utiles à la santé.
+Q Qu'est-ce que le microbiote intestinal ? | L'ensemble des microbes de l'intestin | Un muscle | Un os
+@ L'appendice | appendix
+D L'appendice est un petit tube fermé, attaché au début du gros intestin, en bas à droite du ventre.
+R Il contient des tissus de défense contre les microbes. On vit très bien sans lui.
+S Quand il s'infecte, c'est l'appendicite : il faut consulter vite, et souvent opérer.
+@ Le foie | liver ; ~liver|of liver
+D Le foie est le plus gros organe interne. Il est placé à droite, sous le diaphragme.
+R Il stocke du glucose, transforme les nutriments, élimine des substances toxiques et fabrique la bile, qui aide à digérer les graisses.
+S L'alcool est dégradé surtout par le foie : en excès, il l'abîme.
+Q Que fabrique le foie pour aider à digérer les graisses ? | La bile | La salive | L'urine
+@ La vésicule biliaire | gallbladder ; ~bile duct|cystic duct|hepatic duct
+D C'est un petit sac sous le foie.
+R Elle stocke la bile et la libère dans l'intestin quand on mange, surtout si le repas est gras.
+Q Que stocke la vésicule biliaire ? | La bile | L'urine | Le sang
+@ Le pancréas | pancreas ; pancreatic duct ; ~pancrea
+D Le pancréas est une glande placée derrière l'estomac.
+R Il verse des enzymes digestives dans l'intestin grêle. Il libère aussi dans le sang l'insuline, une hormone qui fait baisser le taux de sucre.
+S Dans le diabète de type 1, le pancréas ne fabrique presque plus d'insuline.
+Q Quelle hormone du pancréas fait baisser le sucre du sang ? | L'insuline | L'adrénaline | La bile
+@ La rate | spleen
+D La rate est un organe mou et riche en sang, à gauche, sous les côtes.
+R Elle détruit les globules rouges usés et participe aux défenses de l'organisme.
+Q Que détruit la rate ? | Les globules rouges usés | Les os | Les aliments
+@ Le thymus | thymus ; lobe of thymus
+D Le thymus est un organe situé derrière le sternum, bien développé dans l'enfance.
+R Certains globules blancs, les lymphocytes T, y deviennent capables de reconnaître les microbes.
+@ Les reins | kidney ; ~calyx|renal (pyramid|papilla|pelvis|cortex|medulla|column|capsule)|hilum of kidney|kidney (capsule|cortex)|outer cortex
+D Les reins sont deux organes en forme de haricot, dans le dos, de part et d'autre de la colonne vertébrale.
+R Ils filtrent le sang, éliminent les déchets dans l'urine et règlent la quantité d'eau du corps.
+S Tout le sang du corps passe dans les reins de très nombreuses fois par jour.
+Q Que font les reins ? | Ils filtrent le sang | Ils produisent la bile | Ils fabriquent la voix
+@ L'uretère et la vessie | urinary bladder ; ureter
+D Les uretères sont deux tubes fins qui descendent des reins. La vessie est une poche musculaire en bas du ventre.
+R Les uretères poussent l'urine vers la vessie, qui la stocke, puis se contracte pour la vider.
+Q Quel organe stocke l'urine ? | La vessie | Le rein | Le foie
+@ La thyroïde | ~thyroid gland
+D La thyroïde est une glande en forme de papillon, à l'avant du cou, sous le larynx.
+R Elle libère dans le sang des hormones qui règlent la vitesse de fonctionnement du corps et participent à la croissance.
+S Pour fabriquer ces hormones, elle a besoin d'iode, présent dans le poisson et le sel iodé.
+Q De quoi la thyroïde a-t-elle besoin pour fabriquer ses hormones ? | D'iode | De bile | De dioxyde de carbone
+@ Les glandes surrénales | adrenal gland
+D Ce sont deux petites glandes posées sur les reins.
+R Elles libèrent des hormones dans le sang, dont l'adrénaline, qui accélère le cœur en cas de peur ou d'effort.
+Q Quelle hormone accélère le cœur quand on a peur ? | L'adrénaline | L'insuline | La bile
+@ Le cerveau | brain ; cerebral hemisphere ; cerebral cortex ; white matter structure of cerebral hemisphere ; corpus callosum ; ~gyrus|gyri|(lateral|third|fourth) ventricle$|commissure|callosum|thalam|nucleus|geniculate|lobule|precuneus|insula|capsule|fornix|putamen|pallidus|habenula|pineal|mammillary|cinereum|chiasm|optic tract|terminalis|medullaris|central canal|septum pellucidum|choroid plexus|amygdala|white matter|interpeduncular|interventricular foramen
+D Le cerveau est formé de deux hémisphères reliés entre eux. Sa surface plissée, le cortex, contient des milliards de cellules nerveuses, les neurones.
+R C'est un centre nerveux : il reçoit les messages des organes des sens, les traite et envoie des commandes aux muscles.
+S L'hémisphère gauche commande surtout le côté droit du corps, et l'inverse.
+Q Quel côté du corps commande surtout l'hémisphère gauche ? | Le côté droit | Le côté gauche | Les deux pieds seulement
+@ L'aire motrice | precentral gyrus
+D C'est un repli du cortex, vers le milieu du cerveau.
+R Elle envoie les commandes des mouvements volontaires vers les muscles, par la moelle épinière et les nerfs.
+Q Que commande l'aire motrice ? | Les mouvements volontaires | La digestion | Les battements du cœur
+@ L'aire du toucher | postcentral gyrus
+D C'est le repli du cortex situé juste derrière l'aire motrice.
+R Elle reçoit les messages venus de la peau : toucher, chaleur, pression.
+Q D'où viennent les messages reçus par l'aire du toucher ? | De la peau | Des yeux | Des poumons
+@ L'aire de la vision | occipital lobe
+D Elle se trouve tout à l'arrière du cerveau.
+R Elle reçoit les messages envoyés par les yeux et participe à la construction de l'image.
+S Un choc à l'arrière de la tête peut troubler la vue alors que les yeux vont bien.
+Q Où se trouve l'aire de la vision ? | À l'arrière du cerveau | Dans l'œil | Dans le front
+@ L'hippocampe | hippocampus
+D C'est une petite structure enroulée, cachée à l'intérieur du cerveau.
+R Il participe à la formation des souvenirs.
+S Le sommeil aide le cerveau à consolider ce qu'on a appris dans la journée.
+Q À quoi participe l'hippocampe ? | À la mémoire | À la respiration | À la digestion
+@ L'hypothalamus et l'hypophyse | hypothalamus ; pituitary gland
+D L'hypothalamus est à la base du cerveau. L'hypophyse est une petite glande suspendue juste en dessous.
+R Ensemble, ils règlent la production de nombreuses hormones, dont celles qui déclenchent la puberté.
+Q Quel changement ces hormones déclenchent-elles ? | La puberté | Le hoquet | La toux
+@ Le cervelet | cerebellum
+D Le cervelet est sous l'arrière du cerveau.
+R Il coordonne les mouvements et participe à l'équilibre.
+S L'alcool perturbe le cervelet : c'est une des raisons pour lesquelles on titube.
+Q À quoi participe le cervelet ? | À l'équilibre | À la digestion | À l'audition
+@ Le tronc cérébral | midbrain ; pons ; medulla oblongata ; hindbrain
+D Le tronc cérébral relie le cerveau à la moelle épinière.
+R Il laisse passer les messages nerveux et commande des fonctions automatiques, comme la respiration.
+Q Que commande le tronc cérébral ? | Des fonctions automatiques | Les mots | Les ongles
+@ L'œil et le nerf optique | eyeball ; optic nerve ; ~extraocular|retina|fovea|macula|optic disc|conjunctiva|sclera|pupil$|ciliary|suspensory ligament of lens|\blens$|ora serrata|corneo|schlemm|aqueous|trabecular|\biris$|cornea|vitreous|optic choroid
+D L'œil est un organe sensoriel. Au fond, une membrane, la rétine, est sensible à la lumière.
+R La rétine transforme la lumière en message nerveux. Le nerf optique le conduit jusqu'au cerveau.
+S Regarder longtemps le Soleil peut brûler la rétine sans qu'on sente de douleur.
+Q Que transporte le nerf optique ? | Un message nerveux | De la lumière | Du sang
+@ L'oreille | ear
+D Seul le pavillon est visible sur ce modèle. Le tympan et l'oreille interne sont dans l'os du crâne.
+R Le son fait vibrer le tympan. L'oreille interne transforme ces vibrations en message nerveux.
+S Les cellules de l'oreille interne détruites par un bruit trop fort ne repoussent pas.
+Q Que deviennent les vibrations dans l'oreille interne ? | Un message nerveux | De l'air | Du sang
+@ Les dents | crown of tooth ; ~tooth$|gingiva|labial part of mouth
+D Une dent a une couronne visible, couverte d'émail, et une racine dans l'os.
+R Les incisives coupent, les canines déchirent, les prémolaires et les molaires broient. C'est le début de la digestion.
+S L'émail est la matière la plus dure du corps, mais l'acide produit par les bactéries à partir du sucre l'attaque.
+Q Qu'est-ce qui attaque l'émail ? | L'acide produit par des bactéries | Le froid | Le dentifrice
+@ Le squelette | skeletal system ; axial skeleton ; appendicular skeleton
+D Un adulte a en général 206 os. L'os est un tissu vivant, avec des vaisseaux et des cellules.
+R Le squelette soutient le corps, protège des organes et permet le mouvement avec les muscles. La moelle de certains os fabrique les cellules du sang.
+Q Que fabrique la moelle de certains os ? | Les cellules du sang | La bile | L'insuline
+@ Le crâne | skull ; neurocranium ; viscerocranium ; ~^(frontal|occipital|parietal|temporal|sphenoid|nasal|lacrimal|palatine|zygomatic) bone$|^ethmoid$|^vomer$|^maxilla$|nasal concha|nasal cartilages
+D Le crâne est fait d'os plats et d'os de la face, presque tous emboîtés par des articulations fixes, les sutures.
+R Il protège l'encéphale et les organes des sens.
+Q Comment appelle-t-on les articulations fixes du crâne ? | Les sutures | Les tendons | Les disques
+@ La mandibule | mandible
+D La mandibule est l'os de la mâchoire inférieure, le seul grand os mobile de la tête.
+R Elle porte les dents du bas et bouge pour mâcher et parler.
+Q Quel est le seul grand os mobile de la tête ? | La mandibule | L'os frontal | Le vomer
+@ La colonne vertébrale | vertebral column ; vertebra ; sacrum ; ~^(?!intervertebral).*vertebra( \d+)?$ ; ~coccyx
+D Elle empile des vertèbres : 7 dans le cou, 12 dans le thorax, 5 dans le bas du dos, puis le sacrum et le coccyx.
+R Elle soutient le corps et protège la moelle épinière, qui passe dans un canal au centre.
+S La girafe a elle aussi 7 vertèbres dans le cou, comme presque tous les mammifères.
+Q Que protège la colonne vertébrale ? | La moelle épinière | Le foie | Les bronches
+@ L'atlas et l'axis | atlas ; axis
+D Ce sont les deux premières vertèbres du cou.
+R L'atlas porte la tête et permet surtout de dire oui. Il pivote autour de l'axis pour dire non.
+Q Quel geste permet le pivot entre l'atlas et l'axis ? | Tourner la tête | Lever le bras | Plier le genou
+@ Les disques intervertébraux | intervertebral disk ; ~intervertebral disk
+D Ce sont des coussinets placés entre les vertèbres.
+R Ils amortissent les chocs et donnent de la souplesse à la colonne.
+S Quand un disque sort de sa place et appuie sur un nerf, c'est une hernie discale.
+Q Que font les disques ? | Ils amortissent les chocs | Ils commandent les muscles | Ils filtrent le sang
+@ La cage thoracique | rib cage ; sternum ; rib ; costal cartilage ; manubrium ; body of sternum ; xiphoid process ; ~rib$|^rib \d+$|costal cartilage$ ; ~costal cartilages$
+D Elle réunit 12 paires de côtes, le sternum et les vertèbres du thorax. Du cartilage souple relie les côtes au sternum.
+R Elle protège le cœur et les poumons, et s'agrandit à chaque inspiration.
+Q Que devient la cage thoracique quand on inspire ? | Elle s'agrandit | Elle rétrécit | Elle ne bouge pas
+@ La clavicule et la scapula | clavicle ; scapula ; pectoral girdle ; bony pectoral girdle
+D La scapula (omoplate) est un os plat du dos. La clavicule la relie au sternum.
+R Elles attachent le bras au tronc et servent d'appui aux muscles de l'épaule.
+S L'épaule est l'articulation la plus mobile du corps, et aussi l'une de celles qui se déboîtent le plus.
+Q Que relie la clavicule ? | La scapula et le sternum | Le bras et la main | Le crâne et le cou
+@ L'humérus | humerus
+D L'humérus est l'os du bras. Sa tête ronde s'articule avec la scapula, son extrémité basse avec le radius et l'ulna.
+R Il sert de levier : les muscles qui s'y attachent font bouger l'épaule et le coude.
+Q Avec quel os la tête de l'humérus s'articule-t-elle ? | La scapula | Le fémur | Le sternum
+@ Le radius et l'ulna | radius ; ulna ; interosseous membrane of forearm ; ~^forearm bones$
+D Ce sont les deux os de l'avant-bras : le radius côté pouce, l'ulna côté petit doigt. Une membrane les relie.
+R Avec l'humérus, ils forment le coude. Le radius pivote autour de l'ulna quand on retourne la main.
+Q Quel os pivote quand on retourne la main ? | Le radius | L'humérus | Le tibia
+@ Les os de la main | set of carpal bones ; set of metacarpal bones ; set of fingers ; ~^(scaphoid|lunate|triquetral|pisiform|trapezium|trapezoid|capitate|hamate)$|metacarpal|phalanx of .*(finger|thumb) ; ~^hand bones$
+D Chaque main a 27 os : 8 dans le poignet (le carpe), 5 dans la paume (les métacarpiens) et 14 phalanges.
+R Toutes ces articulations donnent des mouvements fins. Le pouce peut toucher les autres doigts : c'est la pince.
+Q Combien de phalanges y a-t-il dans une main ? | 14 | 5 | 27
+@ Le bassin | bony pelvis ; hip bone ; pelvic girdle ; ~ilium|ischium|pubis|pubic (symphysis|bone)
+D Le bassin est formé des deux os coxaux et du sacrum.
+R Il transmet le poids du corps aux jambes et protège les organes du bas du ventre.
+Q À quoi le bassin transmet-il le poids du corps ? | Aux jambes | Aux bras | Au crâne
+@ Le fémur | femur ; ~condyl(e|ar)|trochlear groove|intercondylar
+D Le fémur est l'os de la cuisse, le plus long du corps. Sa tête ronde s'emboîte dans le bassin.
+R Il forme la hanche en haut et le genou en bas. Il porte le poids du corps.
+Q Avec quel os la tête du fémur forme-t-elle la hanche ? | L'os du bassin | Le tibia | La patella
+@ La patella | patella ; knee
+D La patella, ou rotule, est un os placé dans le tendon du quadriceps, devant le genou.
+R Elle éloigne le tendon de l'articulation : le muscle tire plus efficacement.
+Q Dans quel tendon se trouve la patella ? | Celui du quadriceps | Celui du biceps | Le tendon d'Achille
+@ Le tibia et la fibula | tibia ; fibula ; tibiofibular joint ; interosseous membrane of leg
+D Ce sont les os de la jambe. Le tibia, épais, est du côté du gros orteil ; la fibula, fine, est à l'extérieur.
+R Le tibia porte presque tout le poids. La fibula stabilise la cheville et sert d'attache à des muscles.
+Q Où est la fibula ? | À l'extérieur de la jambe | À l'intérieur de la cuisse | Dans le pied
+@ Les os du pied | skeleton of foot ; set of toes ; set of tarsal bones ; set of metatarsal bones ; calcaneus ; talus ; ~cuneiform|cuboid|navicular|metatarsal|sesamoid bone of foot|plantar ligament|phalanx of .*toe ; ~^foot bones$
+D Chaque pied a 26 os : 7 à l'arrière (le tarse), 5 métatarsiens et 14 phalanges.
+R Ils forment une voûte tenue par des ligaments, qui amortit les pas et rend l'énergie à la poussée.
+Q Que fait la voûte du pied ? | Elle amortit les pas | Elle filtre le sang | Elle commande les orteils
+@ Les muscles et le mouvement | muscular system
+D Un muscle attaché aux os par des tendons est un muscle squelettique. Il y en a plus de 600.
+R En se contractant, il raccourcit et tire sur un os. Il ne peut pas pousser : un autre muscle fait le mouvement inverse. On dit qu'ils sont antagonistes.
+S La commande vient du cerveau, passe par la moelle épinière, puis par un nerf.
+Q Comment appelle-t-on deux muscles qui font des mouvements inverses ? | Antagonistes | Jumeaux | Parallèles
+@ Le biceps brachial | biceps brachii ; anterior compartment of arm ; brachialis ; coracobrachialis
+D Le biceps est à l'avant du bras. Ses tendons l'attachent à la scapula et au radius. Le muscle brachial est juste dessous.
+R En se contractant, ces muscles fléchissent l'avant-bras sur le bras.
+S Le biceps tourne aussi la paume vers le haut, le geste de visser de la main droite.
+Q Quel mouvement produit le biceps ? | La flexion du coude | L'extension du coude | La flexion du genou
+@ Le triceps brachial | triceps brachii ; posterior compartment of arm ; anconeus
+D Le triceps est à l'arrière du bras. Il a trois parties, qui se rejoignent sur l'ulna.
+R Il étend l'avant-bras. C'est l'antagoniste du biceps.
+Q De quel muscle le triceps est-il l'antagoniste ? | Du biceps | Du quadriceps | Du diaphragme
+@ Le deltoïde | deltoid ; ~of deltoid$|deltoid$
+D Le deltoïde recouvre l'épaule. Il va de la clavicule et de la scapula jusqu'à l'humérus.
+R Il écarte le bras du corps : c'est l'abduction.
+S Beaucoup de vaccins sont injectés dans ce muscle.
+Q Que fait le deltoïde ? | Il écarte le bras du corps | Il plie le poignet | Il tourne la tête
+@ Les petits muscles de l'épaule | subscapularis ; teres major ; teres minor ; supraspinatus ; infraspinatus muscle ; levator scapulae ; ~rhomboid|spinatus|teres (major|minor)$
+D Ce sont des muscles profonds qui vont de la scapula à l'humérus ou à la colonne.
+R Ils font tourner le bras et maintiennent la tête de l'humérus bien en place.
+@ Les pectoraux | pectoralis major ; pectoralis minor ; ~of pectoralis major$|serratus anterior$|subclavius$
+D Le grand pectoral couvre l'avant de la poitrine, du sternum à l'humérus.
+R Il ramène le bras vers l'avant et contre le corps, par exemple pour lancer ou pousser.
+Q Quand le grand pectoral travaille-t-il ? | Quand on pousse vers l'avant | Quand on tend le genou | Quand on mâche
+@ Les muscles entre les côtes | musculature of thorax ; ~intercostal|serratus posterior|transversus thoracis|levator costae|levatores costarum
+D Les muscles intercostaux relient chaque côte à la suivante.
+R Ils participent à la respiration en écartant ou en rapprochant les côtes.
+Q À quoi participent les muscles intercostaux ? | À la respiration | À la marche | À la vision
+@ Le trapèze | trapezius ; ~trapezius$
+D Le trapèze va de l'arrière du crâne au milieu du dos, et jusqu'à l'épaule.
+R Il hausse les épaules, les tire en arrière et tient la scapula.
+Q Quel geste fait le trapèze ? | Hausser les épaules | Plier les doigts | Fermer les yeux
+@ Le grand dorsal | latissimus dorsi
+D C'est le muscle le plus large du dos.
+R Il ramène le bras vers le bas et vers l'arrière : c'est le muscle de la traction et de la nage.
+Q Pour quel exercice le grand dorsal est-il essentiel ? | Les tractions | Le saut à la corde | Le chant
+@ Les muscles du dos | musculature of back ; ~deep back muscles|iliocostalis|longissimus|spinalis|semispinalis|multifidus|rotator|interspinales|splenius|intertransversarii|suboccipital|rectus capitis posterior|obliquus capitis
+D De longs muscles profonds suivent la colonne vertébrale, de la nuque au bassin.
+R Ils redressent le dos et maintiennent la posture.
+Q Que font les muscles profonds du dos ? | Ils maintiennent la posture | Ils lèvent les paupières | Ils digèrent
+@ Les abdominaux | musculature of abdomen ; ~abdominis|external oblique|internal oblique|quadratus lumborum|pyramidalis|linea alba
+D Plusieurs couches de muscles forment la paroi du ventre.
+R Ils fléchissent et tournent le tronc, protègent les organes et aident à expirer fort, à tousser ou à éternuer.
+Q Quand les abdominaux aident-ils à respirer ? | Quand on expire fort | Quand on dort | Jamais
+@ Les muscles du cou | musculature of neck ; sternocleidomastoid ; ~scalenus|hyoid$|longus colli|capitis|platysma|digastric
+D Le plus visible est le sterno-cléido-mastoïdien, la corde qui ressort quand on tourne la tête.
+R Ces muscles bougent la tête. D'autres, près de l'os hyoïde, servent à avaler.
+@ Les muscles du visage | musculature of head ; ~orbicularis|labii|anguli oris
+D Beaucoup s'attachent à la peau, et non à un os.
+R Ils produisent les expressions : sourire, surprise, colère. Ils ferment aussi les paupières et les lèvres.
+Q À quoi s'attachent beaucoup de muscles du visage ? | À la peau | Au fémur | Au cœur
+@ Les muscles de la mastication | masseter ; temporalis ; medial pterygoid ; lateral pterygoid ; ~masseter|pterygoid
+D Le masséter, sur la joue, et le temporal, sur la tempe, sont les plus puissants.
+R Ils remontent la mandibule pour serrer les dents.
+Q Que font ces muscles ? | Ils ferment la mâchoire | Ils ouvrent les yeux | Ils tournent la tête
+@ Les fléchisseurs de la main et des doigts | anterior compartment of forearm ; ~flexor (carpi|digitorum (superficialis|profundus)|pollicis longus)|pronator|palmaris longus
+D Ils sont à l'avant de l'avant-bras. Leurs longs tendons passent dans le poignet et rejoignent les doigts.
+R Ils plient le poignet et les doigts. Deux d'entre eux tournent la paume vers le bas.
+Q Où sont les muscles qui plient les doigts ? | Surtout dans l'avant-bras | Dans les doigts | Dans l'épaule
+@ Les extenseurs de la main et des doigts | posterior compartment of forearm ; ~extensor (carpi|digitorum$|digiti minimi|indicis|pollicis)|supinator|brachioradialis|abductor pollicis longus
+D Ils sont à l'arrière de l'avant-bras.
+R Ils redressent le poignet et ouvrent la main. Ce sont les antagonistes des fléchisseurs.
+Q Que font les extenseurs ? | Ils ouvrent la main | Ils ferment le poing | Ils plient le genou
+@ Les muscles de la main | palm ; thenar eminence ; hypothenar eminence ; hand ; ~of hand$
+D De petits muscles occupent la paume et la base du pouce.
+R Ils écartent ou rapprochent les doigts et permettent les gestes précis, comme écrire.
+@ Les fessiers | gluteus maximus ; gluteus medius ; gluteus minimus ; ~gluteus
+D Le grand fessier est l'un des muscles les plus puissants du corps. Les deux autres sont dessous.
+R Le grand fessier étend la hanche : se lever, monter, courir. Les autres stabilisent le bassin à chaque pas.
+Q Quel mouvement fait le grand fessier ? | L'extension de la hanche | La flexion du coude | La rotation du cou
+@ Les fléchisseurs de la hanche | iliopsoas ; psoas major ; iliacus
+D Ils partent des vertèbres et du bassin et s'attachent en haut du fémur.
+R Ils lèvent la cuisse, par exemple pour monter une marche.
+Q Que lèvent ces muscles ? | La cuisse | Le bras | La tête
+@ Les muscles profonds de la hanche et du bassin | pelvic diaphragm ; ~piriformis|obturator|gemellus|quadratus femoris|coccygeus|levator ani|pubo|iliococcygeus|sphincter|transverse perineal
+D Certains tournent la cuisse vers l'extérieur ; d'autres ferment le bas du bassin comme un hamac.
+R Ils stabilisent la hanche et soutiennent les organes du bas du ventre.
+@ Le quadriceps | quadriceps femoris ; anterior compartment of thigh ; sartorius ; tensor fasciae latae ; ~vastus|rectus femoris
+D Le quadriceps occupe l'avant de la cuisse. Ses quatre parties se rejoignent sur un tendon qui passe par la patella.
+R Il étend la jambe : c'est lui qui frappe un ballon ou relève d'un accroupi.
+Q Combien de parties a le quadriceps ? | Quatre | Deux | Trois
+@ Les ischio-jambiers | posterior compartment of thigh ; semitendinosus ; semimembranosus ; ~biceps femoris
+D Ce sont les muscles de l'arrière de la cuisse, du bassin au haut de la jambe.
+R Ils fléchissent le genou. Ce sont les antagonistes du quadriceps.
+S Ils se blessent souvent lors des sprints : l'échauffement prépare les muscles à l'effort.
+Q De quel muscle sont-ils les antagonistes ? | Du quadriceps | Du deltoïde | Du masséter
+@ Les adducteurs | medial compartment of thigh ; ~adductor (longus|brevis|magnus|minimus)|gracilis|pectineus
+D Ils sont à l'intérieur de la cuisse, entre le bassin et le fémur.
+R Ils rapprochent les cuisses l'une de l'autre.
+Q Que font les adducteurs ? | Ils rapprochent les cuisses | Ils écartent les bras | Ils tendent le genou
+@ Le mollet | triceps surae ; gastrocnemius ; soleus ; plantaris ; popliteus ; ~gastrocnemius
+D Le mollet est formé surtout du gastrocnémien et du soléaire, réunis sur le tendon d'Achille.
+R Il abaisse la pointe du pied : on se hausse, on marche, on saute.
+Q Sur quel os tire le tendon d'Achille ? | Le calcanéus | La patella | L'humérus
+@ Le tendon d'Achille | calcaneal tendon
+D C'est le tendon le plus gros du corps, entre le mollet et l'os du talon. On l'appelle aussi tendon calcanéen.
+R Il transmet la force du mollet au pied.
+S Un tendon relie un muscle à un os ; un ligament relie un os à un autre os.
+Q Que relie un tendon ? | Un muscle à un os | Deux os | Deux nerfs
+@ Les muscles de la jambe | anterior compartment of leg ; ~tibialis|fibularis|digitorum longus|hallucis longus
+D Ils sont devant et sur le côté de la jambe, ou cachés sous le mollet.
+R Ils relèvent le pied, bougent les orteils et stabilisent la cheville.
+@ Les muscles du pied | foot ; ~hallucis|digitorum brevis|of foot$|flexor accessorius
+D De petits muscles sont surtout sous le pied.
+R Ils soutiennent la voûte plantaire et bougent les orteils.
+@ Les organes génitaux masculins | male genital system ; male external genitalia ; male internal genitalia ; testis ; ~penis|scrotum|epididymis|deferent duct|seminal vesicle|prostate|urethra
+D Les testicules sont dans une enveloppe de peau, le scrotum. Des conduits les relient au pénis.
+R À partir de la puberté, les testicules produisent des spermatozoïdes, les cellules reproductrices masculines, et une hormone, la testostérone.
+Q Que produisent les testicules à partir de la puberté ? | Des spermatozoïdes | Des ovules | De la bile
+@ Les organes génitaux féminins | ~uterus|uterine|ovar|fallopian|vagina|fimbria|cervix|mesosalpinx|ampulla of|isthmus of|endometri|myometri
+D Les deux ovaires sont reliés à l'utérus par les trompes. L'utérus est un muscle creux qui s'ouvre sur le vagin.
+R À partir de la puberté, un ovaire libère en général un ovule par cycle. Si une fécondation a lieu, l'embryon peut se développer dans l'utérus.
+S Les règles sont l'élimination de la couche interne de l'utérus quand il n'y a pas de grossesse.
+Q Où l'embryon se développe-t-il ? | Dans l'utérus | Dans l'estomac | Dans l'ovaire
+@ Les seins | ~nipple|areola|mammary|lactiferous|suspensory ligaments$|^fat$
+D Les seins contiennent des glandes, entourées de graisse. Ils se développent chez les filles à la puberté.
+R Après une naissance, les glandes fabriquent le lait, qui sort par le mamelon.
+S Les seins peuvent grandir à des vitesses différentes et ne sont jamais parfaitement identiques : c'est normal.
+@ La peau | skin ; set of pubic hairs ; set of head hairs ; set of eyebrows ; integumentary system
+D La peau est l'organe le plus étendu du corps. Elle porte les poils et contient des glandes à sueur.
+R Elle protège contre les microbes et le soleil, règle la température et contient les récepteurs du toucher.
+Q Comment la peau aide-t-elle à se refroidir ? | En produisant de la sueur | En durcissant | En changeant de poids
+@ La moelle épinière | ~spinal cord|spinal nerve|nerve root
+D La moelle épinière est un gros cordon nerveux, protégé dans le canal de la colonne vertébrale.
+R Elle fait circuler les messages entre le cerveau et le reste du corps. Elle commande aussi des réflexes, comme retirer sa main d'une plaque brûlante.
+S Une moelle sectionnée ne se répare pas : en deux-roues ou en plongeant dans l'eau, on protège sa colonne.
+Q Que fait circuler la moelle épinière ? | Des messages nerveux | De l'air | Des aliments
+@ Les ligaments et les ménisques du genou | ~cruciate|collateral ligament|menisc|ligament of (the )?knee|cartilage of knee|patellar (tendon|ligament)
+D Des ligaments solides relient le fémur au tibia. Entre les deux os, deux coussinets de cartilage : les ménisques.
+R Les ligaments empêchent le genou de se déboîter. Les ménisques et le cartilage amortissent et facilitent le glissement.
+S La rupture du ligament croisé est une blessure fréquente dans les sports avec pivots, comme le football ou le ski.
+Q Que relie un ligament ? | Deux os | Un muscle et un os | Deux nerfs
+@ Les ganglions lymphatiques | ~lymph|palatine tonsil
+D Ce sont de petits organes ronds, placés sur le trajet des vaisseaux lymphatiques.
+R Des globules blancs y repèrent les microbes et s'y multiplient pour défendre le corps.
+S Quand tu as mal à la gorge, ceux du cou peuvent gonfler : ils travaillent.

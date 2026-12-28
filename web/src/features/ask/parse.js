@@ -45,7 +45,7 @@ const NOISE = /^(muscles?|nerfs?|arteres?|veines?|innerv\w*|commande\w*|irrigu\w
 // Les participes (« genou fléchi ») decrivent une position, pas une action : ils ne comptent pas.
 const MOVES = [
   ['flexion plantaire', /flexions? plantaires?/, 'cheville'], ['flexion dorsale', /flexions? dorsales?|fléchi(?:t|ssent|r) (?:le pied )?(?:en )?dorsal\p{L}*|flechi(?:t|ssent|r) le pied en dorsal\p{L}*/, 'cheville'],
-  ['flexion', /fl[ée]chi(?:t|ssent|r)|flexions?|fl[ée]chisseurs?/], ['extension', /[ée]ten(?:d|dent|dre)|extensions?|extenseurs?/],
+  ['flexion', /pli(?:e|ent|er)|fl[ée]chi(?:t|ssent|r)|flexions?|fl[ée]chisseurs?/], ['extension', /[ée]ten(?:d|dent|dre)|ten(?:d|dent|dre)|extensions?|extenseurs?/],
   ['abduction', /abduct\p{L}+|[ée]cart(?:e|ent|er)/], ['adduction', /adduct\p{L}+/],
   ['pronation', /pronat\p{L}+/, 'avantbras'], ['supination', /supinat\p{L}+/, 'avantbras'],
   ['rotation médiale', /rotations? (?:m[ée]diale|interne)s?|tourn(?:e|ent|er)(?: la| le| l)?(?: \p{L}+)? en dedans/], ['rotation latérale', /rotations? (?:lat[ée]rale|externe)s?|tourn(?:e|ent|er)(?: la| le| l)?(?: \p{L}+)? en dehors/],

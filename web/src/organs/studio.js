@@ -1,7 +1,8 @@
 // Atelier d'organes : un organe a la fois, en pleine finesse (Human Reference Atlas, CC BY 4.0).
 import * as THREE from 'three';
 import { anatomyCard, anatomyNodes } from '../body/fiche.js';
-import { $, isSmall } from '../core/dom.js';
+import { CREDIT, organCard, school } from '../core/level.js';
+import { $, el, isSmall } from '../core/dom.js';
 import { fold, french, label as nameOf, names } from '../core/text.js';
 import { spread } from '../engine/layout.js';
 import { drawLabels as placeLabels } from '../engine/labels.js';
@@ -190,6 +191,11 @@ export function createStudio({ catalog, cards, loadOrgan, toast, save, quiz, loc
     $('picked-name').dataset.fr = state.selection.size > 1 ? '' : french(part);
     $('picked-latin').textContent = state.selection.size > 1 ? '' : part.unverified
       ? `Le modèle source la nomme « ${part.origin} », ce que sa position contredit. Nom à faire valider.` : names.en ? french(part) : part.en;
+    if (school) {
+      const simple = state.selection.size === 1 ? organCard(part.en) : null;
+      $('picked-card').replaceChildren(...(simple ? [el('p', simple.what, { className: 'lead' }), el('p', simple.role), el('p', CREDIT, { className: 'meta' })] : [el('p', 'Cette partie n’a pas encore d’explication à ce niveau.', { className: 'meta' })]));
+      return;
+    }
     const card = state.selection.size === 1 ? anatomyCard(part.en) : null;
     $('picked-card').replaceChildren(...(card ? anatomyNodes(card) : []));
   }
