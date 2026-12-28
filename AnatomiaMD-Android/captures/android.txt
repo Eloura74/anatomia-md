@@ -1,0 +1,266 @@
+OK demarrage : 934 pieces, android, 412x839, Android Emulator OpenGL ES Translator (Google SwiftShader)
+VUE corps
+OK organes : 15 sur 15
+OK voix : 4098 textes, opus, 4.2 s, decode 4.2 s
+OK fichier : file:///storage/emulated/0/Documents/Anatomia%20MD/essai.txt
+OK organe : foie ouvert
+VUE foie
+OK gravure : choisie
+VUE gravure
+OK planche : 16 noms
+VUE planche
+OK animation : coude
+VUE animation
+FIN 0
+
+--- fin du journal
+I/AAudio  ( 2519): AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#3 ----------------
+D/AAudio  ( 2519): AAudioStream_requestStart(s#3) called --------------
+D/AAudioStream( 2519): setState(s#3) from 2 to 3
+D/audioserver(  424): logFgsApiBegin: FGS Logger Transaction failed, -129
+D/AAudio  ( 2519): AAudioStream_requestStart(s#3) returned 0 ---------
+D/AudioStreamLegacy( 2519): onAudioDeviceUpdate(deviceId = 2)
+D/AAudioStream( 2519): setState(s#3) from 3 to 4
+D/AudioFlinger(  424): mixer(0x7dee371d08e0) throttle end: throttle time(33)
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+I/keystore2(  171): system/security/keystore2/watchdog/src/lib.rs:319 - Watchdog thread idle -> terminating. Have a great day.
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+I/MediaFocusControl(  556): requestAudioFocus() from uid/pid 10209/2519 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@a270074org.chromium.content.browser.AudioFocusDelegate@276b99d callingPack=fr.anatomiamd.atlas req=1 flags=0x0 sdk=37
+I/AS.FadeOutManager(  556): unfadeOutUid() uid:10209
+D/ActivityManager(  556): freezing 2406 com.google.android.gms.unstable
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+I/HWUI    ( 2519): Davey! duration=2032ms; Flags=0, FrameTimelineVsyncId=28733, IntendedVsync=133182186389, Vsync=134748852993, InputEventId=0, HandleInputStart=134751153887, AnimationStart=134751156511, PerformTraversalsStart=134766968978, DrawStart=134767024531, FrameDeadline=134898852987, FrameInterval=134750670170, FrameStartTime=16666666, SyncQueued=134767176055, SyncStart=134870393319, Issue
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+D/ActivityManager(  556): freezing 1598 com.google.android.googlequicksearchbox:search
+D/ActivityManager(  556): freezing 3878 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+D/InetDiagMessage(  556): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+D/InetDiagMessage(  556): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+D/InetDiagMessage(  556): Destroyed live tcp sockets for uids={99001} in 1ms
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+I/Capacitor/Console( 2519): File: https://localhost/probe.js - Line 4 - Msg: ESSAI OK animation : coude
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/IPCThreadState(  556): Sending oneway calls to frozen process.
+W/IPCThreadState(  556): Sending oneway calls to frozen process.
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/IPCThreadState(  556): Sending oneway calls to frozen process.
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+I/netd    (  358): tetherGetStats() -> {[]} <0.29ms>
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/IPCThreadState(  556): Sending oneway calls to frozen process.
+W/IPCThreadState(  556): Sending oneway calls to frozen process.
+W/IPCThreadState(  556): Sending oneway calls to frozen process.
+W/IPCThreadState(  556): Sending oneway calls to frozen process.
+W/IPCThreadState(  556): Sending oneway calls to frozen process.
+W/IPCThreadState(  556): Sending oneway calls to frozen process.
+W/IPCThreadState(  556): Sending oneway calls to frozen process.
+I/BugleRcsEngine( 3690): handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[4b8b6e43-4fb4]>Handler" thread_id=67 ]
+I/BugleRcsEngine( 3690): Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=60 ]
+I/ChimeraSrvcProxy( 1189): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+W/.gms.persistent( 1189): Large reply transaction of 1056768 bytes, interface descriptor , code 1
+I/BugleRcsEngine( 3690): RCS Configuration storage in Bugle is disabled by p/h flag, using ProvisioningEngineStateCacheUtil.getProvisioningConfigurationForGivenSimIfExist() [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=67 ]
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+I/Capacitor/Console( 2519): File: https://localhost/probe.js - Line 4 - Msg: ESSAI VUE animation
+W/BpBinder( 4320): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+W/ProcessState( 4320): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+I/servicemanager(    0): Caller(pid=4320,uid=2000,sid=u:r:shell:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+I/hwservicemanager(  150): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+I/Gralloc4( 4320): mapper 4.x is not supported
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+D/OomAdjuster(  556): Not killing cached processes
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+D/BoundBrokerSvc( 1189): onUnbind: Intent { act=com.google.android.gms.phenotype.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+I/MediaFocusControl(  556): abandonAudioFocus() from uid/pid 10209/2519 clientId=android.media.AudioManager@a270074org.chromium.content.browser.AudioFocusDelegate@276b99d
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+D/EGL_emulation( 2519): app_time_stats: avg=2238.54ms min=126.63ms max=8247.83ms count=4
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+D/BoundBrokerSvc( 1319): onUnbind: Intent { act=com.google.android.gms.pay.service.BIND dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+D/BoundBrokerSvc( 1189): onUnbind: Intent { act=com.google.android.gms.clearcut.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentDirectBootAwareApiService }
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+D/OomAdjuster(  556): Not killing cached processes
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+I/netd    (  358): tetherGetStats() -> {[]} <0.38ms>
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+W/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  370): pcmWrite:260 failure: -1
+I/Capacitor/Console( 2519): File: https://localhost/probe.js - Line 4 - Msg: ESSAI FIN 0
