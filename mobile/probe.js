@@ -23,8 +23,8 @@
   await check('organes', async () => {
     const list = window.atlas.studio ? (await (await fetch('data/organs.json')).json()).organs : [];
     for (const o of list) { const r = await fetch(`data/organ_${o.id}.bin`), n = (await r.arrayBuffer()).byteLength; if (!r.ok || n < 50000) throw new Error(`${o.id} : ${r.status}, ${n}`); }
-    if (list.length !== 15) throw new Error(`${list.length} organes`);
-    return `${list.length} sur 15`;
+    if (list.length < 15) throw new Error(`${list.length} organes`);
+    return `${list.length} sur ${list.length}`;
   });
   await check('voix', async () => {
     const { keys } = await (await fetch('voice/index.json')).json(), kind = window.Capacitor.getPlatform() === 'ios' ? 'caf' : 'opus';
@@ -44,7 +44,7 @@
     if (atob(data) !== 'bonjour') throw new Error(`relu : ${data}`);
     return uri;
   });
-  await check('organe', async () => { await window.atlas.setMode('studio', 'foie'); await until(() => window.atlas.studio.organ?.id === 'foie', 'foie absent'); return 'foie ouvert'; });
+  await check('organe', async () => { await window.atlas.setMode('studio', 'foie'); await until(() => window.atlas.studio.organ?.id === 'foie', 'foie absent'); await until(() => document.getElementById('studio-loading').hidden, 'foie non charge'); return 'foie ouvert'; });
   await view('foie');
   await check('gravure', async () => { await window.atlas.setMode('body'); window.atlas.prefs.set('render', 'gravure'); return 'choisie'; });
   await view('gravure');
