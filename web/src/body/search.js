@@ -1,6 +1,7 @@
 // Recherche par nom francais ou anglais.
 import { $, el } from '../core/dom.js';
 import { fold, label, score } from '../core/text.js';
+import { mains, school } from '../core/level.js';
 import { concepts, cardFor, muscleFor } from './concepts.js';
 import { anatomyCard, anatomyText } from './fiche.js';
 import { choose } from './selection.js';
@@ -9,7 +10,8 @@ export function rank(query, limit = 40) {
   const q = fold(query.trim());
   if (!q) return [];
   const found = [];
-  for (const c of concepts) {
+  // Aux niveaux scolaires, la recherche ne propose que les structures expliquees.
+  for (const c of school ? mains(concepts) : concepts) {
     const best = Math.max(...c.search.map(n => score(n, q)));
     if (best) found.push([best, c]);
   }
@@ -24,6 +26,7 @@ function index() {
   if (texts) return texts;
   const seen = new Set();
   texts = [];
+  if (school) return texts = mains(concepts).map(concept => ({ concept, lines: [concept.card.what, concept.card.role, concept.card.fact].filter(Boolean).map(line => [line, ` ${fold(line).replace(/[^a-z0-9]+/g, ' ')}`]) }));
   for (const c of concepts) {
     const own = cardFor(c), anatomy = anatomyCard(c.en), muscle = muscleFor(c);
     const lines = [
@@ -80,7 +83,7 @@ function render(query) {
     else if (snippets[n]) {
       item.className = 'in-card';
       item.append(el('span', label(c)), el('small', snippets[n]));
-    } else item.append(el('span', label(c)), el('small', c.fr ? c.en : ''));
+    } else item.append(el('span', label(c)), el('small', c.fr && !school ? c.en : ''));
     return item;
   }));
   const first = snippets.findIndex(Boolean);

@@ -1,5 +1,14 @@
 # Changelog
 
+## 4.5.0 (28/12/2026, branche `v3`)
+**Niveaux scolaires** (Apparence, ou accueil) : Primaire, Collège, Lycée et université. Même application, mêmes modèles, autres explications.
+- Primaire : 47 explications très courtes, 20 animations racontées simplement, 6 missions, questions et séance du jour adaptées.
+- Collège : plus de 80 explications tournées vers la fonction, 30 animations, 3 cas cliniques, 6 parcours ; « Voir la fiche complète » ouvre celle de l'université.
+- Toucher un petit os ou un petit muscle choisit l'ensemble que le niveau explique.
+- Primaire : la peau (modèle nu) et l'appareil génital ne sont pas chargés ; corps féminin, organes en détail, cas cliniques et outils savants sont retirés.
+- Verrou de l'enseignant : un code de 4 à 8 chiffres pour changer de niveau.
+- Voix enregistrée pour tous ces textes.
+
 ## 4.4.1 (28/12/2026, branche `v3`)
 **Corrections**
 - **Captures, planches et images d'organe pouvaient sortir vides** juste après un changement de vue, sur une vraie carte graphique : la dissolution de la 4.4.0 était prise en cours de route. Trouvé par l'essai dans le simulateur d'iPhone.

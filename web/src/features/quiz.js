@@ -56,8 +56,8 @@ function createQuiz() {
     const target = session.questions[session.index];
     session.answered = false;
     $('quiz-recap').replaceChildren();
-    $('quiz-kind').textContent = `${NAMES[session.kind]} · question ${session.index + 1} sur ${session.questions.length}`;
-    $('quiz-text').textContent = target.question || (session.kind === 'find' ? `Cliquez sur : ${target.name}` : 'Quelle est la structure en surbrillance ?');
+    $('quiz-kind').textContent = `${target.options ? NAMES.know : NAMES[session.kind]} · question ${session.index + 1} sur ${session.questions.length}`;
+    $('quiz-text').textContent = target.question || (session.kind === 'find' ? `${document.documentElement.dataset.level === 'universite' ? 'Cliquez sur' : 'Trouve'} : ${target.name}` : document.documentElement.dataset.level === 'primaire' ? 'Comment s’appelle la partie allumée ?' : 'Quelle est la structure en surbrillance ?');
     const choices = target.options ? target.options.map(name => ({ name })) : session.kind === 'name' ? shuffle([target, ...distractors(target, session.hooks.others?.() || session.pool, session.hooks.wrong)]) : [];
     $('quiz-choices').replaceChildren(...choices.map(c => node('button', c.name, { onclick: e => choose(c, e.currentTarget) })));
     $('quiz-next').textContent = 'Passer';

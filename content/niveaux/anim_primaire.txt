@@ -1,0 +1,88 @@
+; Animations, niveau primaire : @id | titre, puis une ligne par etape (meme ordre que l'animation d'origine).
+@voyage | Voyage dans ton corps
+L'intérieur du corps | Nous allons voir ce qui se cache sous la peau. En route !
+Les os | Les os forment le squelette. Il te tient debout et protège ce qui est fragile.
+Le cœur | Le cœur pousse le sang dans des tuyaux qui vont partout. Le sang fait le tour, puis revient.
+Les poumons | L'air descend dans les poumons. Le sang y prend l'oxygène.
+Le ventre | Ce que tu manges descend dans l'estomac, puis dans l'intestin. Ton corps y prend ce qui est bon pour lui.
+Le cerveau | Le cerveau commande. Il pense, il se souvient et il fait bouger tes muscles.
+Tous ensemble | Tous les organes travaillent en équipe. Aucun ne peut vivre tout seul.
+@coeur | Le cœur qui bat
+Le cœur se remplit | Le cœur se détend et le sang entre dedans.
+Le haut se serre | Le haut du cœur se serre et envoie le sang vers le bas.
+Les portes se ferment | Le bas du cœur commence à se serrer. De petites portes se ferment : c'est le « poum ».
+Le sang part | Le cœur pousse le sang dehors, vers les poumons et vers tout le corps.
+Le cœur se repose | D'autres petites portes se ferment : c'est le « tac ». Puis le cœur recommence.
+@circulation | Le voyage du sang
+Le sang part du cœur | Le sang, plein d'oxygène, part du cœur par un gros tuyau : l'aorte.
+Il nourrit le corps | Il donne son oxygène à tout le corps : les muscles, le ventre, le cerveau.
+Il revient | Il n'a presque plus d'oxygène. Il revient au cœur par les veines.
+Il va aux poumons | Le cœur l'envoie dans les poumons.
+Il se recharge | Le sang y reprend de l'oxygène, puis revient au cœur. Et le voyage recommence !
+@respiration | Je respire
+J'inspire | Le diaphragme descend et les côtes s'écartent. La place s'agrandit et l'air entre.
+Les poumons suivent | Les poumons se remplissent d'air, comme deux soufflets.
+J'expire | Le diaphragme remonte et l'air ressort.
+@digestion | Où va ce que je mange ?
+La bouche | Les dents écrasent les aliments. La salive les mouille.
+Le tuyau | Tu avales. L'œsophage pousse les aliments jusqu'à l'estomac.
+L'estomac | L'estomac mélange tout. Les aliments deviennent une bouillie.
+Des liquides pour digérer | Le foie et le pancréas envoient des liquides qui aident à digérer.
+L'intestin grêle | Les bonnes choses passent dans le sang et vont nourrir tout le corps.
+Le gros intestin | Il récupère l'eau.
+La sortie | Ce qui reste devient le caca, et part aux toilettes.
+@vivant | Ton corps est vivant
+Le cœur et les poumons | Regarde : le cœur bat et les poumons se gonflent en même temps. Le cœur bat plusieurs fois pendant une seule respiration.
+@coude | Je plie le bras
+Je plie | Le biceps se raccourcit et tire sur l'avant-bras. Il devient plus gros !
+Je tends | Le triceps, derrière le bras, tire à son tour. Le bras se tend.
+@genou | Je plie la jambe
+Je plie | Les muscles derrière la cuisse tirent sur la jambe. Le genou se plie.
+Je tends | Le quadriceps, devant la cuisse, tire sur la jambe. Elle se tend.
+@cheville | Je bouge le pied
+Sur la pointe | Le mollet tire sur le talon. Tu montes sur la pointe des pieds.
+Le pied relevé | Un muscle devant la jambe relève le pied.
+@epaule | Je lève le bras
+Je lève | Le deltoïde, sur l'épaule, lève le bras. L'omoplate tourne pour l'aider.
+Je baisse | Les grands muscles du dos et de la poitrine ramènent le bras.
+@avantbras | Je tourne la main
+Paume vers l'arrière | Un os de l'avant-bras tourne autour de l'autre. Ta main se retourne.
+Paume vers l'avant | L'os revient à côté de l'autre. Ta paume regarde devant.
+@poignet | Je plie le poignet
+Vers l'avant | Des muscles de l'avant-bras plient le poignet.
+Vers l'arrière | D'autres muscles, de l'autre côté, redressent la main.
+@hanche | Je lève la cuisse
+Je lève | Un muscle caché devant la hanche lève la cuisse, comme pour monter une marche.
+Je pousse en arrière | Le grand fessier ramène la cuisse en arrière.
+@main | Je ferme la main
+Je ferme | Les muscles sont dans l'avant-bras ! Ils tirent sur de longs fils, les tendons, et les doigts se plient.
+J'ouvre | D'autres muscles tirent de l'autre côté, et la main s'ouvre.
+@cou | Je bouge la tête
+Je baisse la tête | Des muscles devant le cou baissent la tête.
+Je lève la tête | Des muscles derrière le cou la relèvent.
+Je tourne la tête | Un muscle de chaque côté du cou tourne la tête, comme pour dire non.
+@tronc | Je bouge le dos
+Je me penche | Les abdominaux te penchent en avant.
+Je me redresse | Les muscles du dos te relèvent.
+Sur le côté | Les muscles d'un seul côté te penchent de ce côté.
+@urine | D'où vient l'urine ?
+Les reins nettoient | Les reins nettoient le sang. Ce qui est en trop devient l'urine.
+Elle descend | Deux petits tuyaux poussent l'urine vers le bas.
+La vessie se remplit | La vessie garde l'urine, comme un ballon qui gonfle.
+Aux toilettes | La vessie se serre et l'urine sort.
+@vision | Comment je vois
+L'œil | L'œil reçoit la lumière. Un nerf part vers le cerveau.
+Le croisement | Les nerfs des deux yeux se croisent en chemin.
+Le relais | Le message passe par le milieu du cerveau.
+Le cerveau comprend | Tout à l'arrière du cerveau, le message devient une image.
+@pouls | Mon pouls
+Le cœur pousse | Le cœur pousse le sang d'un coup dans l'aorte.
+Le coup se propage | Le coup court dans les artères. Tu le sens à ton poignet !
+Entre deux coups | L'artère se resserre un peu et le sang continue d'avancer.
+@cerveau | Que fait mon cerveau ?
+Bouger | Cette partie commande tes mouvements.
+Toucher | Celle-ci sent ce que touche ta peau.
+Voir | Tout derrière, cette partie sert à voir.
+Entendre | Sur le côté, cette partie sert à entendre.
+Se souvenir | Bien cachée, cette partie aide à garder les souvenirs.
+Garder l'équilibre | En bas, le cervelet t'aide à garder l'équilibre.

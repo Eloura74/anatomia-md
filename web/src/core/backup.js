@@ -1,9 +1,9 @@
 // Sauvegarde des donnees personnelles : un seul fichier, a emporter du PC au telephone. Rien ne passe par un serveur.
 const PREFIX = 'anatomia.', FORMAT = 'anatomia-sauvegarde';
 // La session de compte ne voyage pas ; l'etat d'avant une restauration non plus.
-const PRIVATE = new Set(['anatomia.session', 'anatomia.avant']);
+const PRIVATE = new Set(['anatomia.session', 'anatomia.avant', 'anatomia.verrou']);
 // La qualite du rendu depend de l'appareil, pas de la personne.
-const DEVICE = ['quality', 'still'];
+const DEVICE = ['quality', 'still', 'level'];
 const KNOWN = /^anatomia\.[a-z][a-z.-]{1,40}$/;
 const MAX = 20 * 1024 * 1024;
 

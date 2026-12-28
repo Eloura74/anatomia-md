@@ -1,0 +1,175 @@
+; Animations, niveau college. * fait a retenir ; ? question d'un cas (question | juste | faux | faux | instant | explication)
+@voyage | Voyage dans le corps
+L'enveloppe | La peau protège le corps. Elle est transparente ici pour montrer les organes.
+Le squelette | Il soutient le corps, protège des organes et sert de point d'attache aux muscles.
+Le cœur et les vaisseaux | Le cœur propulse le sang dans les artères ; les veines le ramènent. Le côté droit alimente les poumons, le côté gauche les autres organes.
+Les poumons | L'air va jusqu'aux alvéoles. Le dioxygène y passe dans le sang ; le dioxyde de carbone en sort.
+La digestion | Les aliments sont transformés en nutriments, qui passent dans le sang au niveau de l'intestin grêle.
+Le cerveau | Il reçoit les messages des sens, les traite et commande les muscles.
+Un organisme | Ces appareils dépendent les uns des autres : le sang relie tous les organes.
+@coeur | Un battement du cœur
+Remplissage | Le cœur est relâché. Le sang arrive par les veines dans les oreillettes, puis dans les ventricules.
+Contraction des oreillettes | Les oreillettes se contractent et finissent de remplir les ventricules.
+Fermeture des valves | Les ventricules commencent à se contracter. Les valves d'entrée se ferment : c'est le premier bruit du cœur.
+Éjection | Les valves de sortie s'ouvrent. Le sang est éjecté dans l'aorte et dans l'artère pulmonaire.
+Relâchement | Les ventricules se relâchent. Les valves de sortie se ferment : c'est le second bruit.
+@circulation | La double circulation
+Vers les organes | Le ventricule gauche éjecte dans l'aorte un sang riche en dioxygène.
+Les échanges | Dans les capillaires, trop fins pour ce modèle, le sang donne du dioxygène et des nutriments aux organes et reçoit du dioxyde de carbone.
+Le retour | Le sang appauvri en dioxygène revient par les veines caves dans l'oreillette droite.
+Vers les poumons | Le ventricule droit l'envoie aux poumons par les artères pulmonaires.
+Des poumons au cœur | Rechargé en dioxygène, le sang revient dans l'oreillette gauche par les veines pulmonaires.
+@respiration | Les mouvements respiratoires
+Inspiration | Le diaphragme se contracte et s'abaisse, les côtes s'écartent. Le volume de la cage thoracique augmente : l'air entre.
+Les poumons suivent | Les poumons n'ont pas de muscle pour se gonfler. Ils suivent la paroi de la cage thoracique, à laquelle ils sont collés par une fine couche de liquide.
+Expiration | Les muscles se relâchent, les poumons élastiques reprennent leur volume et l'air sort.
+@digestion | Des aliments aux nutriments
+La bouche | Les dents broient. La salive contient une enzyme qui commence à digérer l'amidon.
+L'œsophage | Des contractions automatiques poussent les aliments vers l'estomac.
+L'estomac | Il brasse les aliments avec un suc acide. La digestion des protéines commence.
+Foie et pancréas | La bile du foie disperse les graisses en gouttelettes. Le pancréas fournit des enzymes.
+L'intestin grêle | La digestion se termine. Les nutriments traversent la paroi et passent dans le sang et la lymphe : c'est l'absorption.
+Le gros intestin | L'eau restante est absorbée. Le microbiote transforme une partie des fibres.
+L'élimination | Ce qui n'est pas digéré est évacué dans les excréments.
+@vivant | Cœur et respiration ensemble
+Deux rythmes | Le cœur se contracte pendant que le diaphragme et les côtes font circuler l'air. Au repos, le cœur bat plusieurs fois à chaque respiration. Pendant un effort, les deux rythmes accélèrent.
+@coude | Le coude : deux muscles antagonistes
+Flexion | Le biceps et le brachial se contractent et raccourcissent : l'avant-bras se plie. Le triceps se relâche.
+Extension | Le triceps se contracte à son tour, le biceps se relâche : l'avant-bras s'étend.
+@genou | Le genou
+Flexion | Les ischio-jambiers, à l'arrière de la cuisse, tirent sur la jambe et la plient.
+Extension | Le quadriceps, à l'avant, tire sur le tibia par l'intermédiaire de la patella.
+@cheville | La cheville
+Pointe du pied | Le mollet tire sur le calcanéus par le tendon d'Achille : la pointe du pied s'abaisse.
+Pied relevé | Le tibial antérieur, devant la jambe, relève le pied.
+@epaule | L'épaule
+Lever le bras | Le deltoïde écarte le bras. La scapula tourne en même temps, ce qui permet de lever le bras plus haut.
+Baisser le bras | Le grand dorsal et le grand pectoral ramènent le bras vers le corps.
+@avantbras | Tourner la main
+Paume vers l'arrière | Le radius croise l'ulna : c'est la pronation.
+Paume vers l'avant | Le radius revient à côté de l'ulna : c'est la supination. Le biceps y participe.
+@poignet | Le poignet
+Flexion | Les fléchisseurs, à l'avant de l'avant-bras, amènent la paume vers l'avant-bras.
+Extension | Les extenseurs, à l'arrière, redressent la main.
+@hanche | La hanche
+Flexion | L'ilio-psoas, profond, lève la cuisse vers l'avant.
+Extension | Le grand fessier et les ischio-jambiers portent la cuisse vers l'arrière.
+@main | Les doigts
+Fermer la main | Les muscles fléchisseurs sont dans l'avant-bras. Leurs tendons tirent sur les phalanges.
+Ouvrir la main | Les extenseurs, à l'arrière de l'avant-bras, redressent les doigts.
+@cou | La tête et le cou
+Flexion | Des muscles à l'avant du cou abaissent le menton.
+Extension | Des muscles de la nuque redressent la tête.
+Rotation | La tête pivote surtout entre les deux premières vertèbres, l'atlas et l'axis.
+@tronc | Le tronc
+Flexion | Les abdominaux penchent le tronc vers l'avant.
+Extension | Les muscles profonds du dos le redressent.
+Inclinaison | Les muscles d'un seul côté inclinent le tronc de ce côté.
+@urine | La formation de l'urine
+Filtration | Les reins filtrent le sang. L'eau et les substances utiles sont en grande partie récupérées ; les déchets restent dans l'urine.
+Les uretères | Ils poussent l'urine vers la vessie par des contractions.
+Le stockage | La vessie se remplit. Des muscles en anneau, les sphincters, la ferment.
+L'élimination | La vessie se contracte, les sphincters s'ouvrent et l'urine sort par l'urètre.
+@vision | De l'œil au cerveau
+Le message part | La rétine transforme la lumière en message nerveux, transmis par le nerf optique.
+Le croisement | Une partie des fibres nerveuses change de côté : chaque moitié du cerveau reçoit des messages des deux yeux.
+Le relais | Le message passe par un relais situé au centre du cerveau.
+La perception | À l'arrière du cerveau, l'aire visuelle traite le message. C'est le cerveau qui construit l'image.
+@pouls | Le pouls
+Éjection | Le ventricule gauche éjecte le sang : l'aorte se gonfle.
+Propagation | Ce gonflement se propage le long des artères. On le sent au poignet ou au cou : c'est le pouls.
+Entre deux battements | Les artères élastiques reprennent leur forme et poussent encore le sang.
+@cerveau | Les aires du cerveau
+Mouvement | L'aire motrice commande les mouvements volontaires. Chaque hémisphère commande surtout le côté opposé.
+Toucher | Juste derrière, une aire reçoit les messages de la peau.
+Vision | L'aire visuelle est à l'arrière du cerveau.
+Audition | L'aire auditive est sur le côté, près de l'oreille.
+Mémoire | L'hippocampe participe à la formation des souvenirs.
+Équilibre | Le cervelet coordonne les mouvements et participe à l'équilibre.
+@ovocyte | Le trajet de l'ovule
+Ovulation | Un ovaire libère un ovule, en général une fois par cycle.
+Capture | L'ovule entre dans la trompe.
+Rencontre possible | C'est dans la trompe qu'un spermatozoïde peut féconder l'ovule.
+Trajet | L'ovule avance vers l'utérus.
+Utérus | S'il y a eu fécondation, l'embryon peut s'implanter dans l'utérus. Sinon, la couche interne de l'utérus est éliminée : ce sont les règles.
+@deglutition | Avaler sans s'étouffer
+Mâcher | Les dents broient les aliments et la salive les humidifie. Tu peux encore t'arrêter : c'est volontaire.
+Pousser | La langue pousse la bouchée vers la gorge. La langue et la gorge manquent dans ce modèle : seul le trajet est montré.
+Fermer le passage de l'air | La respiration s'arrête un instant. Le larynx monte et l'entrée des voies respiratoires se ferme. C'est un réflexe.
+Descendre | L'œsophage se contracte de haut en bas et pousse la bouchée.
+Arriver | L'entrée de l'estomac s'ouvre, puis se referme pour empêcher l'acide de remonter.
+@v-sang | Suis le sang
+La veine cave | Le sang des jambes et du ventre remonte vers le cœur. Il est appauvri en dioxygène.
+Le côté droit du cœur | Il entre dans l'oreillette droite, puis le ventricule droit l'envoie vers les poumons.
+L'artère pulmonaire | Elle transporte du sang pauvre en dioxygène : c'est une exception parmi les artères.
+Les poumons | Autour des alvéoles, le sang prend du dioxygène et rend du dioxyde de carbone.
+Le côté gauche du cœur | Le sang revient dans l'oreillette gauche. Le ventricule gauche l'éjecte avec force.
+L'aorte | La plus grosse artère distribue le sang à tous les organes.
+Le rein | Ici, le sang est filtré et débarrassé de déchets.
+@v-aliments | Suis les aliments
+L'œsophage | Des contractions poussent les aliments vers l'estomac.
+L'estomac | Il brasse les aliments avec un suc acide.
+Le début de l'intestin | La bile du foie et les enzymes du pancréas arrivent ici.
+L'intestin grêle | Les nutriments passent dans le sang.
+Le gros intestin | Il absorbe l'eau et abrite le microbiote.
+Le rectum | Les excréments y attendent d'être évacués.
+@v-urine | Suis l'urine
+Le rein | Il filtre le sang et fabrique l'urine.
+L'uretère | Ce tube fin pousse l'urine vers le bas.
+La vessie | Cette poche musculaire la stocke.
+La sortie | L'urine sort par l'urètre, plus court chez la femme que chez l'homme.
+@v-vue | Suis la lumière
+L'œil | La lumière traverse l'œil et arrive sur la rétine, qui la transforme en message nerveux.
+Le nerf optique | Plus d'un million de fibres nerveuses conduisent le message.
+Le croisement | Une partie des fibres change de côté.
+Le relais | Le message fait étape au centre du cerveau.
+L'aire visuelle | À l'arrière du cerveau, le message est traité : tu vois l'image.
+@v-geste | De l'idée au geste
+La décision | L'aire motrice du cerveau envoie la commande du mouvement.
+La descente | Le message nerveux descend vers la base du cerveau.
+Le tronc cérébral | La plupart des fibres changent de côté : le cerveau gauche commande le bras droit.
+La moelle épinière | Le message descend, puis passe à d'autres cellules nerveuses.
+Le muscle | Un nerf, absent de ce modèle, porte le message au muscle. Le muscle se contracte et le coude se plie.
+@v-profondeur | De la peau à la colonne
+La peau | Elle sépare le corps de l'extérieur et le protège.
+Les muscles | Sous la peau et la graisse, les muscles recouvrent les os.
+La cage thoracique | Les côtes et le sternum protègent le cœur et les poumons.
+Le cœur et les poumons | Le cœur est entre les deux poumons, un peu à gauche.
+La colonne vertébrale | Au fond, elle porte le tronc et protège la moelle épinière.
+@infarctus | L'infarctus : une artère du cœur se bouche
+Un cœur sain | Les artères coronaires apportent au muscle du cœur le dioxygène dont il a besoin.
+L'artère rétrécit | Pendant des années, un dépôt de graisse peut s'accumuler dans la paroi de l'artère. On ne sent souvent rien.
+Un caillot | Le dépôt se fissure. Un caillot se forme et bouche l'artère.
+Le muscle manque de dioxygène | Une partie du cœur se contracte mal. Une douleur dans la poitrine qui dure est une urgence : on appelle le 15 ou le 112.
+Des cellules meurent | Sans dioxygène, des cellules du muscle meurent. Il faut agir très vite.
+Déboucher l'artère | Un médecin glisse un petit ballon dans l'artère, puis un ressort métallique, le stent, qui la garde ouverte.
+Le sang revient | Le muscle encore vivant récupère. La partie morte devient une cicatrice.
+* Facteurs de risque | Le tabac, le manque d'activité physique, une alimentation trop grasse et trop sucrée, le diabète et l'hypertension augmentent le risque.
+* Le bon geste | Douleur dans la poitrine qui ne passe pas : appeler tout de suite le 15 ou le 112.
+? Que manque-t-il au muscle du cœur pendant un infarctus ? | Du dioxygène | De l'air dans les ventricules | De la bile | 3.7 | L'artère bouchée n'apporte plus le sang, donc plus de dioxygène.
+? Quel numéro appeler devant une douleur dans la poitrine qui dure ? | Le 15 ou le 112 | Le numéro du collège | Aucun, il faut attendre | 3.7 | C'est une urgence : chaque minute compte.
+? À quoi sert le stent ? | À garder l'artère ouverte | À remplacer le cœur | À filtrer le sang | 5.8 | C'est un petit ressort laissé dans l'artère.
+@fracture | Une fracture : l'os se répare
+Un os sain | Le tibia porte le poids du corps. C'est un tissu vivant, avec des vaisseaux et des cellules.
+La cassure | L'os se casse et les morceaux se décalent.
+Un caillot | Des vaisseaux sont rompus. Un caillot se forme autour de la cassure et lance la réparation.
+Remettre en place | Le médecin remet les morceaux face à face et les immobilise, avec un plâtre par exemple.
+Une première soudure | Un tissu souple relie les morceaux. Il est encore fragile.
+De l'os nouveau | Peu à peu, ce tissu est remplacé par de l'os.
+L'os reprend sa forme | Pendant des mois, l'os se remodèle.
+* À quoi sert le plâtre | Il ne répare pas l'os : il empêche les morceaux de bouger pendant que l'os se répare tout seul.
+* Le bon geste | Ne pas faire bouger la personne ni le membre, et appeler le 15 ou le 112.
+? Qui répare l'os ? | Les cellules de l'os et de la zone cassée | Le plâtre | Le muscle | 4.8 | Le plâtre immobilise seulement ; ce sont des cellules vivantes qui refont de l'os.
+? À quoi sert le plâtre ? | À immobiliser les morceaux | À nourrir l'os | À fabriquer du sang | 3.8 | Un os bien aligné et immobile se répare mieux.
+? Que se passe-t-il juste après la cassure ? | Un caillot se forme | L'os est déjà soudé | L'os disparaît | 2.8 | Les vaisseaux rompus saignent, et un caillot entoure la cassure.
+@asthme | La crise d'asthme
+Des bronches ouvertes | L'air entre et sort librement par les bronches.
+Un déclencheur | Pollen, acariens, air froid ou effort : chez une personne asthmatique, les bronches réagissent trop fort.
+Les bronches se resserrent | Leurs petits muscles se contractent et leur paroi gonfle. L'air passe mal et la respiration siffle. L'effet est exagéré ici pour être visible.
+L'air reste coincé | Il devient difficile d'expirer. Si la personne a du mal à parler ou si le traitement ne suffit pas, on appelle le 15 ou le 112.
+Les bronches se rouvrent | Le médicament inhalé détend les muscles des bronches en quelques minutes.
+* Vivre avec l'asthme | Bien suivi par un médecin, l'asthme n'empêche en général pas de faire du sport.
+* Le bon geste | Aider la personne à s'asseoir et à prendre son traitement, et prévenir un adulte. Si elle ne va pas mieux vite, appeler le 15 ou le 112.
+? Que se passe-t-il dans les bronches pendant une crise ? | Elles se resserrent | Elles se remplissent de sang | Elles s'allongent | 2.8 | Leurs muscles se contractent et leur paroi gonfle.
+? Que fait le médicament inhalé ? | Il détend les muscles des bronches | Il nettoie l'estomac | Il ralentit la digestion | 4.8 | Les bronches se rouvrent en quelques minutes.
+? Qu'est-ce qui peut déclencher une crise ? | Le pollen | Boire de l'eau | Écouter de la musique | 1.8 | Chez une personne asthmatique, les bronches réagissent trop fort au pollen.

@@ -6,10 +6,12 @@ import { $ } from './core/dom.js';
 import { toast } from './core/toast.js';
 import { readJson, readBinary, embedded, VERSION, desktop } from './data/loader.js';
 import { Viewer } from './engine/viewer.js';
-import { buildConcepts, concepts } from './body/concepts.js';
+import { buildConcepts, conceptOfPart, concepts } from './body/concepts.js';
 import { refresh } from './body/visibility.js';
 import { bindSystems, preset } from './body/systems.js';
 import { names } from './core/text.js';
+import { applyLevel, level } from './core/level.js';
+import { bindLevel } from './features/level.js';
 import { bindBackup } from './features/backup.js';
 import { bindSheet, showSheet, choose, isolate, reset } from './body/selection.js';
 import { bindSearch } from './body/search.js';
@@ -135,6 +137,7 @@ function bindUi() {
   bindPerformance();
   bindMinute();
   bindBackup();
+  bindLevel();
   $('btn-capture').onclick = capture;
   $('btn-help').onclick = () => $('help').showModal();
   $('btn-share').onclick = shareCurrentView;
@@ -202,7 +205,9 @@ async function loadStudio() {
 }
 
 async function main() {
+  document.documentElement.dataset.level = level;
   app.meta = await readJson(BODY_FILES.atlas);
+  applyLevel(app.meta);
   buildConcepts(app.meta);
   app.viewer = createViewer(app.meta);
   setupPrefs();
@@ -220,7 +225,7 @@ async function main() {
   // Acces pour les essais automatises.
   window.atlas = {
     state, viewer: app.viewer, concepts, choose, startTour, startQuiz, preset, PRESETS, refresh, isolate, reset, sliceState, slicePoint,
-    studio: app.studio, setMode, quiz, account: app.account, prefs: app.prefs, startPhysiology, showNerve, ask, startTutorial, startCompare, compareState, runMinute, sceneNow, openPlate, meta: app.meta, startXR, xrSession,
+    studio: app.studio, setMode, quiz, account: app.account, prefs: app.prefs, startPhysiology, showNerve, ask, level, conceptOfPart, startTutorial, startCompare, compareState, runMinute, sceneNow, openPlate, meta: app.meta, startXR, xrSession,
   };
 
   const inClass = bindClasse(); // seulement avec une adresse de classe

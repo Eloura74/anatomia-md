@@ -11,6 +11,7 @@ import { setMode } from '../../body/modes.js';
 import { addCommands } from '../commands.js';
 import { quiz } from '../quiz.js';
 import { due } from '../revision.js';
+import { mains, questionOf, school } from '../../core/level.js';
 import { compose, dayOf, mix, streak } from './seance-rules.js';
 import { mistakes, progress } from './progress.js';
 
@@ -23,9 +24,9 @@ let running = null;
 function pool() {
   const known = progress().structures, day = dayOf(new Date());
   return compose({
-    late: due(), wrong: mistakes(known).map(n => conceptByName.get(n)).filter(Boolean),
+    late: due().filter(c => !school || c.main), wrong: mistakes(known).map(n => conceptByName.get(n)).filter(c => c && (!school || c.main)),
     // Les deux cotes d'une meme structure ne comptent qu'une fois.
-    fresh: concepts.filter(c => askable(c) && !/\bleft\b/.test(c.en) && !known[c.en]).map(c => Object.assign(c, { layer: layerOf(c) })),
+    fresh: (school ? mains(concepts) : concepts.filter(c => askable(c) && !/\bleft\b/.test(c.en))).filter(c => !known[c.en]).map(c => Object.assign(c, { layer: layerOf(c) })),
     seed: mix(day, 2166136261),
   });
 }
@@ -33,9 +34,10 @@ function pool() {
 export async function startSeance(hooksFor) {
   $('learn').close();
   await setMode('body');
-  const items = pool().map(item);
+  // Aux niveaux scolaires, une question sur deux porte sur le role de la structure.
+  const items = pool().map(item).map((it, n) => (school && n % 2 && questionOf(it)) || it);
   if (!items.length) return toast('Rien à proposer aujourd’hui.');
-  const every = concepts.filter(c => c.fr && c.els.length <= 4 && layerOf(c) > 0).map(item);
+  const every = (school ? mains(concepts) : concepts.filter(c => c.fr && c.els.length <= 4)).filter(c => layerOf(c) > 0).map(item);
   running = { right: 0, total: items.length };
   startQuiz('name', { ...hooksFor(items), others: () => every });
 }

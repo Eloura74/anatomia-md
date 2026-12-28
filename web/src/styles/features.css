@@ -527,3 +527,18 @@ body.native :is(#print-card, #print-picked, #btn-install) { display: none !impor
 @media (max-width: 900px) { #answer-form { padding-right: 30px; } }
 .search #results { min-width: min(340px, 92vw); }
 #q:placeholder-shown, .ask input:placeholder-shown { text-overflow: ellipsis; }
+
+/* Niveaux scolaires : memes panneaux, moins de choses. .simple : fiche du niveau, sans ses rubriques savantes. */
+#level-now { display: block; margin: 0 0 8px; }
+#intro-level { margin-bottom: 14px; }
+.simple #latin, .simple #relations, .simple #landmarks, .simple #parents-block, .simple #children-block, .simple #ids, .simple #review-sheet, .simple #act-slice, .simple #act-vessels { display: none; }
+.fiche .fact { border-left: 2px solid var(--accent); padding-left: 10px; }
+[data-level="primaire"] #card .lead, [data-level="primaire"] #card dd, [data-level="primaire"] #physio-text, [data-level="primaire"] #tour-text, [data-level="primaire"] #answer-lines dd { font-size: 1.12em; line-height: 1.55; }
+html:not([data-level="universite"]) :is(#nerve-pick, #physio-vessels, #learn-slices, #physio-muscles) { display: none; }
+[data-level="primaire"] :is(#mode-studio, #mode-body, .sexes, #btn-commands, #btn-lessons, #btn-plate, #btn-slices, #btn-probe, #btn-measure, #btn-compare, #open-slices, #open-probe, #open-plate, #open-exam, #tab-cliniques, #tour-list, #journey-list, #learn-system, #act-context, #act-spot, .male-visits) { display: none; }
+[data-level="primaire"] :is([data-door="organs"], #links-cases-block, #links-trips-block, #act-motion) { display: none; }
+[data-level="primaire"] #act-hide { display: none; }
+[data-level="primaire"] .not-child { display: none; }
+[data-level="primaire"] #top > .modes, html:not([data-level="universite"]) #relation.answered #relation-list { display: none; }
+.simple #sheet .title-row { margin-bottom: 10px; }
+#home-paths { margin-top: 12px; }

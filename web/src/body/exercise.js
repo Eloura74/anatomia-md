@@ -5,6 +5,7 @@ import { $ } from '../core/dom.js';
 import { label } from '../core/text.js';
 import { toast } from '../core/toast.js';
 import { quiz } from '../features/quiz.js';
+import { mains, school } from '../core/level.js';
 import { concepts } from './concepts.js';
 import { refresh, isShown } from './visibility.js';
 import { choose, showSheet } from './selection.js';
@@ -14,7 +15,7 @@ function pool(kind) {
   const { viewer, meta } = app;
   const size = new THREE.Vector3();
   const big = c => c.els.some(i => viewer.parts[i] && viewer.parts[i].box.getSize(size).length() > 0.035);
-  const found = concepts.filter(c => c.fr && c.els.length <= 4 && c.els.every(isShown)
+  const found = (school ? mains(concepts) : concepts.filter(c => c.fr && c.els.length <= 4)).filter(c => c.els.every(isShown)
     && state.layers[meta.parts[c.els[0]].layer] === 0 && big(c));
   const item = c => ({ name: label(c), ids: c.set, group: meta.parts[c.els[0]].layer, concept: c });
   if (kind === 'name') return found.map(item);

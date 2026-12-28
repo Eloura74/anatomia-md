@@ -15,6 +15,8 @@
 </dialog>
 <dialog id="intro" aria-labelledby="intro-title">
   <h3 id="intro-title">Bienvenue dans Anatomia <em>MD</em></h3>
+  <p>Pour qui sont les explications ?</p>
+  <div class="seg" id="intro-level" role="group" aria-label="Niveau des explications"></div>
   <p>Par où voulez-vous commencer ?</p>
   <div class="doors">
     <button data-tutorial class="lead-door"><b>Apprendre à s'en servir</b><small>Tutoriel interactif : vous essayez chaque fonction, étape par étape</small></button>
@@ -75,6 +77,12 @@
   <form method="dialog"><button class="primary">Fermer</button></form>
 </dialog>
 
+<dialog id="lock" aria-labelledby="lock-title">
+  <h3 id="lock-title">Code de l’enseignant</h3>
+  <p id="lock-text"></p>
+  <form id="lock-form"><input id="lock-code" type="password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" autocomplete="off" required aria-label="Code, de 4 à 8 chiffres"><div class="row"><button class="primary">Valider</button><button type="button" id="lock-cancel">Annuler</button></div></form>
+</dialog>
+
 <dialog id="palette" aria-label="Commandes">
   <input id="palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" autocomplete="off" placeholder="Que voulez-vous faire ou trouver ?">
   <ul id="palette-list" role="listbox"></ul>
@@ -89,7 +97,7 @@
   <div class="row" id="learn-target"><select id="learn-system" aria-label="Système à réviser"></select><select id="learn-side" aria-label="Région"><option value="">Tout le corps</option><option value="haut">Tête et cou</option><option value="tronc">Tronc</option><option value="bras">Membres supérieurs</option><option value="jambe">Membres inférieurs</option></select><select id="learn-level" aria-label="Difficulté"><option value="2">Facile</option><option value="3" selected>Moyen</option><option value="5">Difficile</option></select></div>
   <div class="row"><button id="learn-name" class="primary">Reconnaître</button><button id="learn-find">Localiser</button><button id="learn-slices">Sur les coupes</button></div>
   <div id="learn-stats" hidden></div>
-  <h4>Cas cliniques</h4>
+  <h4 class="not-child">Cas cliniques</h4>
   <ul id="learn-cases"></ul>
   <h4 id="learn-paths-title">Parcours</h4>
   <ul id="learn-paths"></ul>

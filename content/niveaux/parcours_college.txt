@@ -1,0 +1,24 @@
+@effort | Le corps à l'effort
+= Pourquoi le cœur et la respiration accélèrent quand on court.
+* coeur ; respiration ; vivant ; pouls
+heart ; wall of heart ; aorta ; lung ; diaphragm ; trachea ; right coronary artery
+@nutrition | Digérer et absorber
+= Comment les aliments deviennent des nutriments utilisables par le corps.
+* digestion ; deglutition ; v-aliments
+esophagus ; stomach ; small intestine ; colon ; liver ; gallbladder ; pancreas
+@circulation | La double circulation
+= Suivre le sang et comprendre les échanges.
+* circulation ; v-sang
+heart ; aorta ; superior vena cava ; lung ; kidney ; mitral valve
+@nerveux | Le système nerveux
+= Du message des sens à la commande d'un muscle.
+* vision ; cerveau ; v-geste ; v-vue
+brain ; precentral gyrus ; postcentral gyrus ; occipital lobe ; cerebellum ; eyeball ; hippocampus
+@mouvement | Muscles, os et mouvement
+= Des muscles antagonistes tirent sur des os articulés.
+* coude ; genou ; epaule ; cheville ; main
+biceps brachii ; triceps brachii ; quadriceps femoris ; semitendinosus ; triceps surae ; calcaneal tendon ; humerus ; femur ; patella
+@dechets | Éliminer les déchets
+= Les reins, l'urine et le tri du sang.
+* urine ; v-urine
+kidney ; urinary bladder ; liver ; spleen
