@@ -1,0 +1,87 @@
+OK demarrage : 934 pieces, ios, 402x778, Apple GPU
+VUE corps
+OK organes : 15 sur 15
+ECHEC voix : caf illisible (4)
+OK son moi.caf [] NON erreur 4
+OK son moi.caf [audio/x-caf] 1.3653333333333333
+OK son moi.caf [audio/mp4] NON erreur 4
+OK son moi.caf [direct] 1.3653333333333333
+OK son moi.caf decode 1.3653333333333333
+OK son ffmpeg.caf [] NON erreur 4
+OK son ffmpeg.caf [audio/x-caf] 1.3915
+OK son ffmpeg.caf [direct] 1.3915
+OK son ffmpeg.caf [decode] NON Decoding failed
+OK son opus.mp4 [audio/mp4] 1.365
+OK son opus.mp4 [direct] 1.365
+OK son opus.mp4 [decode] NON Decoding failed
+OK son opus.webm [audio/webm] 1.373
+OK son opus.webm [direct] 1.373
+OK son opus.webm decode 1.3653333333333333
+OK son aac.m4a [] NON erreur 4
+OK son aac.m4a [audio/mp4] 1.3423333333333334
+OK son aac.m4a [direct] 1.3423333333333334
+OK son aac.m4a decode 1.365
+OK son ogg.opus [audio/ogg] 1.4
+OK son ogg.opus [audio/ogg; codecs=opus] 1.4
+OK son ogg.opus [direct] 1.4
+OK son ogg.opus decode 1.3653333333333333
+OK fichier : file:///Users/runner/Library/Developer/CoreSimulator/Devices/8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F/data/Containers/Data/Application/16255CDC-91E0-4C78-88B1-7D3F981D5159/Library/Caches/Anatomia%20MD/essai.txt
+OK organe : foie ouvert
+VUE foie
+OK gravure : choisie
+VUE gravure
+OK planche : 16 noms
+VUE planche
+OK animation : coude
+VUE animation
+FIN 1
+
+--- fin du journal
+2026-12-28 10:35:42.419 App[15212:49639] DiskCookieStorage changing policy from 2 to 0, cookie file: file:///Users/runner/Library/Developer/CoreSimulator/Devices/8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F/data/Containers/Data/Application/16255CDC-91E0-4C78-88B1-7D3F981D5159/Library/Cookies/fr.anatomiamd.atlas.binarycookies
+⚡️  Loading app at capacitor://localhost...
+⚡️  WebView loaded
+⚡️  [log] - ESSAI OK demarrage : 934 pieces, ios, 402x778, Apple GPU
+⚡️  [log] - ESSAI VUE corps
+⚡️  [log] - ESSAI OK organes : 15 sur 15
+⚡️  [log] - ESSAI ECHEC voix : caf illisible (4)
+⚡️  [log] - ESSAI OK son moi.caf [] NON erreur 4
+⚡️  [log] - ESSAI OK son moi.caf [audio/x-caf] 1.3653333333333333
+⚡️  [log] - ESSAI OK son moi.caf [audio/mp4] NON erreur 4
+⚡️  [log] - ESSAI OK son moi.caf [direct] 1.3653333333333333
+⚡️  [log] - ESSAI OK son moi.caf decode 1.3653333333333333
+⚡️  [log] - ESSAI OK son ffmpeg.caf [] NON erreur 4
+⚡️  [log] - ESSAI OK son ffmpeg.caf [audio/x-caf] 1.3915
+⚡️  [log] - ESSAI OK son ffmpeg.caf [direct] 1.3915
+⚡️  [log] - ESSAI OK son ffmpeg.caf [decode] NON Decoding failed
+⚡️  [log] - ESSAI OK son opus.mp4 [audio/mp4] 1.365
+⚡️  [log] - ESSAI OK son opus.mp4 [direct] 1.365
+⚡️  [log] - ESSAI OK son opus.mp4 [decode] NON Decoding failed
+⚡️  [log] - ESSAI OK son opus.webm [audio/webm] 1.373
+⚡️  [log] - ESSAI OK son opus.webm [direct] 1.373
+⚡️  [log] - ESSAI OK son opus.webm decode 1.3653333333333333
+⚡️  [log] - ESSAI OK son aac.m4a [] NON erreur 4
+⚡️  [log] - ESSAI OK son aac.m4a [audio/mp4] 1.3423333333333334
+⚡️  [log] - ESSAI OK son aac.m4a [direct] 1.3423333333333334
+⚡️  [log] - ESSAI OK son aac.m4a decode 1.365
+⚡️  [log] - ESSAI OK son ogg.opus [audio/ogg] 1.4
+⚡️  [log] - ESSAI OK son ogg.opus [audio/ogg; codecs=opus] 1.4
+⚡️  [log] - ESSAI OK son ogg.opus [direct] 1.4
+⚡️  [log] - ESSAI OK son ogg.opus decode 1.3653333333333333
+⚡️  To Native ->  Filesystem writeFile 60230355
+⚡️  TO JS {"uri":"file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F\/data\/Containers\/Data\/Application\/16255CDC-91E0-4C78-88B1-7D3F981D5159\/Library\/Caches\/Anatomia%20MD\/essai.txt"}
+⚡️  To Native ->  Filesystem appendFile 60230356
+⚡️  TO JS undefined
+⚡️  To Native ->  Filesystem readFile 60230357
+⚡️  TO JS {"data":"Ym9uam91cg=="}
+⚡️  To Native ->  Filesystem deleteFile 60230358
+⚡️  TO JS undefined
+⚡️  [log] - ESSAI OK fichier : file:///Users/runner/Library/Developer/CoreSimulator/Devices/8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F/data/Containers/Data/Application/16255CDC-91E0-4C78-88B1-7D3F981D5159/Library/Caches/Anatomia%20MD/essai.txt
+⚡️  [log] - ESSAI OK organe : foie ouvert
+⚡️  [log] - ESSAI VUE foie
+⚡️  [log] - ESSAI OK gravure : choisie
+⚡️  [log] - ESSAI VUE gravure
+⚡️  [log] - ESSAI OK planche : 16 noms
+⚡️  [log] - ESSAI VUE planche
+⚡️  [log] - ESSAI OK animation : coude
+⚡️  [log] - ESSAI VUE animation
+⚡️  [log] - ESSAI FIN 1

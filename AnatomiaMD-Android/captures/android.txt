@@ -1,0 +1,289 @@
+OK demarrage : 934 pieces, android, 412x839, Android Emulator OpenGL ES Translator (Google SwiftShader)
+VUE corps
+OK organes : 15 sur 15
+OK voix : 4098 textes, opus, 4.2 s, decode 4.2 s
+OK son moi.caf [] NON erreur 4
+OK son moi.caf [audio/x-caf] NON erreur 4
+OK son moi.caf [audio/mp4] NON erreur 4
+OK son moi.caf [direct] NON erreur 4
+OK son moi.caf [decode] NON Failed to execute 'decodeAudioData' on 'BaseAudioContext': Unable to decode audio data
+OK son ffmpeg.caf [] NON erreur 4
+OK son ffmpeg.caf [audio/x-caf] NON erreur 4
+OK son ffmpeg.caf [direct] NON erreur 4
+OK son ffmpeg.caf [decode] NON Failed to execute 'decodeAudioData' on 'BaseAudioContext': Unable to decode audio data
+OK son opus.mp4 [audio/mp4] 1.365
+OK son opus.mp4 [direct] 1.365
+OK son opus.mp4 decode 1.3735
+OK son opus.webm [audio/webm] 1.373
+OK son opus.webm [direct] 1.373
+OK son opus.webm decode 1.3653333333333333
+OK son aac.m4a [] 1.365
+OK son aac.m4a [audio/mp4] 1.365
+OK son aac.m4a [direct] 1.365
+OK son aac.m4a decode 1.365
+OK son ogg.opus [audio/ogg] 1.371833
+OK son ogg.opus [audio/ogg; codecs=opus] 1.371833
+OK son ogg.opus [direct] 1.371833
+OK son ogg.opus decode 1.3653333333333333
+OK fichier : file:///storage/emulated/0/Documents/Anatomia%20MD/essai.txt
+OK organe : foie ouvert
+VUE foie
+OK gravure : choisie
+VUE gravure
+OK planche : 16 noms
+VUE planche
+OK animation : coude
+VUE animation
+FIN 0
+
+--- fin du journal
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/ScanResultUtil(  557): Empty or null ScanResult list
+W/WifiService(  557): Attempt to retrieve OsuProviders with invalid scanResult List
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+D/WifiMemoryStoreImpl(  557): Set cluster G8e760386053a7498 for W8e760386053a7498: SUCCESS
+I/netd    (  357): tetherGetStats() -> {[]} <0.69ms>
+I/netd    (  357): idletimerAddInterface(wlan0, 15, 103) <0.52ms>
+E/NetlinkEvent(  357): NetlinkEvent::FindParam(): Parameter 'INTERFACE' not found
+E/NetlinkEvent(  357): NetlinkEvent::FindParam(): Parameter 'STATE' not found
+E/NetlinkEvent(  357): NetlinkEvent::FindParam(): Parameter 'TIME_NS' not found
+E/NetlinkEvent(  357): NetlinkEvent::FindParam(): Parameter 'UID' not found
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+D/ConnectivityService(  557): NetReassign [no changes] [c 0] [a 4] [i 1]
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+I/ChimeraSrvcProxy( 1243): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+W/.gms.persistent( 1243): Large reply transaction of 1056768 bytes, interface descriptor , code 1
+E/WifiStaIfaceAidlImpl(  557): stopRssiMonitoring failed with service-specific exception: android.os.ServiceSpecificException:  (code 5)
+D/TrafficStats( 1019): tagSocket(127) with statsTag=0xffffff81, statsUid=-1
+D/TrafficStats( 1019): tagSocket(128) with statsTag=0xffffff81, statsUid=-1
+D/TrafficStats( 1019): tagSocket(128) with statsTag=0xffffff81, statsUid=-1
+D/TrafficStats( 1019): tagSocket(127) with statsTag=0xffffff81, statsUid=-1
+W/system_server(  557): Missing inline cache for android.net.NetworkStatsHistory android.net.NetworkStatsCollection.getHistory(android.net.NetworkTemplate, android.telephony.SubscriptionPlan, int, int, int, int, long, long, int, int)
+W/system_server(  557): Missing inline cache for android.net.NetworkStatsHistory android.net.NetworkStatsCollection.getHistory(android.net.NetworkTemplate, android.telephony.SubscriptionPlan, int, int, int, int, long, long, int, int)
+I/netd    (  357): bandwidthRemoveInterfaceQuota(eth0) <0.56ms>
+I/netd    (  357): bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.39ms>
+I/resolv  (  357): ResNSendHandler::run: 0 / {103 983143 103 983143 1073 1}
+I/resolv  (  357): ResNSendHandler::run: 0 / {103 983143 103 983143 1073 1}
+I/resolv  (  357): res_nsend: used send_dg 63 terrno: 0
+D/TrafficStats( 1019): tagSocket(127) with statsTag=0xffffffff, statsUid=-1
+I/resolv  (  357): res_nsend: used send_dg 160 terrno: 0
+D/NetworkMonitor/103( 1019): PROBE_DNS connectivitycheck.gstatic.com 13ms OK 142.251.150.120
+D/TrafficStats( 1019): tagSocket(128) with statsTag=0xffffffff, statsUid=-1
+I/netd    (  357): bandwidthRemoveInterfaceQuota(eth0) <0.50ms>
+I/resolv  (  357): GetAddrInfoHandler::run: {103 983143 103 983143 1073 1}
+I/netd    (  357): bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.57ms>
+I/resolv  (  357): res_nmkquery: (QUERY, IN, A)
+I/resolv  (  357): resolv_cache_lookup: FOUND IN CACHE entry=0x7f1e5d855dd0
+I/resolv  (  357): doQuery: rcode=0, ancount=1, return value=63
+D/TrafficStats( 1019): tagSocket(127) with statsTag=0xffffff81, statsUid=-1
+I/netd    (  357): bandwidthRemoveInterfaceQuota(eth0) <0.39ms>
+D/TrafficStats( 1019): tagSocket(128) with statsTag=0xffffffff, statsUid=-1
+I/netd    (  357): bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.42ms>
+I/netd    (  357): setProcSysNet(4, 2, wlan0, retrans_time_ms, 750) <0.02ms>
+I/netd    (  357): setProcSysNet(4, 2, wlan0, ucast_solicit, 10) <0.01ms>
+I/netd    (  357): setProcSysNet(6, 2, wlan0, retrans_time_ms, 750) <0.03ms>
+I/netd    (  357): setProcSysNet(6, 2, wlan0, ucast_solicit, 10) <0.02ms>
+D/TrafficStats( 1019): tagSocket(128) with statsTag=0xffffffff, statsUid=-1
+D/TrafficStats( 1019): tagSocket(128) with statsTag=0xffffffff, statsUid=-1
+D/TrafficStats( 1019): tagSocket(128) with statsTag=0xffffffff, statsUid=-1
+D/TrafficStats( 1019): tagSocket(128) with statsTag=0xffffffff, statsUid=-1
+D/TrafficStats( 1019): tagSocket(128) with statsTag=0xffffffff, statsUid=-1
+D/TrafficStats( 1019): tagSocket(128) with statsTag=0xffffffff, statsUid=-1
+D/NetworkMonitor/103( 1019): PROBE_DNS www.google.com 32ms OK 142.251.157.119,142.251.154.119,142.251.152.119,142.251.150.119,142.251.153.119,142.251.156.119,142.251.151.119,142.251.155.119
+I/resolv  (  357): GetAddrInfoHandler::run: {103 983143 103 983143 1073 1}
+I/resolv  (  357): res_nmkquery: (QUERY, IN, A)
+I/resolv  (  357): resolv_cache_lookup: FOUND IN CACHE entry=0x7f1d9d862190
+I/resolv  (  357): doQuery: rcode=0, ancount=8, return value=160
+D/TrafficStats( 1019): tagSocket(128) with statsTag=0xffffff81, statsUid=-1
+D/NetworkMonitor/103( 1019): PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 time=22ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Mon, 28 Dec 
+I/MediaFocusControl(  557): abandonAudioFocus() from uid/pid 10209/2649 clientId=android.media.AudioManager@ee3b0f4org.chromium.content.browser.AudioFocusDelegate@794e01d
+D/EGL_emulation( 2649): app_time_stats: avg=3906.27ms min=134.92ms max=7677.61ms count=2
+I/NearbyDiscovery( 1243): FastPairHandler: Received action android.net.wifi.STATE_CHANGE [CONTEXT service_id=265 ]
+D/NetworkMonitor/103( 1019): PROBE_HTTPS https://www.google.com/generate_204 time=510ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Connection=[close], Content-Length=[0], Cross-Origin-Reso
+D/NetworkMonitor/103( 1019): isCaptivePortal: isSuccessful()=true isPortal()=false RedirectUrl=null isPartialConnectivity()=false Time=544ms
+I/ConnectivityService(  557): Update score for net 103 : +EVER_EVALUATED
+D/ConnectivityService(  557): [103 WIFI] validation passed
+I/ConnectivityService(  557): Update capabilities for net 103 : +VALIDATED
+I/ConnectivityService(  557): Update score for net 103 : +EVER_VALIDATED+IS_VALIDATED
+D/ConnectivityService(  557): Switching to new default network for: uid/pid:1000/557 activeRequest: 1 callbackRequest: 1 [NetworkRequest [ REQUEST id=1, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 1 order: 2147483647 isUidTracked: false using NetworkAgentInfo{
+I/netd    (  357): networkSetDefault(103) <0.18ms>
+I/netd    (  357): setTcpRWmemorySize(524288 1048576 2097152, 262144 524288 1048576) <0.04ms>
+I/netd    (  357): tetherGetStats() -> {[]} <0.53ms>
+D/ConnectivityService(  557): Switching to new default network for: uid/pid:1000/557 activeRequest: 16 callbackRequest: 16 [NetworkRequest [ TRACK_DEFAULT id=16, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10136 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ], NetworkRequest [ REQUEST id=17, [ Transports: SATELLITE Cap
+I/netd    (  357): networkAddUidRangesParcel(NativeUidRangeConfig{netId: 103, uidRanges: [UidRangeParcel{start: 10136, stop: 10136}], subPriority: 40}) <0.08ms>
+I/netd    (  357): networkRemoveUidRangesParcel(NativeUidRangeConfig{netId: 101, uidRanges: [UidRangeParcel{start: 10136, stop: 10136}], subPriority: 40}) <0.16ms>
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+D/UpstreamNetworkMonitor( 1019): New default Internet network: 103
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+D/NetworkTimeUpdateService(  557): New default network 103; checking time.
+I/BugleRcsEngine( 3757): handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[4f6e7966-c9ff]>Handler" thread_id=61 ]
+D/ConnectivityService(  557): Sending DISCONNECTED broadcast for type 0 [101 CELLULAR] isDefaultNetwork=true
+W/ContextImpl(  557): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendStickyBroadcast:1655 android.net.connectivity.com.android.server.ConnectivityService.sendStickyBroadcast:3944 android.net.connectivity.com.android.server.ConnectivityService.sendLegacyNetworkBroadcast:11525 android.net.connectivity.com.android.server.ConnectivityService$LegacyTypeTrac
+D/com.android.ons.ONSProfileActivator( 1075): Internet connection available
+D/ConnectivityService(  557): Sending CONNECTED broadcast for type 1 [103 WIFI] isDefaultNetwork=true
+I/BugleRcsEngine( 3757): Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=59 ]
+W/ContextImpl(  557): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendStickyBroadcast:1655 android.net.connectivity.com.android.server.ConnectivityService.sendStickyBroadcast:3944 android.net.connectivity.com.android.server.ConnectivityService.sendGeneralBroadcast:3914 android.net.connectivity.com.android.server.ConnectivityService.sendConnectedBroadcas
+I/GnssNetworkConnectivityHandler(  557): updateNetworkState, state=CLOSED, connected=true, network=103, capabilityFlags=3, availableNetworkCount: 2
+I/BugleRcsEngine( 3757): Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=59 ]
+I/netd    (  357): bandwidthRemoveInterfaceQuota(eth0) <2.13ms>
+D/ConnectivityService(  557): NetReassign [6 : 101 → 103, 106 : 101 → 103, 14 : 101 → 103, 71 : 101 → 103, 19 : 101 → 103, 51 : 101 → 103, 92 : 101 → 103, 58 : 101 → 103, 124 : 101 → 103, 104 : 101 → 103, 109 : 101 → 103, 21 : 101 → 103, 75 : 101 → 103, 23 : 101 → 103, 34 : 101 → 103, 32 : 101 → 103, 101 : 101 → 103, 127 : 101 → 103, 82 : 101 → 103, 29 : 101 → 103, 84 : 101 → 103, 16 : 101 → 103, 
+I/netd    (  357): bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.39ms>
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+I/BugleRcsEngine( 3757): No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=61 ]
+I/BugleRcsEngine( 3757): handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[4f6e7966-c9ff]>Handler" thread_id=61 ]
+I/BugleRcsEngine( 3757): No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=61 ]
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+D/EGL_emulation(  922): app_time_stats: avg=7014.30ms min=9.58ms max=20956.99ms count=3
+D/ConnectivityService(  557): Setting DNS servers for network 103 to [/10.0.2.3]
+D/DnsManager(  557): sendDnsConfigurationForNetwork(103, [10.0.2.3], [], 1800, 25, 8, 64, 0, 0, , [10.0.2.3], [1], false, [wlan0])
+I/resolv  (  357): setDoh: No suitable DoH server found
+I/netd    (  357): setResolverConfiguration(ResolverParamsParcel{netId: 103, sampleValiditySeconds: 1800, successThreshold: 25, minSamples: 8, maxSamples: 64, baseTimeoutMsec: 0, retryCount: 0, servers: [10.0.2.3], domains: [], tlsName: , tlsServers: [10.0.2.3], tlsFingerprints: [], caCertificate: , tlsConnectTimeoutMs: 0, resolverOptions: (null), transportTypes: [1], meteredNetwork: false, dohPar
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/LastMileLogger(  557): Failed to stop event tracing: /sys/kernel/debug/tracing/instances/wifi/tracing_on: open failed: ENOENT (No such file or directory)
+I/resolv  (  357): GetAddrInfoHandler::run: {103 786535 103 983143 10143 0}
+D/WifiMemoryStoreImpl(  557): Set cluster G8e760386053a7498 for W2946a8384d2081a: SUCCESS
+I/resolv  (  357): res_nmkquery: (QUERY, IN, A)
+I/ChimeraSrvcProxy( 1243): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+W/.gms.persistent( 1243): Large reply transaction of 1056768 bytes, interface descriptor , code 1
+I/resolv  (  357): res_nsend: used send_dg 107 terrno: 0
+I/resolv  (  357): doQuery: rcode=0, ancount=2, return value=107
+I/BugleRcsEngine( 3757): Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=59 ]
+I/BugleRcsEngine( 3757): handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[4f6e7966-c9ff]>Handler" thread_id=61 ]
+D/TrafficStats( 1243): tagSocket(-1) with statsTag=0x30000407, statsUid=-1
+I/TrafficStats( 1243): tagSocketFd(-1, 805307399, -1) failed with errno-9
+D/TrafficStats( 1243): tagSocket(268) with statsTag=0x30000407, statsUid=-1
+I/BugleRcsEngine( 3757): No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=61 ]
+I/netd    (  357): bandwidthRemoveInterfaceQuota(eth0) <0.50ms>
+I/netd    (  357): bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.42ms>
+D/IpClient/wlan0( 1019): addressUpdated: fe80::9d3c:cb20:a964:3a0b/64 on ifindex 16 flags 0x00000880 scope 253
+I/netd    (  357): bandwidthRemoveInterfaceQuota(eth0) <0.44ms>
+I/netd    (  357): bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.38ms>
+D/ApfFilter( 1019): (wlan0): Adding RA fe80::2 -> ff02::1 1800s fec0::/64 86400s/14400s 
+D/IpClient/wlan0( 1019): routeUpdated: ::/0 -> fe80::2 wlan0 mtu 0
+D/IpClient/wlan0( 1019): routeUpdated: fec0::/64 -> :: wlan0 mtu 0
+D/IpClient/wlan0( 1019): addressUpdated: fec0::191e:3225:f296:401f/64 on ifindex 16 flags 0x00000944 scope 200
+D/IpClient/wlan0( 1019): addressUpdated: fec0::f44c:b152:4c38:d1e0/64 on ifindex 16 flags 0x00000045 scope 200
+D/IpClient.wlan0( 1019): set max DTIM multiplier to 2
+E/WifiStaIfaceAidlImpl(  557): setDtimMultiplier failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+I/netd    (  357): networkAddRouteParcel(103, RouteInfoParcel{destination: fec0::/64, ifName: wlan0, nextHop: , mtu: 0}) <0.31ms>
+E/netd    (  357): Error adding route ::/0 -> fe80::2 wlan0 to table 1016: File exists
+I/netd    (  357): networkAddRouteParcel(103, RouteInfoParcel{destination: ::/0, ifName: wlan0, nextHop: fe80::2, mtu: 0}) <0.10ms>
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+W/IPCThreadState(  557): Sending oneway calls to frozen process.
+I/s.messaging:rcs( 3757): Background concurrent mark compact GC freed 2923KB AllocSpace bytes, 2(104KB) LOS objects, 49% free, 3100KB/6201KB, paused 198us,712us total 111.845ms
+I/ndroid.systemui(  922): Background concurrent mark compact GC freed 13MB AllocSpace bytes, 59(1436KB) LOS objects, 49% free, 21MB/43MB, paused 262us,1.149ms total 130.165ms
+W/ndroid.systemui(  922): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~mP6PwADW8JPDwLRmJIbDew==/fr.anatomiamd.atlas-udZ-a-3zpjKm0Avsh_pPaw==/base.apk' with 1 weak references
+I/DeviceStatusMonitor( 1348): DeviceStatusMonitor.handleBroadcast():123 onReceive() : Action = android.net.conn.CONNECTIVITY_CHANGE
+I/DeviceStatusMonitor( 1348): DeviceStatusMonitor.notifyIfNetworkChanged():180 notifyIfNetworkChanged: newState = NON_METERED, airplaneModeOn = false, notifyAnyway = false
+I/NetworkInfoNotification( 1348): NetworkInfoNotification$Listener.onReceive():107 onNetworkAvailable: networkState = NON_METERED, isAirplaneModeOn = false
+I/DeviceStatusMonitor( 1348): DeviceStatusMonitor.handleBroadcast():123 onReceive() : Action = android.net.conn.CONNECTIVITY_CHANGE
+I/NetworkInfoNotification( 1348): NetworkInfoNotification$Listener.onReceive():107 onNetworkAvailable: networkState = NON_METERED, isAirplaneModeOn = false
+I/NetworkInfoNotification( 1348): NetworkInfoNotification$Listener.onReceive():107 onNetworkAvailable: networkState = NON_METERED, isAirplaneModeOn = false
+I/NetworkInfoNotification( 1348): NetworkInfoNotification$Listener.onReceive():107 onNetworkAvailable: networkState = NON_METERED, isAirplaneModeOn = false
+I/DeviceStatusMonitor( 1348): DeviceStatusMonitor.notifyIfNetworkChanged():180 notifyIfNetworkChanged: newState = NON_METERED, airplaneModeOn = false, notifyAnyway = false
+I/HandwritingOnlineSuperpacks( 1348): HandwritingOnlineSuperpacks$1.onNetworkAvailable():72 onNetworkAvailable
+I/NetworkInfoNotification( 1348): NetworkInfoNotification$Listener.onReceive():107 onNetworkAvailable: networkState = NON_METERED, isAirplaneModeOn = false
+I/HandwritingSuperpacks( 1348): HandwritingSuperpacks.register():273 register(): version '86', url 'https://dl.google.com/handwriting/models/handwriting_release.superpack_manifest.20231127.json' [ONLINE]
+I/NetworkInfoNotification( 1348): NetworkInfoNotification$Listener.onReceive():107 onNetworkAvailable: networkState = NON_METERED, isAirplaneModeOn = false
+I/NetworkInfoNotification( 1348): NetworkInfoNotification$Listener.onReceive():107 onNetworkAvailable: networkState = NON_METERED, isAirplaneModeOn = false
+I/NetworkInfoNotification( 1348): NetworkInfoNotification$Listener.onReceive():107 onNetworkAvailable: networkState = NON_METERED, isAirplaneModeOn = false
+I/NearbyDiscovery( 1243): FastPairHandler: Received action android.net.conn.CONNECTIVITY_CHANGE [CONTEXT service_id=265 ]
+I/NearbyDiscovery( 1243): FastPairHandler: Received action android.net.conn.CONNECTIVITY_CHANGE [CONTEXT service_id=265 ]
+I/SP      ( 1348): Registering handwriting_recognition.86, url: https://dl.google.com/handwriting/models/handwriting_release.superpack_manifest.20231127.json, constraints: m:*:*:*, flags: fg, requested: 86, current: 86
+I/BugleTransport( 3468): Tachygram is disabled because the RCS Configuration is empty [CONTEXT ratelimit_period="5 SECONDS" skipped=2 ]
+I/BugleTransport( 3468): Enabled chat transport is TRANSPORT_RCS [CONTEXT group_by="TRANSPORT_RCS" ratelimit_period="5 SECONDS" skipped=2 ]
+I/HandwritingOnlineSuperpacks( 1348): HandwritingOnlineSuperpacks$2.apply():184 syncPackMapping()
+I/HandwritingSlicingStrategy( 1348): HandwritingSlicingStrategy.getSlices():44 getSlices(): handwriting_recognition.86 useForeground=true
+I/HandwritingSlicingStrategy( 1348): HandwritingSlicingStrategy.getSlices():103 getSlices(): result {slices=[{handwriting_recognition:pack_mapping_v1_lstm_20231127, m:*:*:*, fg}, {handwriting_recognition:transformer_latin_tflite_20231010_zip, m:*:*:*, fg}, {handwriting_recognition:qrnn_en_us_reco_20231010_fst_20230613_recospec_zip, m:*:*:*, fg}, {handwriting_recognition:transformer_latin_conf_tfli
+I/SP      ( 1348): Syncing handwriting_recognition (86) with slices: [{pack_mapping_v1_lstm_20231127, m:*:*:*, fg}, {transformer_latin_tflite_20231010_zip, m:*:*:*, fg}, {qrnn_en_us_reco_20231010_fst_20230613_recospec_zip, m:*:*:*, fg}, {transformer_latin_conf_tflite_20231010_zip, m:*:*:*, fg}, {transformer_latin_seg_tflite_20231010_zip, m:*:*:*, fg}, {en_us_20230613_compact_fst_zip, m:*:*:*, fg},
+W/ctxmgr  ( 1243): [NetworkStateProducer] No state change for network connection context [CONTEXT service_id=47 ]
+W/JobInfo (  557): Job 'com.google.android.settings.intelligence/.modules.routines.impl.RoutinesJobIntentService#1728' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+I/netd    (  357): tetherGetStats() -> {[]} <0.39ms>
+I/SP      ( 1348): Sync for handwriting_recognition succeeded in 66 ms: no changes
+I/SP      ( 1348): GC for 'handwriting_recognition' (10) with ttl of 0 ms took 0 ms (0/0/0)
+I/HandwritingOnlineSuperpacks( 1348): HandwritingOnlineSuperpacks.lambda$syncInternal$1():204 syncInternal(): syncing packs
+I/HandwritingOnlineSuperpacks( 1348): HandwritingOnlineSuperpacks$3.onSyncSuccess():252 syncInternal(): complete {old=[en_us_20230613_compact_fst_zip, pack_mapping_v1_lstm_20231127, qrnn_en_us_reco_20231010_fst_20230613_recospec_zip, scribe_latin_20231123_recospec_zip, scribe_latin_20231123_tflite_zip, transformer_latin_conf_tflite_20231010_zip, transformer_latin_seg_tflite_20231010_zip, transform
+E/HandwritingSuperpacksUtil( 1348): HandwritingSuperpacksUtil.getPackMappingPackName():40 No pack mapping pack found in []
+I/HandwritingSuperpacks( 1348): HandwritingSuperpacks.lambda$reloadCache$0():237 updatePackMappingsCache(): pack mapping pack unavailable [OFFLINE]
+D/TrafficStats( 1243): tagSocket(269) with statsTag=0x30000407, statsUid=-1
+E/WakeLock( 1243): GCM_HB_ALARM release without a matched acquire!
+W/WakeLock( 1243): GCM_HB_ALARM counter does not exist
+I/AlarmManager( 1243): setExactAndAllowWhileIdle [name: GCM_HB_ALARM type: 2 triggerAtMillis: 729527]
+I/AlarmManager( 1243): setExactAndAllowWhileIdle [name: GCM_HB_ALARM type: 2 triggerAtMillis: 729551]
+E/WakeLock( 1243): GCM_CONN_ALARM release without a matched acquire!
+W/WakeLock( 1243): GCM_CONN_ALARM counter does not exist
+I/AlarmManager( 1243): setExactAndAllowWhileIdle [name: GCM_HB_ALARM type: 2 triggerAtMillis: 729554]
+D/IpClient/wlan0( 1019): addressUpdated: fec0::f44c:b152:4c38:d1e0/64 on ifindex 16 flags 0x00000001 scope 200
+D/IpClient/wlan0( 1019): addressUpdated: fec0::191e:3225:f296:401f/64 on ifindex 16 flags 0x00000900 scope 200
+I/Capacitor/Console( 2649): File: https://localhost/probe.js - Line 4 - Msg: ESSAI FIN 0
