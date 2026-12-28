@@ -471,9 +471,9 @@ export class Viewer {
   }
 
   // Une couche qu'on retire ou qu'on remet se dissout, au lieu de disparaitre d'un coup. L'etat, lui, change aussitot :
-  // la piece qui s'en va n'est plus qu'une image, ni cliquable ni comptee.
+  // la piece qui s'en va n'est plus qu'une image, ni cliquable ni comptee. Cote a cote, deux etats alternent a chaque image : pas de fondu.
   get lively() {
-    return !this.loading && !calm.matches && !document.hidden && !NIGHTLY.has(this.style) && !this.flat
+    return !this.loading && !calm.matches && !document.hidden && !NIGHTLY.has(this.style) && !this.flat && !this.twin
       && (this.dissolves ?? (this.quality && !this.software));
   }
   dissolve(item, leaving) {
@@ -649,6 +649,8 @@ export class Viewer {
   }
 
   render(sharp) {
+    // Une image definitive (arret, capture, planche, video) ne montre jamais une piece a moitie dissoute.
+    if (sharp) this.stepDissolve(Infinity);
     if (this.cutting || this.caps?.group.visible) (this.caps ||= new Caps(this)).update();
     // Vue en mouvement : maillages alleges, a un ecart invisible. L'image a l'arret et les captures gardent tout.
     if (sharp || this.plain) return this.draw(sharp);

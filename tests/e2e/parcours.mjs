@@ -26,6 +26,8 @@ export async function session({ width = 1100, height = 720, touch = false, init 
     await page.goto(base + hash);
     await page.waitForFunction(() => window.atlas && window.atlas.studio);
     await page.evaluate(() => document.querySelector('#intro[open]')?.close());
+    // DISSOUT=1 : essayer avec la dissolution, que seule une vraie carte graphique active d'habitude.
+    if (process.env.DISSOUT) await page.evaluate(() => { Object.getPrototypeOf(window.atlas.viewer).dissolves = true; });
   };
   const close = async () => { await browser.close(); server.close(); };
   return { page, errors, load, close, base };
