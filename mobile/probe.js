@@ -8,7 +8,8 @@
     catch (error) { failed++; say(`ECHEC ${name} : ${error?.message || error}`); }
   };
   const until = async (test, what) => { for (let i = 0; i < 1500; i++) { if (test()) return; await wait(200); } throw new Error(what); };
-  const view = async name => { await wait(2500); say(`VUE ${name}`); await wait(6000); };
+  // Une capture du simulateur iPhone peut demander une demi-minute.
+  const view = async name => { await wait(2500); say(`VUE ${name}`); await wait(window.Capacitor.getPlatform() === 'ios' ? 40000 : 6000); };
   window.addEventListener('error', e => { failed++; say(`ECHEC page : ${e.message}`); });
   window.addEventListener('unhandledrejection', e => { failed++; say(`ECHEC promesse : ${e.reason?.message || e.reason}`); });
   for (const [k, v] of [['anatomia.intro', '1'], ['anatomia.tutoriel', '{"vu":1}'], ['anatomia.corps.vu', '1']]) localStorage.setItem(k, v);
