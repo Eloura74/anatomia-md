@@ -1,0 +1,41 @@
+OK demarrage : 934 pieces, ios, 402x778, Apple GPU
+VUE corps
+OK organes : 15 sur 15
+OK voix : 4773 textes, caf, 4.2 s, decode 4.2 s
+OK fichier : file:///Users/runner/Library/Developer/CoreSimulator/Devices/364BE462-64FB-4DF8-8207-68405537E436/data/Containers/Data/Application/908569CB-FDDE-46B1-8A80-1934661767DA/Library/Caches/Anatomia%20MD/essai.txt
+OK organe : Foie, 14 % de l'image
+VUE foie
+OK gravure : choisie
+VUE gravure
+OK planche : 16 noms
+VUE planche
+OK animation : coude
+VUE animation
+FIN 0
+
+--- fin du journal
+2026-12-28 21:05:36.181 App[7091:27076] DiskCookieStorage changing policy from 2 to 0, cookie file: file:///Users/runner/Library/Developer/CoreSimulator/Devices/364BE462-64FB-4DF8-8207-68405537E436/data/Containers/Data/Application/908569CB-FDDE-46B1-8A80-1934661767DA/Library/Cookies/fr.anatomiamd.atlas.binarycookies
+⚡️  Loading app at capacitor://localhost...
+⚡️  WebView loaded
+⚡️  [log] - ESSAI OK demarrage : 934 pieces, ios, 402x778, Apple GPU
+⚡️  [log] - ESSAI VUE corps
+⚡️  [log] - ESSAI OK organes : 15 sur 15
+⚡️  To Native ->  ⚡️  [log] - ESSAI OK voix : 4773 textes, caf, 4.2 s, decode 4.2 s
+Filesystem writeFile 116250743
+⚡️  TO JS {"uri":"file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/364BE462-64FB-4DF8-8207-68405537E436\/data\/Containers\/Data\/Application\/908569CB-FDDE-46B1-8A80-1934661767DA\/Library\/Caches\/Anatomia%20MD\/essai.txt"}
+⚡️  To Native ->  Filesystem appendFile 116250744
+⚡️  TO JS undefined
+⚡️  To Native ->  Filesystem readFile 116250745
+⚡️  TO JS {"data":"Ym9uam91cg=="}
+⚡️  To Native ->  Filesystem deleteFile 116250746
+⚡️  TO JS undefined
+⚡️  [log] - ESSAI OK fichier : file:///Users/runner/Library/Developer/CoreSimulator/Devices/364BE462-64FB-4DF8-8207-68405537E436/data/Containers/Data/Application/908569CB-FDDE-46B1-8A80-1934661767DA/Library/Caches/Anatomia%20MD/essai.txt
+⚡️  [log] - ESSAI OK organe : Foie, 14 % de l'image
+⚡️  [log] - ESSAI VUE foie
+⚡️  [log] - ESSAI OK gravure : choisie
+⚡️  [log] - ESSAI VUE gravure
+⚡️  [log] - ESSAI OK planche : 16 noms
+⚡️  [log] - ESSAI VUE planche
+⚡️  [log] - ESSAI OK animation : coude
+⚡️  [log] - ESSAI VUE animation
+⚡️  [log] - ESSAI FIN 0
