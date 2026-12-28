@@ -11,7 +11,7 @@ const OLD = { rotule: 'patella', omoplate: 'scapula', cubitus: 'ulna', perone: '
 const USUAL = { thyroide: 'glande', biceps: 'brachial', triceps: 'brachial', surrenale: 'glande' };
 const singular = word => (word.length > 4 && /[sx]$/.test(word) && !/(us|is|os|as|ax|ex|ix|ux|ps)$/.test(word) ? word.slice(0, -1) : word);
 export const wordsOf = text => fold(text).replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean);
-const bare = text => wordsOf(text).filter(w => !LITTLE.has(w) && !SIDES.test(w)).map(w => singular(OLD[w] || w));
+const bare = (text, sides = false) => wordsOf(text).filter(w => !LITTLE.has(w) && (sides || !SIDES.test(w))).map(w => singular(OLD[w] || w));
 
 // Une lettre de trop, de moins, ou differente.
 export function near(a, b) {
@@ -93,10 +93,13 @@ export function musclesMoving(list, move, place) {
 // ---- La question
 // names : [{ words, key }] prepares par vocabulary() ; nerves : noms des nerfs cites dans les fiches.
 export function vocabulary(items, nerves = []) {
-  const names = [], known = new Set(nerves.flatMap(bare));
+  const names = [], known = new Set(nerves.flatMap(n => bare(n)));
   for (const { key, text } of items) {
     // « Muscle deltoïde » se demande aussi « deltoïde ».
-    const all = bare(text || ''), words = all.length > 1 ? all.filter(w => w !== 'muscle') : all;
+    // « Droit » est un cote dans « fémur droit », un nom dans « droit de l'abdomen » : le nom anglais tranche.
+    const all = bare(text || '', true), last = /\b(?:left|right)\b/.test(key) ? all.findLastIndex(w => SIDES.test(w)) : -1;
+    if (last >= 0) all.splice(last, 1);
+    const words = all.length > 1 ? all.filter(w => w !== 'muscle') : all;
     if (!words.length) continue;
     names.push({ key, words });
     for (const w of words) known.add(w);
@@ -110,7 +113,7 @@ export function parse(question, { names, known }, nerves) {
   if (intent === 'symptom') return { intent, side };
   // Mots utiles, corriges d'une lettre quand le mot n'existe pas dans l'application.
   const spell = w => (known.has(w) || w.length < 5 || NOISE.test(w) ? w : [...known].find(k => k.length > 4 && near(w, k)) || w);
-  const words = bare(question).map(spell);
+  const words = bare(question, true).map(spell);
 
   let nerve = null;
   for (const name of nerves) {
@@ -121,10 +124,10 @@ export function parse(question, { names, known }, nerves) {
 
   const [move, places] = movesIn(question.toLowerCase())[0] || [];
   if (move && /\bmuscles?\b|\bqu(?:i|oi)\b|\bquels?\b|\bles? (?:flechisseurs|extenseurs|adducteurs|abducteurs|rotateurs)\b|^ *(?:flex|exten|abduc|adduc|prona|supina|rota|eleva)/.test(plain)
-    && !/\b(?:long|court|grand|petit|moyen|superficiel|profond|carre|rond)\b/.test(plain)) return { intent: 'movement', move, place: places[0] || placesIn(question.toLowerCase())[0] || null, side };
+    && !/\b(?:long|court|grand|petit|moyen|superficiel|profond|carre|rond|supinateur|pronateur)\b/.test(plain)) return { intent: 'movement', move, place: places[0] || placesIn(question.toLowerCase())[0] || null, side };
 
   // La structure : le nom le plus long dont tous les mots sont dans la question.
-  const asked = words.filter(w => !NOISE.test(w));
+  const asked = words.filter(w => !NOISE.test(w) && !SIDES.test(w));
   let best = null;
   for (const { key, words: own } of names) {
     if (!own.every(w => words.includes(w))) continue;

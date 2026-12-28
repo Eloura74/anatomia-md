@@ -10,14 +10,14 @@ import { closed } from '../../scripts/lib/lod.mjs';
 const nerves = ['Nerf médian', 'Nerf ulnaire', 'Nerf fibulaire profond'];
 const vocab = vocabulary([
   ['right deltoid', 'muscle deltoïde droit'], ['right patella', 'patella droite'], ['right scapula', 'scapula droite'], ['liver', 'foie'], ['pancreas', 'pancréas'],
-  ['biceps femoris', 'biceps fémoral'], ['biceps brachii', 'biceps brachial'], ['right flexor pollicis longus', 'muscle long fléchisseur du pouce droit'], ['right vastus medialis', 'muscle vaste médial droit'], ['thyroid cartilage', 'cartilage thyroïde'],
+  ['biceps femoris', 'biceps fémoral'], ['biceps brachii', 'biceps brachial'], ['right flexor pollicis longus', 'muscle long fléchisseur du pouce droit'], ['right vastus medialis', 'muscle vaste médial droit'], ['thyroid cartilage', 'cartilage thyroïde'], ['abdomen', 'abdomen'], ['right rectus abdominis', 'droit de l’abdomen droit'], ['right supinator', 'muscle supinateur droit'], ['right liver lobe', 'lobe droit du foie'],
 ].map(([key, text]) => ({ key, text })), nerves);
 const ask = q => parse(q, vocab, nerves);
 
 test('question : la rubrique et la structure', () => {
   for (const [q, intent, key] of [
     ['Quel nerf commande le deltoïde ?', 'nerves', 'right deltoid'], ['à quoi sert le foie', 'role', 'liver'], ['Qu’y a-t-il autour de la rotule ?', 'near', 'right patella'],
-    ['quels muscles s’attachent sur l’omoplate', 'attach', 'right scapula'], ['ou est le pancréa', 'where', 'pancreas'], ['rôle du long fléchisseur du pouce', 'role', 'right flexor pollicis longus'],
+    ['quels muscles s’attachent sur l’omoplate', 'attach', 'right scapula'], ['ou est le pancréa', 'where', 'pancreas'], ['origine du droit de l’abdomen', 'origin', 'right rectus abdominis'], ['nerf du muscle supinateur', 'nerves', 'right supinator'], ['rôle du long fléchisseur du pouce', 'role', 'right flexor pollicis longus'],
   ]) { const found = ask(q); assert.equal(found.intent, intent, q); assert.equal(found.key, key, q); }
 });
 test('question : le nerf nommé prime, même proche d’un autre mot', () => {
