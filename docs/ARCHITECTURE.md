@@ -30,6 +30,7 @@ Pas de cadriciel : modules JavaScript, three.js, esbuild. Le site est statique ;
 | `features/physiology/kit.js` | outils des scènes : repères dans le temps, zones peintes, déformations réversibles | three |
 | `features/physiology/cases-more.js` | embolie, hernie, ligament, arthrose | kit |
 | `features/physiology/journeys.js` | voyages : trajet calculé dans les conduits, pose de caméra `pose(T)` | kit, engine/flow |
+| `core/native.js`, `core/save.js`, `features/native.js` | applications mobiles : pont, fichiers, bouton retour | Capacitor (posé par l'application) |
 | `engine/tracer.js` | passe auxiliaire (pièce, normale, profondeur) : contours, recensement de ce qui se voit | viewer |
 | `features/lens.js` | lentille : seconde vue de la scène dans un disque (`viewer.loupe`) | viewer, modes |
 | `features/plate/` | planche légendée : prise de vue (`viewer.shoot`), mise en page, PDF | tracer, capture |

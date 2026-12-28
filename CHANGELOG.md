@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.3.0 (28/12/2026, branche `v3`)
+**Mobile**
+- Application Android (APK) et paquet iPhone (IPA, à signer), entièrement hors ligne : les deux corps, les quinze organes, les voix.
+- Bouton retour d'Android, enregistrement dans Documents et partage du système, marges de l'encoche.
+
+**Corrections**
+- **Windows : douze organes sur quinze manquaient dans l'application installée**, et avec eux les cas cliniques qui s'en servent. Tous y sont, et l'essai automatique les vérifie un par un.
+
 ## 4.2.0 (27/12/2026, branche `v3`)
 **Rendu**
 - « Gravure » : une planche anatomique gravée, traits le long des fibres et contours à l'encre, avec une interface claire assortie.

@@ -1,4 +1,4 @@
-# État réel (27/12/2026)
+# État réel (28/12/2026)
 
 ## Version 3 (branche `v3`, à valider avant mise en ligne sur le site public)
 | Fonction | État |
@@ -19,9 +19,11 @@
 | Rendu « Gravure » : teinte à plat, traits le long des fibres, contours par pièce | Captures contrôlées (corps, cœur, coupe, mouvement du coude) en rendu logiciel. **Style de dessin** : les traits ne sont pas des fibres mesurées. Dessine la scène deux fois ; fluidité **non mesurée** sur carte graphique |
 | Quatre éclairages ; flou d'arrière-plan sur l'image à l'arrêt | Essayés (images comparées). Le flou demande 96 passes : durée **non mesurée** sur carte graphique |
 | Surface de coupe dessinée (fascicules, mailles de l'os, grain) | Aspect **calculé, pas une histologie**. Là où deux pièces du modèle se chevauchent, la coupe montre des lambeaux de l'une dans l'autre |
-| Lentille : os, organes, vaisseaux, nerfs ou muscles sous la surface | Essayée à la souris dans Chromium. **Jamais essayée au doigt** |
+| Lentille : os, organes, vaisseaux, nerfs ou muscles sous la surface | Essayée à la souris et au doigt (gestes simulés) dans Chromium |
 | Planche légendée (noms, numéros, muette avec corrigé ; A4 ou diapo ; PDF ou PNG) | Essayée sur le corps et le cœur ; PDF relu ici. **Jamais imprimée**, ni ouverte dans l'application Windows. Noms non relus, modifiables avant export |
 | Étiquettes à l'écran | Elles visent désormais un point visible de la pièce : contrôlé sur 25 noms |
+| Application Android | Essayée dans un émulateur Android 15 : corps, quinze organes, voix, fichier écrit dans Documents, planche, animation. **Jamais essayée sur un vrai téléphone** ; fluidité non mesurée. Feuille de partage non essayée |
+| Application iPhone | en cours |
 | Six voyages (sang, aliments, urine, vision, ordre moteur, de la peau à la colonne), mini-carte, « Explorer ici » puis reprise au même instant | Essayés sur les deux corps ; trajet contrôlé : la lueur reste à moins de 4 cm d'une structure montrée (1 à 2 cm hors estomac et rein), sauf passages annoncés comme absents. Capillaires, radiations optiques (homme), bras postérieur de la capsule interne, nerfs du bras : absents |
 | Studio de cours : vues, animations à un instant choisi, annotations sur les structures, question, plein écran, reprise des questions dans un examen | Parcours complet essayé dans Chromium. **Jamais essayé par un enseignant.** Annotations sur le corps entier seulement |
 | Révision ciblée (système, région, difficulté), bilan par système, questionnaires des cas | Essayés. Régions calculées par des repères simples sur le modèle : quelques structures de frontière peuvent être mal classées. Bilan tiré des seules réponses données sur l'appareil |

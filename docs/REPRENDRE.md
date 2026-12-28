@@ -38,6 +38,23 @@ L'examen noté s'appuie sur ce serveur : logique dans `shared/exam.mjs`, essai c
 Sur GitHub, l'envoi de la branche `v3` construit l'installateur, l'installe, ouvre l'application et la désinstalle
 (onglet Actions ; l'installateur est joint à l'exécution pendant 30 jours).
 
+## Applications Android et iPhone
+
+Le dossier `mobile/` emballe le site avec Capacitor ; `android/` et `ios/` sont fabriqués à chaque fois, on n'y modifie rien.
+
+    npm run build
+    cd mobile && npm ci           # Node 24
+    node prepare.mjs android      # puis ./gradlew assembleRelease dans android/ (Java 21, Android SDK)
+    node prepare.mjs ios          # sur un Mac, puis Xcode
+
+Sur GitHub, l'envoi de `v3` les construit et les essaie (émulateur Android, simulateur iPhone). Les paquets joints à
+l'exécution ne sont pas signés : `mobile/signer.sh` signe l'Android avec la clé de l'auteur, jamais rangée dans le dépôt.
+Pour récupérer paquets et captures par git : pousser une branche `essai-mobile/<nom>` ; elle dépose le tout dans
+`remise-mobile/<numéro>`. Effacer les deux branches ensuite. Y joindre `dist/voice` (git add -f) pour les voix complètes.
+
+Ce qui est propre au téléphone : `core/native.js` (pont), `core/save.js` (enregistrer et partager), `features/native.js`
+(bouton retour, pages annexes).
+
 ## Publier
 
 - `main` : le site public. Chaque envoi le redéploie.
