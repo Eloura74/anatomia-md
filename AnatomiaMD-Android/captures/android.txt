@@ -1,0 +1,266 @@
+OK demarrage : 934 pieces, android, 412x839, Android Emulator OpenGL ES Translator (Google SwiftShader)
+VUE corps
+OK organes : 15 sur 15
+OK voix : 4098 textes, opus, 4.2 s, decode 4.2 s
+OK fichier : file:///storage/emulated/0/Documents/Anatomia%20MD/essai.txt
+OK organe : foie ouvert
+VUE foie
+OK gravure : choisie
+VUE gravure
+OK planche : 16 noms
+VUE planche
+OK animation : coude
+VUE animation
+FIN 0
+
+--- fin du journal
+D/VolumeSliceHelper( 1086): Unregistering uri broadcast relay: content://com.android.settings.slices/action/separate_ring_volume
+D/SliceBuilder( 1086): Creating slice for: com.android.settings.notification.NotificationVolumePreferenceController
+W/ElapsedTimeUtils( 1086): getElapsedTime: sSuwFinishedTimeStamp is null
+D/SlicesIndexer( 1086): Slices already indexed - returning.
+D/SlicesIndexer( 1086): Slices already indexed - returning.
+D/VolumeSliceHelper( 1086): Registering uri for broadcast relay: content://com.android.settings.slices/action/call_volume
+D/VolumeSliceHelper( 1086): Registering uri for broadcast relay: content://com.android.settings.slices/action/call_volume
+D/SettingsSliceProvider( 1086): Built slice (content://com.android.settings.slices/action/call_volume) in: 2
+D/VolumeSliceHelper( 1086): Unregistering uri broadcast relay: content://com.android.settings.slices/action/notification_volume
+D/SettingsSliceProvider( 1086): Built slice (content://com.android.settings.slices/action/call_volume) in: 2
+I/A       ( 1507): Running throttled refresh
+I/A       ( 1507): Running throttled refresh
+I/SettingsDataLayer.ML( 1507): (REDACTED) #shouldMigrate(): allowMobileLocaleSettingsDataMigration = %b,
+I/A       ( 1507): Running throttled refresh
+I/A       ( 1507): Running throttled refresh
+I/A       ( 1507): Running throttled refresh
+W/MDD     ( 1507): GddFileGroupPopulator: Account was not provided, skipping private sync for corpus: GDD_APA_HEAD_SUGGEST, configuration: GddAgsaApaHeadSuggest
+W/MDD     ( 1507): GddFileGroupPopulator: Account was not provided, skipping private sync for corpus: GDD_AIP_TOAST_QUALITY, configuration: GddAipToastQuality
+I/A       ( 1507): (REDACTED) Starting batch sync for corpora: %s
+W/A       ( 1507): (REDACTED) Corpus: %s is disabled
+W/MDD     ( 1507): GddFileGroupPopulator: Account was not provided, skipping private sync for corpus: GDD_APA_HOTWORD_MODEL, configuration: GddAgsaApaHotword
+I/A       ( 1507): (REDACTED) Starting batch sync for corpora: %s
+W/MDD     ( 1507): GddFileGroupPopulator: Account was not provided, skipping private sync for corpus: GDD_APA_LIGHTWEIGHT_TOKENS, configuration: GddAgsaApaLightweightTokens
+I/A       ( 1507): (REDACTED) Starting batch sync for corpora: %s
+I/AppStateUtil( 1507): (REDACTED) getting App Capabilities %s
+I/DPContextParams( 1507): Building Device Properties.
+I/AppStateUtil( 1507): (REDACTED) getting App Capabilities %s
+I/DPContextParams( 1507): Building Device Properties.
+I/A       ( 1507): (REDACTED) Setting isLegacySQLite mode to %s.
+I/A       ( 1507): The GellerConfig is not present, returning null.
+I/A       ( 1507): (REDACTED) The GellerConfig is not present, defaulting isUploadEnabled for corpus %s to true.
+I/A       ( 1507): (REDACTED) No previous syncToken for corpus %s found.
+W/APM::HwModule(  422): getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADSET, 00000004) address 
+W/APM::HwModule(  422): getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADPHONE, 00000008) address 
+W/APM::HwModule(  422): getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_USB_HEADSET, 04000000) address 
+W/APM::HwModule(  422): getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADSET, 00000004) address 
+W/APM::HwModule(  422): getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADPHONE, 00000008) address 
+W/APM::HwModule(  422): getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_USB_HEADSET, 04000000) address 
+W/io.grpc.a.d( 1507): Failed to create JWT helper. This is unexpected
+W/io.grpc.a.d( 1507): java.lang.NoSuchMethodException: com.google.i.a.l.getScopes []
+W/io.grpc.a.d( 1507): 	at java.lang.Class.getMethod(Class.java:2950)
+W/io.grpc.a.d( 1507): 	at java.lang.Class.getMethod(Class.java:2450)
+W/io.grpc.a.d( 1507): 	at io.grpc.a.b.<init>(PG:15)
+W/io.grpc.a.d( 1507): 	at io.grpc.a.d.<clinit>(PG:27)
+W/io.grpc.a.d( 1507): 	at com.google.android.libraries.geller.h.bk.d(PG:99)
+W/io.grpc.a.d( 1507): 	at com.google.android.libraries.geller.h.be.a(PG:32)
+W/io.grpc.a.d( 1507): 	at com.google.apps.tiktok.tracing.ew.a(PG:18)
+W/io.grpc.a.d( 1507): 	at com.google.common.util.concurrent.ac.apply(PG:14)
+W/io.grpc.a.d( 1507): 	at com.google.common.util.concurrent.h.e(PG:3)
+W/io.grpc.a.d( 1507): 	at com.google.common.util.concurrent.j.run(PG:42)
+W/io.grpc.a.d( 1507): 	at com.google.android.libraries.k.x.run(PG:3)
+W/io.grpc.a.d( 1507): 	at com.google.common.n.c.c.run(PG:50)
+W/io.grpc.a.d( 1507): 	at com.google.android.libraries.k.e.run(PG:8)
+W/io.grpc.a.d( 1507): 	at java.lang.Thread.run(Thread.java:1012)
+W/io.grpc.a.d( 1507): 	at com.google.android.libraries.k.d.b.run(PG:74)
+W/MDD     ( 1507): GddFileGroupPopulator: Account was not provided, skipping private sync for corpus: GDD_APA_BISTO, configuration: GddAgsaApaBisto
+I/A       ( 1507): (REDACTED) Starting batch sync for corpora: %s
+I/A       ( 1507): The GellerConfig is not present, returning null.
+I/A       ( 1507): (REDACTED) The GellerConfig is not present, defaulting isUploadEnabled for corpus %s to true.
+I/AppStateUtil( 1507): (REDACTED) getting App Capabilities %s
+I/DPContextParams( 1507): Building Device Properties.
+I/A       ( 1507): (REDACTED) No previous syncToken for corpus %s found.
+W/APM::HwModule(  422): getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADSET, 00000004) address 
+W/APM::HwModule(  422): getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADPHONE, 00000008) address 
+W/APM::HwModule(  422): getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_USB_HEADSET, 04000000) address 
+I/A       ( 1507): The GellerConfig is not present, returning null.
+I/A       ( 1507): (REDACTED) The GellerConfig is not present, defaulting isUploadEnabled for corpus %s to true.
+I/resolv  (  354): GetAddrInfoHandler::run: {102 262246 102 983142 10144 0}
+I/resolv  (  354): GetAddrInfoHandler::run: {102 262246 102 983142 10144 0}
+I/resolv  (  354): res_nmkquery: (QUERY, IN, AAAA)
+I/resolv  (  354): res_nmkquery: (QUERY, IN, A)
+I/resolv  (  354): res_nmkquery: (QUERY, IN, AAAA)
+I/resolv  (  354): resolv_cache_lookup: Waiting for previous request
+I/resolv  (  354): res_nmkquery: (QUERY, IN, A)
+I/resolv  (  354): resolv_cache_lookup: Waiting for previous request
+I/A       ( 1507): (REDACTED) No previous syncToken for corpus %s found.
+I/A       ( 1507): The GellerConfig is not present, returning null.
+I/A       ( 1507): (REDACTED) The GellerConfig is not present, defaulting isUploadEnabled for corpus %s to true.
+I/A       ( 1507): (REDACTED) No previous syncToken for corpus %s found.
+I/resolv  (  354): GetAddrInfoHandler::run: {102 262246 102 983142 10144 0}
+I/resolv  (  354): res_nmkquery: (QUERY, IN, AAAA)
+I/resolv  (  354): resolv_cache_lookup: Waiting for previous request
+I/resolv  (  354): res_nmkquery: (QUERY, IN, A)
+I/resolv  (  354): resolv_cache_lookup: Waiting for previous request
+I/resolv  (  354): GetAddrInfoHandler::run: {102 262246 102 983142 10144 0}
+I/resolv  (  354): res_nmkquery: (QUERY, IN, A)
+I/resolv  (  354): resolv_cache_lookup: Waiting for previous request
+I/resolv  (  354): res_nmkquery: (QUERY, IN, AAAA)
+I/resolv  (  354): resolv_cache_lookup: Waiting for previous request
+I/resolv  (  354): res_nsend: used send_dg 266 terrno: 0
+I/resolv  (  354): resolv_cache_lookup: FOUND IN CACHE entry=0x7080cc3a8310
+I/resolv  (  354): resolv_cache_lookup: FOUND IN CACHE entry=0x7080cc3a8310
+I/resolv  (  354): doQuery: rcode=0, ancount=8, return value=266
+I/resolv  (  354): resolv_cache_lookup: FOUND IN CACHE entry=0x7080cc3a8310
+I/resolv  (  354): doQuery: rcode=0, ancount=8, return value=266
+I/resolv  (  354): doQuery: rcode=0, ancount=8, return value=266
+I/resolv  (  354): doQuery: rcode=0, ancount=8, return value=266
+I/resolv  (  354): res_nsend: used send_dg 170 terrno: 0
+I/resolv  (  354): resolv_cache_lookup: FOUND IN CACHE entry=0x7081ac3a0c70
+I/resolv  (  354): doQuery: rcode=0, ancount=8, return value=170
+I/resolv  (  354): resolv_cache_lookup: FOUND IN CACHE entry=0x7081ac3a0c70
+I/resolv  (  354): resolv_cache_lookup: FOUND IN CACHE entry=0x7081ac3a0c70
+I/resolv  (  354): doQuery: rcode=0, ancount=8, return value=170
+I/resolv  (  354): doQuery: rcode=0, ancount=8, return value=170
+I/resolv  (  354): doQuery: rcode=0, ancount=8, return value=170
+D/TrafficStats( 1507): tagSocket(240) with statsTag=0x0, statsUid=-1
+D/TrafficStats( 1507): tagSocket(242) with statsTag=0x0, statsUid=-1
+D/TrafficStats( 1507): tagSocket(241) with statsTag=0x0, statsUid=-1
+D/TrafficStats( 1507): tagSocket(245) with statsTag=0x0, statsUid=-1
+W/JobService( 1507): onNetworkChanged() not implemented in com.google.android.apps.gsa.tasks.BackgroundTasksJobService. Must override in a subclass.
+W/JobService( 1507): onNetworkChanged() not implemented in com.google.android.apps.gsa.tasks.BackgroundTasksJobService. Must override in a subclass.
+I/ChimeraSrvcProxy( 1187): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+W/.gms.persistent( 1187): Large reply transaction of 1056768 bytes, interface descriptor , code 1
+I/BugleRcsEngine( 3696): handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[7fcb7c66-2228]>Handler" thread_id=67 ]
+I/BugleRcsEngine( 3696): Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=61 ]
+I/BugleRcsEngine( 3696): No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=67 ]
+I/A       ( 1507): (REDACTED) Writing metadata key: %s, corpus: %s
+I/A       ( 1507): (REDACTED) Writing metadata key: %s, corpus: %s
+I/A       ( 1507): (REDACTED) Writing metadata key: %s, corpus: %s
+I/A       ( 1507): (REDACTED) Writing metadata key: %s, corpus: %s
+W/MDD     ( 1507): No download stage experiment ids found even though experiment info is set.
+W/MDD     ( 1507): No download stage experiment ids found even though experiment info is set.
+I/A       ( 1507): (REDACTED) Writing metadata key: %s, corpus: %s
+I/A       ( 1507): (REDACTED) Writing metadata key: %s, corpus: %s
+I/A       ( 1507): (REDACTED) Writing metadata key: %s, corpus: %s
+I/A       ( 1507): (REDACTED) Writing metadata key: %s, corpus: %s
+W/.gms.persistent( 1187): ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/Velvet/Velvet.apk' with 1 weak references
+W/MDD     ( 1507): No download stage experiment ids found even though experiment info is set.
+I/t       ( 1507): Request is already being executed for key: /data/user/0/com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798454802281
+I/.gms.persistent( 1187): Compiler allocated 4208KB to compile void aldi.f(android.content.Context)
+I/A       ( 1507): (REDACTED) NGA Sync: MDD Task: %s done.
+I/A       ( 1507): (REDACTED) NGA Sync: isNgaSyncEnabled: %s; enableFileGroupPopulator: %s; requiresMddAssets: %s
+W/SearchServiceCore( 1507): Abort, client detached.
+W/SearchServiceCore( 1507): Abort, client detached.
+D/t       ( 1507): Starting download: https://dl.google.com/mdi-serving/agsa-apa-bisto-hotword-models/24595/ed0f96777a389bea5994e7465ec7caca366d904a
+V/t       ( 1507): Is http uri, downloading (uri: https://dl.google.com/mdi-serving/agsa-apa-bisto-hotword-models/24595/ed0f96777a389bea5994e7465ec7caca366d904a)
+I/t       ( 1507): Request is already being executed for key: /data/user/0/com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798454802282
+I/t       ( 1507): Request is already being executed for key: /data/user/0/com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798454802275
+I/t       ( 1507): Request is already being executed for key: /data/user/0/com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798454802283
+I/t       ( 1507): Request is already being executed for key: /data/user/0/com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798454802284
+D/t       ( 1507): Starting download: https://dl.google.com/mdi-serving/agsa-apa-bisto-hotword-models/24595/0fad69316d6cfdbe6a541a278d2f18c3560eb959
+V/t       ( 1507): Is http uri, downloading (uri: https://dl.google.com/mdi-serving/agsa-apa-bisto-hotword-models/24595/0fad69316d6cfdbe6a541a278d2f18c3560eb959)
+I/t       ( 1507): Request is already being executed for key: /data/user/0/com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798454802280
+I/t       ( 1507): Request is already being executed for key: /data/user/0/com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798454802274
+E/MDD     ( 1507): DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798454802281
+E/MDD     ( 1507): FileGroupManager downloadFileGroup apa_bisto_hotword_models com.google.android.googlequicksearchbox can't finish!
+E/MDD     ( 1507): FileGroupManager: Expecting DownloadException's in AggregateException
+E/MDD     ( 1507): FileGroupManager: Expecting DownloadException's in AggregateException
+E/MDD     ( 1507): FileGroupManager downloadFileGroup smart_dictation_policy_config_group com.google.android.googlequicksearchbox can't finish!
+E/MDD     ( 1507): FileGroupManager: Expecting DownloadException's in AggregateException
+W/MDD     ( 1507): No download stage experiment ids found even though experiment info is set.
+E/MDD     ( 1507): FileGroupManager downloadFileGroup apa_lightweight_tokens com.google.android.googlequicksearchbox can't finish!
+E/MDD     ( 1507): FileGroupManager: Expecting DownloadException's in AggregateException
+D/t       ( 1507): Starting download: https://www.gstatic.com/federated_assistant/poliy_config_smart_dictation-v598965937.binarypb
+V/t       ( 1507): Is http uri, downloading (uri: https://www.gstatic.com/federated_assistant/poliy_config_smart_dictation-v598965937.binarypb)
+I/resolv  (  354): GetAddrInfoHandler::run: {102 262246 102 983142 10144 0}
+I/resolv  (  354): res_nmkquery: (QUERY, IN, AAAA)
+I/resolv  (  354): res_nmkquery: (QUERY, IN, A)
+I/resolv  (  354): res_nsend: used send_dg 257 terrno: 0
+I/resolv  (  354): doQuery: rcode=0, ancount=8, return value=257
+E/MDD     ( 1507): DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798454802282
+I/resolv  (  354): res_nsend: used send_dg 161 terrno: 0
+I/resolv  (  354): doQuery: rcode=0, ancount=8, return value=161
+D/t       ( 1507): Starting download: https://www.gstatic.com/mdi-serving/299/7e594def911311b4a1008abe8453a00c296dab16
+V/t       ( 1507): Is http uri, downloading (uri: https://www.gstatic.com/mdi-serving/299/7e594def911311b4a1008abe8453a00c296dab16)
+E/MDD     ( 1507): FileGroupManager downloadFileGroup apa_head_suggest com.google.android.googlequicksearchbox can't finish!
+E/MDD     ( 1507): FileGroupManager: Expecting DownloadException's in AggregateException
+E/MDD     ( 1507): FileGroupManager downloadFileGroup apa_hotword_model_config com.google.android.googlequicksearchbox can't finish!
+E/MDD     ( 1507): FileGroupManager: Expecting DownloadException's in AggregateException
+E/MDD     ( 1507): FileGroupManager downloadFileGroup fedass_policy_config_group com.google.android.googlequicksearchbox can't finish!
+E/MDD     ( 1507): FileGroupManager: Expecting DownloadException's in AggregateException
+E/MDD     ( 1507): DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798454802275
+E/MDD     ( 1507): DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798454802283
+D/t       ( 1507): Starting download: https://dl.google.com/mdi-serving/agsa-apa-head-suggest/13542/4a4841d2932d2e54913c9bdb2c19268dda35e6ed
+V/t       ( 1507): Is http uri, downloading (uri: https://dl.google.com/mdi-serving/agsa-apa-head-suggest/13542/4a4841d2932d2e54913c9bdb2c19268dda35e6ed)
+D/t       ( 1507): Starting download: https://dl.google.com/mdi-serving/agsa-apa-hotword-model/3199/ffb81d3fa060005d3ffe33e46a81b491a7c24f1e
+V/t       ( 1507): Is http uri, downloading (uri: https://dl.google.com/mdi-serving/agsa-apa-hotword-model/3199/ffb81d3fa060005d3ffe33e46a81b491a7c24f1e)
+W/MDD     ( 1507): No download stage experiment ids found even though experiment info is set.
+E/MDD     ( 1507): DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798454802284
+E/MDD     ( 1507): DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798454802280
+D/t       ( 1507): Starting download: https://www.gstatic.com/federated_assistant/policy_config_federated_hotword-v610555528.binarypb
+V/t       ( 1507): Is http uri, downloading (uri: https://www.gstatic.com/federated_assistant/policy_config_federated_hotword-v610555528.binarypb)
+E/MDD     ( 1507): DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798454802274
+D/t       ( 1507): Starting download: https://www.gstatic.com/assistant/appintegration/models/1/662c5aa4617258c027708e2bb9323ead.binarypb
+V/t       ( 1507): Is http uri, downloading (uri: https://www.gstatic.com/assistant/appintegration/models/1/662c5aa4617258c027708e2bb9323ead.binarypb)
+E/MDD     ( 1507): DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798454802272
+D/t       ( 1507): Starting download: https://www.gstatic.com/assistant/appintegration/models/1/05a8f7c516a3ad6c26cc4161a3dd6ac6.binarypb
+V/t       ( 1507): Is http uri, downloading (uri: https://www.gstatic.com/assistant/appintegration/models/1/05a8f7c516a3ad6c26cc4161a3dd6ac6.binarypb)
+E/MDD     ( 1507): DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798454802273
+D/t       ( 1507): Starting download: https://dl.google.com/assistant/nga/1/4bce3720332aff95260f75ee29bbe97bd379e868.mddz
+V/t       ( 1507): Is http uri, downloading (uri: https://dl.google.com/assistant/nga/1/4bce3720332aff95260f75ee29bbe97bd379e868.mddz)
+E/MDD     ( 1507): DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798454802276_1d48ae4b292cd15bc945ae5ddedb9565d268f7e2
+D/t       ( 1507): Starting download: https://dl.google.com/assistant/nga/1/17d453d07f334b7d810f8e6e05dbd6001dc45eea.mddz
+V/t       ( 1507): Is http uri, downloading (uri: https://dl.google.com/assistant/nga/1/17d453d07f334b7d810f8e6e05dbd6001dc45eea.mddz)
+E/MDD     ( 1507): DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798454802277_a64a3f98d26fa7e7180cd6d29bf44fced216fc32
+D/t       ( 1507): Starting download: https://dl.google.com/assistant/nga/1/c11ffd9ddd4f0c6433a5cb07a437812b735fa547.mddz
+V/t       ( 1507): Is http uri, downloading (uri: https://dl.google.com/assistant/nga/1/c11ffd9ddd4f0c6433a5cb07a437812b735fa547.mddz)
+D/t       ( 1507): Starting download: https://dl.google.com/assistant/nga/1/1658155c551c182a9c9cbdff0bc6cd4293920bc3.mddz
+V/t       ( 1507): Is http uri, downloading (uri: https://dl.google.com/assistant/nga/1/1658155c551c182a9c9cbdff0bc6cd4293920bc3.mddz)
+E/SingleDataFileGroupPop( 1507): Failed to add file group 
+E/PhFileGroupPop( 1507): Failed to add file group 
+E/PhFileGroupPop( 1507): Failed to add file group 
+E/PhFileGroupPop( 1507): Failed to add file group 
+E/PhFileGroupPop( 1507): Failed to add file group 
+E/PhFileGroupPop( 1507): Failed to add file group 
+E/PhFileGroupPop( 1507): Failed to add file group 
+E/PhFileGroupPop( 1507): Failed to add file group 
+E/PhFileGroupPop( 1507): Failed to add file group 
+I/A       ( 1507): Scheduling next refresh
+I/A       ( 1507): Scheduling next refresh
+I/A       ( 1507): Scheduling next refresh
+I/A       ( 1507): Scheduling next refresh
+I/A       ( 1507): Scheduling next refresh
+E/SingleDataFileGroupPop( 1507): Failed to add file group 
+I/ZipLPPopulator( 1507): #scheduleLanguagePackDeletion
+I/ZipLPPopulator( 1507): com.google.common.f.w: MEDIUM
+I/ZipLPPopulator( 1507): 	at com.google.android.libraries.speech.b.b.k.aj.b(PG:22)
+I/ZipLPPopulator( 1507): 	at com.google.android.libraries.mdi.download.gg.y(PG:24)
+I/ZipLPPopulator( 1507): 	at com.google.android.libraries.mdi.download.dp.apply(PG:5)
+I/ZipLPPopulator( 1507): 	at com.google.apps.tiktok.tracing.ff.apply(PG:13)
+I/ZipLPPopulator( 1507): 	at com.google.common.util.concurrent.h.e(PG:3)
+I/ZipLPPopulator( 1507): 	at com.google.common.util.concurrent.j.run(PG:42)
+I/ZipLPPopulator( 1507): 	at com.google.common.util.concurrent.dl.run(PG:76)
+I/ZipLPPopulator( 1507): 	at com.google.android.libraries.k.x.run(PG:3)
+I/ZipLPPopulator( 1507): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+I/ZipLPPopulator( 1507): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+I/ZipLPPopulator( 1507): 	at com.google.android.libraries.k.b.run(PG:6)
+I/ZipLPPopulator( 1507): 	at java.lang.Thread.run(Thread.java:1012)
+I/ZipLPPopulator( 1507): 	at com.google.android.libraries.k.d.b.run(PG:74)
+I/ZipLPPopulator( 1507): #addNewFileGroups
+I/A       ( 1507): #getDownloadableLanguagePacks
+I/A       ( 1507): (REDACTED) Loaded languagepack (LP) flag value from latest config %s: %s
+I/LPRequestState( 1507): (REDACTED) [%s] #resolveDesiredLanguagePacks
+I/A       ( 1507): #getInstalledPackages
+E/MDD     ( 1507): DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798454802279_b56351a773b9354cf1ebcacf86f309b6489173ac
+I/A       ( 1507): (REDACTED) Download file group for language pack: %s
+W/A       ( 1507): (REDACTED) Locale %s is not compatible, please check manifest exists
+I/A       ( 1507): getLocaleToModelSpecsMap
+I/A       ( 1507): Fetching latest config from MDD...
+I/A       ( 1507): (REDACTED) Found map of size: %d
+I/HotwordModelPopulator( 1507): (REDACTED) #updateHotwordFileGroup group name: %s, raw locale: %s, locale: %s
+I/A       ( 1507): getLocaleToModelSpecsMap
+I/A       ( 1507): Fetching latest config from MDD...
+I/A       ( 1507): (REDACTED) Found map of size: %d
+I/HotwordModelPopulator( 1507): (REDACTED) #updateHotwordFileGroup group name: %s, raw locale: %s, locale: %s
+D/PhFileGroupPop( 1507): Added file groups assistant_appintegration_appactions_config
+D/PhFileGroupPop( 1507): Added file groups fedass_policy_config_group
+D/PhFileGroupPop( 1507): Added file groups smart_dictation_policy_config_group
+E/MDD     ( 1507): DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798454802278_5e9da2701f510020f2592c1e5b468922569445d7
+I/Capacitor/Console( 2806): File: https://localhost/probe.js - Line 4 - Msg: ESSAI FIN 0
