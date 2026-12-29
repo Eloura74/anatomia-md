@@ -13,6 +13,8 @@ import { showSheet, sheetExtensions } from '../../body/selection.js';
 import { narrate, hush, soundOn, setSound, canSpeak, onVoices } from '../speech.js';
 import { createMotion, muscleOf, jointsOf, JOINTS } from './motion.js';
 import { GAITS, STEP, activity } from './gait-rules.js';
+import { drawFrieze } from './frise.js';
+import { child } from '../../core/level.js';
 import { createWalker, SEGMENT } from './walker.js';
 import { createTrack } from '../../engine/track.js';
 import { createBall, createRibbon, createStairs } from './stagecraft.js';
@@ -171,6 +173,7 @@ export async function startPhysiology(id, at = 0) {
   $('physio-scrub-box').hidden = !run.motion && !run.walker;
   $('physio-scrub-box').firstChild.data = run.walker ? (scenario.gait === 'saut' ? 'Moment du saut' : 'Moment du pas') : 'Position de l’articulation';
   $('physio-focus').hidden = !run.motion;
+  $('physio-frieze-box').hidden = !run.walker;
   $('physio-focus').setAttribute('aria-pressed', 'false');
   for (const name of ['physio-prev', 'physio-next']) $(name).hidden = text.phases.length < 2;
   if (!viewer.physiologyHook) { viewer.physiologyHook = true;
@@ -538,6 +541,7 @@ function stride() {
     setEffect(item, effect);
   });
   if (document.activeElement !== $('physio-scrub') || run.playing) $('physio-scrub').value = Math.round(t * 1000);
+  if (!child && !document.body.classList.contains('vitrine')) drawFrieze($('physio-frieze'), scenario.gait, t);
   viewer.invalidate();
 }
 const trace = new THREE.Vector3();
@@ -713,6 +717,10 @@ export function scrubTo(part) {
 }
 export function togglePlay() { if (!run) return false; $('physio-play').click(); return !!run?.playing; }
 
+const kindOfScenario = id => { const s = SCENARIOS[id]; return s.journey ? 'journey' : s.motion || s.gait ? 'motion' : s.clinical ? 'clinical' : 'other'; };
+// Pour la galerie : genre, nombre d'etapes, et de quoi chercher.
+export const animationKinds = () => scenarios().map(s => ({ id: s.id, title: s.title, kind: kindOfScenario(s.id), steps: s.phases.length, words: s.phases.map(p => p.title).join(' ') }));
+
 export function bindPhysiology() {
   const buttons = where => scenarios().map(s => {
     const button = el('button', null, { onclick: () => startPhysiology(s.id) });
@@ -721,7 +729,7 @@ export function bindPhysiology() {
     button.append(el('span', s.title), where ? el('small', kind) : '');
     return button;
   });
-  const kindOf = b => (SCENARIOS[b.dataset.physio].journey ? 'journey' : SCENARIOS[b.dataset.physio].motion || SCENARIOS[b.dataset.physio].gait ? 'motion' : SCENARIOS[b.dataset.physio].clinical ? 'clinical' : 'other'), isMotion = b => kindOf(b) === 'motion';
+  const kindOf = b => kindOfScenario(b.dataset.physio), isMotion = b => kindOf(b) === 'motion';
   $('physio-list').replaceChildren(...buttons(true).filter(b => kindOf(b) === 'other'));
   $('clinic-list').replaceChildren(...buttons(true).filter(b => kindOf(b) === 'clinical'));
   $('journey-list').replaceChildren(...buttons(true).filter(b => kindOf(b) === 'journey'));

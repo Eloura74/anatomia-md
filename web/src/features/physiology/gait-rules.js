@@ -161,3 +161,11 @@ export function activity(id, en, t) {
   return most;
 }
 export const isActor = (id, en) => GAITS[id].active.some(([re]) => re.test(en));
+
+// Lignes de la frise : jambe droite (ou celle que la ligne nomme), fenetres ramenees entre 0 et 100.
+const LABELS = new Map([[CALF, 'Mollet'], [SHIN, 'Releveurs du pied'], [VASTI, 'Quadriceps (vastes)'], [RECTUS, 'Droit fémoral'], [HAMS, 'Ischio-jambiers'], [MAX, 'Grand fessier'], [ABDUCT, 'Moyen, petit fessier'], [FLEX, 'Ilio-psoas'], [ADD, 'Adducteurs'], [SPINE, 'Muscles du dos'], [SOLE, 'Plante du pied']]);
+const named = re => { for (const [base, label] of LABELS) { if (base === re) return label; if (re.source.endsWith(`(?:${base.source})`)) return `${label} ${/right/.test(re.source.slice(0, 20)) ? 'D' : 'G'}`; } return ''; };
+export const ROWS = Object.fromEntries(Object.entries(GAITS).map(([id, { active, loop }]) => [id, active.map(([re, ...spans]) => ({
+  label: named(re),
+  spans: spans.flatMap(([a, b]) => (!loop || b <= 100 ? [[a, Math.min(100, b)]] : a >= 100 ? [[a - 100, b - 100]] : [[a, 100], [0, b - 100]])),
+}))]));
