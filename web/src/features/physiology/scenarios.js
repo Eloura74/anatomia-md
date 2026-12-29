@@ -454,7 +454,7 @@ export const SCENARIOS = {
     phases: Object.fromEntries(Object.keys(phases).map(phase => [phase, []])),
     view: [-1, 0.1, 0.55],
     frame: part => part.layer === 1 || part.layer === 2,
-    space: id === 'saut' ? [[0, 0, -0.1], [0, 0.3, 0.3]] : [[0, 0, -0.1], [0, 0, 0.1]],
+    space: id === 'saut' || id === 'escalier' ? [[0, 0, -0.1], [0, 0.3, 0.3]] : [[0, 0, -0.1], [0, 0, 0.1]],
   }])),
   ...Object.fromEntries(Object.keys(JOINTS).map(id => [id, movement(id)])),
 };

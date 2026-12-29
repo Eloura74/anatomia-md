@@ -102,3 +102,16 @@ Je plie | Tu plies les genoux. Les muscles se préparent.
 Je pousse | Les cuisses, les fesses et les mollets poussent d'un coup. Hop !
 En l'air | Tu montes, puis tu redescends.
 J'atterris | Tu plies les genoux, et tes muscles amortissent le choc.
+@escalier | Je monte l'escalier
+Je pose le pied | Je lève le pied et je le pose sur la marche.
+Je monte | La cuisse et la fesse poussent. Elles soulèvent tout ton corps !
+Je change de jambe | L'autre pied pousse encore un peu, puis il part.
+Je passe la marche | Le genou monte haut pour ne pas cogner la marche.
+@accroupi | Je m'accroupis
+Je descends | Les muscles des cuisses te retiennent tout doucement.
+Tout en bas | Tes genoux et tes hanches sont bien pliés.
+Je remonte | Les cuisses et les fesses poussent, et tu te relèves.
+@tir | Je tire dans le ballon
+Je prends mon élan | Ta jambe part derrière. Tu tiens sur l'autre jambe.
+Je tire ! | La cuisse part devant et le genou se tend d'un coup.
+Le ballon s'envole | Ta jambe continue, puis les muscles la freinent.

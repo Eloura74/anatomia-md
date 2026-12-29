@@ -189,3 +189,16 @@ L'élan | Les articulations plient. Les muscles de la cuisse, des fesses et du m
 L'impulsion | Ces mêmes muscles se raccourcissent d'un coup et projettent le corps vers le haut.
 En l'air | Le corps monte, ralentit, puis redescend.
 La réception | Les genoux plient : les muscles freinent la descente et amortissent le choc.
+@escalier | Monter un escalier
+Le pied sur la marche | La hanche et le genou se plient beaucoup pour poser le pied plus haut.
+Se hisser | Les muscles de l'avant de la cuisse tendent le genou et ceux de la fesse tendent la hanche : ils soulèvent tout le corps.
+Changer d'appui | Le mollet de la jambe restée en bas donne une dernière poussée.
+Passer la marche | La cuisse monte et la pointe du pied se relève pour ne pas buter.
+@accroupi | S'accroupir et se relever
+Descendre | Les muscles des cuisses et des fesses s'allongent, mais ils travaillent : ils freinent la descente.
+En bas | Les trois articulations de la jambe sont pliées et le tronc se penche pour garder l'équilibre.
+Remonter | Les mêmes muscles raccourcissent et redressent le corps.
+@tir | Tirer dans un ballon
+Prendre de l'élan | Une jambe porte le corps, l'autre part en arrière avec le genou plié. Le bras opposé aide à l'équilibre.
+Frapper | Les muscles de la hanche lancent la cuisse, puis ceux de l'avant de la cuisse tendent le genou.
+Accompagner | Les muscles de l'arrière de la cuisse freinent la jambe.

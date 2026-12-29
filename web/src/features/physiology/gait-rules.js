@@ -61,20 +61,84 @@ function jump(t) {
   return radians({ right: one, left: one, pelvis: { turn: 0, tilt: J.lean(t) * 0.6, list: 0 }, trunk: { turn: 0, tilt: J.lean(t) * 0.4, list: 0 } });
 }
 
+// `shots` : plan rapproche d'une etape, [segment suivi, taille du cadre en metres, angle en plus].
 // Fenetres d'activite [debut, fin] en pourcentage ; une fenetre peut passer par 100.
 const CALF = /gastrocnemius$|soleus$|tibialis posterior$/, SHIN = /tibialis anterior$|extensor (hallucis|digitorum) longus$|fibularis tertius$/;
 const VASTI = /vastus (lateralis|medialis|intermedius)$/, RECTUS = /rectus femoris$/, HAMS = /semitendinosus$|semimembranosus$|long head of .* biceps femoris$/;
 const MAX = /gluteus maximus$/, ABDUCT = /gluteus (medius|minimus)$|tensor fasciae latae$/, FLEX = /psoas major$|iliacus$/, ADD = /adductor (longus|brevis|magnus)$/, SPINE = /longissimus thoracis$|iliocostalis (lumborum|thoracis)$/;
 const SOLE = /flexor digitorum brevis$|abductor hallucis$/;
+const only = (side, re) => new RegExp(`(?=.*\\b${side}\\b).*(?:${re.source})`);
+
+// ---- Mouvements ou les pieds ont une place imposee : la hanche et le genou s'en deduisent (walker.js, `reach`).
+// ref : { ankle: [y, z], ball: [y, z] } du pied au repos ; les cibles sont en metres, dans le repere du corps.
+const ease = x => { const u = Math.min(1, Math.max(0, x)); return u * u * (3 - 2 * u); };
+// Cheville quand l'avant du pied est en `ball` et que le talon se leve de `pitch`.
+const heel = (ref, ball, pitch) => {
+  const y = ref.ankle[0] - ref.ball[0], z = ref.ankle[1] - ref.ball[1], c = Math.cos(pitch), s = Math.sin(pitch);
+  return [ball[0] + y * c - z * s, ball[1] + y * s + z * c];
+};
+export const STEP = { rise: 0.17, depth: 0.28, stance: 0.62 };
+const LAND = { y: 0.2, z: 0.13 }; // ou se pose l'avant du pied, par rapport a sa place au repos
+export function stairFoot(t, ref) {
+  const { rise, depth, stance } = STEP, x = ((t % 1) + 1) % 1, at = u => [ref.ball[0] + LAND.y - 2 * rise * u, ref.ball[1] + LAND.z - 2 * depth * u];
+  if (x < stance) { const pitch = 34 * RAD * ease((x - 0.44) / (stance - 0.44)); return { target: heel(ref, at(x), pitch), pitch, toes: pitch, ball: at(x), down: true }; }
+  // Le pied quitte la marche, passe devant la suivante, et se pose deux marches plus haut.
+  const u = (x - stance) / (1 - stance), e = ease(u), from = at(stance), to = at(0), pitch = 34 * RAD * (1 - ease(u / 0.45)) - 8 * RAD * Math.sin(Math.PI * u);
+  const ball = [from[0] + (to[0] - from[0]) * ease(u / 0.8) + 0.075 * Math.sin(Math.PI * u), from[1] + (to[1] - from[1]) * (e * 0.8 + 0.2 * u * u)];
+  return { target: heel(ref, ball, pitch), pitch, toes: 0, ball, down: false };
+}
+const arm = (shoulder, elbow, more) => ({ shoulder: shoulder * RAD, elbow: elbow * RAD, ...more });
+const stairs = (t, ref) => ({
+  root: [-0.012 + 0.012 * Math.cos(t * Math.PI * 4), 0.02],
+  right: { ...stairFoot(t, ref), ...arm(-14 * wave(t) + 4, 26 - 8 * wave(t)) }, left: { ...stairFoot(t + 0.5, ref), ...arm(14 * wave(t) + 4, 26 + 8 * wave(t)) },
+  pelvis: { turn: 0, tilt: 5 * RAD, list: 0 }, trunk: { turn: -5 * RAD * wave(t), tilt: 8 * RAD, list: 0 },
+});
+function squat(t, ref) {
+  const u = ease(t / 0.44) * (1 - ease((t - 0.56) / 0.4)), foot = { target: ref.ankle, pitch: 0, toes: 0, ...arm(82 * u, 10 + 8 * u) };
+  return { root: [-0.42 * u, -0.17 * u], right: foot, left: foot, pelvis: { turn: 0, tilt: 26 * RAD * u, list: 0 }, trunk: { turn: 0, tilt: 12 * RAD * u, list: 0 } };
+}
+const K = Object.fromEntries(Object.entries({
+  hip: [[0, 0], [20, -20], [36, -30], [50, 24], [62, 68], [80, 24], [100, 0]], knee: [[0, 4], [18, 40], [38, 96], [50, 18], [60, 6], [82, 26], [100, 4]],
+  ankle: [[0, 0], [30, -10], [44, -30], [60, -26], [84, 0], [100, 0]], turn: [[0, 0], [34, -16], [58, 14], [82, 4], [100, 0]],
+  lean: [[0, 0], [34, 8], [56, -12], [80, 4], [100, 0]], left: [[0, 0], [34, 58], [58, -28], [82, 4], [100, 0]], right: [[0, 0], [34, -44], [58, 34], [82, 4], [100, 0]], root: [[0, 0], [34, -2], [56, 5], [80, 3], [100, 0]],
+}).map(([k, v]) => [k, curve(v, false)]));
+const kick = (t, ref) => ({
+  root: [-0.022 * ease(t / 0.3) * (1 - ease((t - 0.75) / 0.25)), K.root(t) / 100],
+  right: { hip: K.hip(t) * RAD, knee: K.knee(t) * RAD, ankle: K.ankle(t) * RAD, toes: 0, ...arm(K.right(t), 24, { close: 0.02 }) },
+  left: { target: ref.ankle, pitch: 0, toes: 0, ...arm(K.left(t), 26, { close: -0.3 * ease(t / 0.3) * (1 - ease((t - 0.7) / 0.3)) }) },
+  pelvis: { turn: K.turn(t) * RAD * 0.5, tilt: K.lean(t) * RAD * 0.4, list: 0 }, trunk: { turn: -K.turn(t) * RAD, tilt: K.lean(t) * RAD * 0.6, list: 0 },
+});
+
 export const GAITS = {
+  escalier: {
+    pose: stairs, placed: true, seconds: 2.3, flights: [], loop: true,
+    phases: { pose: 0.05, montee: 0.24, relais: 0.52, passage: 0.8 },
+    shots: { montee: ['right jambe', 1, 0.1] },
+    active: [[VASTI, [96, 142]], [MAX, [98, 138]], [HAMS, [94, 132]], [ABDUCT, [98, 150]], [CALF, [34, 62]], [RECTUS, [2, 28], [60, 78]], [FLEX, [58, 88]], [SHIN, [62, 104]], [SPINE, [0, 14], [50, 64]], [SOLE, [30, 60]]],
+  },
+  accroupi: {
+    pose: squat, placed: true, seconds: 4.2, flights: [], loop: false,
+    phases: { descente: 0.25, bas: 0.5, remontee: 0.74 },
+    shots: { bas: ['right cuisse', 1, 0.4] },
+    active: [[VASTI, [8, 92]], [RECTUS, [14, 84]], [MAX, [16, 90]], [HAMS, [20, 86]], [SPINE, [10, 88]], [CALF, [18, 84]], [ABDUCT, [16, 84]], [ADD, [22, 78]]],
+  },
+  tir: {
+    pose: kick, placed: true, seconds: 3.4, flights: [], loop: false, contact: 0.5,
+    phases: { elan: 0.3, frappe: 0.49, suite: 0.64 },
+    shots: { frappe: ['right jambe', 1.1, 0.2] },
+    active: [[only('right', FLEX), [36, 66]], [only('right', RECTUS), [36, 62]], [only('right', VASTI), [40, 60]], [only('right', HAMS), [6, 34], [58, 82]], [only('right', MAX), [8, 32]], [only('right', CALF), [40, 62]],
+      [only('left', VASTI), [10, 88]], [only('left', MAX), [12, 86]], [only('left', ABDUCT), [6, 92]], [only('left', CALF), [16, 84]], [only('left', HAMS), [14, 70]], [SPINE, [10, 74]]],
+  },
   marche: {
     pose: stride(WALK, { mid: -2, swing: 17, elbow: 20, bend: 8 }, { turn: 5, lean: 3, list: 3 }), seconds: 1.9, flights: [], loop: true,
     phases: { appui: 0.06, portant: 0.22, poussee: 0.53, passage: 0.76, freinage: 0.94 },
+    shots: { portant: ['right cuisse', 0.95, 0.2], poussee: ['right pied', 0.62, 0.9] },
     active: [[SHIN, [60, 112]], [VASTI, [92, 122]], [RECTUS, [96, 110], [52, 72]], [HAMS, [86, 110]], [MAX, [96, 112]], [ABDUCT, [97, 146]], [CALF, [14, 61]], [FLEX, [36, 76]], [ADD, [98, 112], [62, 74]], [SPINE, [0, 12], [50, 62]], [SOLE, [16, 58]]],
   },
   course: {
     pose: stride(RUN, { mid: 4, swing: 36, elbow: 92, bend: 14 }, { turn: 7, lean: 9, list: 3 }), seconds: 1.25, flights: [[0.36, 0.5], [0.86, 1]], height: 0.045, loop: true,
     phases: { reception: 0.1, poussee: 0.3, suspension: 0.43, retour: 0.72 },
+    shots: { poussee: ['right pied', 0.75, 0.7], retour: ['right jambe', 1, -0.3] },
     active: [[CALF, [86, 128]], [VASTI, [88, 120]], [RECTUS, [90, 116], [40, 62]], [HAMS, [74, 122]], [MAX, [88, 122]], [ABDUCT, [92, 124]], [FLEX, [34, 70]], [SHIN, [44, 104]], [ADD, [94, 116], [40, 56]], [SPINE, [92, 114], [42, 64]], [SOLE, [2, 34]]],
   },
   saut: {

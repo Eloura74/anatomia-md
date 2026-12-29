@@ -68,6 +68,25 @@ elan | L'élan | Les hanches, les genoux et les chevilles plient. Le quadriceps,
 impulsion | L'impulsion | Les mêmes muscles se raccourcissent et étendent d'un coup la hanche, le genou et la cheville. Les bras montent avec le corps.
 vol | En l'air | Plus rien ne pousse : le corps ralentit, puis redescend. Les muscles se préparent à la réception.
 arrivee | La réception | Les genoux et les hanches plient de nouveau. Les muscles s'allongent en freinant et amortissent le choc.
+@escalier | Monter un escalier
+= OpenStax, Anatomy and Physiology 2e, chapitre 11 (muscles du membre inférieur)
+> https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs
+pose | Le pied sur la marche | La hanche et le genou sont très fléchis : le pied se pose une marche plus haut que l'autre.
+montee | Se hisser | Le quadriceps étend le genou et le grand fessier étend la hanche. Ils soulèvent tout le poids du corps, bien plus que pendant la marche à plat.
+relais | Changer d'appui | Le mollet du pied resté en bas donne la dernière poussée, pendant que l'autre jambe prend le relais.
+passage | Passer la marche | Les fléchisseurs de la hanche montent la cuisse et le tibial antérieur relève le pied, pour ne pas buter sur le nez de la marche.
+@accroupi | S'accroupir et se relever
+= OpenStax, Anatomy and Physiology 2e, chapitre 11 (muscles du membre inférieur)
+> https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs
+descente | Descendre | Le quadriceps et le grand fessier s'allongent tout en retenant le corps. Un muscle peut donc travailler en s'allongeant : c'est une contraction excentrique.
+bas | En bas | Les hanches, les genoux et les chevilles sont fléchis. Le tronc s'incline pour garder le poids au-dessus des pieds.
+remontee | Remonter | Les mêmes muscles se raccourcissent et étendent la hanche et le genou : la contraction devient concentrique.
+@tir | Tirer dans un ballon
+= OpenStax, Anatomy and Physiology 2e, chapitre 11 (muscles du membre inférieur)
+> https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs
+elan | Prendre de l'élan | La jambe d'appui porte tout le corps. L'autre part en arrière, genou plié par les ischio-jambiers, et le bras opposé avance pour l'équilibre.
+frappe | Frapper | L'ilio-psoas lance la cuisse vers l'avant, puis le quadriceps étend le genou d'un coup.
+suite | Accompagner | La jambe continue sur sa lancée. Les ischio-jambiers la freinent avant qu'elle ne retombe.
 @coude | Mouvement du coude
 = OpenStax, Anatomy and Physiology 2e, chapitre 11 (muscles du membre supérieur), et fiches musculaires
 > https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-muscles-of-the-pectoral-girdle-and-upper-limbs

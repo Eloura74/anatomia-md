@@ -12,9 +12,10 @@ import { setMode, leaveModes, onLeave, closePopovers, popover, inStudio, syncCli
 import { showSheet, sheetExtensions } from '../../body/selection.js';
 import { narrate, hush, soundOn, setSound, canSpeak, onVoices } from '../speech.js';
 import { createMotion, muscleOf, jointsOf, JOINTS } from './motion.js';
-import { GAITS, activity, isActor } from './gait-rules.js';
+import { GAITS, STEP, activity } from './gait-rules.js';
 import { createWalker, SEGMENT } from './walker.js';
 import { createTrack } from '../../engine/track.js';
+import { createBall, createRibbon, createStairs } from './stagecraft.js';
 import { Flow } from '../../engine/flow.js';
 import { clearEffects, rest, setEffect, wave } from '../../engine/effects.js';
 import { addCommands } from '../commands.js';
@@ -190,8 +191,10 @@ export async function startPhysiology(id, at = 0) {
   $('physio-explore').hidden = !run.scene || !!scenario.organ;
   $('physio-source').textContent = `${text.source} · non relu${scenario.clinical ? ' · ne sert ni au diagnostic ni au traitement' : ''}`;
   dress();
+  if (walker) dressStage(); // apres le choix du rendu : les accessoires s'y accordent
   showPhase(at);
   window.dispatchEvent(new Event('resize'));
+  if (run.walker) { spring.eye.set(0, 0, 0); spring.aim.set(0, 0, 0); }
   if (run.scene) openCamera();
   else if (!scenario.shots) aim(); // un film a deja lance le mouvement de son premier plan
 }
@@ -217,11 +220,11 @@ export function stopPhysiology() {
   if (!run) return;
   if (recording()) stopRecording(true);
   splitView(false);
-  const { viewer, scenario, motion, props, scene, text, walker, track } = run;
+  const { viewer, scenario, motion, props, scene, text, walker, track, set } = run;
   run = null; calls++;
   hush();
   motion?.restore();
-  walker?.release(); track?.dispose();
+  walker?.release(); track?.dispose(); for (const piece of set || []) piece.dispose();
   props?.dispose();
   scene?.dispose();
   if (viewer.flow) viewer.flow.gate = viewer.flow.warp = null;
@@ -424,6 +427,20 @@ function openCamera() {
   run.viewer.flyToPose(target.clone().addScaledVector(dir, far).toArray(), target.toArray(), 900);
 }
 
+// Mouvement du corps entier : la camera tourne autour, et se rapproche de ce que l'etape decrit.
+const near = new THREE.Vector3(), aside = new THREE.Vector3(), PLAN = { full: [null, 1, 0] };
+function chase(viewer, dt) {
+  const { walker, stage, text, phase, parts } = run, [segment, radius, side] = stage.shots?.[text.phases[phase].id] || PLAN.full, { camera, controls } = viewer;
+  run.turn = (run.turn || 0) + dt * 0.15 * run.speed;
+  const wide = run.wide ||= viewer.visibleBox(i => viewer.parts[i] && (parts[i].layer === 1 || parts[i].layer === 2)).getSize(new THREE.Vector3());
+  aside.set(-1, segment ? 0.12 : 0.1, 0.55).applyAxisAngle(SPIN, run.turn + side);
+  if (segment) walker.follow(walker.at[segment], SEGMENT[segment], near); else { walker.follow(walker.at.lombes, SEGMENT.lombes, near); near.y = walker.ground + wide.y * 0.52 + (near.y - walker.at.lombes.y) * 0.6; near.x = 0; }
+  const reach = viewer.reach(segment ? new THREE.Vector3(radius, radius, radius) : new THREE.Vector3(0.5, wide.y * 1.06, 0.9), aside.normalize());
+  damp(controls.target, near, spring.aim, dt, 2.6);
+  damp(camera.position, near.clone().addScaledVector(aside, reach), spring.eye, dt, 1.9);
+  viewer.invalidate();
+}
+
 // Travelling lent, tant que personne n'a pris la main sur la vue.
 const SPIN = new THREE.Vector3(0, 1, 0);
 function drift(viewer, now) {
@@ -432,9 +449,7 @@ function drift(viewer, now) {
   if (run?.scene && run.viewer === viewer && !run.held && !viewer.renderer.xr.isPresenting) return follow(viewer, dt);
   if (!run || run.viewer !== viewer || !run.playing || run.held || calm.matches || viewer.renderer.xr.isPresenting) return;
   if (run.walker) {
-    // On tourne lentement autour du marcheur, sans jamais s'arreter net.
-    viewer.camera.position.sub(viewer.controls.target).applyAxisAngle(SPIN, 0.16 * dt).add(viewer.controls.target);
-    return viewer.invalidate();
+    return chase(viewer, dt);
   }
   run.drift = (run.drift || 0) + dt * run.speed;
   viewer.camera.position.sub(viewer.controls.target).applyAxisAngle(SPIN, Math.sin(run.drift * 0.4) * 0.07 * dt * run.speed).add(viewer.controls.target);
@@ -504,22 +519,48 @@ function stride() {
   const flight = stage.flights.findIndex(([a, b]) => t > a && t < b);
   let rise;
   if (flight >= 0) { const [a, b] = stage.flights[flight], [from, to] = run.flying[flight], u = (t - a) / (b - a); rise = from + (to - from) * u + 4 * stage.height * u * (1 - u); }
-  const pose = stage.pose(t);
-  let foot = walker.set(pose, rise);
-  if (stage.still) foot = walker.set(pose, rise, stand(walker));
+  const pose = stage.pose(t, walker.ref);
+  let foot = walker.set(pose, rise), back = [0, 0];
+  if (stage.placed) { run.steps?.update(t); run.ball?.update(t); if (run.steps) back = [-2 * STEP.rise * (run.stepped || 0), -2 * STEP.depth * (run.stepped || 0)]; }
+  else if (stage.still) foot = walker.set(pose, rise, stand(walker));
   else if (run.playing && flight < 0 && run.foot?.side === foot.side) run.pace = foot.z - run.foot.z;
-  if (!stage.still && run.playing) track.scroll(run.pace || 0);
+  if (!stage.still && !stage.placed && run.playing) { track.scroll(run.pace || 0); back = [0, run.pace || 0]; }
   run.foot = foot;
+  // Rubans : seulement quand le mouvement coule ; un saut dans le temps les efface.
+  for (const { ribbon, at, segment } of run.ribbons) { if (run.playing) ribbon.push(walker.follow(at, segment, trace), back); else ribbon.clear(); }
   const calmed = viewer.style === 'lumiere' ? -0.45 : 0;
   viewer.parts.forEach((item, i) => {
     if (!item || (parts[i].layer !== 1 && parts[i].layer !== 2)) return;
     const on = parts[i].layer === 1 ? activity(scenario.gait, parts[i].en, t) : 0;
     const effect = rest();
+    effect.flex = on;
     effect.glow = on > 0.01 ? [...ACTING, 0.15 + 0.95 * on] : [0, 0, 0, parts[i].layer === 1 ? calmed : 0];
     setEffect(item, effect);
   });
   if (document.activeElement !== $('physio-scrub') || run.playing) $('physio-scrub').value = Math.round(t * 1000);
   viewer.invalidate();
+}
+const trace = new THREE.Vector3();
+// Escalier, ballon, rubans ; et le milieu de chaque muscle, d'ou il s'epaissit.
+function dressStage() {
+  const { viewer, walker, stage, scenario, parts, track } = run, { at, ref } = walker, long = new THREE.Vector3();
+  viewer.parts.forEach((item, i) => { if (item && parts[i].layer === 1) item.solid.userData.uniforms.uBelly.value.set(...item.center.toArray(), Math.max(0.01, item.box.getSize(long).length() / 2)); });
+  for (const piece of run.set || []) piece.dispose();
+  run.set = [];
+  if (scenario.gait === 'escalier') {
+    track.mesh.visible = false;
+    const foot = stage.pose(0, ref).right.ball;
+    run.steps = createStairs(viewer, ref, [foot[0] - (ref.ball[0] - walker.ground), foot[1] - 0.035]);
+    run.set.push(run.steps);
+  } else if (stage.placed) track.power = 0.55;
+  if (scenario.gait === 'tir') {
+    walker.set(stage.pose(stage.contact, ref));
+    const toe = walker.follow(at['right orteils'], SEGMENT['right pied']);
+    run.ball = createBall(viewer, new THREE.Vector3(toe.x, Math.max(walker.ground + 0.11, toe.y + 0.03), toe.z + 0.15), stage.contact);
+    run.set.push(run.ball);
+  }
+  const ribbon = (name, segment, color) => { const r = createRibbon(viewer, color); run.set.push(r); return { ribbon: r, at: at[name], segment: SEGMENT[segment] }; };
+  run.ribbons = scenario.gait === 'accroupi' ? [] : [ribbon('right pied', 'right pied', '#ffa23c'), ribbon('left main', 'left main', '#59c8ff')];
 }
 const ACTING = [1, 0.34, 0.02], ball = new THREE.Vector3();
 // Saut sur place : l'avant du pied reste a la verticale de sa place de depart.
@@ -587,10 +628,11 @@ function frame(viewer, now) {
   }
   if (run.playing) {
     run.elapsed += dt * run.speed;
-    if (run.walker) run.cycle += dt * run.speed / run.stage.seconds;
+    if (run.walker) { run.stepped = dt * run.speed / run.stage.seconds; run.cycle += run.stepped; }
     tickBody(dt * run.speed);
     wave.uFlowTime.value += dt * run.speed;
-    wave.uLive.value = run.scenario.beating && !calm.matches ? 1 : 0;
+    // Coeur rapide : l'eclat de chaque battement baisse, pour ne jamais clignoter fort plus de trois fois par seconde.
+    wave.uLive.value = run.scenario.beating && !calm.matches ? Math.min(1, vital.beat / CALM.beat) ** 2 : 0;
     wave.uBeat.value = (((run.beats || 0) + 0.86) % 1) * vital.beat;
     stepFlow(dt * run.speed);
     if (run.elapsed >= pace() && !run.speaking && !run.scenario.live) {
@@ -724,7 +766,7 @@ export function bindPhysiology() {
     if (run.scene) openCamera();
     else if (!run.scenario.shots) aim();
   };
-  $('physio-light').onclick = () => { write(LIGHT, lightOn() ? 0 : 1); dress(); showScene(); cutCase(); apply(run.playing || run.scene ? progressNow() : 1); };
+  $('physio-light').onclick = () => { write(LIGHT, lightOn() ? 0 : 1); dress(); if (run.walker) dressStage(); showScene(); cutCase(); apply(run.playing || run.scene ? progressNow() : 1); };
   $('btn-voyage').onclick = () => startPhysiology('voyage');
   $('physio-focus').onclick = () => {
     run.focus = !run.focus;

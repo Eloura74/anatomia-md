@@ -15,6 +15,7 @@ import { bindKid, enter, greet } from './features/ages/enfant.js';
 import { gameState, startGame } from './features/ages/jeux.js';
 import { bindTeen, labState, openInquiry, openLab, openBench, openSchema } from './features/ages/college.js';
 import { bindLevel } from './features/level.js';
+import { bindOpening, endOpening, frame as openingFrame, playOpening, setOpening, wantsOpening } from './features/ouverture.js';
 import { waveHello } from './features/ages/fete.js';
 import { bindVitrine, showing, startVitrine, stopVitrine } from './features/vitrine.js';
 import { bindBackup } from './features/backup.js';
@@ -144,6 +145,7 @@ function bindUi() {
   bindBackup();
   bindLevel();
   bindVitrine();
+  bindOpening();
   if (child) bindKid(concepts);
   else if (active) bindTeen(concepts);
   $('btn-capture').onclick = capture;
@@ -235,12 +237,13 @@ async function main() {
   window.atlas = {
     state, viewer: app.viewer, concepts, choose, startTour, startQuiz, preset, PRESETS, refresh, isolate, reset, sliceState, slicePoint,
     studio: app.studio, setMode, quiz, account: app.account, prefs: app.prefs, startPhysiology, showNerve, ask, level, conceptOfPart, startTutorial, startCompare, compareState, runMinute, sceneNow, openPlate, meta: app.meta, startXR, xrSession,
-    enter, startGame, gameState, openInquiry, openLab, openSchema, openBench, labState, startVitrine, stopVitrine, showing, waveHello,
+    enter, startGame, gameState, openInquiry, openLab, openSchema, openBench, labState, startVitrine, stopVitrine, showing, waveHello, setOpening, openingFrame, endOpening, playOpening,
   };
 
   const inClass = bindClasse(); // seulement avec une adresse de classe
   const open = view => (view.m === 's' ? receiveLink(view.d) : restoreView(view));
   const view = readView(location.hash);
+  if (!view && !inClass && !location.hash && wantsOpening()) await playOpening();
   if (location.hash === '#vitrine' && !child) startVitrine();
   else if (view) await open(view);
   else if (!inClass && !location.hash && !child) welcome();

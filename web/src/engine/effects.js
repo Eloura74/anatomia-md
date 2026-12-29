@@ -16,7 +16,11 @@ export const partUniforms = () => ({
   uGlow: { value: new THREE.Vector4(0, 0, 0, 0) }, // couleur et intensite
   uFlow: { value: 0 },                            // +1 : l'onde s'eloigne de l'origine, -1 : elle y revient
   uAlpha: { value: 1 },
+  uFlex: { value: 0 },                            // contraction : le ventre du muscle s'epaissit (illustratif)
+  uBelly: { value: new THREE.Vector4(0, 0, 0, 1) }, // milieu du muscle et demi-longueur
 });
+export const FLEX_PARS = 'uniform float uFlex; uniform vec4 uBelly;';
+export const FLEX = 'if (uFlex > 0.0) { float far_ = min(1.0, distance(position, uBelly.xyz) / uBelly.w); transformed += objectNormal * uFlex * 0.0055 * (1.0 - far_ * far_); }';
 
 export const EFFECT_PARS = /* glsl */`
 uniform vec4 uGlow; uniform float uFlow; uniform float uAlpha;
@@ -36,6 +40,7 @@ export function setEffect(item, effect) {
   u.uGlow.value.set(...effect.glow);
   u.uFlow.value = effect.flow;
   u.uAlpha.value = effect.alpha;
+  u.uFlex.value = effect.flex || 0;
   const { mesh, center, offset } = item;
   mesh.scale.copy(effect.scale);
   // L'agrandissement se fait autour du centre de la piece, pas de l'origine du monde.

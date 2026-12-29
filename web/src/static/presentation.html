@@ -22,6 +22,7 @@
   .ages { padding: 70px 0 20px; } .ages > h2, .plain h2 { font-size: clamp(32px, 4.2vw, 54px); max-width: 20ch; }
   .age { display: grid; grid-template-columns: 5fr 8fr; gap: clamp(24px, 4vw, 64px); align-items: center; padding: 56px 0; border-bottom: 1px solid var(--line); } .age h3 { font-size: clamp(28px, 3vw, 40px); margin-bottom: 12px; } .age p { margin: 0 0 12px; color: var(--muted); } .age img { border-radius: 10px; border: 1px solid var(--line); }
   .plain { padding: 80px 0 0; } .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px 48px; margin: 28px 0 0; padding: 0; list-style: none; } .cols li { padding: 14px 0; border-top: 1px solid var(--line); color: var(--muted); } .cols b { display: block; color: var(--ink); font-weight: 600; }
+  .film { padding-top: 10px; } .film video { border-radius: 12px; border: 1px solid var(--line); }
   .todo { background: #ffe9a8; color: #3c2d00; padding: 0 .35em; border-radius: 4px; }
   footer { margin-top: 90px; padding: 34px 0 60px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); } footer p { max-width: 76ch; }
   @media (max-width: 820px) { .hero { grid-template-columns: 1fr; padding-bottom: 30px; } .hero video { order: -1; max-height: 58vh; object-fit: contain; } .age { grid-template-columns: 1fr; padding: 40px 0; } }
@@ -39,6 +40,10 @@
     </div>
     <video src="presentation/course.mp4" poster="presentation/course.webp" width="880" height="700" autoplay muted loop playsinline aria-label="Le corps en train de courir, les muscles actifs s'allument"></video>
   </header>
+
+  <section class="plain film">
+    <video src="presentation/film.mp4" poster="presentation/film.webp" width="1280" height="720" controls preload="none" playsinline aria-label="Film de présentation, 57 secondes, avec voix"></video>
+  </section>
 
   <section class="ages">
     <h2>Quatre niveaux, quatre façons d'apprendre</h2>

@@ -136,6 +136,15 @@ export async function createWalker(viewer, parts) {
     const low = Math.min(...list.map(p => p.y)); return list.filter(p => p.y < low + 0.004).slice(0, 6).map(p => ({ p, s: SEGMENT[`${side} ${seg}`], side }));
   }));
   const ground = Math.min(...soles.map(s => s.p.y));
+  // Pied impose : la hanche et le genou sont deduits (triangle cuisse, jambe, distance hanche-cheville), dans le plan de profil.
+  const angle = (a, b) => Math.atan2(b.z - a.z, a.y - b.y), span = (a, b) => Math.hypot(b.y - a.y, b.z - a.z), hipAt = new THREE.Vector3();
+  const limb = Object.fromEntries(['right', 'left'].map(side => { const h = at[`${side} cuisse`], k = at[`${side} jambe`], a = at[`${side} pied`]; return [side, { l1: span(h, k), l2: span(k, a), a1: angle(h, k), a2: angle(k, a) }]; }));
+  function reach(side, [y, z], pitch) {
+    const { l1, l2, a1, a2 } = limb[side], h = hipAt.copy(at[`${side} cuisse`]).applyMatrix4(bones[0].matrixWorld), dy = y - h.y, dz = z - h.z;
+    const d = Math.min(l1 + l2 - 0.0015, Math.hypot(dy, dz)), toward = Math.atan2(dz, -dy), arc = (p, q, r) => Math.acos(Math.min(1, Math.max(-1, (p * p + r * r - q * q) / (2 * p * r))));
+    const hip = toward + arc(l1, l2, d) - a1, knee = hip + a1 - toward + arc(l2, l1, d) + a2 - a1;
+    return { hip, knee, ankle: knee - hip - pitch };
+  }
   const turn = (i, ...turns) => {
     const pivot = at[NAMES[i]], m = bones[i].matrixWorld;
     if (PARENTS[i] < 0) m.copy(base); else m.copy(bones[PARENTS[i]].matrixWorld);
@@ -154,7 +163,7 @@ export async function createWalker(viewer, parts) {
     turn(3, [X, -lean * 0.4 + head / 2], [Y, -yaw / 2]);
     turn(4, [X, -lean * 0.4 + head / 2], [Y, -yaw / 2]);
     for (const side of ['right', 'left']) {
-      const s = pose[side], sign = side === 'right' ? 1 : -1, seg = n => SEGMENT[`${side} ${n}`];
+      const s = pose[side].target ? { ...pose[side], ...reach(side, pose[side].target, pose[side].pitch) } : pose[side], sign = side === 'right' ? 1 : -1, seg = n => SEGMENT[`${side} ${n}`];
       turn(seg('cuisse'), [X, -s.hip - pelvis.tilt], [Z, -pelvis.list]);
       turn(seg('jambe'), [X, s.knee]);
       turn(seg('pied'), [X, -s.ankle]);
@@ -171,8 +180,10 @@ export async function createWalker(viewer, parts) {
   for (const { mesh } of items) Object.assign(mesh, { isSkinnedMesh: true, skeleton, bindMatrix: identity[0], bindMatrixInverse: identity[0], frustumCulled: false });
   return {
     ground, at,
+    ref: { ankle: [at['right pied'].y, at['right pied'].z], ball: [at['right orteils'].y, at['right orteils'].z] },
     // Pose posee au sol ; rise : hauteur imposee (sinon le pied le plus bas touche le sol). Renvoie l'appui.
     set(pose, rise, z = 0) {
+      if (pose.root) { place(pose, 0, ...pose.root); viewer.invalidate(); return null; }
       place(pose, 0, 0, 0);
       const foot = lowest(), y = rise ?? ground - foot.y;
       place(pose, 0, y, z);

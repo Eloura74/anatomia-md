@@ -38,7 +38,7 @@ const STEPS = () => [
   ['Ouvrir partout', 'Une coupe nette, à n’importe quel niveau, dans n’importe quel sens.', 11, cut],
   ['Un cœur qui bat, des poumons qui respirent', `${app.meta.physiology.length} animations, de la digestion à la marche.`, 12, () => startPhysiology('vivant')],
   ['Comprendre une maladie', 'De l’état sain au traitement, étape par étape.', 16, () => startPhysiology('infarctus')],
-  ...(female ? [] : [['Il court', 'Au ralenti, à votre rythme, ou image par image.', 11, () => startPhysiology('course')]]),
+  ...(female ? [] : [['Il court', 'Au ralenti, à votre rythme, ou image par image.', 11, () => startPhysiology('course')], ['Il joue', 'Une jambe porte, l’autre frappe : chacune a ses muscles.', 9, () => startPhysiology('tir')]]),
   ['Pour chaque âge', 'Primaire, collège, lycée, université : la même anatomie, quatre façons d’apprendre.', 11, () => (female ? body(1) : startPhysiology('saut'))],
 ];
 
