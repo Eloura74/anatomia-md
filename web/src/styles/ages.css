@@ -140,3 +140,10 @@ body.vitrine #view { cursor: none; }
 #kid-worlds [aria-pressed="true"] .pic { animation: hop .5s; } @keyframes hop { 45% { transform: translateY(-6px) scale(1.12); } }
 #kid-game .go { background: var(--world); color: #fff; border: 0; }
 @media (max-width: 860px) { #vitrine-bar { bottom: 78px; } #vitrine-note { right: 20px; font-size: 11px; line-height: 1.35; } #vitrine-words { bottom: 104px; } }
+/* Ouverture animee. */
+body.opening > *:not(#view, #opening, #legal, #gpu-pill, script, dialog) { visibility: hidden; }
+body.opening #gpu-pill { display: none; }
+#opening { position: fixed; inset: 0; z-index: 25; pointer-events: none; display: grid; align-content: end; justify-items: center; padding-bottom: 11vh; }
+#opening p { margin: 0; font: 400 clamp(46px, 9vw, 132px)/1 var(--serif); color: #fff; letter-spacing: calc(.14em - .15em * var(--t, 0)); opacity: var(--t, 0); filter: blur(calc(10px * (1 - var(--t, 0)))); text-shadow: 0 0 60px rgba(80,170,255,.55); } #opening em { color: #8fd8ff; }
+#opening small { position: fixed; right: 22px; top: 18px; color: rgba(255,255,255,.5); font-size: 13px; }
+body.opening #legal { color: rgba(200,225,245,.6); }

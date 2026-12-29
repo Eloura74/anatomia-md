@@ -3,7 +3,7 @@ import { STAGES } from '../engine/stages.js';
 import { child } from '../core/level.js';
 
 const KEY = 'anatomia.prefs';
-const DEFAULTS = { ui: 'sombre', stage: 'graphite', quality: 'auto', text: 'normal', render: 'classic', still: 'photo', light: 'studio', lens: 'net', names: 'fr', level: 'universite' };
+const DEFAULTS = { ui: 'sombre', stage: 'graphite', quality: 'auto', text: 'normal', render: 'classic', still: 'photo', light: 'studio', lens: 'net', names: 'fr', opening: 'oui', level: 'universite' };
 const system = window.matchMedia('(prefers-color-scheme: light)');
 
 export function createPrefs({ onChange }) {
