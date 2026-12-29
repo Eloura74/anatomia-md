@@ -1,0 +1,266 @@
+OK demarrage : 934 pieces, android, 412x839, Android Emulator OpenGL ES Translator (Google SwiftShader)
+VUE corps
+OK organes : 15 sur 15
+OK voix : 4926 textes, opus, 4.2 s, decode 4.2 s
+OK fichier : file:///storage/emulated/0/Documents/Anatomia%20MD/essai.txt
+OK organe : Foie, 12 % de l'image
+VUE foie
+OK gravure : choisie
+VUE gravure
+OK planche : 16 noms
+VUE planche
+OK animation : coude
+VUE animation
+FIN 0
+
+--- fin du journal
+W/android.hardware.audio@7.1-impl.ranchu(  373): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  373): pcmWrite:260 failure: -1
+I/Capacitor/Console( 2795): File: https://localhost/probe.js - Line 4 - Msg: ESSAI VUE gravure
+W/BpBinder( 4276): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+W/ProcessState( 4276): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+I/hwservicemanager(  148): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+I/Gralloc4( 4276): mapper 4.x is not supported
+I/servicemanager(    0): Caller(pid=4276,uid=2000,sid=u:r:shell:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+D/InetDiagMessage(  553): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+D/InetDiagMessage(  553): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+D/InetDiagMessage(  553): Destroyed live tcp sockets for uids={10140} in 1ms
+D/InetDiagMessage(  553): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+D/InetDiagMessage(  553): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+D/InetDiagMessage(  553): Destroyed live tcp sockets for uids={20140} in 1ms
+D/BoundBrokerSvc( 1431): onUnbind: Intent { act=com.google.android.gms.audit.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+I/resolv  (  356):  SSL_connect returned -1 with mark 0xf0064
+W/resolv  (  356): SSL_connect ssl error =5, mark 0xf0064: Connection refused
+W/resolv  (  356): TLS Handshake failed
+W/resolv  (  356): query failed
+W/resolv  (  356): validateDnsTlsServer returned 0 for {10.0.2.3/}
+W/resolv  (  356): Validation failed
+D/AAudio  ( 2795): AAudioStream_requestStop(s#2) called
+D/AAudioStream( 2795): setState(s#2) from 4 to 9
+D/AudioTrack( 2795): stop(16): called with 1443520 frames delivered
+D/AAudioStream( 2795): setState(s#2) from 9 to 10
+D/audioserver(  422): logFgsApiEnd: FGS Logger Transaction failed, -129
+I/netd    (  356): tetherGetStats() -> {[]} <0.31ms>
+D/BoundBrokerSvc( 1183): onUnbind: Intent { act=com.google.android.gms.tapandpay.service.BIND dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+D/ActivityManager(  553): freezing 2281 com.google.android.apps.wallpaper
+D/InetDiagMessage(  553): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+D/InetDiagMessage(  553): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+D/InetDiagMessage(  553): Destroyed live tcp sockets for uids={10176} in 1ms
+D/BoundBrokerSvc( 1183): onUnbind: Intent { act=com.google.android.gms.phenotype.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+D/android.hardware.audio@7.1-impl.ranchu(  373): threadLoop: entering standby, frames: 1587392
+D/SliceBuilder( 1086): Creating slice for: com.android.settings.gestures.DoubleTapPowerPreferenceController
+D/OomAdjuster(  553): Not killing cached processes
+D/SliceBuilder( 1086): Creating slice for: com.android.settings.deviceinfo.hardwareinfo.DeviceModelPreferenceController
+D/SliceBuilder( 1086): Creating slice for: com.android.settings.notification.MediaVolumePreferenceController
+D/MediaVolumePreCtrl( 1086): The slice doesn't support end item
+W/ElapsedTimeUtils( 1086): getElapsedTime: sSuwFinishedTimeStamp is null
+D/SlicesIndexer( 1086): Slices already indexed - returning.
+D/SettingsSliceProvider( 1086): Built slice (content://com.android.settings.slices/action/gesture_double_tap_power) in: 1
+D/SettingsSliceProvider( 1086): content://com.android.settings.slices/action/gesture_double_tap_power loaded from cache
+D/VolumeSliceHelper( 1086): Unregistering uri broadcast relay: content://com.android.settings.slices/action/media_volume
+D/SettingsSliceProvider( 1086): Stopping background worker for: content://com.android.settings.slices/action/media_volume
+D/SliceBuilder( 1086): Creating slice for: com.android.settings.deviceinfo.firmwareversion.FirmwareVersionDetailPreferenceController
+D/SliceBuilder( 1086): Creating slice for: com.android.settings.notification.CallVolumePreferenceController
+D/VolumeSliceHelper( 1086): Unregistering uri broadcast relay: content://com.android.settings.slices/action/call_volume
+D/SliceBroadcastRelay( 1086): Unregistering uri broadcast relay: content://com.android.settings.slices/action/volume_slices
+D/ActivityManager(  553): freezing 3999 com.google.android.settings.intelligence
+D/InetDiagMessage(  553): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+D/InetDiagMessage(  553): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+D/InetDiagMessage(  553): Destroyed live tcp sockets for uids={10140} in 0ms
+I/netd    (  356): tetherGetStats() -> {[]} <0.93ms>
+W/IPCThreadState(  553): Sending oneway calls to frozen process.
+D/ActivityManager(  553): freezing 909 com.google.android.permissioncontroller
+D/InetDiagMessage(  553): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+D/InetDiagMessage(  553): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+D/InetDiagMessage(  553): Destroyed live tcp sockets for uids={10190} in 0ms
+D/ActivityManager(  553): freezing 1515 com.google.android.googlequicksearchbox:search
+D/ActivityManager(  553): freezing 3794 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+D/InetDiagMessage(  553): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+D/InetDiagMessage(  553): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+D/InetDiagMessage(  553): Destroyed live tcp sockets for uids={99001} in 1ms
+D/AAudio  ( 2795): AAudioStream_requestStop(s#2) called
+D/AAudio  ( 2795): AAudioStream_close(s#2) called ---------------
+D/AAudioStream( 2795): setState(s#2) from 10 to 11
+D/AAudioStream( 2795): setState(s#2) from 11 to 12
+D/AAudioStream( 2795): ~AudioStream(s#2) mPlayerBase strongCount = 2
+D/AAudio  ( 2795): AAudioStream_close(s#2) returned 0 ---------
+D/audioserver(  422): logFgsApiEnd: FGS Logger Transaction failed, -129
+I/GmscoreIpa( 1431): Starting mediastore instant index [CONTEXT service_id=255 ]
+D/BoundBrokerSvc( 1431): onUnbind: Intent { act=com.google.android.gms.auth.service.START pkg=com.google.android.gms }
+D/OomAdjuster(  553): Not killing cached processes
+D/BoundBrokerSvc( 1183): onUnbind: Intent { act=com.google.android.gms.scheduler.ACTION_PROXY_SCHEDULE dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentDirectBootAwareApiService }
+W/healthd (    0): battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+D/BoundBrokerSvc( 1183): onUnbind: Intent { act=com.google.android.gms.clearcut.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentDirectBootAwareApiService }
+D/EGL_emulation( 2795): app_time_stats: avg=8249.55ms min=864.77ms max=15634.33ms count=2
+D/OomAdjuster(  553): Not killing cached processes
+I/Capacitor/Console( 2795): File: https://localhost/probe.js - Line 4 - Msg: ESSAI OK planche : 16 noms
+I/resolv  (  356): GetAddrInfoHandler::run: {100 100 100 983140 10209 0}
+I/resolv  (  356): res_nmkquery: (QUERY, IN, A)
+I/resolv  (  356): res_nmkquery: (QUERY, IN, AAAA)
+I/resolv  (  356): resolv_cache_lookup: FOUND IN CACHE entry=0x76eb370c7b10
+I/resolv  (  356): doQuery: rcode=0, ancount=8, return value=177
+I/resolv  (  356): res_nsend: used send_dg 273 terrno: 0
+I/resolv  (  356): doQuery: rcode=0, ancount=8, return value=273
+W/IPCThreadState(  553): Sending oneway calls to frozen process.
+W/IPCThreadState(  553): Sending oneway calls to frozen process.
+W/IPCThreadState(  553): Sending oneway calls to frozen process.
+I/BugleRcsEngine( 3695): Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=61 ]
+I/ChimeraSrvcProxy( 1183): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+W/.gms.persistent( 1183): Large reply transaction of 1056768 bytes, interface descriptor , code 1
+I/BugleRcsEngine( 3695): handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[3e4b92f7-94a7]>Handler" thread_id=72 ]
+I/BugleRcsEngine( 3695): No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=72 ]
+D/EGL_emulation( 2795): app_time_stats: avg=7215.16ms min=7215.16ms max=7215.16ms count=1
+I/Choreographer( 2795): Skipped 60 frames!  The application may be doing too much work on its main thread.
+I/netd    (  356): tetherGetStats() -> {[]} <4.49ms>
+I/wpa_supplicant( 1598): wlan0: CTRL-EVENT-BEACON-LOSS 
+I/HWUI    ( 2795): Davey! duration=1216ms; Flags=0, FrameTimelineVsyncId=34408, IntendedVsync=139879767468, Vsync=139879767468, InputEventId=0, HandleInputStart=139879952650, AnimationStart=139879953296, PerformTraversalsStart=139880249510, DrawStart=139880306804, FrameDeadline=139896434134, FrameInterval=139879947289, FrameStartTime=16666666, SyncQueued=139880462460, SyncStart=139880482859, Issue
+I/Capacitor/Console( 2795): File: https://localhost/probe.js - Line 4 - Msg: ESSAI VUE planche
+W/BpBinder( 4290): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+W/ProcessState( 4290): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+D/EGL_emulation( 2795): app_time_stats: avg=1559.83ms min=1559.83ms max=1559.83ms count=1
+I/hwservicemanager(  148): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+I/servicemanager(    0): Caller(pid=4290,uid=2000,sid=u:r:shell:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+I/Gralloc4( 4290): mapper 4.x is not supported
+I/HWUI    ( 2795): Davey! duration=1581ms; Flags=0, FrameTimelineVsyncId=34506, IntendedVsync=140113100792, Vsync=140113100792, InputEventId=0, HandleInputStart=140113256028, AnimationStart=140113256589, PerformTraversalsStart=140113500913, DrawStart=140113717525, FrameDeadline=141129767418, FrameInterval=140113251976, FrameStartTime=16666666, SyncQueued=140114113727, SyncStart=141084773252, Issue
+W/IPCThreadState(  553): Sending oneway calls to frozen process.
+W/IPCThreadState(  553): Sending oneway calls to frozen process.
+W/IPCThreadState(  553): Sending oneway calls to frozen process.
+I/BugleRcsEngine( 3695): Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=61 ]
+I/ChimeraSrvcProxy( 1183): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+I/BugleRcsEngine( 3695): handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[3e4b92f7-94a7]>Handler" thread_id=72 ]
+W/.gms.persistent( 1183): Large reply transaction of 1056768 bytes, interface descriptor , code 1
+I/BugleRcsEngine( 3695): No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=72 ]
+D/OomAdjuster(  553): Not killing cached processes
+D/FileUtils(  553): Rounded bytes from 4110737408 to 8000000000
+I/NetworkScheduler.Stats( 1183): Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService started execution. cause:4 exec_start_elapsed_seconds: 146 [CONTEXT service_id=218 ]
+W/TapAndPay( 1183): NfcAdapter is null while obtaining CardEmulation instance. [CONTEXT service_id=79 ]
+W/TapAndPay( 1183): java.lang.NullPointerException: NfcAdapter is null
+W/TapAndPay( 1183): 	at android.nfc.cardemulation.CardEmulation.getInstance(CardEmulation.java:170)
+W/TapAndPay( 1183): 	at dhwn.<init>(:com.google.android.gms@242335041@24.23.35 (190800-646585959):15)
+W/TapAndPay( 1183): 	at com.google.android.gms.tapandpay.hce.task.TapAndPayAidRegistrationTaskOperation.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):50)
+W/TapAndPay( 1183): 	at com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskChimeraService.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):32)
+W/TapAndPay( 1183): 	at bpjj.call(:com.google.android.gms@242335041@24.23.35 (190800-646585959):32)
+W/TapAndPay( 1183): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+W/TapAndPay( 1183): 	at angs.c(:com.google.android.gms@242335041@24.23.35 (190800-646585959):50)
+W/TapAndPay( 1183): 	at angs.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):76)
+W/TapAndPay( 1183): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/TapAndPay( 1183): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/TapAndPay( 1183): 	at anmg.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+W/TapAndPay( 1183): 	at java.lang.Thread.run(Thread.java:1012)
+I/NetworkScheduler.Stats( 1183): Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService finished executing. cause:4 result: 3 elapsed_millis: 8 uptime_millis: 8 exec_start_elapsed_seconds: 146 [CONTEXT service_id=218 ]
+I/NetworkScheduler.Stats( 1183): Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService started execution. cause:5 exec_start_elapsed_seconds: 146 [CONTEXT service_id=218 ]
+I/NetworkScheduler.Stats( 1183): Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService finished executing. cause:5 result: 1 elapsed_millis: 10 uptime_millis: 10 exec_start_elapsed_seconds: 146 [CONTEXT service_id=218 ]
+I/TelephonySpamChimeraSer( 1431): Running Telephony Spam Chimera Service [CONTEXT service_id=150 ]
+I/NetworkScheduler.Stats( 1183): Task com.google.android.gms/com.google.android.gms.telephonyspam.sync.SpamListSyncTaskService started execution. cause:5 exec_start_elapsed_seconds: 146 [CONTEXT service_id=218 ]
+I/NetworkScheduler.Stats( 1183): Task com.google.android.gms/com.google.android.gms.telephonyspam.sync.SpamListSyncTaskService finished executing. cause:5 result: 2 elapsed_millis: 7 uptime_millis: 7 exec_start_elapsed_seconds: 146 [CONTEXT service_id=218 ]
+W/.gms.persistent( 1183): ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/Velvet/Velvet.apk' with 1 weak references
+D/ActivityManager(  553): sync unfroze 3016 com.android.dynsystem:dynsystem for 10
+D/ActivityManager(  553): sync unfroze 2985 com.android.dynsystem for 10
+D/ActivityManager(  553): sync unfroze 1629 com.android.keychain for 10
+D/ActivityManager(  553): sync unfroze 1916 com.android.localtransport for 10
+W/ndroid.settings( 1086): ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/DevicePersonalizationPrebuiltPixel2021-aiai_20240329.00_RC16/DevicePersonalizationPrebuiltPixel2021-aiai_20240329.00_RC16.apk' with 1 weak references
+W/ndroid.settings( 1086): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/GoogleTTS/GoogleTTS.apk' with 1 weak references
+W/ndroid.settings( 1086): ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk' with 1 weak references
+W/ndroid.settings( 1086): ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/AndroidAutoStubPrebuilt/AndroidAutoStubPrebuilt.apk' with 1 weak references
+W/ndroid.settings( 1086): ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/WellbeingPrebuilt/WellbeingPrebuilt.apk' with 1 weak references
+W/ndroid.settings( 1086): ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/SafetyHubPrebuilt/SafetyHubPrebuilt.apk' with 1 weak references
+W/ndroid.settings( 1086): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~imR9R6cmgyIaQ_FJTO9RGg==/fr.anatomiamd.atlas--7w4MN1k2VT99sga3cdi4g==/base.apk' with 1 weak references
+W/ndroid.settings( 1086): ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.extservices/priv-app/GoogleExtServices@350820300/GoogleExtServices.apk' with 1 weak references
+I/BistoHotwordHelper( 1422): (REDACTED) getHotwordActive::active query: %s, watch: %s, devices connected: %s
+D/OomAdjuster(  553): Not killing cached processes
+I/IPCThreadState( 1401): oneway function results for code 2 on binder at 0x7554cfdf9ac0 will be dropped but finished with status UNKNOWN_TRANSACTION
+I/netd    (  356): tetherGetStats() -> {[]} <0.33ms>
+D/Capacitor( 2795): Handling local request: https://localhost/voice/q8511mrqif.opus?v=1
+I/AAudio  ( 2795): AAudioStreamBuilder_openStream() called ----------------------------------------
+I/AudioStreamBuilder( 2795): rate   =  48000, channels  = 1, channelMask = 0x80000001, format   = 5, sharing = SH, dir = OUTPUT
+I/AudioStreamBuilder( 2795): device =      0, sessionId = -1, perfMode = 11, callback: ON with frames = 4360
+I/AudioStreamBuilder( 2795): usage  =      1, contentType = 0, inputPreset = 0, allowedCapturePolicy = 0
+I/AudioStreamBuilder( 2795): privacy sensitive = false, opPackageName = (null), attributionTag = (null)
+D/AudioStreamBuilder( 2795): build() MMAP not used because AAUDIO_PERFORMANCE_MODE_LOW_LATENCY not requested.
+D/natomiamd.atlas( 2795): PlayerBase::PlayerBase()
+D/AudioStreamTrack( 2795): open(), request notificationFrames = 0, frameCount = 0
+W/AudioFlinger(  422): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000002)
+D/AudioFlinger(  422): Client defaulted notificationFrames to 2180 for frameCount 4360
+D/AudioStreamTrack( 2795): open() flags changed from 0x00000008 to 0x00000000
+D/AudioStreamTrack( 2795): open() perfMode changed from 11 to 10
+D/AAudioStream( 2795): setState(s#3) from 0 to 2
+I/AAudio  ( 2795): AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#3 ----------------
+D/AAudio  ( 2795): AAudioStream_requestStart(s#3) called --------------
+D/AAudioStream( 2795): setState(s#3) from 2 to 3
+D/audioserver(  422): logFgsApiBegin: FGS Logger Transaction failed, -129
+D/AAudio  ( 2795): AAudioStream_requestStart(s#3) returned 0 ---------
+D/AAudioStream( 2795): setState(s#3) from 3 to 4
+D/AudioStreamLegacy( 2795): onAudioDeviceUpdate(deviceId = 2)
+D/AudioFlinger(  422): mixer(0x724ad91288e0) throttle end: throttle time(33)
+D/EGL_emulation( 2795): app_time_stats: avg=15753.71ms min=15753.71ms max=15753.71ms count=1
+I/MediaFocusControl(  553): requestAudioFocus() from uid/pid 10209/2795 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@300d05dorg.chromium.content.browser.AudioFocusDelegate@bc33dd2 callingPack=fr.anatomiamd.atlas req=1 flags=0x0 sdk=37
+I/AS.FadeOutManager(  553): unfadeOutUid() uid:10209
+I/Choreographer( 2795): Skipped 45 frames!  The application may be doing too much work on its main thread.
+I/HWUI    ( 2795): Davey! duration=818ms; Flags=0, FrameTimelineVsyncId=41284, IntendedVsync=157579766760, Vsync=157579766760, InputEventId=0, HandleInputStart=157579974024, AnimationStart=157579974674, PerformTraversalsStart=157581324566, DrawStart=157581386704, FrameDeadline=157596433426, FrameInterval=157579968478, FrameStartTime=16666666, SyncQueued=157581554358, SyncStart=157581580309, IssueD
+I/HWUI    ( 2795): Davey! duration=929ms; Flags=0, FrameTimelineVsyncId=41312, IntendedVsync=157646433424, Vsync=158396433394, InputEventId=0, HandleInputStart=158406049152, AnimationStart=158406050178, PerformTraversalsStart=158407437536, DrawStart=158407486378, FrameDeadline=158546433388, FrameInterval=158405835003, FrameStartTime=16666666, SyncQueued=158407633048, SyncStart=158514832254, IssueD
+D/OomAdjuster(  553): Not killing cached processes
+D/InetDiagMessage(  553): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+D/InetDiagMessage(  553): Destroyed 1 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+D/InetDiagMessage(  553): Destroyed live tcp sockets for uids={10130} in 1ms
+D/InetDiagMessage(  553): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+D/InetDiagMessage(  553): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+D/InetDiagMessage(  553): Destroyed live tcp sockets for uids={20130} in 0ms
+D/BoundBrokerSvc( 1431): onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+I/Capacitor/Console( 2795): File: https://localhost/probe.js - Line 4 - Msg: ESSAI OK animation : coude
+I/Capacitor/Console( 2795): File: https://localhost/probe.js - Line 4 - Msg: ESSAI VUE animation
+W/BpBinder( 4303): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+W/ProcessState( 4303): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+I/hwservicemanager(  148): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+I/Gralloc4( 4303): mapper 4.x is not supported
+I/servicemanager(    0): Caller(pid=4303,uid=2000,sid=u:r:shell:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+W/IPCThreadState(  553): Sending oneway calls to frozen process.
+W/IPCThreadState(  553): Sending oneway calls to frozen process.
+W/IPCThreadState(  553): Sending oneway calls to frozen process.
+I/BugleRcsEngine( 3695): handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[3e4b92f7-94a7]>Handler" thread_id=72 ]
+I/BugleRcsEngine( 3695): Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=61 ]
+I/ChimeraSrvcProxy( 1183): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+W/.gms.persistent( 1183): Large reply transaction of 1056768 bytes, interface descriptor , code 1
+I/BugleRcsEngine( 3695): No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=72 ]
+I/MediaFocusControl(  553): abandonAudioFocus() from uid/pid 10209/2795 clientId=android.media.AudioManager@300d05dorg.chromium.content.browser.AudioFocusDelegate@bc33dd2
+D/ActivityManager(  553): freezing 1895 com.google.android.as.oss
+D/InetDiagMessage(  553): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+D/InetDiagMessage(  553): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+D/InetDiagMessage(  553): Destroyed live tcp sockets for uids={10130} in 3ms
+D/EGL_emulation( 2795): app_time_stats: avg=2044.94ms min=116.35ms max=7775.30ms count=4
+W/IPCThreadState(  553): Sending oneway calls to frozen process.
+W/IPCThreadState(  553): Sending oneway calls to frozen process.
+W/IPCThreadState(  553): Sending oneway calls to frozen process.
+I/ChimeraSrvcProxy( 1183): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+W/.gms.persistent( 1183): Large reply transaction of 1056768 bytes, interface descriptor , code 1
+I/BugleRcsEngine( 3695): handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[3e4b92f7-94a7]>Handler" thread_id=72 ]
+I/BugleRcsEngine( 3695): Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=61 ]
+I/BugleRcsEngine( 3695): No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=72 ]
+D/ActivityManager(  553): freezing 1086 com.android.settings
+D/ActivityManager(  553): freezing 3016 com.android.dynsystem:dynsystem
+D/ActivityManager(  553): freezing 2985 com.android.dynsystem
+D/ActivityManager(  553): freezing 1629 com.android.keychain
+D/ActivityManager(  553): freezing 1916 com.android.localtransport
+D/OomAdjuster(  553): Not killing cached processes
+I/netd    (  356): tetherGetStats() -> {[]} <0.33ms>
+D/AAudio  ( 2795): AAudioStream_requestStop(s#3) called
+D/AAudioStream( 2795): setState(s#3) from 4 to 9
+D/AudioTrack( 2795): stop(17): called with 909060 frames delivered
+D/AAudioStream( 2795): setState(s#3) from 9 to 10
+D/audioserver(  422): logFgsApiEnd: FGS Logger Transaction failed, -129
+I/AiAiEcho( 1401): Predicting[0]:  [CONTEXT sampling_count=5 ]
+I/AiAiEcho( 1401): EchoTargets: 
+I/AiAiEcho( 1401): Filtered by AiAi flag check: 
+I/AiAiEcho( 1401): [CONTEXT ratelimit_period="10 SECONDS" ]
+I/AiAiEcho( 1401): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+I/AiAiEcho( 1401): #remoteViewsTwiddler: feature disabled.
+I/AiAiEcho( 1401): Predicting[0]:  [CONTEXT sampling_count=5 ]
+I/AiAiEcho( 1401): EchoTargets: 
+I/AiAiEcho( 1401): Filtered by AiAi flag check: 
+I/AiAiEcho( 1401): [CONTEXT ratelimit_period="10 SECONDS" ]
+I/AiAiEcho( 1401): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+I/AiAiEcho( 1401): #remoteViewsTwiddler: feature disabled.
+I/AiAiEcho( 1401): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+I/AiAiEcho( 1401): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+D/EGL_emulation(  907): app_time_stats: avg=29955.46ms min=33.27ms max=59877.65ms count=2
+W/PageIndicator(  907): Total number of pages invalid: 0. Assuming 1 page.
+I/Capacitor/Console( 2795): File: https://localhost/probe.js - Line 4 - Msg: ESSAI FIN 0
