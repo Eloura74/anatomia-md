@@ -87,6 +87,7 @@ test('sections pleines : la selection et le nombre de pieces coupees', async () 
   assert.equal(nightly, false);
 });
 test('maillages allégés : beaucoup moins de triangles en mouvement, tous à l’arrêt', async () => {
+  await run(async () => { for (let n = 0; n < 300 && !window.atlas.viewer.lightened; n++) await new Promise(d => setTimeout(d, 200)); });
   const [moving, still, whole] = await run(() => {
     const { viewer } = window.atlas, { info } = viewer.renderer;
     viewer.flight = null;

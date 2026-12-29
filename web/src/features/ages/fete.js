@@ -34,7 +34,8 @@ export function confetti() {
 // Les pieces pleines arrivent chacune de leur cote et se posent. Leur place finale n'est jamais changee.
 export function assemble() {
   const { viewer } = app;
-  if (calm.matches || viewer.loading) return;
+  // Sur un appareil lent, les pieces mettraient des secondes a se poser : elles sont deja en place.
+  if (calm.matches || viewer.loading || !viewer.quality) return;
   const box = viewer.visibleBox(i => !viewer.parts[i].ghost), middle = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3()).length();
   for (const item of viewer.parts) {
     if (!item || !item.mesh.visible || item.ghost || item.goal.lengthSq() > 0) continue;
@@ -42,6 +43,10 @@ export function assemble() {
     item.mesh.position.copy(item.offset);
   }
   viewer.invalidate();
+}
+// Un doigt pose pendant l'arrivee : tout se met en place aussitot, pour qu'il touche ce qu'il voit.
+export function settleNow() {
+  for (const item of app.viewer.parts) if (item && !item.offset.equals(item.goal)) { item.offset.copy(item.goal); item.mesh.position.copy(item.goal); }
 }
 
 // Le corps leve le bras droit et salue, une fois, a l'arrivee.
