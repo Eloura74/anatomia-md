@@ -1,7 +1,7 @@
 // Rendu « Lumiere » : enveloppe de verre bleu, organes et vaisseaux qui rayonnent. Chaque teinte designe un systeme.
 // Illustratif : l'eclat ne mesure rien, et les filaments sont un motif, pas une structure du modele.
 import * as THREE from 'three';
-import { EFFECT_PARS, wave } from './effects.js';
+import { EFFECT_PARS, FLEX, FLEX_PARS, wave } from './effects.js';
 
 // Par categorie (ordre de materials.js) : coeur et lisere de la couleur, fond, eclat du lisere, sa finesse, filaments.
 // solid : piece pleine ; sinon lumiere qui s'ajoute, comme du verre.
@@ -27,12 +27,13 @@ const LIGHTS = [
 const VERTEX = /* glsl */`
 #include <clipping_planes_pars_vertex>
 #include <skinning_pars_vertex>
-varying vec3 vNormalView; varying vec3 vView; varying vec3 vWorld; varying vec3 vObject;
+varying vec3 vNormalView; varying vec3 vView; varying vec3 vWorld; varying vec3 vObject; ${FLEX_PARS}
 void main() {
   vec3 objectNormal = normal;
   #include <skinbase_vertex>
   #include <skinnormal_vertex>
   #include <begin_vertex>
+  ${FLEX}
   #include <skinning_vertex>
   vObject = position;
   vWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;
@@ -77,7 +78,7 @@ void main() {
   color += mix(uRim, vec3(1.0, 0.9, 0.75), 0.5) * flowWave(vObject) * 0.35 * step(0.02, uBase);
   // Onde de pouls : un front part du coeur a chaque battement.
   float front = exp(-pow((distance(vObject, uFlowOrigin) - uBeat * uBeatSpeed) * 17.0, 2.0)) * uLive * uFlowLive;
-  color += vec3(1.0, 0.62, 0.30) * front * 1.1;
+  color += vec3(1.0, 0.62, 0.30) * front * 0.7; // au-dela, le halo blanchit tout le thorax a chaque battement
   color *= 1.0 + uOwn * uLive * 0.4 * exp(-pow((uBeat - 0.03) * 9.0, 2.0));
   color += vec3(0.5, 0.85, 1.0) * exp(-pow(clamp((vWorld.y - uReveal) * uBand * 0.05, -20.0, 20.0), 2.0)) * 0.8;
   color = mix(color, vec3(1.0, 0.80, 0.45) * (0.22 + 1.1 * rim), uSelected);
@@ -101,7 +102,7 @@ export function lumenMaterial(item, cat, { ghost, shared, planes, fade, crowd })
       uCore: color(look.core), uRim: color(look.rim), uBase: { value: ghost && !skin ? 0 : look.base }, uEdge: { value: look.edge },
       uSharp: { value: look.sharp }, uWeb: { value: ghost ? 0 : look.web }, uOwn: { value: look.own && !ghost ? 1 : 0 },
       uPower: skin ? { value: 1 } : ghost ? { value: 0.3 } : crowd, uFade: skin ? { value: 1 } : fade,
-      uSelected: state.uSelected, uHover: state.uHover, uGlow: state.uGlow, uFlow: state.uFlow, uAlpha: state.uAlpha,
+      uSelected: state.uSelected, uHover: state.uHover, uGlow: state.uGlow, uFlow: state.uFlow, uAlpha: state.uAlpha, uFlex: state.uFlex, uBelly: state.uBelly,
       uFlowLive: { value: cat === 5 ? 1 : 0 }, ...shared, ...wave,
     },
     transparent: !solid, depthWrite: !!solid, side: solid ? THREE.DoubleSide : THREE.FrontSide,

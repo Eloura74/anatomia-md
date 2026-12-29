@@ -1,8 +1,8 @@
 ; Mondes et jeux du primaire. Redige par une IA, a faire relire par un enseignant.
 ; T id | nom du bouton | phrase d'accueil | animations
 T corps | Tout le corps | Bonjour ! Touche une partie du corps, et je te dis à quoi elle sert. | voyage ; vivant
-T os | Mes os | Voici ton squelette. Il te tient debout. Touche un os ! | marche ; hanche ; avantbras ; cou
-T muscles | Mes muscles | Les muscles tirent sur les os pour te faire bouger. Touche un muscle ! | course ; saut ; coude ; genou ; epaule
+T os | Mes os | Voici ton squelette. Il te tient debout. Touche un os ! | marche ; coude ; genou ; cou
+T muscles | Mes muscles | Les muscles tirent sur les os pour te faire bouger. Touche un muscle ! | course ; saut ; tir ; escalier ; accroupi
 T coeur | Mon cœur | Le cœur pousse le sang partout dans ton corps. Touche le cœur ou un tuyau ! | coeur ; circulation ; pouls
 T respirer | Je respire | Prends une grande inspiration ! L'air descend dans tes poumons. | respiration
 T manger | Je mange | Voici le chemin de ce que tu manges. Touche l'estomac ! | digestion ; urine

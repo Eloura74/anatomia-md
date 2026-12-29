@@ -1,6 +1,6 @@
 // Materiaux du rendu classique : surfaces anatomiques et verre translucide.
 import * as THREE from 'three';
-import { EFFECT_PARS, partUniforms, wave } from './effects.js';
+import { EFFECT_PARS, FLEX, FLEX_PARS, partUniforms, wave } from './effects.js';
 
 // Qualite Ultra : relief fin, humidite et lumiere diffusee dans les tissus. Un effet visuel, pas un detail anatomique du modele.
 // uInk : rendu « Gravure », uInkScale : taille des traits, en pixels.
@@ -291,8 +291,8 @@ export function decorate(material, look, axis, extra) {
   material.onBeforeCompile = shader => {
     Object.assign(shader.uniforms, uniforms, wave, tissue);
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nvarying vec3 vObject;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObject = position;');
+      .replace('#include <common>', '#include <common>\nvarying vec3 vObject; ' + FLEX_PARS)
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObject = position; ' + FLEX);
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', '#include <common>\n' + SURFACE_PARS + RELIEF_PARS + MARK_PARS + EFFECT_PARS + INK_PARS)
       .replace('#include <clipping_planes_fragment>', DISSOLVE)
