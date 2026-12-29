@@ -11,7 +11,7 @@ import { answer } from '../ask/answer.js';
 import { onPhysiologyEnd, startPhysiology } from '../physiology/player.js';
 import { quiz } from '../quiz.js';
 import { canSpeak, hush, narrate, setSound, soundOn } from '../speech.js';
-import { assemble, stopWave, waveHello } from './fete.js';
+import { assemble, settleNow, stopWave, waveHello } from './fete.js';
 import { icon, mascot } from './icons.js';
 import { openAlbum } from './carnet.js';
 import { bindGames, leaveGame, openGames, playing } from './jeux.js';
@@ -148,7 +148,7 @@ export function bindKid(concepts) {
   kid.append(worlds, tools, box);
   document.body.append(kid);
   document.body.classList.add('child');
-  app.viewer.canvas.addEventListener('pointerdown', stopWave, true);
+  app.viewer.canvas.addEventListener('pointerdown', () => { stopWave(); if (!playing()) settleNow(); }, true);
   // La vue occupe la place laissee par les boutons et la bulle.
   app.viewer.margin = 1.14;
   window.dispatchEvent(new Event('resize'));
