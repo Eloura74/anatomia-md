@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anatomia MD, l'anatomie en 3D du primaire à l'université</title>
+<meta name="description" content="Un corps humain complet en 3D, qui marche, respire et bat. Quatre écrans, un par niveau, du primaire à l'université.">
+<meta name="robots" content="noindex">
+<style>
+  :root { --ink: #eaf3f7; --muted: #a3b6c3; --line: rgba(170,205,225,.2); --teal: #4fd8c4; --amber: #ffa04a; --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #000206; color: var(--ink); font: 18px/1.6 "Segoe UI", system-ui, sans-serif; }
+  a { color: inherit; } img, video { display: block; width: 100%; height: auto; }
+  .wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.08; margin: 0; text-wrap: balance; }
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; font-size: 16px; } .top b { font: 400 22px var(--serif); }
+  /* Le coureur traverse l'ouverture : il est le premier argument. */
+  .hero { position: relative; display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; min-height: min(760px, 88vh); }
+  .hero h1 { font-size: clamp(42px, 6.4vw, 88px); letter-spacing: -.015em; } .hero p { font-size: clamp(18px, 1.7vw, 22px); color: var(--muted); max-width: 32rem; margin: 22px 0 30px; }
+  .hero video { mix-blend-mode: screen; -webkit-mask: radial-gradient(ellipse 62% 66% at 50% 50%, #000 62%, transparent); mask: radial-gradient(ellipse 62% 66% at 50% 50%, #000 62%, transparent); }
+  .go { display: flex; flex-wrap: wrap; gap: 12px; } .go a { padding: 13px 22px; border-radius: 10px; text-decoration: none; font-weight: 600; border: 1px solid var(--line); } .go a:first-child { background: var(--teal); color: #03201c; border-color: var(--teal); } a:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+  .ages { padding: 70px 0 20px; } .ages > h2, .plain h2 { font-size: clamp(32px, 4.2vw, 54px); max-width: 20ch; }
+  .age { display: grid; grid-template-columns: 5fr 8fr; gap: clamp(24px, 4vw, 64px); align-items: center; padding: 56px 0; border-bottom: 1px solid var(--line); } .age h3 { font-size: clamp(28px, 3vw, 40px); margin-bottom: 12px; } .age p { margin: 0 0 12px; color: var(--muted); } .age img { border-radius: 10px; border: 1px solid var(--line); }
+  .plain { padding: 80px 0 0; } .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px 48px; margin: 28px 0 0; padding: 0; list-style: none; } .cols li { padding: 14px 0; border-top: 1px solid var(--line); color: var(--muted); } .cols b { display: block; color: var(--ink); font-weight: 600; }
+  .todo { background: #ffe9a8; color: #3c2d00; padding: 0 .35em; border-radius: 4px; }
+  footer { margin-top: 90px; padding: 34px 0 60px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); } footer p { max-width: 76ch; }
+  @media (max-width: 820px) { .hero { grid-template-columns: 1fr; padding-bottom: 30px; } .hero video { order: -1; max-height: 58vh; object-fit: contain; } .age { grid-template-columns: 1fr; padding: 40px 0; } }
+  @media print { body { background: #fff; color: #111; } .age p, .cols li, .hero p, footer { color: #333; } .hero { min-height: 0; } video { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><b>Anatomia MD</b><a href="./">Ouvrir l'application</a></div>
+  <header class="hero">
+    <div>
+      <h1>L'anatomie qui se lève et qui court</h1>
+      <p>Un corps humain complet en 3D. On le tourne, on l'ouvre, on le regarde marcher, respirer et battre. Du primaire à l'université, chacun a son écran.</p>
+      <div class="go"><a href="./#vitrine">Lancer la démonstration</a><a href="./">Essayer librement</a></div>
+    </div>
+    <video src="presentation/course.mp4" poster="presentation/course.webp" width="880" height="700" autoplay muted loop playsinline aria-label="Le corps en train de courir, les muscles actifs s'allument"></video>
+  </header>
+
+  <section class="ages">
+    <h2>Quatre niveaux, quatre façons d'apprendre</h2>
+    <article class="age"><div><h3>Primaire</h3><p>Sept mondes à toucher, une bulle qui parle, quatre jeux et un carnet d'explorateur à remplir.</p><p>L'enfant n'a rien à lire pour commencer : il touche, on lui explique.</p></div><img src="presentation/primaire.webp" width="1180" height="740" loading="lazy" alt="Jeu du primaire : ranger les organes à leur place dans le squelette"></article>
+    <article class="age"><div><h3>Collège</h3><p>Des enquêtes : une hypothèse, trois indices à observer sur le modèle, une conclusion à compléter.</p><p>Un laboratoire de l'effort et des schémas 3D à légender.</p></div><img src="presentation/college.webp" width="1180" height="740" loading="lazy" alt="Laboratoire de l'effort : le cœur et les poumons suivent l'intensité choisie"></article>
+    <article class="age"><div><h3>Lycée</h3><p>Quatre expériences à mener et à exploiter : réflexe rotulien, glycémie, sarcomère, débit cardiaque.</p><p>Leurs thèmes viennent du programme de SVT de terminale, enseignement de spécialité.</p></div><img src="presentation/lycee.webp" width="1180" height="740" loading="lazy" alt="Réflexe rotulien : le marteau, le trajet du message nerveux et la réponse du muscle"></article>
+    <article class="age"><div><h3>Université</h3><p>934 structures masculines, 1 010 féminines, quinze organes détaillés, coupes, sonde, dissection.</p><p>Onze cas cliniques animés, des examens notés, des cours à composer et à projeter.</p></div><img src="presentation/universite.webp" width="1180" height="740" loading="lazy" alt="Cas clinique : infarctus du myocarde, artère coronaire bouchée"></article>
+  </section>
+
+  <section class="plain">
+    <h2>Pensé pour une salle de classe</h2>
+    <ul class="cols">
+      <li><b>Sans Internet</b>L'application Windows et l'application Android contiennent tout : modèles, textes et voix.</li>
+      <li><b>Sans compte élève</b>Rien à créer. Progression et notes restent sur l'appareil.</li>
+      <li><b>Niveau verrouillable</b>L'enseignant choisit le niveau et le protège par un code.</li>
+      <li><b>Lu à voix haute</b>Fiches, animations et jeux ont une voix enregistrée (synthèse vocale).</li>
+      <li><b>À projeter</b>Mode amphi, planches à imprimer, export vidéo des animations de cas et de voyages.</li>
+      <li><b>En classe</b>L'écran du professeur suivi sur les téléphones, questions en direct, examens.</li>
+    </ul>
+  </section>
+
+  <section class="plain">
+    <h2>Ce qu'il faut savoir avant de choisir</h2>
+    <ul class="cols">
+      <li><b>Relecture</b>Les textes sont rédigés avec une IA à partir de sources citées. Ils n'ont pas encore été relus par un professionnel de santé ni par un enseignant.</li>
+      <li><b>Usage</b>Outil pédagogique. Il ne sert ni au diagnostic, ni au traitement, ni à préparer un geste.</li>
+      <li><b>Animations</b>Durées, amplitudes et trajets sont simplifiés pour être lisibles.</li>
+      <li><b>Corps féminin</b>Assemblé de trois sources, partiel : muscles du haut du corps absents.</li>
+    </ul>
+  </section>
+
+  <section class="plain">
+    <h2>Organiser un essai</h2>
+    <p><span class="todo">[à compléter : nom, adresse e-mail, téléphone]</span></p>
+  </section>
+
+  <footer>
+    <p>Modèles : BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japon ; Human Reference Atlas (HuBMAP, NIH), CC BY 4.0. Images et film de cette page tirés de l'application, sous CC BY-SA 2.1 Japon.</p>
+    <p><a href="mentions.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="licences.txt">Licences</a></p>
+  </footer>
+</div>
+</body>
+</html>
