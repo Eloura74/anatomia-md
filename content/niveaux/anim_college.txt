@@ -173,3 +173,19 @@ Les bronches se rouvrent | Le médicament inhalé détend les muscles des bronch
 ? Que se passe-t-il dans les bronches pendant une crise ? | Elles se resserrent | Elles se remplissent de sang | Elles s'allongent | 2.8 | Leurs muscles se contractent et leur paroi gonfle.
 ? Que fait le médicament inhalé ? | Il détend les muscles des bronches | Il nettoie l'estomac | Il ralentit la digestion | 4.8 | Les bronches se rouvrent en quelques minutes.
 ? Qu'est-ce qui peut déclencher une crise ? | Le pollen | Boire de l'eau | Écouter de la musique | 1.8 | Chez une personne asthmatique, les bronches réagissent trop fort au pollen.
+@marche | La marche
+Le talon se pose | Le talon touche le sol. Les muscles de l'avant de la jambe retiennent le pied, ceux de la cuisse retiennent le genou.
+Sur une seule jambe | L'autre pied se lève. Les muscles fessiers empêchent le bassin de basculer.
+La poussée | Le mollet se contracte : le talon se soulève et le corps avance.
+La jambe passe | Les muscles de la hanche tirent la cuisse vers l'avant. La pointe du pied se relève.
+Le freinage | Les muscles de l'arrière de la cuisse ralentissent la jambe avant le pas suivant.
+@course | La course
+La réception | Le pied porte tout le poids du corps. Le genou plie et les muscles amortissent.
+La poussée | La hanche, le genou et la cheville s'étendent en même temps.
+En l'air | Les deux pieds ont quitté le sol. Cela n'arrive jamais pendant la marche.
+Le retour | Le genou se plie beaucoup et la jambe revient plus vite vers l'avant.
+@saut | Le saut
+L'élan | Les articulations plient. Les muscles de la cuisse, des fesses et du mollet retiennent le corps.
+L'impulsion | Ces mêmes muscles se raccourcissent d'un coup et projettent le corps vers le haut.
+En l'air | Le corps monte, ralentit, puis redescend.
+La réception | Les genoux plient : les muscles freinent la descente et amortissent le choc.

@@ -46,6 +46,28 @@ rectum | Élimination | La défécation élimine les matières non digérées.
 = OpenStax, Anatomy and Physiology 2e, §19.3 et §22.3
 > https://openstax.org/books/anatomy-and-physiology-2e/pages/19-3-cardiac-cycle
 ensemble | Cœur et poumons ensemble | Le cœur se contracte et chasse le sang pendant que le diaphragme et les côtes font entrer puis sortir l'air. Les deux rythmes sont distincts : le cœur bat plusieurs fois pendant une seule respiration.
+@marche | La marche
+= D. Thompson, Université d'Oklahoma, « Muscle activity during the gait cycle » ; AAPM&R Knowledge NOW, « Biomechanics of normal gait »
+> https://now.aapmr.org/biomechanics-normal-gait/
+appui | Le talon se pose | Le tibial antérieur retient le pied pour qu'il ne claque pas au sol. Le quadriceps freine la flexion du genou, et les fessiers tiennent la hanche.
+portant | Sur une seule jambe | L'autre pied quitte le sol. Le moyen et le petit fessier empêchent le bassin de tomber du côté levé. Le mollet retient l'avancée du tibia au-dessus du pied.
+poussee | La poussée | Le talon se soulève, puis le mollet pousse le corps vers l'avant. L'ilio-psoas commence à tirer la cuisse. Environ 60 % du cycle se passe avec le pied au sol.
+passage | La jambe passe | Les fléchisseurs de la hanche lancent la cuisse. Le tibial antérieur relève la pointe du pied, qui passe au ras du sol.
+freinage | Avant le pas suivant | Les ischio-jambiers freinent la jambe qui s'étend, pour que le talon se pose en douceur.
+@course | La course
+= Mann et Hagy, « Biomechanics of walking, running, and sprinting », 1980 (résumé) ; Physiopedia, « Running Biomechanics »
+> https://pubmed.ncbi.nlm.nih.gov/7416353/
+reception | La réception | Le pied porte tout le poids. Le genou plie davantage que pendant la marche, et le quadriceps, les fessiers et le mollet amortissent.
+poussee | La poussée | La hanche, le genou et la cheville s'étendent ensemble. Le pied quitte le sol avant la moitié du cycle.
+suspension | En l'air | Les deux pieds ont quitté le sol. Cet instant n'existe pas dans la marche, où un pied au moins touche toujours terre.
+retour | Le retour de la jambe | Le genou se plie beaucoup, ce qui rapproche le pied du corps, et la jambe revient plus vite vers l'avant.
+@saut | Le saut
+= OpenStax, Anatomy and Physiology 2e, chapitre 11 (muscles du membre inférieur)
+> https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs
+elan | L'élan | Les hanches, les genoux et les chevilles plient. Le quadriceps, le grand fessier et le mollet retiennent la descente.
+impulsion | L'impulsion | Les mêmes muscles se raccourcissent et étendent d'un coup la hanche, le genou et la cheville. Les bras montent avec le corps.
+vol | En l'air | Plus rien ne pousse : le corps ralentit, puis redescend. Les muscles se préparent à la réception.
+arrivee | La réception | Les genoux et les hanches plient de nouveau. Les muscles s'allongent en freinant et amortissent le choc.
 @coude | Mouvement du coude
 = OpenStax, Anatomy and Physiology 2e, chapitre 11 (muscles du membre supérieur), et fiches musculaires
 > https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-muscles-of-the-pectoral-girdle-and-upper-limbs

@@ -112,3 +112,31 @@ body.working :is(#systems, #info, #views, #compass, #home-tabs) { display: none 
   body.working #physio { top: 60px; right: 8px; left: 8px; width: auto; max-height: 18dvh; padding: 8px 12px; } body.working #physio :is(#physio-legend, .meta, #physio-trace-box, .row, #physio-steps) { display: none; }
 }
 #schema-marks .behind { border-style: dashed; }
+.lab-line { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; font-size: 13px; } .lab-line small { color: var(--muted); } .lab-line input { grid-column: 1 / 3; width: 100%; }
+#lab-here .row { display: flex; flex-wrap: wrap; gap: 6px; } #sarcomere-view { width: 100%; height: 170px; } #lab-here .seg { flex-wrap: wrap; }
+.measures { display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; margin: 0; font-size: 13px; font-variant-numeric: tabular-nums; } .measures dd { margin: 0; font-weight: 600; }
+#lab-quiz ul { margin: 4px 0 0; padding-left: 18px; }
+
+/* Choix du public, a l'ouverture. */
+#intro-level { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+#intro-level button { display: grid; gap: 2px; text-align: left; padding: 11px 14px; align-content: start; } #intro-level b { font: 400 18px var(--serif); } #intro-level small { color: var(--muted); line-height: 1.35; } #intro-level .on { border-color: var(--accent); background: var(--tint); }
+@media (max-width: 480px) { #intro-level { grid-template-columns: 1fr; } }
+
+/* Vitrine : plein ecran, une phrase a la fois. */
+body.vitrine :is(#cahier, #kid, #top, #dock, #systems, #info, #views, #compass, #physio, #labels, #lines, #scene-notes, #scene-map, #physio-resume, #toast, #gpu-pill, #legal, #prefs, #review-pill, #streaming) { display: none !important; }
+body.vitrine #view { cursor: none; }
+#vitrine { position: fixed; inset: 0; z-index: 30; pointer-events: none; color: #fff; }
+#vitrine::before { content: ""; position: absolute; inset: auto 0 0; height: 46%; background: linear-gradient(transparent, rgba(2,6,14,.78)); }
+#vitrine-words { position: absolute; left: clamp(20px, 5vw, 84px); bottom: clamp(84px, 13vh, 150px); max-width: min(760px, 90vw); opacity: 0; }
+#vitrine-words.in { animation: vitrine-in .9s cubic-bezier(.2,.7,.2,1) forwards; } @keyframes vitrine-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+#vitrine h2 { font: 400 clamp(32px, 5.2vw, 76px)/1.05 var(--serif); letter-spacing: -.01em; color: #fff; margin: 0 0 12px; } #vitrine-text { font-size: clamp(17px, 1.7vw, 25px); line-height: 1.4; color: rgba(255,255,255,.84); margin: 0; }
+#vitrine-bar { position: absolute; left: clamp(20px, 5vw, 84px); right: clamp(20px, 5vw, 84px); bottom: 54px; display: flex; gap: 6px; } #vitrine-bar i { flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,.22); overflow: hidden; } #vitrine-bar .past { background: rgba(255,255,255,.7); }
+#vitrine-bar .now::before { content: ""; display: block; height: 100%; background: #fff; transform-origin: 0 0; animation: vitrine-bar var(--length) linear forwards; } @keyframes vitrine-bar { from { transform: scaleX(0); } }
+#vitrine-note { position: absolute; left: clamp(20px, 5vw, 84px); bottom: 24px; margin: 0; font-size: 13px; color: rgba(255,255,255,.62); }
+@media (prefers-reduced-motion: reduce) { #vitrine-words.in { animation: none; opacity: 1; } }
+#confetti { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 40; pointer-events: none; }
+#osselet.joy { animation: joy .45s 4 cubic-bezier(.3,0,.5,1); transform-origin: 50% 100%; } @keyframes joy { 40% { transform: translateY(-16px) scale(1.04, .98) rotate(-4deg); } 70% { transform: none; } 85% { transform: scale(1.08, .92); } }
+#kid-worlds button { transition: transform .18s, background .18s, color .18s; } #kid-worlds button:hover { transform: translateX(3px); } #kid-worlds button:active { transform: scale(.95); }
+#kid-worlds [aria-pressed="true"] .pic { animation: hop .5s; } @keyframes hop { 45% { transform: translateY(-6px) scale(1.12); } }
+#kid-game .go { background: var(--world); color: #fff; border: 0; }
+@media (max-width: 860px) { #vitrine-bar { bottom: 78px; } #vitrine-note { right: 20px; font-size: 11px; line-height: 1.35; } #vitrine-words { bottom: 104px; } }

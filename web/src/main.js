@@ -10,11 +10,13 @@ import { buildConcepts, conceptOfPart, concepts } from './body/concepts.js';
 import { refresh } from './body/visibility.js';
 import { bindSystems, preset } from './body/systems.js';
 import { names } from './core/text.js';
-import { applyLevel, child, level, school } from './core/level.js';
+import { active, applyLevel, child, level } from './core/level.js';
 import { bindKid, enter, greet } from './features/ages/enfant.js';
 import { gameState, startGame } from './features/ages/jeux.js';
-import { bindTeen, labState, openInquiry, openLab, openSchema } from './features/ages/college.js';
+import { bindTeen, labState, openInquiry, openLab, openBench, openSchema } from './features/ages/college.js';
 import { bindLevel } from './features/level.js';
+import { waveHello } from './features/ages/fete.js';
+import { bindVitrine, showing, startVitrine, stopVitrine } from './features/vitrine.js';
 import { bindBackup } from './features/backup.js';
 import { bindSheet, showSheet, choose, isolate, reset } from './body/selection.js';
 import { bindSearch } from './body/search.js';
@@ -141,8 +143,9 @@ function bindUi() {
   bindMinute();
   bindBackup();
   bindLevel();
+  bindVitrine();
   if (child) bindKid(concepts);
-  else if (school) bindTeen(concepts);
+  else if (active) bindTeen(concepts);
   $('btn-capture').onclick = capture;
   $('btn-help').onclick = () => $('help').showModal();
   $('btn-share').onclick = shareCurrentView;
@@ -232,13 +235,14 @@ async function main() {
   window.atlas = {
     state, viewer: app.viewer, concepts, choose, startTour, startQuiz, preset, PRESETS, refresh, isolate, reset, sliceState, slicePoint,
     studio: app.studio, setMode, quiz, account: app.account, prefs: app.prefs, startPhysiology, showNerve, ask, level, conceptOfPart, startTutorial, startCompare, compareState, runMinute, sceneNow, openPlate, meta: app.meta, startXR, xrSession,
-    enter, startGame, gameState, openInquiry, openLab, openSchema, labState,
+    enter, startGame, gameState, openInquiry, openLab, openSchema, openBench, labState, startVitrine, stopVitrine, showing, waveHello,
   };
 
   const inClass = bindClasse(); // seulement avec une adresse de classe
   const open = view => (view.m === 's' ? receiveLink(view.d) : restoreView(view));
   const view = readView(location.hash);
-  if (view) await open(view);
+  if (location.hash === '#vitrine' && !child) startVitrine();
+  else if (view) await open(view);
   else if (!inClass && !location.hash && !child) welcome();
   window.addEventListener('hashchange', () => { const next = readView(location.hash); if (next) open(next); });
 }

@@ -1,10 +1,12 @@
 // Niveau scolaire : memes modeles, autres textes. Le choix est lu au demarrage ; en changer recharge la page.
 import { baseName } from './text.js';
 
-export const LEVELS = { primaire: 'Primaire', college: 'Collège', universite: 'Lycée et université' };
+export const LEVELS = { primaire: 'Primaire', college: 'Collège', lycee: 'Lycée', universite: 'Université' };
 const stored = () => { try { return JSON.parse(localStorage.getItem('anatomia.prefs'))?.level; } catch { return null; } };
 export const level = LEVELS[stored()] ? stored() : 'universite';
-export const school = level !== 'universite';
+// Explications reecrites (primaire, college). Le lycee lit les fiches completes, avec ses propres laboratoires.
+export const school = level === 'primaire' || level === 'college';
+export const active = level === 'college' || level === 'lycee'; // activites a gauche de l'ecran
 export const child = level === 'primaire';
 
 // Jamais chargees en primaire : la peau (le modele est nu) et l'appareil genital.

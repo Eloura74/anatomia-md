@@ -11,6 +11,7 @@ import { answer } from '../ask/answer.js';
 import { onPhysiologyEnd, startPhysiology } from '../physiology/player.js';
 import { quiz } from '../quiz.js';
 import { canSpeak, hush, narrate, setSound, soundOn } from '../speech.js';
+import { assemble, stopWave, waveHello } from './fete.js';
 import { icon, mascot } from './icons.js';
 import { openAlbum } from './carnet.js';
 import { bindGames, leaveGame, openGames, playing } from './jeux.js';
@@ -46,6 +47,7 @@ export function show(id, instant) {
   const box = viewer.visibleBox(i => (keep || id === 'corps' ? !viewer.parts[i].ghost : true) && (!high || viewer.parts[i].box.min.y > high));
   if (keep) box.expandByScalar(0.05);
   viewer.flyTo(box, FRONT, instant);
+  if (!instant && id !== 'corps') assemble();
 }
 
 function say(texts, force) {
@@ -73,6 +75,7 @@ export function bubble({ title, text, more, films = [], back, quiet, say: extra 
 }
 
 export function enter(id, quiet) {
+  stopWave();
   leaveGame();
   leaveModes();
   world = id;
@@ -85,11 +88,12 @@ export function enter(id, quiet) {
   const { hello, animations } = play().worlds.find(w => w.id === id);
   bubble({ text: hello, films: animations, quiet });
 }
-async function film(id) { hush(); leaveGame(); await startPhysiology(id); }
+async function film(id) { hush(); stopWave(); leaveGame(); await startPhysiology(id); }
 
 let leaving = false;
 function meet(concept) {
   if (playing() || quiz.active || document.body.classList.contains('physiology') || state.tour) return;
+  stopWave();
   if (!concept) { if (!leaving && !$('kid').hidden) { const w = play().worlds.find(x => x.id === world); bubble({ text: w.hello, films: w.animations, quiet: true }); } return; }
   const { card } = concept;
   if (!card) return bubble({ title: 'Oh !', text: 'Je ne connais pas encore cette partie. Touche à côté.' });
@@ -144,6 +148,7 @@ export function bindKid(concepts) {
   kid.append(worlds, tools, box);
   document.body.append(kid);
   document.body.classList.add('child');
+  app.viewer.canvas.addEventListener('pointerdown', stopWave, true);
   // La vue occupe la place laissee par les boutons et la bulle.
   app.viewer.margin = 1.14;
   window.dispatchEvent(new Event('resize'));
@@ -155,4 +160,4 @@ export function bindKid(concepts) {
   count();
   if (!canSpeak()) listen.hidden = false;
 }
-export const greet = () => enter('corps', true);
+export const greet = () => { enter('corps', true); setTimeout(() => { if (world === 'corps' && !playing() && !document.body.classList.contains('physiology')) waveHello(); }, 600); };

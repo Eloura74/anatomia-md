@@ -26,14 +26,19 @@ const LIGHTS = [
 
 const VERTEX = /* glsl */`
 #include <clipping_planes_pars_vertex>
+#include <skinning_pars_vertex>
 varying vec3 vNormalView; varying vec3 vView; varying vec3 vWorld; varying vec3 vObject;
 void main() {
+  vec3 objectNormal = normal;
+  #include <skinbase_vertex>
+  #include <skinnormal_vertex>
   #include <begin_vertex>
+  #include <skinning_vertex>
   vObject = position;
   vWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;
   #include <project_vertex>
   #include <clipping_planes_vertex>
-  vNormalView = normalMatrix * normal; vView = -mvPosition.xyz;
+  vNormalView = normalMatrix * objectNormal; vView = -mvPosition.xyz;
 }`;
 
 const FRAGMENT = /* glsl */`

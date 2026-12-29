@@ -25,7 +25,7 @@ test('primaire : phrases courtes, aucun mot réservé aux grands', () => {
   assert.deepEqual(texts.filter(t => hard.test(t)), []);
 });
 test('questions : trois propositions différentes, la bonne n’est pas dans la question', () => {
-  for (const level of Object.values(male.levels)) for (const { title: name, quiz } of level.cards) if (quiz) {
+  for (const level of Object.values(male.levels)) for (const { title: name, quiz } of level.cards || []) if (quiz) {
     assert.equal(new Set([quiz.right, ...quiz.wrong]).size, 3, name);
     assert.ok(!quiz.question.toLowerCase().includes(quiz.right.toLowerCase()), name);
   }

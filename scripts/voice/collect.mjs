@@ -44,6 +44,7 @@ for (const { cards, animations, play } of Object.values(male.levels)) {
   // Jeux du primaire et enquetes du college.
   add('niveaux', (play.worlds || []).map(w => w.hello), (play.puzzle || []).map(p => p.hint), (play.orders || []).map(o => o.ask), (play.facts || []).flatMap(f => [f.text, f.why]));
   add('niveaux', (play.inquiries || []).flatMap(q => [q.title, q.story, ...q.clues.map(c => c.text)]));
+  if (!cards) continue; // le lycee lit les fiches completes
   add('niveaux', 'À quoi ça sert ?', 'Le sais-tu ?', cards.flatMap(c => [...nameParts(cap(c.title)), c.what, c.role, c.fact].filter(Boolean)));
   add('niveaux', animations.flatMap(a => [...a.phases.map(p => p.text), ...(a.facts || []).flatMap(f => [f.title, f.text])]));
 }

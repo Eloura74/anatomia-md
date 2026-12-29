@@ -7,6 +7,7 @@ import { refresh } from '../../body/visibility.js';
 import { leaveModes } from '../../body/modes.js';
 import { startPhysiology } from '../physiology/player.js';
 import { hush } from '../speech.js';
+import { confetti, stopWave } from './fete.js';
 import { icon } from './icons.js';
 
 const KEY = 'anatomia.jeux';
@@ -35,6 +36,7 @@ export function leaveGame() {
   stop?.();
 }
 function begin(id, stop) {
+  stopWave();
   leaveModes();
   leaveGame();
   game = { id, faults: 0, stop };
@@ -51,6 +53,8 @@ function finish(text) {
   const row = el('div', null, { className: 'stars' });
   for (let n = 0; n < 3; n++) { const star = icon('etoile'); star.classList.toggle('won', n < won); row.append(star); }
   $('kid-game').replaceChildren(row, el('button', 'Rejouer', { className: 'go', onclick: () => START[id]() }), el('button', 'Autre jeu', { onclick: () => { quit(); openGames(); } }));
+  if (won > 1) confetti();
+  $('osselet').classList.add('joy'); setTimeout(() => $('osselet')?.classList.remove('joy'), 1800);
   shell.bubble({ title: won === 3 ? 'Bravo !' : won === 2 ? 'Bien joué !' : 'Tu as réussi !', text, back: quit });
 }
 const head = text => el('p', text, { className: 'step' });
@@ -209,7 +213,7 @@ function startOrder() {
       if (step !== steps[done.length]) { now.faults++; b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); return; }
       done.push(step);
       b.disabled = true; b.classList.add('yes'); b.prepend(el('i', String(done.length)));
-      if (done.length === steps.length) { finish(`${steps.join(', puis ')}.`); $('kid-game').append(el('button', 'Voir l’animation', { onclick: () => { hush(); leaveGame(); startPhysiology(animation); } })); }
+      if (done.length === steps.length) { finish(`${steps.map((s, i) => (i ? s.replace(/^./, c => c.toLowerCase()) : s)).join(', puis ')}.`); $('kid-game').append(el('button', 'Voir l’animation', { onclick: () => { hush(); leaveGame(); startPhysiology(animation); } })); }
     } });
     const row = el('li'); row.append(b); list.append(row);
   }

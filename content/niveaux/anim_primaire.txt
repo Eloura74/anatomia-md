@@ -86,3 +86,19 @@ Voir | Tout derrière, cette partie sert à voir.
 Entendre | Sur le côté, cette partie sert à entendre.
 Se souvenir | Bien cachée, cette partie aide à garder les souvenirs.
 Garder l'équilibre | En bas, le cervelet t'aide à garder l'équilibre.
+@marche | Je marche
+Le talon se pose | Le talon touche le sol. Les muscles de la cuisse te retiennent.
+Sur une jambe | Tu tiens sur une seule jambe. Les muscles des fesses t'aident à ne pas tomber.
+Je pousse | Le mollet pousse et ton corps avance.
+La jambe passe | La pointe du pied se lève pour ne pas cogner le sol.
+Je freine | La jambe ralentit, puis le talon se pose encore.
+@course | Je cours
+Le pied se pose | Le pied touche le sol. Le genou plie et amortit le choc.
+Je pousse | La jambe se tend et te lance en avant.
+Je vole ! | Pendant un tout petit moment, tes deux pieds sont en l'air.
+La jambe revient | Le genou plie fort et la jambe revient vite devant.
+@saut | Je saute
+Je plie | Tu plies les genoux. Les muscles se préparent.
+Je pousse | Les cuisses, les fesses et les mollets poussent d'un coup. Hop !
+En l'air | Tu montes, puis tu redescends.
+J'atterris | Tu plies les genoux, et tes muscles amortissent le choc.

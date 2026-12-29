@@ -46,6 +46,8 @@ export function thin(viewer, height, tolerance = 0.5, camera = viewer.camera) {
     if (n < 0) continue;
     const low = item.low[n];
     if (low.attributes.position !== attributes.position) for (const name of ['position', 'normal']) low.setAttribute(name, attributes[name]);
+    // Corps en mouvement : les os suivis par chaque point, poses apres le chargement de ce niveau ou avant.
+    if (attributes.skinIndex && !low.attributes.skinIndex) for (const name of ['skinIndex', 'skinWeight']) low.setAttribute(name, attributes[name]);
     low.boundingSphere = boundingSphere;
     item.mesh.geometry = low;
     swapped.push(item);

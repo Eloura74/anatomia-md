@@ -526,7 +526,7 @@ export class Viewer {
   // Distance a laquelle une taille donnee tient dans l'image, vue depuis une direction.
   reach(size, dir, least = this.minFrame || 0.12) {
     const half = THREE.MathUtils.degToRad(this.camera.fov / 2), across = Math.abs(dir.x) > 0.7 ? size.z : size.x, { x = 0, y = 0 } = this.inset || {};
-    return Math.max(least, Math.max(size.y / 2 / (Math.tan(half) * (1 - y)), across / 2 / (Math.tan(half) * this.camera.aspect * (1 - x))) * (this.margin || 1.22) + Math.max(size.x, size.z) / 2);
+    return Math.max(least, Math.max(size.y / 2 / (Math.tan(half) * (1 - y)), across / 2 / (Math.tan(half) * this.camera.aspect * (1 - Math.abs(x)))) * (this.margin || 1.22) + Math.max(size.x, size.z) / 2);
   }
 
   // Vol de camera vers une boite, en conservant ou imposant une direction.

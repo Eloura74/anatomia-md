@@ -8,6 +8,7 @@ import { addCommands } from './commands.js';
 
 const LOCK = 'anatomia.verrou';
 const locked = () => !!read(LOCK, null);
+const ABOUT = { primaire: 'Un écran à part : des mondes à toucher, des jeux, un carnet', college: 'Des enquêtes, un labo de l’effort, des schémas à légender', lycee: 'Des expériences à mener et à exploiter, les fiches complètes', universite: 'Fiches complètes, cas cliniques, examens, cours' };
 const print = async (code, salt) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + code)))].map(b => b.toString(16).padStart(2, '0')).join('');
 
 // Demande le code ; faux si la personne renonce.
@@ -57,8 +58,9 @@ async function toggleLock() {
 
 function render() {
   for (const box of [$('level-pick'), $('intro-level')]) box.replaceChildren(...Object.entries(LEVELS).map(([id, name]) => {
-    const button = el('button', name, { type: 'button', className: id === level ? 'on' : '', onclick: () => setLevel(id) });
+    const button = el('button', box.id === 'level-pick' ? name : null, { type: 'button', className: id === level ? 'on' : '', onclick: () => setLevel(id) });
     button.dataset.level = id;
+    if (box.id !== 'level-pick') button.append(el('b', name), el('small', ABOUT[id]));
     button.setAttribute('aria-pressed', String(id === level));
     return button;
   }));

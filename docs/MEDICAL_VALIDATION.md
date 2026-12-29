@@ -157,6 +157,8 @@ Les fiches « Vaisseaux, nerfs, variations » (`vaisseaux_nerfs_fr.txt`) sont en
 | Explications, animations, cas et questions du collège (`content/niveaux/*college.txt`) | non | non |
 | Jeux du primaire et enquêtes du collège (`jeux_primaire.txt`, `enquetes_college.txt`) | non | non |
 | Rythmes du laboratoire de l'effort (`labo-rules.js`) | non | non |
+| Angles et muscles actifs de la marche, de la course et du saut (`gait-rules.js`), textes associés | non | non |
+| Laboratoires du lycée (`labos_lycee.txt`, `lycee-rules.js`) | non | non |
 
 À relire par un enseignant du niveau (langue, programme) et par un professionnel de santé (exactitude des simplifications, conseils d'urgence des trois cas).
 

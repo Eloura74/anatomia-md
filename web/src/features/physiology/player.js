@@ -12,6 +12,9 @@ import { setMode, leaveModes, onLeave, closePopovers, popover, inStudio, syncCli
 import { showSheet, sheetExtensions } from '../../body/selection.js';
 import { narrate, hush, soundOn, setSound, canSpeak, onVoices } from '../speech.js';
 import { createMotion, muscleOf, jointsOf, JOINTS } from './motion.js';
+import { GAITS, activity, isActor } from './gait-rules.js';
+import { createWalker, SEGMENT } from './walker.js';
+import { createTrack } from '../../engine/track.js';
 import { Flow } from '../../engine/flow.js';
 import { clearEffects, rest, setEffect, wave } from '../../engine/effects.js';
 import { addCommands } from '../commands.js';
@@ -27,7 +30,7 @@ import { conceptOfPart as conceptAt } from '../../body/concepts.js';
 
 const SECONDS = 5, CASE_SECONDS = 9; // duree de lecture d'une phase, sans rapport avec la duree reelle
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-let run = null;
+let run = null, calls = 0;
 
 // Le corps feminin n'a ni dents, ni diaphragme, ni uretre : les phases et animations qui en dependent n'y sont pas proposees.
 const FEMALE = new Set(['voyage', 'vivant', 'circulation', 'pouls', 'digestion', 'urine', 'cerveau', 'ovocyte', 'irrigation', 'infarctus', 'avc', 'fracture', 'calcul', 'pneumothorax', 'asthme', 'embolie', 'ligament', 'arthrose', 'valve', 'v-sang', 'v-aliments', 'v-urine', 'v-vue', 'v-geste', 'v-profondeur']);
@@ -145,7 +148,16 @@ export async function startPhysiology(id, at = 0) {
   const parts = scenario.organ ? app.studio.organ.parts : app.meta.parts;
   // Une piece deformee par un cas doit d'abord avoir retrouve sa forme.
   if (run) stopPhysiology();
+  const call = ++calls;
+  let walker = null;
+  if (scenario.gait) {
+    if (!viewer.bound) { toast('Préparation du mouvement…'); await new Promise(done => setTimeout(done, 30)); }
+    walker = await createWalker(viewer, parts);
+    if (call !== calls || inStudio()) return walker.release();
+  }
   run = {
+    walker, track: walker && createTrack(viewer, walker.ground), cycle: 0, stage: walker && GAITS[scenario.gait],
+    flying: walker && GAITS[scenario.gait].flights.map(f => f.map(t => walker.rest(GAITS[scenario.gait].pose(t)))),
     scenario, text, viewer, parts, phase: 0, elapsed: 0, clock: 0, speaking: false, playing: !calm.matches, speed: 1, last: performance.now(),
     targets: prepare(scenario, text, viewer, parts),
     props: scenario.props ? createProps(scenario.props, viewer, parts) : null,
@@ -155,7 +167,9 @@ export async function startPhysiology(id, at = 0) {
   };
   listMuscles(scenario.motion, viewer, parts);
   setupCase();
-  $('physio-scrub-box').hidden = $('physio-focus').hidden = !run.motion;
+  $('physio-scrub-box').hidden = !run.motion && !run.walker;
+  $('physio-scrub-box').firstChild.data = run.walker ? (scenario.gait === 'saut' ? 'Moment du saut' : 'Moment du pas') : 'Position de l’articulation';
+  $('physio-focus').hidden = !run.motion;
   $('physio-focus').setAttribute('aria-pressed', 'false');
   for (const name of ['physio-prev', 'physio-next']) $(name).hidden = text.phases.length < 2;
   if (!viewer.physiologyHook) { viewer.physiologyHook = true;
@@ -203,10 +217,11 @@ export function stopPhysiology() {
   if (!run) return;
   if (recording()) stopRecording(true);
   splitView(false);
-  const { viewer, scenario, motion, props, scene, text } = run;
-  run = null;
+  const { viewer, scenario, motion, props, scene, text, walker, track } = run;
+  run = null; calls++;
   hush();
   motion?.restore();
+  walker?.release(); track?.dispose();
   props?.dispose();
   scene?.dispose();
   if (viewer.flow) viewer.flow.gate = viewer.flow.warp = null;
@@ -249,6 +264,8 @@ function showPhase(n, at = 0) {
     if (run.viewer.flow && run.scene.gate) { run.viewer.flow.gate = (item, v) => run.scene.gate(item, v); run.viewer.flow.warp = run.scene.warp || null; }
     cutCase(); clearPanel();
   }
+  // A l'arret, l'etape choisie montre son moment du cycle.
+  if (run.walker && !run.playing) run.cycle = run.stage.phases[phase.id];
   apply(run.scene ? at : run.playing ? 0 : 1);
   if (run.scene) run.held = false;
   else if (run.scenario.shots) { run.held = false; aim(1900); }
@@ -373,6 +390,7 @@ function wanted(viewer) {
 }
 // Le sujet se place dans la partie libre de l'ecran, a cote du panneau (ou au-dessus sur un telephone).
 export function clearPanel() {
+  if (document.body.classList.contains('vitrine')) return; // la vitrine place elle-meme le sujet
   const lecturing = document.body.classList.contains('lecturing'), box = $(lecturing ? 'lecture' : 'physio').getBoundingClientRect(), { innerWidth: w, innerHeight: h } = window;
   run.room = box.width && box.width < w * 0.6 ? (w - box.left) / w : 0;
   // Moitie malade : son centre est aux trois quarts de la largeur libre.
@@ -413,6 +431,11 @@ function drift(viewer, now) {
   viewer.cruisedAt = now;
   if (run?.scene && run.viewer === viewer && !run.held && !viewer.renderer.xr.isPresenting) return follow(viewer, dt);
   if (!run || run.viewer !== viewer || !run.playing || run.held || calm.matches || viewer.renderer.xr.isPresenting) return;
+  if (run.walker) {
+    // On tourne lentement autour du marcheur, sans jamais s'arreter net.
+    viewer.camera.position.sub(viewer.controls.target).applyAxisAngle(SPIN, 0.16 * dt).add(viewer.controls.target);
+    return viewer.invalidate();
+  }
   run.drift = (run.drift || 0) + dt * run.speed;
   viewer.camera.position.sub(viewer.controls.target).applyAxisAngle(SPIN, Math.sin(run.drift * 0.4) * 0.07 * dt * run.speed).add(viewer.controls.target);
   viewer.invalidate();
@@ -427,7 +450,7 @@ function showScene() {
     const muscle = motion && muscleOf(motion, part);
     const away = (run?.focus && motion && !muscle && !run.motion.near(i)) || (run?.only && muscle && !run.only.set.has(i));
     // En lumiere, l'enveloppe de verre reste autour de tout.
-    if (light && !how && !solid && /^(skin|ear)$/.test(part.en)) return { shown: true, ghost: true, selected: false };
+    if (light && !run.walker && !how && !solid && /^(skin|ear)$/.test(part.en)) return { shown: true, ghost: true, selected: false };
     if (run?.cut && how === 'ghost') return { shown: false, ghost: false, selected: false }; // seules les pieces utiles sont coupees
     return { shown: (!!how || !!solid) && !away, ghost: how === 'ghost' && !solid, selected: !!run?.exploring && state.selection.has(i) };
   };
@@ -439,7 +462,7 @@ async function speak() {
   const mine = run;
   hush();
   mine.speaking = false;
-  if (!soundOn() || !canSpeak() || document.body.classList.contains('lecturing')) return; // en cours, c'est l'enseignant qui parle
+  if (!soundOn() || !canSpeak() || ['lecturing', 'vitrine', 'lab'].some(c => document.body.classList.contains(c))) return; // en cours, c'est l'enseignant qui parle
   const phase = mine.phase;
   mine.speaking = true;
   await narrate([{ text: mine.text.phases[phase].text, node: $('physio-text') }]);
@@ -475,6 +498,33 @@ function live() {
   viewer.invalidate();
 }
 
+// Marche, course, saut : la pose du moment, le sol qui defile, les muscles actifs.
+function stride() {
+  const { viewer, walker, track, stage, scenario, parts } = run, t = stage.loop ? run.cycle % 1 : Math.min(1, run.cycle % 1.12);
+  const flight = stage.flights.findIndex(([a, b]) => t > a && t < b);
+  let rise;
+  if (flight >= 0) { const [a, b] = stage.flights[flight], [from, to] = run.flying[flight], u = (t - a) / (b - a); rise = from + (to - from) * u + 4 * stage.height * u * (1 - u); }
+  const pose = stage.pose(t);
+  let foot = walker.set(pose, rise);
+  if (stage.still) foot = walker.set(pose, rise, stand(walker));
+  else if (run.playing && flight < 0 && run.foot?.side === foot.side) run.pace = foot.z - run.foot.z;
+  if (!stage.still && run.playing) track.scroll(run.pace || 0);
+  run.foot = foot;
+  const calmed = viewer.style === 'lumiere' ? -0.45 : 0;
+  viewer.parts.forEach((item, i) => {
+    if (!item || (parts[i].layer !== 1 && parts[i].layer !== 2)) return;
+    const on = parts[i].layer === 1 ? activity(scenario.gait, parts[i].en, t) : 0;
+    const effect = rest();
+    effect.glow = on > 0.01 ? [...ACTING, 0.15 + 0.95 * on] : [0, 0, 0, parts[i].layer === 1 ? calmed : 0];
+    setEffect(item, effect);
+  });
+  if (document.activeElement !== $('physio-scrub') || run.playing) $('physio-scrub').value = Math.round(t * 1000);
+  viewer.invalidate();
+}
+const ACTING = [1, 0.34, 0.02], ball = new THREE.Vector3();
+// Saut sur place : l'avant du pied reste a la verticale de sa place de depart.
+const stand = walker => { const at = walker.at['right orteils']; return at.z - walker.follow(at, SEGMENT['right pied'], ball).z; };
+
 // Position de l'articulation dans la phase, de 0 a 1.
 function pose(fraction) {
   const [from, to] = JOINTS[run.scenario.motion].phases[run.text.phases[run.phase].id], mix = (a, b) => a + (b - a) * fraction;
@@ -485,6 +535,7 @@ function pose(fraction) {
 // progress : avancement dans la phase, de 0 (depart de la precedente) a 1 (objectif atteint).
 function apply(progress) {
   if (run.scenario.live) return live();
+  if (run.walker) return stride();
   const { viewer, targets, phase } = run;
   if (run.motion) pose(calm.matches ? 1 : smooth((progress - 0.06) / 0.7));
   // Un cas ne boucle pas : sa premiere etape part de l'etat sain. « Sain » montre cet etat sans perdre sa place.
@@ -524,7 +575,7 @@ function frame(viewer, now) {
   // Un autre organe a ete ouvert : l'animation n'a plus d'objet.
   if (run.scenario.organ && (!inStudio() || app.studio.organ?.id !== run.scenario.organ)) return stopPhysiology();
   if (run.scene) { drawNotes(viewer, run.exploring || run.cut ? [] : run.scene.notes, run.healthy ? 0.5 : run.phase + progressNow()); if (!run.scenario.organ && now - (run.mapped || 0) > 90) { run.mapped = now; drawMap(viewer, run.parts); } }
-  if (now - run.last < 33) return;
+  if (now - run.last < (run.walker ? 15 : 33)) return;
   const dt = Math.min(0.1, (now - run.last) / 1000);
   run.last = now;
   // En pause, un cas continue de battre et de respirer : seul son deroulement s'arrete.
@@ -536,6 +587,7 @@ function frame(viewer, now) {
   }
   if (run.playing) {
     run.elapsed += dt * run.speed;
+    if (run.walker) run.cycle += dt * run.speed / run.stage.seconds;
     tickBody(dt * run.speed);
     wave.uFlowTime.value += dt * run.speed;
     wave.uLive.value = run.scenario.beating && !calm.matches ? 1 : 0;
@@ -610,17 +662,24 @@ export async function playFrom(id, part = 0) {
   const T = part * run.text.phases.length;
   if (run.scene) { seek(Math.min(run.text.phases.length - 0.01, T), true); run.playing = !calm.matches; run.last = performance.now(); } else showPhase(Math.min(run.text.phases.length - 1, Math.floor(T)));
 }
+// Place un mouvement a une position donnee, a l'arret.
+export function scrubTo(part) {
+  if (!run?.motion) return;
+  if (run.playing) { run.playing = false; $('physio-play').textContent = 'Lecture'; hush(); run.speaking = false; }
+  apply(1); pose(part);
+  run.viewer.invalidate();
+}
 export function togglePlay() { if (!run) return false; $('physio-play').click(); return !!run?.playing; }
 
 export function bindPhysiology() {
   const buttons = where => scenarios().map(s => {
     const button = el('button', null, { onclick: () => startPhysiology(s.id) });
     button.dataset.physio = s.id;
-    const kind = SCENARIOS[s.id]?.motion ? 'mouvement' : SCENARIOS[s.id]?.live ? 'en continu' : `${s.phases.length} phases`;
+    const kind = SCENARIOS[s.id]?.motion || SCENARIOS[s.id]?.gait ? 'mouvement' : SCENARIOS[s.id]?.live ? 'en continu' : `${s.phases.length} phases`;
     button.append(el('span', s.title), where ? el('small', kind) : '');
     return button;
   });
-  const kindOf = b => (SCENARIOS[b.dataset.physio].journey ? 'journey' : SCENARIOS[b.dataset.physio].motion ? 'motion' : SCENARIOS[b.dataset.physio].clinical ? 'clinical' : 'other'), isMotion = b => kindOf(b) === 'motion';
+  const kindOf = b => (SCENARIOS[b.dataset.physio].journey ? 'journey' : SCENARIOS[b.dataset.physio].motion || SCENARIOS[b.dataset.physio].gait ? 'motion' : SCENARIOS[b.dataset.physio].clinical ? 'clinical' : 'other'), isMotion = b => kindOf(b) === 'motion';
   $('physio-list').replaceChildren(...buttons(true).filter(b => kindOf(b) === 'other'));
   $('clinic-list').replaceChildren(...buttons(true).filter(b => kindOf(b) === 'clinical'));
   $('journey-list').replaceChildren(...buttons(true).filter(b => kindOf(b) === 'journey'));
@@ -673,9 +732,10 @@ export function bindPhysiology() {
     showScene();
   };
   $('physio-scrub').oninput = e => {
-    if (!run?.motion) return;
+    if (!run?.motion && !run?.walker) return;
     if (run.playing) { run.playing = false; $('physio-play').textContent = 'Lecture'; hush(); run.speaking = false; }
     const value = Number(e.target.value) / 1000;
+    if (run.walker) { run.cycle = Math.min(0.9999, value); return apply(1); }
     apply(1); // les couleurs de la phase
     pose(value);
     run.viewer.invalidate();
