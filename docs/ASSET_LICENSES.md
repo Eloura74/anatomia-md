@@ -67,6 +67,7 @@ Contrairement à l'application Unreal, la version web **redistribue** des modèl
   c'est à faire confirmer par un juriste avant toute offre payante. Aucun texte, tableau ni image n'est copié.
 - Essais de réalité virtuelle : IWER (Meta, licence MIT), installé à part pour les essais, non redistribué.
 - Bibliothèques : three.js 0.170.0, three-mesh-bvh 0.8.3, meshoptimizer 1.3.0, qrcode-generator 2.0.4 (MIT).
+- Police du primaire : Andika (SIL International), SIL Open Font License 1.1 (paquet @fontsource/andika 6.0.1).
 - Police des titres : Chakra Petch, SIL Open Font License 1.1 (paquet @fontsource/chakra-petch 5.3.1), servie par le
   site ; son texte de licence est joint à `licences.txt`.
 - Rendus holographiques, projecteur au sol et repère d'orientation : code écrit pour ce projet, sans image ni modèle

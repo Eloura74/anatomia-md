@@ -175,6 +175,13 @@ session, `Viewer.tick()` est appelé par la boucle du casque.
 - `core/backup.js` : format `anatomia-sauvegarde` version 1. Toute nouvelle clé `anatomia.*` est emportée d'office, sauf `PRIVATE`.
 - `core/text.js` : `label()` suit la langue choisie, `french()` donne toujours le nom français.
 
+## Écrans par âge (4.6.0)
+- `web/src/features/ages/` : `enfant.js` (mondes, bulle, carnet de découvertes), `jeux.js` (quatre jeux ; `gamePick` détourne les clics sur le modèle), `carnet.js` (album, vignettes 3D), `college.js` (enquêtes, schémas, accueil), `labo.js` et `labo-rules.js` (effort ; règles pures, testées), `icons.js` (pictogrammes et mascotte dessinés pour l'application). Styles : `styles/ages.css`.
+- Contenu : `content/niveaux/jeux_primaire.txt` et `enquetes_college.txt`, lus par `activities()` dans `scripts/lib/levels.mjs`, servis dans `meta.levels[niveau].play`. Un nom de structure ou d'animation inconnu fait échouer la construction.
+- Le primaire impose ses réglages d'affichage (`prefs.js`, `FORCED`) et garde ceux de l'adulte, rendus au changement de niveau. Les panneaux des grands restent dans la page, masqués par `body.child` : leurs modules n'ont pas de cas particulier.
+- Le labo pilote `vital` (`physiology/player.js`) : période du battement, de la respiration, amplitude. `calmDown()` les remet au repos.
+- `discreet` (`core/level.js`) : pièces que le collège n'affiche que si on les cherche.
+
 ## Niveaux scolaires (4.5.0)
 - Textes : `content/niveaux/` (fiches `D` quoi, `R` à quoi ça sert, `S` le sais-tu, `Q` question ; animations ; parcours). `scripts/lib/levels.mjs` les rattache aux structures et fait échouer la construction si un nom, une étape ou une question manque.
 - `core/level.js` : lu au démarrage. `applyLevel(meta)` remplace animations et parcours avant tout le reste ; `markConcepts` pose `concept.card` et `concept.main` (la structure qui représente la fiche dans les listes et les exercices). Changer de niveau recharge la page.
