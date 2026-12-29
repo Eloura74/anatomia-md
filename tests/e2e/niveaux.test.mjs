@@ -19,9 +19,10 @@ test('primaire : la peau et l’appareil génital ne sont ni chargés, ni nommé
   const left = await run(() => window.atlas.viewer.parts.filter(Boolean).map(p => window.atlas.meta.parts[p.index].en).filter(n => /penis|testis|scrotum|epididymis|deferent|seminal|prostate|urethra|pubic|^skin$/.test(n)));
   assert.deepEqual(left, []);
   assert.deepEqual(await run(() => window.atlas.concepts.filter(c => /penis|testis|scrotum|genital|perineum|pubic|^skin$/.test(c.en)).map(c => c.en)), []);
-  await page.fill('#q', 'pénis');
-  await page.waitForTimeout(300);
-  assert.match(await page.textContent('#results'), /Aucune structure/);
+  await page.click('#kid-ask');
+  await page.fill('#kid-q', 'c’est quoi le pénis');
+  await page.locator('#kid-form .go').click();
+  assert.match(await page.textContent('#kid-title'), /pas reconnu/);
   const found = await run(async () => { const f = await window.atlas.ask('c’est quoi les testicules'); return [f.title, !!f.concept]; });
   assert.deepEqual(found, ['Je n’ai pas reconnu cette partie du corps', false]);
   for (const id of ['mode-studio', 'tab-cliniques', 'btn-compare', 'btn-commands']) assert.equal(await page.isVisible(`#${id}`), false, id);
@@ -47,7 +48,8 @@ test('primaire : animation, parcours et séance dans les mots du niveau', async 
   assert.equal(await s.page.textContent('#physio-phase'), 'La bouche'); // un cas clinique ne s'ouvre pas
   await run(() => window.atlas.setMode('body').then(() => window.atlas.reset()));
   await run(() => document.getElementById('physio-quit')?.click());
-  await s.page.locator('#home-paths-list button').first().click();
+  await s.page.click('#kid-play');
+  await s.page.locator('#games .missions button').first().click();
   assert.match(await s.page.textContent('#tour-title'), /Je mange/);
   await run(() => { window.atlas.reset(); document.getElementById('btn-seance').click(); });
   await s.page.locator('#quiz').waitFor();
