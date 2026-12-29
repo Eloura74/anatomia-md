@@ -1,5 +1,24 @@
 # Changelog
 
+## 5.0.0 (29/12/2026, branche `v3`)
+**Le corps entier bouge**
+- Marche, course et saut : squelette et muscles ensemble, sol qui défile, muscles qui s'allument à leur moment du cycle, curseur pour s'arrêter sur un instant. Pour tous les niveaux.
+- Primaire : le corps salue à l'arrivée, les organes s'assemblent en entrant dans un monde, confettis et mascotte qui saute quand un jeu est réussi.
+
+**Lycée : son propre niveau**
+- Quatre laboratoires : réflexe rotulien (marteau, message nerveux au ralenti, délai à mesurer, nerf coupé), glycémie (repas, effort, trois personnes), du muscle au sarcomère, débit cardiaque à l'effort. Questions et points à retenir.
+- Trois schémas à légender. Les fiches complètes restent disponibles.
+
+**Montrer et proposer l'application**
+- « Pour qui ? » à la première ouverture : quatre niveaux expliqués.
+- Mode vitrine : l'application se présente seule, en boucle et en plein écran (Apparence, Ctrl + K, ou adresse terminée par `#vitrine`).
+- Page de présentation (`presentation.html`), avec les limites annoncées. `docs/VENDRE.md` : ce qui reste à faire avant de vendre.
+
+**Corrections**
+- Le modèle se centre dans la place laissée par le cahier d'activité.
+- Primaire : bouton « Rejouer » illisible après un jeu.
+- Téléphone : l'image était étirée pendant les activités du collège (4.6.0).
+
 ## 4.6.0 (29/12/2026, branche `v3`)
 **Un écran par âge** : le niveau ne change plus seulement les mots, il change l'application.
 - **Primaire** : écran clair à lui, sept mondes à toucher (mes os, mon cœur, je respire…), une bulle qui parle, une police pensée pour les lecteurs débutants (Andika).

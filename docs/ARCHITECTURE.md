@@ -175,6 +175,12 @@ session, `Viewer.tick()` est appelé par la boucle du casque.
 - `core/backup.js` : format `anatomia-sauvegarde` version 1. Toute nouvelle clé `anatomia.*` est emportée d'office, sauf `PRIVATE`.
 - `core/text.js` : `label()` suit la langue choisie, `french()` donne toujours le nom français.
 
+## Corps entier en mouvement (5.0.0)
+- `features/physiology/gait-rules.js` : angles et fenêtres d'activité (marche, course, saut), calcul pur. `walker.js` : 21 segments ; chaque sommet des os et des muscles reçoit jusqu'à quatre os (`skinIndex`, `skinWeight`), calculés une fois au premier usage. Le mouvement se fait sur la carte graphique : on pose `isSkinnedMesh` sur les maillages existants le temps de l'animation, `release()` rend tout. Les shaders maison incluent les morceaux `skinning` de three.js : tout nouveau shader de pièce doit le faire aussi.
+- La hauteur du corps vient du pied le plus bas ; `engine/track.js` fait défiler le sol d'autant que le pied d'appui recule.
+- Les maillages allégés (`lod.js`) reçoivent les mêmes attributs au moment de l'échange.
+- `features/ages/lycee.js` et `lycee-rules.js` : laboratoires ; contenu dans `content/niveaux/labos_lycee.txt`. `features/vitrine.js` : présentation automatique. `web/src/static/presentation.html` : page commerciale, statique.
+
 ## Écrans par âge (4.6.0)
 - `web/src/features/ages/` : `enfant.js` (mondes, bulle, carnet de découvertes), `jeux.js` (quatre jeux ; `gamePick` détourne les clics sur le modèle), `carnet.js` (album, vignettes 3D), `college.js` (enquêtes, schémas, accueil), `labo.js` et `labo-rules.js` (effort ; règles pures, testées), `icons.js` (pictogrammes et mascotte dessinés pour l'application). Styles : `styles/ages.css`.
 - Contenu : `content/niveaux/jeux_primaire.txt` et `enquetes_college.txt`, lus par `activities()` dans `scripts/lib/levels.mjs`, servis dans `meta.levels[niveau].play`. Un nom de structure ou d'animation inconnu fait échouer la construction.
