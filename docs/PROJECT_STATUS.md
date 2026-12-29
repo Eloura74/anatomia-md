@@ -31,6 +31,7 @@
 | Escalier, accroupi, tir dans un ballon (5.1.0) | Mêmes limites que la marche. Élan du tireur sans course d'approche, ballon et marches dessinés, vitesse du ballon ralentie. Gonflement des muscles **illustratif** : il suit la fenêtre d'activité, pas une force |
 | Ouverture animée (5.1.0) | Contrôlée image par image en rendu logiciel. **Jamais vue à vitesse réelle** ; absente en primaire, sans carte graphique ou si l'appareil demande moins d'animations |
 | Frise d'activité musculaire (5.2.0) | Fenêtres simplifiées, relevées dans des pages citées puis arrondies. **Pas un enregistrement électromyographique**, non relue |
+| Essais 5.2.0 | 92 tests unitaires passent. Navigateur : 219 tests, 213 passent, 5 ignorés (casque VR), 1 échec dû au test de la loupe au doigt (mesure trop tôt), corrigé puis fichier relancé trois fois sans échec |
 | Clignotements (5.2.0) | L'éclat du cœur est réduit quand le rythme monte. **Aucun contrôle de photosensibilité n'a été fait** avec un outil dédié |
 | Film de présentation | Images de l'application, sous CC BY-SA 2.1 Japon comme les modèles : un tiers peut le réutiliser en citant la source. Voix de synthèse, musique calculée pour ce film |
 | Lycée (5.0.0) : quatre laboratoires, trois schémas | Essayés de bout en bout automatiquement. Thèmes repris du programme de spécialité de terminale (2019), **détail non vérifié point par point**. Textes écrits par une IA, non relus. Glycémie et débit cardiaque : simulations simplifiées. Nerf, moelle, marteau et sarcomère **dessinés**, absents du modèle |
