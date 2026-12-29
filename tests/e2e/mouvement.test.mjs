@@ -56,6 +56,58 @@ test('course et saut : les deux pieds quittent le sol', async () => {
   await run(() => document.getElementById('physio-quit').click());
   assert.deepEqual(errors, []);
 });
+test('escalier, accroupi, tir : les pieds restent où ils doivent être ; rien ne reste dans la scène', async () => {
+  const run = (fn, arg) => open[0].page.evaluate(fn, arg), before = await run(() => window.atlas.viewer.scene.children.length), rest = await bone(run, 'right calcaneus');
+  await run(() => window.atlas.startPhysiology('accroupi'));
+  const skull = async () => (await bone(run, 'occipital bone'))[1], high = await skull();
+  await seek(run, 500);
+  const low = await bone(run, 'right calcaneus');
+  assert.ok(await skull() < high - 0.3, 'le corps descend');
+  assert.ok(Math.hypot(low[1] - rest[1], low[2] - rest[2]) < 0.015, 'le talon ne bouge pas');
+  await run(() => window.atlas.startPhysiology('escalier'));
+  await seek(run, 0);
+  assert.ok((await bone(run, 'right calcaneus'))[1] > (await bone(run, 'left calcaneus'))[1] + 0.1);
+  await run(() => window.atlas.startPhysiology('tir'));
+  await seek(run, 300); const back = (await bone(run, 'right calcaneus'))[2];
+  await seek(run, 620); const forward = (await bone(run, 'right calcaneus'))[2], support = await bone(run, 'left calcaneus');
+  assert.ok(forward > back + 0.8);
+  assert.ok(Math.abs(support[2] - rest[2]) < 0.02);
+  await run(() => document.getElementById('physio-quit').click());
+  assert.equal(await run(() => window.atlas.viewer.scene.children.length), before);
+  assert.deepEqual(open[0].errors, []);
+});
+test('mouvement joué : rubans, caméra et muscles vivent sans erreur', async () => {
+  const { page, errors } = open[0], run = (fn, arg) => page.evaluate(fn, arg);
+  for (const id of ['marche', 'escalier', 'tir']) {
+    await run(i => window.atlas.startPhysiology(i, 1), id);
+    const eye = await run(() => window.atlas.viewer.camera.position.toArray());
+    await page.waitForTimeout(3000);
+    await page.waitForFunction(e => window.atlas.viewer.camera.position.toArray().some((v, i) => Math.abs(v - e[i]) > 0.03), eye, { timeout: 60000 });
+    assert.ok(await run(() => window.atlas.viewer.parts.some(p => p?.solid.userData.uniforms.uFlex.value > 0.5)), `${id} : muscles contractés`);
+  }
+  await run(() => document.getElementById('physio-quit').click());
+  assert.equal(await run(() => window.atlas.viewer.parts.some(p => p?.solid.userData.uniforms.uFlex.value > 0)), false);
+  assert.deepEqual(errors, []);
+});
+test('ouverture : du cœur au corps entier, un clic la passe, tout revient', async () => {
+  const { page, errors } = open[0], run = (fn, arg) => page.evaluate(fn, arg);
+  await run(() => window.atlas.reset());
+  const shown = () => run(() => window.atlas.viewer.parts.filter(p => p?.mesh.visible).length), before = await shown();
+  await run(() => window.atlas.setOpening());
+  await run(() => window.atlas.openingFrame(0.5)); const early = await shown();
+  await run(() => window.atlas.openingFrame(7)); const late = await shown();
+  assert.ok(early < 20 && late > 700, `${early} puis ${late}`);
+  assert.ok(await page.isVisible('#legal'), 'la source reste citée');
+  await run(() => window.atlas.endOpening());
+  assert.equal(await shown(), before);
+  await run(() => { window.atlas.playOpening(); });
+  await page.waitForTimeout(400);
+  await page.mouse.click(300, 300);
+  assert.equal(await page.locator('#opening').count(), 0);
+  assert.equal(await shown(), before);
+  assert.equal(await run(() => window.atlas.viewer.style), 'classic');
+  assert.deepEqual(errors, []);
+});
 test('lycée : ses laboratoires à l’accueil, les fiches complètes, pas les écrans du collège', async () => {
   const { page, run, errors } = await at('lycee');
   assert.equal(await page.locator('#teen [data-activity]').count(), 7);

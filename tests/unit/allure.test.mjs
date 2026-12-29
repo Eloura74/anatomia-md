@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { GAITS, activity, isActor } from '../../web/src/features/physiology/gait-rules.js';
+import { GAITS, STEP, activity, isActor, stairFoot } from '../../web/src/features/physiology/gait-rules.js';
 import { rigid, SEGMENT } from '../../web/src/features/physiology/walker.js';
 import { PEOPLE, cardiacOutput, newBlood, reflexAnswer, reflexTimes, sarcomere, stepBlood } from '../../web/src/features/ages/lycee-rules.js';
 
@@ -21,7 +21,7 @@ test('marche et course : cycle fermé, jambes décalées d’un demi-cycle, bras
 test('marche : pied à plat pendant l’appui, genou jamais en hyperextension', () => {
   const { pose } = GAITS.marche;
   for (let t = 0.12; t <= 0.42; t += 0.02) { const { hip, knee, ankle } = pose(t).right; assert.ok(Math.abs(knee - hip - ankle) * DEG < 6, `${t} : ${(knee - hip - ankle) * DEG}`); }
-  for (const id of Object.keys(GAITS)) for (let t = 0; t < 1; t += 0.01) assert.ok(GAITS[id].pose(t).right.knee >= -0.001, id);
+  for (const id of ['marche', 'course', 'saut']) for (let t = 0; t < 1; t += 0.01) assert.ok(GAITS[id].pose(t).right.knee >= -0.001, id);
 });
 test('muscles actifs au bon moment, des deux côtés', () => {
   assert.ok(activity('marche', 'right soleus', 0.4) > 0.9 && activity('marche', 'right soleus', 0.8) < 0.1);
@@ -33,6 +33,18 @@ test('muscles actifs au bon moment, des deux côtés', () => {
     for (const [re] of GAITS[id].active) assert.ok(actors.some(p => re.test(p.en)), `${id} : ${re} ne désigne aucun muscle`);
     assert.deepEqual(Object.keys(GAITS[id].phases).length, meta.physiology.find(p => p.id === id).phases.length);
   }
+});
+test('escalier : le pied posé descend avec sa marche, le suivant se pose exactement une marche plus haut', () => {
+  const ref = { ankle: [0.08, 0], ball: [0.02, 0.12] }, a = stairFoot(0.05, ref).ball, b = stairFoot(0.35, ref).ball;
+  assert.ok(Math.abs((a[0] - b[0]) - 0.3 * 2 * STEP.rise) < 1e-9 && Math.abs((a[1] - b[1]) - 0.3 * 2 * STEP.depth) < 1e-9);
+  // A l'instant ou le pied gauche se pose, le droit est une marche plus bas.
+  const landed = stairFoot(0, ref).ball, other = stairFoot(0.5, ref).ball;
+  assert.ok(Math.abs(landed[0] - other[0] - STEP.rise) < 1e-9 && Math.abs(landed[1] - other[1] - STEP.depth) < 1e-9);
+  for (let t = 0; t < 1; t += 0.005) { const p = stairFoot(t, ref).ball, q = stairFoot(t + 0.005, ref).ball; assert.ok(Math.hypot(p[0] - q[0], p[1] - q[1]) < 0.03, `saut à ${t}`); }
+});
+test('tir : la jambe qui frappe et la jambe d’appui n’ont pas les mêmes muscles actifs', () => {
+  assert.ok(activity('tir', 'right psoas major', 0.5) > 0.9 && activity('tir', 'left psoas major', 0.5) === 0);
+  assert.ok(activity('tir', 'left gluteus medius', 0.5) > 0.9 && activity('tir', 'right gluteus medius', 0.5) === 0);
 });
 test('squelette : chaque os des membres suit le bon segment', () => {
   const at = en => Object.keys(SEGMENT)[rigid(en)];

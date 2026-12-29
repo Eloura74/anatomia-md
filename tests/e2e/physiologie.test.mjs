@@ -23,7 +23,7 @@ const altered = viewer => run(where => {
 test('le corps propose ses animations, chacune avec sa source', async () => {
   assert.equal(await s.page.locator('#physio-list button').count(), 12);
   assert.equal(await s.page.locator('#journey-list button').count(), 6);
-  assert.equal(await s.page.locator('#motion-list button').count(), 13);
+  assert.equal(await s.page.locator('#motion-list button').count(), 16);
   const sources = await run(() => window.atlas.meta.physiology.map(p => p.source));
   assert.ok(sources.every(source => /OpenStax|StatPearls|AAPM&R|Mann et Hagy/.test(source)));
 });
