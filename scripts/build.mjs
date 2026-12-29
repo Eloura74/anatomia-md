@@ -19,6 +19,8 @@ import { relations } from './lib/relations.mjs';
 const ENTRY = { script: 'main.js', style: 'styles/index.css' };
 const FONTS = Object.fromEntries([500, 600].map(weight => [`chakra-${weight}.woff2`,
   path.join(PATHS.modules, '@fontsource', 'chakra-petch', 'files', `chakra-petch-latin-${weight}-normal.woff2`)]));
+// Andika (SIL) : dessinee pour les lecteurs debutants. Niveau primaire.
+for (const weight of [400, 700]) FONTS[`andika-${weight}.woff2`] = path.join(PATHS.modules, '@fontsource', 'andika', 'files', `andika-latin-${weight}-normal.woff2`);
 const source = name => path.join(PATHS.src, name);
 const text = file => readFile(file, 'utf8');
 const json = async file => JSON.parse(await text(file));

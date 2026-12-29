@@ -1,0 +1,114 @@
+/* ---------- Ecrans par age ---------- */
+@font-face { font-family: "Andika"; font-weight: 400; font-display: swap; src: url("fonts/andika-400.woff2") format("woff2"); }
+@font-face { font-family: "Andika"; font-weight: 700; font-display: swap; src: url("fonts/andika-700.woff2") format("woff2"); }
+
+/* Primaire : le tableau mural de l'ecole. Encre bleu nuit, fond vert d'eau, une couleur par monde. */
+:root[data-level="primaire"] {
+  --ink: #1b2b4b; --muted: #3f5170; --faint: #586a87; --accent: #0b6f62; --accent-ink: #fff; --tint: rgba(11,111,98,.12);
+  --solid: #fff; --glass: #fff; --line: rgba(27,43,75,.16); --line-strong: rgba(27,43,75,.4); --chip: #fff; --hover: #eef6f5; --field: #fff;
+  --sans: "Andika", "Segoe UI", system-ui, sans-serif; --serif: "Andika", "Segoe UI", system-ui, sans-serif;
+  --shadow: 0 6px 0 rgba(27,43,75,.1); --world: #0b6f62;
+  --stage: radial-gradient(ellipse at 50% 38%, #fdfefb 0%, #dff0ee 55%, #bfe0de 100%); --stage-base: #dff0ee; --on-stage: #46607a; --leader: rgba(27,43,75,.5);
+  color-scheme: light;
+}
+:is(:root, button)[data-world="os"] { --world: #8a5a06; } :is(:root, button)[data-world="muscles"] { --world: #b5402b; } :is(:root, button)[data-world="coeur"] { --world: #b3203f; }
+:is(:root, button)[data-world="respirer"] { --world: #1c6ea4; } :is(:root, button)[data-world="manger"] { --world: #ad5410; } :is(:root, button)[data-world="cerveau"] { --world: #66459f; } :is(:root, button)[data-world="corps"] { --world: #0b6f62; }
+body.child { font-size: 17px; line-height: 1.5; }
+body.child :is(#top, #systems, #info, #views, #dock, #compass, #labels, #lines, #tip, #results, #gpu-pill, #physio-resume, #review-pill) { display: none !important; }
+body.child #legal { left: 16px; right: auto; bottom: 4px; transform: none; font-size: 10px; text-align: left; }
+#kid { --side: 168px; --talk: 400px; }
+body.child #view { left: 168px; width: calc(100% - 168px - 416px); }
+:where(body.child #kid) button { font: inherit; }
+#kid-worlds { position: fixed; left: 16px; top: 16px; bottom: 26px; width: 140px; display: flex; flex-direction: column; gap: 8px; z-index: 3; }
+#kid-worlds button { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px; border: 3px solid var(--world); border-radius: 20px; background: #fff; color: var(--world); font-weight: 700; font-size: 15px; line-height: 1.15; }
+#kid-worlds .pic { height: 46%; width: auto; max-height: 52px; }
+#kid-worlds button[aria-pressed="true"] { background: var(--world); color: #fff; }
+.pic { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; width: 30px; height: 30px; flex: none; }
+#kid-tools { position: fixed; right: 16px; top: 16px; width: 400px; display: flex; gap: 8px; z-index: 3; }
+#kid-tools button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 60px; border-radius: 18px; border: 0; background: #fff; font-weight: 700; padding: 6px 12px; position: relative; }
+#kid-play { flex: 1; background: #1b2b4b !important; color: #fff; }
+#kid-album { flex: 1.35; flex-wrap: wrap; row-gap: 0; }
+#kid-album small { flex-basis: 100%; font-weight: 400; font-size: 13px; margin-top: -8px; }
+#kid-adult { font-size: 12px; font-weight: 400 !important; flex-direction: column; gap: 0 !important; color: var(--faint); } #kid-adult .pic { width: 22px; height: 22px; }
+#kid-album.bounce { animation: pop .5s; } @keyframes pop { 40% { transform: scale(1.09) rotate(-2deg); } }
+#kid-bubble { position: fixed; right: 16px; top: 92px; width: 400px; max-height: calc(100% - 118px); overflow: auto; z-index: 3; }
+#osselet { width: 78px; display: block; margin: 0 0 -14px 26px; position: relative; z-index: 1; }
+#osselet .bone { fill: #fff8e4; stroke: #1b2b4b; stroke-width: 3; } #osselet .eyes ellipse { fill: #1b2b4b; } #osselet .spark { fill: #fff; } #osselet .mouth { fill: none; stroke: #1b2b4b; stroke-width: 3; stroke-linecap: round; } #osselet .cheek { fill: #f3b9a4; }
+#osselet .eyes { animation: blink 4.6s infinite; transform-origin: 48px 46px; } @keyframes blink { 0%, 95%, 100% { transform: scaleY(1); } 97.5% { transform: scaleY(.1); } }
+#osselet.talking .mouth { animation: talk .28s infinite alternate; transform-origin: 48px 61px; } @keyframes talk { to { transform: scaleY(1.9); } }
+#osselet.talking { animation: nod 1.1s infinite ease-in-out; transform-origin: 50% 100%; } @keyframes nod { 50% { transform: rotate(3deg); } }
+#kid-bubble .words { background: #fff; border-radius: 26px; border: 3px solid var(--world); padding: 20px 20px 14px; }
+#kid-title { font-size: 26px; line-height: 1.2; color: var(--world); margin: 0 0 6px; letter-spacing: 0; font-weight: 700; }
+#kid-text { font-size: 21px; line-height: 1.5; margin: 0 0 12px; }
+#kid-more, #kid-films, #kid .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+#kid-more:empty, #kid-films:empty { display: none; }
+#kid-bubble :is(#kid-more, #kid-films, .acts) button { min-height: 48px; border-radius: 14px; border: 2px solid var(--line); padding: 6px 12px; display: flex; align-items: center; gap: 8px; text-align: left; font-size: 16px; }
+#kid-bubble #kid-more button { border-color: var(--world); color: var(--world); font-weight: 700; }
+#kid-films button { flex: 1 1 100%; background: #f1f8f7; } #kid-films .pic { color: var(--world); fill: currentColor; width: 24px; height: 24px; }
+#kid .acts .pic { width: 22px; height: 22px; }
+#kid-form { display: flex; gap: 8px; margin-top: 10px; } #kid-form input { font-size: 18px; border-width: 2px; border-radius: 14px; }
+body.child .go { background: var(--world); color: #fff; border: 0 !important; border-radius: 14px; min-height: 48px; padding: 6px 16px; font-weight: 700; font-size: 17px; }
+#kid .fine { font-size: 11px; color: var(--faint); margin-top: 12px; line-height: 1.4; } #kid .plain { border: 0; padding: 0; background: none; text-decoration: underline; font-size: 11px !important; color: inherit; }
+/* Une animation, un quiz ou une mission prend la place de la bulle. */
+body.child:is(.physiology, .quizzing) #kid-bubble, body.child:has(#tour:not([hidden])) #kid-bubble, body.child:has(#quiz:not([hidden])) #kid-bubble { display: none; }
+body.child :is(#physio, #tour, #quiz) { left: auto; right: 16px; top: 92px; bottom: auto; transform: none; width: 400px; max-height: calc(100% - 118px); border: 3px solid var(--world); border-radius: 26px; padding: 20px; }
+body.child #physio-title { font-size: 14px; } body.child #physio-phase { font: 700 25px/1.2 var(--sans); color: var(--world); margin: 4px 0 6px; } body.child :is(#physio-text, #quiz-text, #tour-text) { font: 400 20px/1.5 var(--sans) !important; }
+body.child #physio :is(#physio-speed, #physio-reset, #physio-light, #physio-focus, #physio-video, #physio-explore, .meta, #physio-legend, #physio-trace-box, #review-phase) { display: none !important; }
+body.child #physio .row button, body.child :is(#quiz, #tour) button { min-height: 48px; border-radius: 14px; font-size: 16px; }
+body.child #quiz-choices button { min-height: 56px; font-size: 18px; }
+/* Jeux */
+#kid-game { position: fixed; left: 184px; right: 432px; bottom: 26px; z-index: 4; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; pointer-events: none; }
+#kid-game > * { pointer-events: auto; }
+#kid-game .step { background: #1b2b4b; color: #fff; border-radius: 999px; padding: 8px 18px; font-weight: 700; }
+#kid-game button { min-height: 54px; border-radius: 16px; border: 2px solid var(--line-strong); font-size: 18px; padding: 6px 18px; background: #fff; }
+#kid-game :is(.true, .false) { min-width: 130px; min-height: 76px; font-size: 26px; font-weight: 700; color: #fff; border: 0; } #kid-game .true { background: #0b6f62; } #kid-game .false { background: #b5402b; }
+#kid-game ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; flex-basis: 100%; }
+#kid-game ol button { font-weight: 700; display: flex; align-items: center; gap: 8px; } #kid-game ol .yes { background: #0b6f62; color: #fff; opacity: 1; border-color: #0b6f62; } #kid-game ol i { font-style: normal; background: #fff; color: #0b6f62; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; }
+#kid-game .no { animation: shake .35s; } @keyframes shake { 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
+.stars { display: flex; gap: 4px; } .stars .pic, .medals .pic { color: #9fb2bd; stroke-width: 2.5; } .stars .won, .medals .won { fill: #f2b632; color: #8a5a06; } #kid-game .stars .pic { width: 62px; height: 62px; } #kid-game .stars .won { animation: pop .5s; }
+body.gaming #kid-worlds { opacity: .35; }
+body.child :is(#games, #album) { width: min(760px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); border-radius: 26px; border: 3px solid var(--world); padding: 22px; background: #fff; color: var(--ink); overflow: auto; }
+body.child :is(#games, #album) header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; } body.child :is(#games, #album) h2 { font-size: 26px; color: var(--world); margin: 0; letter-spacing: 0; font-weight: 700; } body.child :is(#games, #album) h3 { font-size: 18px; margin: 18px 0 8px; } body.child dialog button { min-height: 44px; border-radius: 14px; }
+#games ul, #album ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+#games ul { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+#games li button { width: 100%; display: grid; grid-template-columns: 56px 1fr; gap: 2px 14px; text-align: left; padding: 14px; border: 2px solid var(--line-strong); } #games li button > .pic { width: 56px; height: 56px; grid-row: 1 / 3; color: var(--world); } #games li b { display: block; font-size: 20px; } #games li small { font-size: 15px; color: var(--muted); } #games .small .pic { width: 24px; height: 24px; }
+#games .missions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+#album .pages > ul:not(.medals) { grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); }
+#album li button { width: 100%; height: 100%; padding: 8px; border: 2px solid var(--line); background: #f3f9f8; display: grid; gap: 4px; align-content: start; opacity: 1; } #album .photo { aspect-ratio: 1; display: grid; place-items: center; font-size: 42px; color: #9fb2bd; } #album canvas { width: 100%; } #album b { font-size: 14px; line-height: 1.25; }
+.medals li { display: flex; align-items: center; gap: 4px; } .medals li { font-size: 16px; } .medals .pic:first-of-type { margin-left: auto; }
+body.child #prefs { right: 16px; top: 92px; font-size: 14px; } body.child #prefs > :is(.projections, #xr-row, [data-pref="render"], [data-pref="light"], [data-pref="ui"], [data-pref="stage"], [data-pref="lens"], [data-pref="names"]) { display: none; }
+body.child #prefs h2:has(+ :is([data-pref="render"], [data-pref="light"], [data-pref="ui"], [data-pref="stage"], [data-pref="lens"], [data-pref="names"])) { display: none; }
+@media (max-width: 1100px) and (min-width: 861px) { body.child #view { left: 128px; width: calc(100% - 128px - 336px); } #kid-worlds { width: 108px; } #kid-worlds button { font-size: 13px; } :is(#kid-tools, #kid-bubble), body.child :is(#physio, #tour, #quiz) { width: 320px; } #kid-game { left: 128px; right: 340px; } #kid-text { font-size: 18px; } #kid-adult span { display: none; } }
+@media (max-width: 860px) {
+  body.child #view { left: 0; width: 100%; top: 92px; height: calc(100% - 92px - 42dvh - 84px); } body.child.gaming #view { height: calc(100% - 92px - 84px - 300px); } body.gaming #kid-bubble .fine { display: none; }
+  #kid-tools { left: 8px; right: 8px; top: 8px; width: auto; } #kid-tools button { min-height: 48px; } #kid-adult { padding: 4px 8px !important; }
+  #kid-worlds { left: 0; right: 0; top: auto; bottom: 0; width: auto; height: 78px; flex-direction: row; overflow-x: auto; padding: 6px 8px; gap: 6px; } #kid-worlds button { flex: 0 0 88px; font-size: 12px; border-radius: 16px; border-width: 2px; padding: 3px; } #kid-worlds .pic { height: 26px; width: 26px; }
+  #kid-bubble, body.child :is(#physio, #tour, #quiz) { left: 8px; right: 8px; top: auto; bottom: 84px; width: auto; max-height: 42dvh; } body.child :is(#physio, #tour, #quiz) { padding: 14px; }
+  #osselet { width: 46px; margin: 0 0 -9px 18px; } #kid-title { font-size: 21px; } #kid-text { font-size: 18px; } #kid-bubble .words { padding: 13px 14px 10px; }
+  #kid-game { left: 8px; right: 8px; bottom: 282px; gap: 6px; } #kid-bubble :is(#kid-more, #kid-films, .acts) button { min-height: 44px; font-size: 15px; padding: 4px 10px; gap: 5px; } #kid-game button { min-height: 46px; font-size: 16px; padding: 4px 12px; } #kid-game :is(.true, .false) { min-width: 104px; min-height: 60px; font-size: 21px; } #kid-game .stars .pic { width: 44px; height: 44px; }
+  body.child #legal { display: block; bottom: auto; top: 71px; left: 10px; right: 10px; width: auto; max-width: none; white-space: normal; font-size: 8px; line-height: 1.2; } body.child #prefs { left: 8px; right: 8px; top: 62px; width: auto; }
+}
+@media (prefers-reduced-motion: reduce) { #osselet, #osselet *, #kid *, #kid-game * { animation: none !important; } }
+
+/* College : un cahier d'activite, dans l'identite de l'application. */
+#teen { margin: 4px 0 14px; } #teen .group + .group, #teen-menu .group + .group { margin-top: 12px; }
+:is(#teen, #teen-menu) .group { display: grid; gap: 6px; } :is(#teen, #teen-menu) .group h2 { margin: 6px 0 2px; }
+:is(#teen, #teen-menu) .group button { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; text-align: left; padding: 9px 12px; } :is(#teen, #teen-menu) small { color: var(--faint); flex: none; } :is(#teen, #teen-menu) .done small { color: var(--accent); }
+#teen-menu { width: min(480px, calc(100vw - 20px)); max-height: calc(100dvh - 30px); overflow: auto; } #teen-menu header, #cahier header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+body.teen #home-paths, body.teen #ask-examples { display: none; }
+#cahier { left: 14px; top: 70px; width: 350px; max-height: calc((100% - 90px) / var(--zoom)); overflow: auto; padding: 16px 18px; z-index: 6; font-size: 14px; line-height: 1.5; }
+#cahier h3 { font: 500 20px/1.25 var(--serif); } #cahier h4 { margin: 14px 0 6px; font-size: 14px; } #cahier .story { font: 400 16px/1.5 var(--serif); margin-top: 10px; } #cahier .idea { border-left: 2px solid var(--accent); padding-left: 10px; margin-top: 10px; color: var(--muted); } #cahier .question { font-weight: 600; margin: 14px 0 8px; } #cahier .primary { margin-top: 12px; }
+.answers { display: grid; gap: 6px; } .answers button { text-align: left; padding: 9px 12px; } .answers button:disabled { opacity: .75; }
+#cahier :is(.right) { border-color: #2f9e6e; background: rgba(47,158,110,.18); opacity: 1; } #cahier .wrong { border-color: #d6604f; background: rgba(214,96,79,.16); }
+.clues { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; } .clues button { width: 100%; display: flex; justify-content: space-between; gap: 8px; padding: 10px 12px; } .clues small { color: var(--faint); } .clues .done small { color: var(--accent); }
+.gaps { font: 400 16px/2.1 var(--serif); } .gaps select { font: 500 14px var(--sans); color: var(--ink); background: var(--solid); border: 1px solid var(--line-strong); border-radius: 7px; padding: 3px 6px; }
+.slots { margin: 8px 0 10px; padding-left: 24px; display: grid; gap: 4px; } .slots button { width: 100%; text-align: left; padding: 5px 10px; }
+#schema-marks button { position: fixed; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; padding: 0; background: var(--solid); border: 2px solid var(--ink); font-weight: 700; z-index: 2; transition: none; } #schema-marks .on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); } #schema-marks .right { background: #2f9e6e; color: #fff; } #schema-marks .wrong { background: #c44b3a; color: #fff; }
+body.working :is(#systems, #info, #views, #compass, #home-tabs) { display: none !important; } body.lab #physio { display: none; }
+#lab-here { display: grid; gap: 8px; margin-top: 10px; } .gauge { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 8px; border-top: 1px solid var(--line); padding-top: 8px; } .gauge b { font: 600 26px var(--sans); font-variant-numeric: tabular-nums; } .gauge small { grid-column: 1 / 3; color: var(--faint); font-size: 11px; } .gauge canvas { grid-column: 1 / 3; width: 100%; height: 70px; margin-top: 4px; }
+#lab-here table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; } #lab-here :is(td, th) { text-align: right; padding: 3px 4px; border-bottom: 1px solid var(--line); } #lab-here :is(td, th):first-child { text-align: left; }
+@media (max-width: 860px) {
+  #cahier { left: 8px; right: 8px; top: auto; bottom: 74px; width: auto; max-height: 46dvh; } body.working #view { top: 56px; height: calc(100% - 56px - 46dvh - 80px); }
+  body.working #physio { top: 60px; right: 8px; left: 8px; width: auto; max-height: 18dvh; padding: 8px 12px; } body.working #physio :is(#physio-legend, .meta, #physio-trace-box, .row, #physio-steps) { display: none; }
+}
+#schema-marks .behind { border-style: dashed; }

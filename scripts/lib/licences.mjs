@@ -38,7 +38,7 @@ const MODELS = [
   'Voix francaise ff_siwis, entrainee sur la base SIWIS (Universite d Edimbourg), CC BY 4.0,',
   'https://datashare.is.ed.ac.uk/handle/10283/2353',
 ];
-const LIBRARIES = [['three', 'LICENSE'], ['three-mesh-bvh', 'LICENSE'], ['meshoptimizer', 'LICENSE.md'], ['qrcode-generator', 'LICENSE'], ['@fontsource/chakra-petch', 'LICENSE']];
+const LIBRARIES = [['three', 'LICENSE'], ['three-mesh-bvh', 'LICENSE'], ['meshoptimizer', 'LICENSE.md'], ['qrcode-generator', 'LICENSE'], ['@fontsource/chakra-petch', 'LICENSE'], ['@fontsource/andika', 'LICENSE']];
 
 export async function licences() {
   const parts = [...MODELS];

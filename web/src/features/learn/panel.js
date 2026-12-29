@@ -75,7 +75,7 @@ async function begin(path, stage, animation) {
     startTour({
       title: path.title, source: school ? 'Textes du niveau' : 'Textes des fiches, sources sur chaque fiche',
       steps: structures(path).map(c => ({ names: [c.en], heading: label(c), lines: essentials(c), text: essentials(c).map(([, t]) => t).join(' '), note: '' })),
-      onEnd: () => { noteStage(path.id, stage); open(); },
+      onEnd: () => { noteStage(path.id, stage); if (!child) open(); },
     });
   } else if (stage === 'bouger') await startPhysiology(animation);
   else if (stage === 'reconnaitre') startQuiz('name', hooksFor(items(path)));

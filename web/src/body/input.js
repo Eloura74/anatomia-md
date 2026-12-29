@@ -4,6 +4,7 @@ import { app, state, VIEWS } from '../core/app.js';
 import { $ } from '../core/dom.js';
 import { label } from '../core/text.js';
 import { quiz } from '../features/quiz.js';
+import { child, school } from '../core/level.js';
 import { conceptOfPart } from './concepts.js';
 import { refresh, undo, frameSelection } from './visibility.js';
 import { select, isolate, hideSelection, reset } from './selection.js';
@@ -11,6 +12,7 @@ import { leaveModes, popover, syncClip, inStudio } from './modes.js';
 import { addMeasurePoint, setMeasure } from './overlay.js';
 import { showStep } from './tours.js';
 import { toggleHolo } from '../features/render-mode.js';
+import { gamePick } from '../features/ages/jeux.js';
 import { scalpel, cut } from '../features/dissection.js';
 import { probing, probeAt } from '../features/probe/panel.js';
 import { exploreAt } from '../features/physiology/player.js';
@@ -33,6 +35,7 @@ function click(event) {
   if (state.measure) { if (hit) addMeasurePoint(hit.point); return; }
   if (quiz.active) { if (hit && quiz.finding) quiz.picked(hit.index, label(conceptOfPart(hit.index))); return; }
   if (state.tour) return;
+  if (gamePick(hit)) return;
   if (scalpel()) { if (hit) cut(hit.index); return; }
   state.reveal = false;
   if (!hit) { if (!event.ctrlKey) select([], null); return; }
@@ -43,7 +46,9 @@ function click(event) {
     select(els, els.length ? { id: 'sélection', en: 'multiple selection', fr: `Sélection de ${els.length}`, els, set: next } : null);
     return;
   }
-  select([hit.index], conceptOfPart(hit.index));
+  // Aux niveaux scolaires, toucher une piece choisit tout ce que la fiche explique.
+  const concept = conceptOfPart(hit.index);
+  select(school ? concept.els : [hit.index], concept);
 }
 
 function bindPointer(canvas) {
@@ -62,7 +67,7 @@ function bindPointer(canvas) {
     down = null;
     const now = performance.now(), twice = now - last < 320;
     last = now;
-    if (twice && !document.body.classList.contains('comparing') && !examMode.active && !state.measure && !quiz.active && !state.tour && !scalpel() && !probing() && !lensOn()) { isolate(); return; }
+    if (twice && !child && !document.body.classList.contains('comparing') && !examMode.active && !state.measure && !quiz.active && !state.tour && !scalpel() && !probing() && !lensOn()) { isolate(); return; }
     click(e);
   });
   canvas.addEventListener('pointermove', e => {

@@ -59,6 +59,41 @@ async function parcours(level, names, animations) {
   return out;
 }
 
+// Mondes et jeux du primaire, enquetes et schemas du college.
+async function activities(level, names, anims) {
+  const known = n => assert.ok(names.has(n) || names.has(`right ${n}`), `activites ${level} : ${n} inconnu`), animation = id => assert.ok(anims.some(a => a.id === id), `activites ${level} : animation ${id} absente`);
+  if (level === 'primaire') {
+    const out = { worlds: [], puzzle: [], orders: [], facts: [] };
+    for (const line of await read('jeux_primaire.txt')) {
+      const kind = line[0], f = split(line.slice(2), '|');
+      if (kind === 'T') { const animations = split(f[3], ';'); animations.forEach(animation); out.worlds.push({ id: f[0], title: f[1], hello: f[2], animations }); }
+      else if (kind === 'P') { known(f[0]); out.puzzle.push({ en: f[0], name: f[1], hint: f[2] }); }
+      else if (kind === 'O') { animation(f[2]); out.orders.push({ title: f[0], ask: f[1], animation: f[2], steps: split(f[3], ';') }); }
+      else if (kind === 'V' || kind === 'F') { assert.equal(f.length, 2, line); out.facts.push({ text: f[0], right: kind === 'V', why: f[1] }); }
+      else assert.fail(`jeux illisibles : ${line}`);
+    }
+    return out;
+  }
+  const out = { inquiries: [], schemas: [] };
+  for (const line of await read('enquetes_college.txt')) {
+    const now = out.inquiries.at(-1), body = line.slice(2).trim(), f = split(body, '|');
+    if (line[0] === '@') { const [id, title] = split(line.slice(1), '|'); out.inquiries.push({ id, title, ideas: [], clues: [] }); }
+    else if (line[0] === 'C') now.story = body;
+    else if (line[0] === 'H') now.ideas.push({ text: body.replace(/^\*\s*/, ''), right: body.startsWith('*') });
+    else if (line[0] === 'I') {
+      const [title, action, text, question, right, ...wrong] = f, [kind, what = ''] = split(action, ':');
+      assert.equal(wrong.length, 2, line);
+      assert.ok(['labo', 'anim', 'voir', 'coupe'].includes(kind), line);
+      if (kind === 'anim') animation(what); else if (what) split(what, ';').forEach(known);
+      now.clues.push({ title, kind, what: kind === 'anim' ? what : split(what, ';').filter(Boolean), text, question, right, wrong });
+    } else if (line[0] === 'B') now.end = body.split(/(\[[^\]]+\])/).filter(Boolean).map(t => (t[0] === '[' ? t.slice(1, -1).split('/') : t));
+    else if (line[0] === 'S') { const list = split(f[3], ';'); list.forEach(known); out.schemas.push({ id: f[0], title: f[1], show: f[2], names: list }); }
+    else assert.fail(`enquetes illisibles : ${line}`);
+  }
+  for (const q of out.inquiries) { assert.equal(q.ideas.filter(i => i.right).length, 1, q.id); assert.ok(q.story && q.end && q.clues.length >= 3, q.id); }
+  return out;
+}
+
 const own = (cards, en) => {
   const base = baseName(en), exact = cards.findIndex(c => c.names.includes(base));
   return exact >= 0 ? exact : cards.findIndex(c => c.rules.some(r => r.test(base)));
@@ -78,11 +113,11 @@ export async function levels(meta, female, catalog) {
   const names = new Set([...meta.parts, ...meta.groups].map(s => s.en)), bases = new Set([...[meta, female].flatMap(m => [...m.parts, ...m.groups])].map(s => baseName(s.en)));
   for (const body of [meta, female]) body.levels = {};
   for (const level of LEVELS) {
-    const cards = await fiches(level), anims = await animations(level, meta.physiology), paths = await parcours(level, names, anims);
+    const cards = await fiches(level), anims = await animations(level, meta.physiology), paths = await parcours(level, names, anims), play = await activities(level, names, anims);
     const lost = cards.flatMap(c => c.names.filter(n => !bases.has(n)));
     assert.ok(!lost.length, `niveau ${level} : noms sans structure : ${lost.join(' ; ')}`);
     const organs = Object.fromEntries(catalog.organs.flatMap(o => o.parts).map(p => [p.en, own(cards, p.en)]).filter(([, at]) => at >= 0));
     const shown = cards.map(({ rules, ...card }) => card);
-    for (const body of [meta, female]) body.levels[level] = { cards: shown, index: indexOf(cards, body), organs, animations: anims, paths: body === meta ? paths : [] };
+    for (const body of [meta, female]) body.levels[level] = { cards: shown, index: indexOf(cards, body), organs, animations: anims, paths: body === meta ? paths : [], play };
   }
 }

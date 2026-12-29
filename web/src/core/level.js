@@ -13,8 +13,12 @@ const CHILD_STEPS = new Set(['tourner', 'zoomer', 'choisir', 'fiche', 'ecouter',
 
 let own = null; // { cards, index, organs }
 
+// College : l'appareil genital n'apparait que si on le cherche ; il est au programme, pas sur l'ecran d'accueil.
+export const discreet = new Set();
+
 export function applyLevel(meta) {
   if (!school) return;
+  if (!child) meta.parts.forEach((p, i) => { if (p.layer === 6 && PRIVATE.test(p.en)) discreet.add(i); });
   own = meta.levels[level];
   const known = new Map(meta.physiology.map(p => [p.id, p]));
   meta.physiology = own.animations.map(a => {

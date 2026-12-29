@@ -1,12 +1,13 @@
 // Ce qui est affiche, ou, et comment la camera le cadre.
 import * as THREE from 'three';
 import { app, state } from '../core/app.js';
+import { discreet } from '../core/level.js';
 import { $ } from '../core/dom.js';
 import { spread } from '../engine/layout.js';
 import { renderLayers } from './systems.js';
 import { scheduleLabels } from './overlay.js';
 
-export const isShown = i => state.layers[app.meta.parts[i].layer] !== 2 && !state.hidden.has(i) && (!state.isolated || state.isolated.has(i));
+export const isShown = i => state.layers[app.meta.parts[i].layer] !== 2 && !state.hidden.has(i) && (!discreet.has(i) || state.selection.has(i) || !!state.isolated) && (!state.isolated || state.isolated.has(i));
 
 // Corps feminin : la silhouette est dessinee et ne suit pas chaque organe. Tant que la peau est pleine et entiere, l'interieur
 // n'est donc pas dessine (rien n'est supprime) ; en coupe, en vue eclatee ou en transparence, il reapparait.
