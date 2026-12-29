@@ -1,5 +1,16 @@
 # Changelog
 
+## 5.1.0 (29/12/2026, branche `v3`)
+**Animations**
+- Trois mouvements de plus : monter un escalier, s'accroupir et se relever, tirer dans un ballon. Les pieds restent posés là où ils doivent être.
+- Les muscles gonflent quand ils se contractent, dans tous les mouvements du corps entier.
+- Rubans de lumière qui suivent la cheville et le poignet ; caméra qui tourne et se rapproche de ce que l'étape décrit.
+
+**Ouverture et film**
+- Ouverture animée au lancement : le cœur bat, les vaisseaux, le squelette et le corps apparaissent, puis le titre. Un clic la passe ; réglage dans Apparence. À revoir par Ctrl + K.
+- Film de présentation de 57 secondes, tiré de l'application, avec voix de synthèse et musique originale ; intégré à la page de présentation.
+- Vitrine : un plan de plus.
+
 ## 5.0.0 (29/12/2026, branche `v3`)
 **Le corps entier bouge**
 - Marche, course et saut : squelette et muscles ensemble, sol qui défile, muscles qui s'allument à leur moment du cycle, curseur pour s'arrêter sur un instant. Pour tous les niveaux.
