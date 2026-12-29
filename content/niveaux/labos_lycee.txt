@@ -1,0 +1,30 @@
+; Activites du lycee. Redige par une IA, a faire relire par un enseignant de SVT et un professionnel de sante.
+; L id | titre | theme du programme de terminale (specialite SVT, 2019) | consigne
+; Q question | bonne reponse | mauvaise | mauvaise | explication      K a retenir
+L reflexe | Le réflexe rotulien | Comportements, mouvement et système nerveux | Frappez le tendon sous la patella et suivez le message nerveux. Mesurez le délai avant la réponse du muscle.
+Q Combien de synapses le message franchit-il dans la moelle spinale pour revenir au quadriceps ? | Une seule | Aucune | Plusieurs dizaines | Le neurone sensitif rejoint directement le motoneurone : le réflexe est dit monosynaptique.
+Q Que détecte le fuseau neuromusculaire ? | L'étirement du muscle | La température du muscle | Le choc sur l'os | Frapper le tendon étire légèrement le quadriceps, et c'est cet étirement qui déclenche le message.
+Q Pendant ce réflexe, que font les muscles de l'arrière de la cuisse ? | Ils sont inhibés | Ils se contractent aussi fort | Ils commandent le quadriceps | Un interneurone inhibiteur empêche la contraction du muscle opposé, qui gênerait le mouvement.
+K Un étirement du muscle provoque sa contraction, sans que le cerveau en donne l'ordre.
+K Le délai s'explique surtout par la distance parcourue par le message, dans un sens puis dans l'autre.
+K Une réponse absente aide à repérer une atteinte du nerf ou de la moelle.
+L glycemie | Contrôler la glycémie | Produire le mouvement : contraction musculaire et apport d'énergie | Donnez un repas, lancez un effort, puis comparez trois personnes. La bande claire montre l'intervalle habituel à jeun.
+Q Après un repas, quelle hormone augmente et avec quel effet ? | L'insuline, qui fait entrer et stocker le glucose | Le glucagon, qui fait entrer le glucose | L'insuline, qui libère le glucose du foie | L'insuline favorise l'entrée du glucose dans les muscles et sa mise en réserve dans le foie et les muscles.
+Q À jeun, quel organe libère du glucose dans le sang ? | Le foie | Le quadriceps | L'estomac | Le foie dégrade son glycogène et libère du glucose. Le muscle garde le sien pour son propre usage.
+Q Pourquoi la glycémie reste-t-elle haute dans le diabète de type 1 ? | Le pancréas ne produit presque plus d'insuline | Le foie a disparu | Les muscles produisent du glucagon | Les cellules du pancréas qui fabriquent l'insuline ont été détruites. Dans le type 2, les organes répondent moins bien à l'insuline.
+K La glycémie est ramenée vers sa valeur habituelle par deux hormones du pancréas aux effets opposés.
+K Le foie stocke et libère du glucose ; le muscle stocke, mais ne libère pas de glucose dans le sang.
+L sarcomere | Du muscle à la molécule | Produire le mouvement : contraction musculaire et apport d'énergie | Faites glisser le curseur : le coude plie, et le sarcomère agrandi montre ce qui se passe dans la fibre musculaire.
+Q Quand le sarcomère se raccourcit, que devient la longueur des filaments ? | Elle ne change pas | L'actine se raccourcit | La myosine se plie en deux | Les filaments glissent les uns entre les autres, sans se raccourcir.
+Q Quelle bande garde la même largeur ? | La bande A | La bande I | La zone H | La bande A correspond à la longueur de la myosine, qui ne varie pas.
+Q Que fournit l'ATP pendant la contraction ? | L'énergie du cycle des têtes de myosine | La couleur du muscle | Les filaments d'actine | Sans ATP, les têtes de myosine restent accrochées à l'actine : c'est la rigidité cadavérique.
+K Le raccourcissement du muscle additionne celui de milliers de sarcomères placés bout à bout.
+K Le calcium déclenche la contraction, l'ATP en fournit l'énergie.
+L effort | Adapter le cœur à l'effort | Produire le mouvement : contraction musculaire et apport d'énergie | Relevez au moins trois mesures, puis calculez le débit cardiaque : fréquence × volume d'éjection.
+Q Au repos, le cœur bat 75 fois par minute et éjecte 70 mL à chaque fois. Quel est le débit cardiaque ? | Environ 5 L par minute | Environ 0,5 L par minute | Environ 50 L par minute | 75 × 70 mL = 5 250 mL, soit un peu plus de 5 litres par minute.
+Q Pendant l'effort, le débit cardiaque augmente parce que… | la fréquence et le volume d'éjection augmentent | seule la respiration accélère | le sang devient plus fluide | Les deux facteurs du produit augmentent ; la fréquence compte le plus à effort intense.
+K Débit cardiaque = fréquence cardiaque × volume d'éjection systolique.
+K La ventilation et la circulation s'adaptent ensemble à la demande des muscles.
+S cuisse | L'avant de la cuisse | muscles | rectus femoris ; vastus lateralis ; vastus medialis ; sartorius ; adductor longus ; gracilis ; tensor fasciae latae
+S cerveau | Aires du cortex et tronc cérébral | cerveau | precentral gyrus ; postcentral gyrus ; occipital lobe ; cerebellum ; medulla oblongata
+S squelette | Le squelette des membres | os | clavicle ; scapula ; humerus ; radius ; ulna ; hip bone ; femur ; patella ; tibia ; fibula

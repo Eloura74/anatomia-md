@@ -4,6 +4,7 @@ import { el } from '../../core/dom.js';
 import { calmDown, startPhysiology, vital } from '../physiology/player.js';
 import { setSound, soundOn } from '../speech.js';
 import { airPerMinute, goal, step } from './labo-rules.js';
+import { cardiacOutput, strokeVolume } from './lycee-rules.js';
 
 const FAST = 6; // une seconde a l'ecran vaut six secondes simulees
 const SPAN = 300; // secondes affichees sur les courbes
@@ -33,7 +34,8 @@ function curve(canvas, points, key, [low, high], color) {
   g.stroke();
 }
 
-export async function startLab(host) {
+// output : ajoute le volume ejecte et le debit cardiaque (lycee).
+export async function startLab(host, { output } = {}) {
   stopLab();
   await startPhysiology('vivant');
   document.body.classList.add('lab');
@@ -52,10 +54,10 @@ export async function startLab(host) {
   const gauge = (name, unit, key) => { const box = el('div', null, { className: 'gauge' }), value = el('b', '', { id: `lab-${key}` }), canvas = el('canvas'); box.append(el('span', name), value, el('small', unit), canvas); return { box, value, canvas }; };
   const heart = gauge('Cœur', 'battements par minute', 'heart'), breath = gauge('Respiration', 'respirations par minute', 'breath');
   const air = el('p', '', { id: 'lab-air' }), table = el('table'), body = el('tbody');
-  table.innerHTML = '<thead><tr><th>Effort</th><th>Cœur</th><th>Resp.</th><th>Air (L/min)</th></tr></thead>';
+  table.innerHTML = `<thead><tr><th>Effort</th><th>Cœur</th><th>Resp.</th><th>Air (L/min)</th>${output ? '<th>Éjecté (mL)</th>' : ''}</tr></thead>`;
   table.append(body); table.hidden = true;
   const keep = el('button', 'Noter cette mesure', { id: 'lab-note', className: 'wide', onclick: () => {
-    const line = [mine.name, Math.round(mine.now.heart), Math.round(mine.now.breath), Math.round(airPerMinute(mine.now))], tr = el('tr');
+    const line = [mine.name, Math.round(mine.now.heart), Math.round(mine.now.breath), Math.round(airPerMinute(mine.now)), ...(output ? [Math.round(strokeVolume(mine.now.heart))] : [])], tr = el('tr');
     mine.rows.push(line); tr.append(...line.map(v => el('td', String(v)))); body.append(tr); table.hidden = false;
     if (body.children.length > 6) body.firstChild.remove();
   } });
@@ -77,7 +79,7 @@ export async function startLab(host) {
       mine.points.push({ t: mine.t, ...mine.now });
       while (mine.points.length > 2 && mine.points[1].t < mine.t - SPAN) mine.points.shift();
       heart.value.textContent = Math.round(mine.now.heart); breath.value.textContent = Math.round(mine.now.breath);
-      air.textContent = `Air échangé : environ ${Math.round(airPerMinute(mine.now))} litres par minute.`;
+      air.textContent = `Air échangé : environ ${Math.round(airPerMinute(mine.now))} litres par minute.${output ? ` Volume éjecté à chaque battement : environ ${Math.round(strokeVolume(mine.now.heart))} mL.` : ''}`;
       curve(heart.canvas, mine.points, 'heart', [60, 200], '#e0564b'); curve(breath.canvas, mine.points, 'breath', [0, 50], '#3f97d6');
     }
     requestAnimationFrame(frame);

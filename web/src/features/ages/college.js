@@ -2,7 +2,8 @@
 import * as THREE from 'three';
 import { app, state } from '../../core/app.js';
 import { $, el } from '../../core/dom.js';
-import { CREDIT } from '../../core/level.js';
+import { CREDIT, level } from '../../core/level.js';
+import { label } from '../../core/text.js';
 import { read, write } from '../../core/store.js';
 import { refresh } from '../../body/visibility.js';
 import { leaveModes, setMode, syncClip } from '../../body/modes.js';
@@ -10,26 +11,36 @@ import { reset, showSheet } from '../../body/selection.js';
 import { addCommands } from '../commands.js';
 import { startPhysiology, stopPhysiology } from '../physiology/player.js';
 import { LAB, startLab, stopLab } from './labo.js';
+import { LYCEE, startGlucose, startReflex, startSarcomere, stopLycee } from './lycee.js';
 
 const KEY = 'anatomia.enquetes';
-const play = () => app.meta.levels.college.play;
+const play = () => app.meta.levels[level].play;
 const shuffle = list => list.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
 const done = () => read(KEY, {});
 let concepts = [], markers = null;
 const find = name => concepts.find(c => c.en === name) || concepts.find(c => c.en === `right ${name}`);
 
+const nameOf = concept => (concept.card ? concept.card.title : label(concept).replace(/ (droite?|gauche)$/, '').replace(/^./, s => s.toUpperCase()));
+
 // ---- Le cahier
 function book(title, nodes, { back } = {}) {
   const panel = $('cahier');
   panel.hidden = false;
-  document.body.classList.add('working');
+  if (!document.body.classList.contains('working')) { document.body.classList.add('working'); window.dispatchEvent(new Event('resize')); }
   const head = el('header');
   head.append(el('h3', title), el('button', 'Fermer', { onclick: closeBook }));
   panel.replaceChildren(head, ...nodes.filter(Boolean), ...(back ? [el('button', back[0], { className: 'link', onclick: back[1] })] : []));
   panel.scrollTop = 0;
+  aside();
+}
+// Le modele se centre dans la place laissee par le cahier.
+function aside() {
+  const { width } = $('cahier').getBoundingClientRect(), w = window.innerWidth;
+  app.viewer.shift(w > 860 ? -(width + 14) / w : 0, 0);
 }
 function calm() {
   stopLab();
+  stopLycee();
   stopPhysiology();
   dropMarkers();
   Object.assign(state.clip, { axis: 0 });
@@ -39,6 +50,8 @@ export function closeBook() {
   calm();
   $('cahier').hidden = true;
   document.body.classList.remove('working');
+  window.dispatchEvent(new Event('resize'));
+  app.viewer.shift();
   reset();
   list();
 }
@@ -141,7 +154,32 @@ export async function openLab() {
   book('Laboratoire de l’effort', [el('p', 'Change l’effort et regarde le cœur et les poumons s’adapter. Note tes mesures pour les comparer.'), box]);
   await startLab(box);
 }
-export const labState = () => LAB.now?.now;
+export const labState = () => LAB.now?.now || LYCEE.now;
+
+// ---- Laboratoires du lycee : une scene a manipuler, des questions, l'essentiel a retenir
+const BENCH = { reflexe: startReflex, glycemie: startGlucose, sarcomere: startSarcomere, effort: host => startLab(host, { output: true }) };
+export async function openBench(id) {
+  const lab = play().labs.find(l => l.id === id);
+  await setMode('body');
+  leaveModes();
+  calm();
+  showSheet(null);
+  const host = el('div', null, { id: 'lab-here' }), quiz = el('div', null, { id: 'lab-quiz' }), solved = new Set();
+  lab.questions.forEach((q, n) => {
+    const why = el('p', '', { className: 'hint', role: 'status' });
+    quiz.append(el('p', `${n + 1}. ${q.question}`, { className: 'question' }), choices([q.right, ...q.wrong], q.right, ok => {
+      why.textContent = ok ? q.why : 'Reviens à l’expérience, puis réessaie.';
+      if (!ok) return;
+      solved.add(n);
+      if (solved.size < lab.questions.length) return;
+      const all = done(); all[lab.id] = Date.now(); write(KEY, all);
+      const keep = el('ul'); keep.append(...lab.keep.map(k => el('li', k)));
+      quiz.append(el('h4', 'À retenir'), keep);
+    }), why);
+  });
+  book(lab.title, [el('p', lab.theme, { className: 'meta' }), el('p', lab.intro), host, el('h4', 'Exploiter les résultats'), quiz, el('p', CREDIT, { className: 'meta' })]);
+  await BENCH[id](host);
+}
 
 // ---- Schemas a legender
 function dropMarkers() { if (!markers) return; markers.box.remove(); markers = null; }
@@ -152,7 +190,7 @@ export async function openSchema(id) {
   leaveModes();
   calm();
   display(schema.names, SHOWS[schema.show]);
-  const items = schema.names.map(name => ({ name: find(name).card.title, set: new Set(find(name).els), given: null }));
+  const items = schema.names.map(name => ({ name: nameOf(find(name)), set: new Set(find(name).els), given: null }));
   const bank = shuffle(items.map(i => i.name)), box = el('div', null, { id: 'schema-marks' });
   document.body.append(box);
   let chosen = 0;
@@ -223,8 +261,9 @@ function group(title, buttons) { const box = el('div', null, { className: 'group
 function entries(close = () => {}) {
   const past = done(), row = (name, detail, key, run) => { const b = el('button', null, { onclick: () => { close(); run(); } }); b.append(el('span', name), el('small', past[key] ? 'fait' : detail)); b.dataset.activity = key; b.classList.toggle('done', !!past[key]); return b; };
   return [
-    group('Enquêtes', play().inquiries.map(q => row(q.title, `${q.clues.length} indices`, q.id, () => openInquiry(q.id)))),
-    group('Laboratoire', [row('L’effort : cœur et respiration', 'à manipuler', 'labo', openLab)]),
+    ...(play().labs ? [group('Laboratoires', play().labs.map(l => row(l.title, `${l.questions.length} questions`, l.id, () => openBench(l.id))))] : [
+      group('Enquêtes', play().inquiries.map(q => row(q.title, `${q.clues.length} indices`, q.id, () => openInquiry(q.id)))),
+      group('Laboratoire', [row('L’effort : cœur et respiration', 'à manipuler', 'labo', openLab)])]),
     group('Schémas à légender', play().schemas.map(s => row(s.title, `${s.names.length} repères`, `schema-${s.id}`, () => openSchema(s.id)))),
   ];
 }
@@ -258,8 +297,9 @@ export function bindTeen(all) {
   app.viewer.controls.addEventListener('change', () => markers?.follow?.());
   list();
   addCommands(() => [
-    ...play().inquiries.map(q => ({ group: 'Enquête', title: q.title, run: () => openInquiry(q.id) })),
-    { group: 'Laboratoire', title: 'Effort : cœur et respiration', run: openLab },
+    ...(play().labs || []).map(l => ({ group: 'Laboratoire', title: l.title, run: () => openBench(l.id) })),
+    ...(play().inquiries || []).map(q => ({ group: 'Enquête', title: q.title, run: () => openInquiry(q.id) })),
+    ...(play().labs ? [] : [{ group: 'Laboratoire', title: 'Effort : cœur et respiration', run: openLab }]),
     ...play().schemas.map(s => ({ group: 'Schéma à légender', title: s.title, run: () => openSchema(s.id) })),
   ]);
 }

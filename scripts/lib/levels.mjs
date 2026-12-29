@@ -109,9 +109,24 @@ function indexOf(cards, meta) {
   return index;
 }
 
+// Laboratoires et schemas du lycee : il garde les fiches completes, ses activites s'y ajoutent.
+async function bench(names) {
+  const out = { labs: [], schemas: [] };
+  for (const line of await read('labos_lycee.txt')) {
+    const kind = line[0], f = split(line.slice(2), '|'), now = out.labs.at(-1);
+    if (kind === 'L') out.labs.push({ id: f[0], title: f[1], theme: f[2], intro: f[3], questions: [], keep: [] });
+    else if (kind === 'Q') { const [question, right, a, b, why] = f; assert.ok(why, line); now.questions.push({ question, right, wrong: [a, b], why }); }
+    else if (kind === 'K') now.keep.push(f[0]);
+    else if (kind === 'S') { const list = split(f[3], ';'); for (const n of list) assert.ok(names.has(n) || names.has(`right ${n}`), `lycee : ${n} inconnu`); out.schemas.push({ id: f[0], title: f[1], show: f[2], names: list }); }
+    else assert.fail(`labos illisibles : ${line}`);
+  }
+  return out;
+}
+
 export async function levels(meta, female, catalog) {
   const names = new Set([...meta.parts, ...meta.groups].map(s => s.en)), bases = new Set([...[meta, female].flatMap(m => [...m.parts, ...m.groups])].map(s => baseName(s.en)));
-  for (const body of [meta, female]) body.levels = {};
+  const lycee = { play: await bench(names) };
+  for (const body of [meta, female]) body.levels = { lycee };
   for (const level of LEVELS) {
     const cards = await fiches(level), anims = await animations(level, meta.physiology), paths = await parcours(level, names, anims), play = await activities(level, names, anims);
     const lost = cards.flatMap(c => c.names.filter(n => !bases.has(n)));
