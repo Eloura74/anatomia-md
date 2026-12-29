@@ -1,0 +1,44 @@
+; Mondes et jeux du primaire. Redige par une IA, a faire relire par un enseignant.
+; T id | nom du bouton | phrase d'accueil | animations
+T corps | Tout le corps | Bonjour ! Touche une partie du corps, et je te dis à quoi elle sert. | voyage ; vivant
+T os | Mes os | Voici ton squelette. Il te tient debout. Touche un os ! | hanche ; avantbras ; cou
+T muscles | Mes muscles | Les muscles tirent sur les os pour te faire bouger. Touche un muscle ! | coude ; genou ; epaule ; cheville ; main
+T coeur | Mon cœur | Le cœur pousse le sang partout dans ton corps. Touche le cœur ou un tuyau ! | coeur ; circulation ; pouls
+T respirer | Je respire | Prends une grande inspiration ! L'air descend dans tes poumons. | respiration
+T manger | Je mange | Voici le chemin de ce que tu manges. Touche l'estomac ! | digestion ; urine
+T cerveau | Mon cerveau | C'est lui le chef ! Il pense, il se souvient et il commande. | cerveau ; vision
+; P organe a ranger : noms anglais | nom | indice
+P brain | le cerveau | Il va tout en haut, dans la tête.
+P lung | les poumons | Ils vont derrière les côtes, de chaque côté.
+P heart | le cœur | Il va entre les deux poumons.
+P liver | le foie | Il va sous les côtes, surtout à droite du corps.
+P stomach | l'estomac | Il va en haut du ventre, un peu à gauche du corps.
+P small intestine | l'intestin grêle | Il va au milieu du ventre.
+P kidney | les reins | Ils vont dans le dos, de chaque côté de la colonne.
+P urinary bladder | la vessie | Elle va tout en bas du ventre.
+; O titre | consigne | animation | etapes dans l'ordre
+O Le voyage de la pomme | Remets le voyage de la pomme dans l'ordre. | digestion | La bouche ; L'œsophage ; L'estomac ; L'intestin grêle ; Le gros intestin
+O Le voyage de l'air | Par où passe l'air quand tu inspires ? Remets dans l'ordre. | respiration | Le nez ; La trachée ; Les bronches ; Les poumons
+O Le voyage du sang | Le sang part du cœur. Remets son voyage dans l'ordre. | circulation | Le cœur pousse le sang ; Le sang nourrit le corps ; Les veines le ramènent au cœur ; Le sang va aux poumons ; Il revient au cœur, plein d'oxygène
+O Je plie le bras | Que se passe-t-il quand tu plies le bras ? Remets dans l'ordre. | coude | Le cerveau donne l'ordre ; Un nerf porte le message ; Le biceps se raccourcit ; Le coude se plie
+; V vrai, F faux : phrase | explication
+V Ton cœur bat même quand tu dors. | Il ne s'arrête jamais, de jour comme de nuit.
+F Le sang est bleu dans les veines. | Il est rouge foncé. Le bleu, c'est seulement pour les dessins.
+V Le fémur est l'os le plus long du corps. | C'est l'os de la cuisse.
+F Un muscle peut pousser un os. | Un muscle sait seulement tirer. Un autre muscle tire dans l'autre sens.
+V Les poumons se gonflent quand tu inspires. | L'air entre, comme dans un ballon.
+F La nourriture passe par les poumons. | Elle passe par l'œsophage, puis par l'estomac.
+V Le crâne protège le cerveau. | C'est un peu ton casque.
+F Tu as un seul rein. | Presque tout le monde en a deux, dans le dos.
+V Tu auras deux séries de dents. | Les dents de lait, puis les dents d'adulte.
+F Les os sont morts, comme des cailloux. | Un os est vivant : il grandit, et il se répare quand il est cassé.
+V Les muscles du visage te font sourire. | Il y en a des dizaines sous ta peau.
+F Le cerveau s'arrête la nuit. | Il travaille encore, et il range ce que tu as appris.
+V Il y a plusieurs mètres d'intestin dans ton ventre. | Il est très long, mais tout replié.
+F Le cœur est tout à droite de la poitrine. | Il est au milieu, un peu vers la gauche.
+V L'os du talon s'appelle le calcanéus. | Le gros tendon du mollet est attaché dessus.
+F Les filles ont plus de côtes que les garçons. | Tout le monde en a en général 24.
+V Le hoquet vient du diaphragme. | Ce muscle se serre d'un coup, sans te demander.
+F L'urine est fabriquée par l'estomac. | Ce sont les reins, quand ils nettoient le sang.
+V Dormir aide à apprendre. | Pendant la nuit, le cerveau range tes souvenirs.
+F On peut vivre sans respirer. | Ton corps a besoin d'oxygène tout le temps.

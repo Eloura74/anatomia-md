@@ -1,0 +1,54 @@
+; Enquetes du college. Redige par une IA, a faire relire par un enseignant.
+; @ id | question ; C situation ; H hypothese (* = la mieux confirmee par l'enquete)
+; I titre | action | observation | question | juste | faux | faux ; B conclusion, [juste/faux/faux] a choisir
+@effort | Pourquoi suis-je essoufflé quand je cours ?
+C En cours de sport, après deux minutes de course, ton cœur cogne et tu respires vite. Que fait ton corps ?
+H * Mes muscles ont besoin de plus de dioxygène
+H Mes poumons se vident et doivent se remplir
+H Mon cœur se fatigue et ralentit
+I Mesurer | labo | Dans le laboratoire, passe du repos à la course et regarde les deux courbes. | Que font les deux rythmes pendant la course ? | Ils augmentent tous les deux | Seule la respiration augmente | Ils diminuent
+I Dans les poumons | anim:respiration | L'air entre quand le diaphragme s'abaisse. Dans les alvéoles, le dioxygène passe dans le sang. | Que gagne-t-on en respirant plus vite ? | Plus de dioxygène entre dans le sang | Le sang devient plus chaud | Le ventre se vide
+I Le transport | anim:circulation | Le sang qui sort des poumons va au cœur, qui l'envoie vers les organes, dont les muscles. | Pourquoi le cœur bat-il plus vite ? | Pour livrer plus vite le dioxygène aux muscles | Pour refroidir les poumons | Pour digérer
+B Pendant l'effort, les muscles consomment plus de [dioxygène/dioxyde de carbone/bile]. La respiration [accélère/s'arrête/ralentit] et le cœur bat plus vite : le sang apporte davantage de dioxygène aux [muscles/os/cheveux].
+@repas | Où passe l'énergie de mon repas ?
+C À midi, tu manges des pâtes. À 14 heures, tu cours. Comment ton assiette arrive-t-elle dans tes jambes ?
+H Les pâtes vont directement dans les muscles
+H * Les pâtes sont découpées, puis passent dans le sang
+H L'énergie reste dans l'estomac
+I Découper | anim:digestion | Dents, estomac et enzymes découpent les aliments en nutriments, de très petites molécules. | Que deviennent les aliments ? | Des nutriments | Des os | De l'air
+I Le lieu du passage | voir:small intestine | L'intestin grêle est très long et sa paroi est couverte de replis : sa surface est immense. | À quoi sert une si grande surface ? | À faire passer beaucoup de nutriments dans le sang | À garder l'air | À produire l'urine
+I La réserve | voir:liver | Le foie reçoit le sang qui vient de l'intestin. Il garde une partie du glucose en réserve. | Que stocke le foie ? | Du glucose | Du dioxygène | De l'urine
+B Les aliments sont transformés en [nutriments/muscles/globules]. Ils passent dans le sang au niveau de [l'intestin grêle/la bouche/la vessie]. Le sang les apporte aux muscles, qui utilisent le glucose et le [dioxygène/calcaire/sel].
+@ballon | Qui commande quand j'attrape un ballon ?
+C Le ballon arrive. En moins d'une seconde, ta main se ferme dessus. Quel chemin a suivi l'information ?
+H Mes yeux commandent directement ma main
+H Mon muscle décide tout seul
+H * Mon cerveau reçoit l'image, puis envoie un ordre
+I Voir | anim:vision | La rétine transforme la lumière en message nerveux. Il arrive à l'arrière du cerveau. | Que transporte le nerf optique ? | Un message nerveux | De la lumière | Du sang
+I Commander | voir:precentral gyrus | Cette zone du cortex, l'aire motrice, envoie les ordres de mouvement. Ils descendent par la moelle épinière, puis par des nerfs. | Quelle partie envoie l'ordre du mouvement ? | L'aire motrice du cerveau | L'œil | Le biceps
+I Agir | anim:main | Les muscles de l'avant-bras se contractent. Leurs tendons tirent sur les os des doigts. | Comment les doigts se plient-ils ? | Des tendons tirent sur les os | Les doigts se gonflent | Les os se raccourcissent
+B L'œil envoie un message [nerveux/sanguin/sonore] au cerveau. L'aire motrice envoie un ordre par la [moelle épinière/trachée/veine cave] et les nerfs. Le muscle se [contracte/dissout/gonfle d'air] et tire sur l'os grâce au tendon.
+@coeurdouble | Pourquoi le cœur a-t-il deux côtés ?
+C Une seule pompe suffirait, non ? Pourtant, une cloison sépare ton cœur en deux.
+H Un côté sert de réserve si l'autre s'arrête
+H * Chaque côté pousse le sang vers un circuit différent
+H Un côté pompe l'air, l'autre le sang
+I Suivre le sang | anim:circulation | À chaque tour, le sang passe deux fois par le cœur. | Combien de fois le sang passe-t-il par le cœur en un tour complet ? | Deux fois | Une fois | Dix fois
+I Un sens unique | anim:coeur | Les valves s'ouvrent et se ferment : le sang ne recule pas. | À quoi servent les valves ? | À imposer un sens unique | À fabriquer le sang | À réchauffer le sang
+I Comparer les parois | coupe:wall of heart | Le cœur est coupé en deux. Compare l'épaisseur des parois des deux ventricules. À l'écran, le côté gauche du corps est à ta droite. | Pourquoi la paroi du ventricule gauche est-elle plus épaisse ? | Il pousse le sang dans tout le corps | Il contient de l'air | Il ne bouge pas
+B Le côté droit du cœur envoie le sang vers les [poumons/reins/dents]. Le côté gauche l'envoie vers [tous les autres organes/les poumons/l'air]. La cloison évite que le sang riche et le sang pauvre en [dioxygène/bile/urine] se mélangent.
+@boire | Pourquoi vais-je aux toilettes quand je bois beaucoup ?
+C Tu bois un litre d'eau. Une heure après, il faut y aller. Quel est le trajet de cette eau ?
+H Un tuyau relie l'estomac à la vessie
+H * L'eau passe dans le sang, puis les reins en retirent le surplus
+H L'eau traverse la peau du ventre
+I Chercher le tuyau | voir:stomach ; urinary bladder ; ureter ; kidney | Regarde bien ces organes et ce qui les relie. | Y a-t-il un tuyau entre l'estomac et la vessie ? | Non, la vessie est reliée aux reins | Oui, un gros tuyau | Oui, la trachée
+I L'eau entre dans le sang | anim:digestion | L'eau est absorbée surtout dans l'intestin grêle, puis dans le gros intestin. | Où passe l'eau absorbée ? | Dans le sang | Dans les poumons | Dans les os
+I Le filtre | anim:urine | Les reins filtrent le sang et règlent la quantité d'eau du corps. | Que font les reins quand il y a trop d'eau ? | Ils en rejettent plus dans l'urine | Ils arrêtent de filtrer | Ils la renvoient à l'estomac
+B L'eau bue passe dans le [sang/cerveau/foie seulement] au niveau de l'intestin. Les [reins/poumons/muscles] filtrent le sang et rejettent l'eau en trop. L'urine descend par les [uretères/artères/bronches] jusqu'à la vessie.
+; S schema a legender : id | titre | affichage | noms anglais
+S digestif | L'appareil digestif | organes | esophagus ; liver ; stomach ; small intestine ; colon
+S respiratoire | L'appareil respiratoire | organes | trachea ; lung ; diaphragm ; thyroid cartilage ; heart
+S squelette | Le squelette | os | skull ; mandible ; clavicle ; rib cage ; humerus ; radius ; bony pelvis ; femur ; patella ; tibia
+S muscles | Les grands muscles | muscles | deltoid ; pectoralis major ; biceps brachii ; musculature of abdomen ; quadriceps femoris ; anterior compartment of leg ; trapezius ; masseter
+S cerveau | Le cerveau | cerveau | precentral gyrus ; postcentral gyrus ; occipital lobe ; cerebellum ; medulla oblongata

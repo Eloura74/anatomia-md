@@ -447,14 +447,23 @@ async function speak() {
 }
 
 // Corps vivant : le souffle et le battement se superposent a l'etat de base.
-const BREATH = 4.6, BEAT = 0.95; // secondes, choisies pour la lecture
+// Secondes, choisies pour la lecture. Le laboratoire de l'effort les change (features/ages/labo.js).
+const CALM = { breath: 4.6, beat: 0.95, depth: 1, force: 1 };
+export const vital = { ...CALM };
+export const calmDown = () => Object.assign(vital, CALM);
+// Battements et souffles s'additionnent : changer de rythme ne fait pas sauter l'image.
+function tickBody(dt) {
+  run.clock += dt;
+  run.beats = (run.beats || 0) + dt / vital.beat;
+  run.breaths = (run.breaths || 0) + dt / vital.breath;
+}
 // Contraction du coeur, de 0 a 1.
 function heartbeat() {
-  return calm.matches ? 0 : Math.exp(-((((run.clock % BEAT) / BEAT - 0.14) / 0.09) ** 2));
+  return calm.matches ? 0 : Math.exp(-((((run.beats || 0) % 1 - 0.14) / 0.09) ** 2)) * vital.force;
 }
 function live() {
-  const { viewer, targets, breathing, parts, scenario, clock } = run;
-  const air = calm.matches ? 0 : 0.5 - 0.5 * Math.cos(clock / BREATH * Math.PI * 2);
+  const { viewer, targets, breathing, parts, scenario } = run;
+  const air = calm.matches ? 0 : (0.5 - 0.5 * Math.cos((run.breaths || 0) * Math.PI * 2)) * vital.depth;
   const beat = heartbeat();
   viewer.parts.forEach((item, i) => {
     if (!item) return;
@@ -520,17 +529,17 @@ function frame(viewer, now) {
   run.last = now;
   // En pause, un cas continue de battre et de respirer : seul son deroulement s'arrete.
   if (run.scene && !run.playing && !calm.matches) {
-    run.clock += dt * run.speed;
+    tickBody(dt * run.speed);
     wave.uFlowTime.value += dt * run.speed;
     stepFlow(dt * run.speed);
     apply(progressNow());
   }
   if (run.playing) {
     run.elapsed += dt * run.speed;
-    run.clock += dt * run.speed;
+    tickBody(dt * run.speed);
     wave.uFlowTime.value += dt * run.speed;
     wave.uLive.value = run.scenario.beating && !calm.matches ? 1 : 0;
-    wave.uBeat.value = (run.clock + BEAT * 0.86) % BEAT;
+    wave.uBeat.value = (((run.beats || 0) + 0.86) % 1) * vital.beat;
     stepFlow(dt * run.speed);
     if (run.elapsed >= pace() && !run.speaking && !run.scenario.live) {
       if (!run.scene || run.phase < run.text.phases.length - 1) return showPhase(run.phase + 1);

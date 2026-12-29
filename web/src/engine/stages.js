@@ -7,6 +7,8 @@ export const STAGES = {
   nuit: { label: 'Nuit bleue', stops: ['#1c3a5e', '#0d1d38', '#040914'], light: false, floor: '130,180,240', shadow: 0.55, credit: 'rgba(214,230,250,0.75)' },
   noir: { label: 'Noir (projection)', stops: ['#000000', '#000000', '#000000'], light: false, floor: '120,140,160', shadow: 0, credit: 'rgba(210,220,230,0.7)' },
   ivoire: { label: 'Planche ivoire', stops: ['#fbf6ea', '#f0e8d6', '#ddd2bb'], light: true, floor: '110,90,60', shadow: 0.22, credit: 'rgba(60,48,30,0.72)' },
+  // Fond du niveau primaire ; absent du choix des adultes.
+  ecole: { label: 'École', hidden: true, stops: ['#fdfefb', '#dff0ee', '#bfe0de'], light: true, floor: '40,110,105', shadow: 0.2, credit: 'rgba(27,43,75,0.7)' },
   blanc: { label: 'Blanc (impression)', stops: ['#ffffff', '#ffffff', '#ffffff'], light: true, floor: '90,110,130', shadow: 0.16, credit: 'rgba(40,52,66,0.72)' },
 };
 

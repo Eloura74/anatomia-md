@@ -8,7 +8,7 @@ import { VERSION } from '../data/loader.js';
 import { addCommands } from './commands.js';
 
 let waiting = null;
-const NAMES = { progression: 'progression', revision: 'révisions', notes: 'notes', lessons: 'cours', exams: 'examens', review: 'relecture', seances: 'séances', prefs: 'réglages' };
+const NAMES = { progression: 'progression', revision: 'révisions', notes: 'notes', lessons: 'cours', exams: 'examens', review: 'relecture', seances: 'séances', prefs: 'réglages', carnet: 'carnet d’explorateur', jeux: 'étoiles des jeux', enquetes: 'enquêtes et schémas' };
 const listed = data => Object.keys(data).map(k => NAMES[k.replace('anatomia.', '')]).filter(Boolean).join(', ');
 
 export async function saveData() {

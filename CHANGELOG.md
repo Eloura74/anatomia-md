@@ -1,5 +1,16 @@
 # Changelog
 
+## 4.6.0 (29/12/2026, branche `v3`)
+**Un écran par âge** : le niveau ne change plus seulement les mots, il change l'application.
+- **Primaire** : écran clair à lui, sept mondes à toucher (mes os, mon cœur, je respire…), une bulle qui parle, une police pensée pour les lecteurs débutants (Andika).
+  - Quatre jeux avec étoiles : cherche et trouve (tu brûles, tu chauffes), range les organes en les faisant glisser, remets dans l'ordre, vrai ou faux.
+  - Carnet d'explorateur : chaque partie touchée s'y ajoute, avec son image 3D.
+  - Les panneaux, menus et outils des grands ont disparu ; « Adulte » ouvre le choix du niveau.
+- **Collège** : cinq enquêtes (hypothèse, trois indices à observer sur le modèle, conclusion à compléter), un laboratoire de l'effort où le cœur et les poumons du modèle suivent le curseur, cinq schémas 3D à légender.
+  - L'appareil génital n'est plus affiché à l'accueil ; il reste accessible par la recherche.
+- **Lycée et université** : inchangé.
+- Voix enregistrée pour les 84 textes nouveaux.
+
 ## 4.5.0 (28/12/2026, branche `v3`)
 **Niveaux scolaires** (Apparence, ou accueil) : Primaire, Collège, Lycée et université. Même application, mêmes modèles, autres explications.
 - Primaire : 47 explications très courtes, 20 animations racontées simplement, 6 missions, questions et séance du jour adaptées.

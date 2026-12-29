@@ -1,6 +1,6 @@
 // Contexte partage de l'application : les modules du corps entier lisent et modifient ces objets.
 import { female } from '../body/sex.js';
-import { child } from './level.js';
+import { school } from './level.js';
 export const LAYERS = [
   { id: 0, name: 'Peau', color: '#c99a83' }, { id: 1, name: 'Muscles', color: '#c2483d' },
   { id: 2, name: 'Squelette', color: '#d9ccae' }, { id: 3, name: 'Artères', color: '#e0433b' },
@@ -17,7 +17,7 @@ export const PRESETS = [
   { name: 'Vaisseaux', layers: [SKIN, 2, 1, 0, 0, 2, 2, 2] },
   { name: 'Nerveux', layers: [SKIN, 2, 1, 2, 2, 0, 2, 2] },
   { name: 'Radiographie', layers: [1, 2, 0, 1, 1, 2, 1, 2] },
-  ...(child ? [] : [{ name: 'Silhouette', layers: [0, 0, 0, 0, 0, 0, 0, 0] }]),
+  ...(school ? [] : [{ name: 'Silhouette', layers: [0, 0, 0, 0, 0, 0, 0, 0] }]),
 ];
 export const VIEWS = { front: [0, 0, 1], back: [0, 0, -1], right: [-1, 0, 0], left: [1, 0, 0], top: [0, 1, 0.001] };
 

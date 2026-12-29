@@ -1,5 +1,6 @@
 // Preferences d'affichage, conservees uniquement sur l'appareil.
 import { STAGES } from '../engine/stages.js';
+import { child } from '../core/level.js';
 
 const KEY = 'anatomia.prefs';
 const DEFAULTS = { ui: 'sombre', stage: 'graphite', quality: 'auto', text: 'normal', render: 'classic', still: 'photo', light: 'studio', lens: 'net', names: 'fr', level: 'universite' };
@@ -9,6 +10,10 @@ export function createPrefs({ onChange }) {
   let prefs = { ...DEFAULTS };
   try { prefs = { ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY)) }; } catch { /* valeurs par defaut */ }
   if (!STAGES[prefs.stage]) prefs.stage = DEFAULTS.stage;
+  // En primaire, l'apparence est imposee ; les reglages de l'adulte ne sont ni appliques ni effaces.
+  const FORCED = child ? { ui: 'clair', stage: 'ecole', render: 'classic', light: 'studio', lens: 'net', names: 'fr' } : {};
+  const kept = { ...prefs };
+  Object.assign(prefs, FORCED);
   const panel = document.getElementById('prefs');
   const button = document.getElementById('btn-look');
 
@@ -33,12 +38,13 @@ export function createPrefs({ onChange }) {
   }
 
   function set(key, value) {
-    prefs[key] = value;
-    try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch { /* reglage non memorise */ }
+    kept[key] = value;
+    if (!(key in FORCED)) prefs[key] = value;
+    try { localStorage.setItem(KEY, JSON.stringify(kept)); } catch { /* reglage non memorise */ }
     apply(key);
   }
 
-  panel.querySelector('[data-pref="stage"]').replaceChildren(...Object.entries(STAGES).map(([id, stage]) => {
+  panel.querySelector('[data-pref="stage"]').replaceChildren(...Object.entries(STAGES).filter(([, s]) => !s.hidden).map(([id, stage]) => {
     const b = document.createElement('button');
     b.dataset.value = id;
     b.title = stage.label;
