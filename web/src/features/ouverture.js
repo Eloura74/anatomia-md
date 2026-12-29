@@ -46,11 +46,11 @@ export function frame(t) {
     const on = ease(cue.at, cue.at + 0.7, t), flash = Math.exp(-(((t - cue.at - 0.35) / 0.32) ** 2)), e = rest();
     if ((t >= cue.at) !== cue.shown) { cue.shown = t >= cue.at; changed = true; }
     if (cue.heart) { e.scale.multiplyScalar(1 - 0.05 * beat); e.glow = [1, 0.2, 0.08, 0.15 + 0.5 * beat]; e.alpha = 1; }
-    else { e.alpha = on; e.glow = flash > 0.05 && cue.glow ? [...cue.glow, flash] : [0, 0, 0, -(1 - on) - on * cue.dim * ease(5.6, 6.8, t) * (cue.skin ? 0 : 1)]; }
+    else { e.alpha = on; e.glow = flash > 0.05 && cue.glow ? [...cue.glow, flash * 0.6] : [0, 0, 0, -(1 - on) - on * cue.dim * ease(5.6, 6.8, t) * (cue.skin ? 0 : 1)]; }
     setEffect(item, e);
   });
   if (changed) { state.scene = i => ({ shown: !!cues[i]?.shown, ghost: !!cues[i]?.skin, selected: false }); refresh(); }
-  wave.uFlowOrigin.value.copy(centre); wave.uLive.value = t > 1.2 ? 1 : 0; wave.uBeat.value = b / 1.15;
+  wave.uFlowOrigin.value.copy(centre); wave.uLive.value = t > 1.2 ? 0.45 : 0; // a pleine force, l'onde blanchirait les vaisseaux vus de pres wave.uBeat.value = b / 1.15;
   // Camera : du coeur au corps entier, en tournant.
   const back = ease(0.5, 6.2, t), middle = whole.getCenter(new THREE.Vector3()), size = whole.getSize(new THREE.Vector3()), turn = -1.15 + 1.35 * ease(0, 7.4, t), dir = new THREE.Vector3(Math.sin(turn), 0.16 - 0.1 * back, Math.cos(turn)).normalize();
   const near = 0.42, far = 0.84 * viewer.reach(size.multiplyScalar(1.04), new THREE.Vector3(0, 0, 1));
@@ -116,6 +116,9 @@ export function playOpening() {
 // Au lancement : une fois par session, jamais en primaire (le corps y salue), ni sans carte graphique.
 export function wantsOpening() {
   try { if (sessionStorage.getItem('anatomia.ouverture')) return false; sessionStorage.setItem('anatomia.ouverture', '1'); } catch { return false; }
-  return !child && !app.viewer.software && !calm.matches && app.prefs.get().opening !== 'non';
+  const { opening: choice } = app.prefs.get();
+  if (child || choice === 'non') return false;
+  if (choice === 'film') return 'film'; // une video ne demande pas de carte graphique
+  return !app.viewer.software && !calm.matches;
 }
 export const bindOpening = () => addCommands(() => (child ? [] : [{ group: 'Présentation', title: 'Revoir l’ouverture animée', keywords: 'intro lancement video', run: playOpening }]));

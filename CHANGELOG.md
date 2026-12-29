@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.2.0 (29/12/2026, branche `v3`)
+- **Galerie des animations** : toutes les animations en images, rangées par genre, avec recherche (Voir en mouvement, bouton Physiologie ou Ctrl + K).
+- **Film de présentation dans l'application** : depuis la galerie ou Ctrl + K, et au choix au lancement (Apparence → Au lancement : ouverture courte, film complet, rien).
+- **Frise d'activité** : pendant la marche, la course, le saut, l'escalier, l'accroupi et le tir, quels muscles travaillent et quand, avec un curseur à l'instant montré.
+- Mouvements du corps entier : la préparation se fait pendant les temps morts, le premier départ n'attend plus.
+- Cœur rapide : l'éclat des battements baisse avec le rythme, pour éviter un clignotement fort. Ouverture moins éblouissante.
+
 ## 5.1.0 (29/12/2026, branche `v3`)
 **Animations**
 - Trois mouvements de plus : monter un escalier, s'accroupir et se relever, tirer dans un ballon. Les pieds restent posés là où ils doivent être.

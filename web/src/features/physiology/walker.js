@@ -67,8 +67,9 @@ function toSegment(x, y, z, a, b) {
 }
 
 // Repartition : quels os chaque point suit, et pour quelle part (quatre au plus). Gardee d'une fois a l'autre.
+// Deux demandes en meme temps partagent le meme calcul.
+export const bindBody = (viewer, parts, frame) => (viewer.binding ||= bind(viewer, parts, frame || joints(viewer, parts)).catch(error => { viewer.binding = null; throw error; }));
 async function bind(viewer, parts, { at, tips }) {
-  if (viewer.bound) return;
   const clouds = NAMES.map(() => []), pieces = viewer.parts.map((item, i) => {
     const { en, layer } = parts[i];
     // Seuls les os et les muscles bougent : le reste est masque pendant le mouvement.
@@ -120,14 +121,14 @@ async function bind(viewer, parts, { at, tips }) {
     }
     const marks = { skinIndex: new THREE.Uint8BufferAttribute(index, 4), skinWeight: new THREE.Uint8BufferAttribute(weight, 4, true) };
     for (const g of [geometry, ...(item.low || [])]) if (g) for (const [name, value] of Object.entries(marks)) g.setAttribute(name, value);
-    if (performance.now() - since > 40) { await new Promise(done => setTimeout(done, 0)); since = performance.now(); }
+    if (performance.now() - since > 14) { await new Promise(done => setTimeout(done, 0)); since = performance.now(); }
   }
   viewer.bound = Math.round(performance.now() - began);
 }
 
 export async function createWalker(viewer, parts) {
   const frame = joints(viewer, parts);
-  await bind(viewer, parts, frame);
+  await bindBody(viewer, parts, frame);
   const { at, points } = frame, bones = NAMES.map(() => new THREE.Bone()), identity = NAMES.map(() => new THREE.Matrix4());
   const skeleton = new THREE.Skeleton(bones, identity), base = new THREE.Matrix4(), step = new THREE.Matrix4();
   // Points d'appui sous chaque pied : talon, tetes des metatarsiens, bout des orteils.

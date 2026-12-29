@@ -1,6 +1,6 @@
 // Point d'entree : charge les donnees, cree la vue 3D puis branche les fonctionnalites.
 import * as THREE from 'three';
-import { BODY_FILES, bindSex } from './body/sex.js';
+import { BODY_FILES, bindSex, female } from './body/sex.js';
 import { app, state, LAYERS, PRESETS } from './core/app.js';
 import { $ } from './core/dom.js';
 import { toast } from './core/toast.js';
@@ -15,8 +15,10 @@ import { bindKid, enter, greet } from './features/ages/enfant.js';
 import { gameState, startGame } from './features/ages/jeux.js';
 import { bindTeen, labState, openInquiry, openLab, openBench, openSchema } from './features/ages/college.js';
 import { bindLevel } from './features/level.js';
+import { bindGallery, hasFilm, openGallery, playFilm } from './features/galerie.js';
 import { bindOpening, endOpening, frame as openingFrame, playOpening, setOpening, wantsOpening } from './features/ouverture.js';
 import { waveHello } from './features/ages/fete.js';
+import { bindBody } from './features/physiology/walker.js';
 import { bindVitrine, showing, startVitrine, stopVitrine } from './features/vitrine.js';
 import { bindBackup } from './features/backup.js';
 import { bindSheet, showSheet, choose, isolate, reset } from './body/selection.js';
@@ -146,6 +148,7 @@ function bindUi() {
   bindLevel();
   bindVitrine();
   bindOpening();
+  bindGallery();
   if (child) bindKid(concepts);
   else if (active) bindTeen(concepts);
   $('btn-capture').onclick = capture;
@@ -198,6 +201,12 @@ async function streamLight() {
   } catch (error) { console.info('Maillages allégés absents :', error.message); }
 }
 
+// Les liens entre os et muscles se calculent pendant les temps morts : la premiere marche part alors sans attendre.
+function prepareMoves() {
+  if (app.viewer.software || female) return;
+  (window.requestIdleCallback || (f => setTimeout(f, 1500)))(() => bindBody(app.viewer, app.meta.parts).catch(() => {}));
+}
+
 async function loadStudio() {
   app.catalog = await readJson('organs');
   app.account = await createAccount({ toast, onPlan: () => app.studio?.renderList() });
@@ -231,19 +240,19 @@ async function main() {
   await loadStudio();
   bindReview(); // apres l'atelier : il suit l'organe ouvert
   bindXR();
-  streamLight();
+  streamLight().then(prepareMoves);
 
   // Acces pour les essais automatises.
   window.atlas = {
     state, viewer: app.viewer, concepts, choose, startTour, startQuiz, preset, PRESETS, refresh, isolate, reset, sliceState, slicePoint,
     studio: app.studio, setMode, quiz, account: app.account, prefs: app.prefs, startPhysiology, showNerve, ask, level, conceptOfPart, startTutorial, startCompare, compareState, runMinute, sceneNow, openPlate, meta: app.meta, startXR, xrSession,
-    enter, startGame, gameState, openInquiry, openLab, openSchema, openBench, labState, startVitrine, stopVitrine, showing, waveHello, setOpening, openingFrame, endOpening, playOpening,
+    enter, startGame, gameState, openInquiry, openLab, openSchema, openBench, labState, startVitrine, stopVitrine, showing, waveHello, openGallery, playFilm, setOpening, openingFrame, endOpening, playOpening,
   };
 
   const inClass = bindClasse(); // seulement avec une adresse de classe
   const open = view => (view.m === 's' ? receiveLink(view.d) : restoreView(view));
   const view = readView(location.hash);
-  if (!view && !inClass && !location.hash && wantsOpening()) await playOpening();
+  if (!view && !inClass && !location.hash && !child) { const choice = wantsOpening(); if (choice) await (choice === 'film' && hasFilm() ? playFilm() : playOpening()); }
   if (location.hash === '#vitrine' && !child) startVitrine();
   else if (view) await open(view);
   else if (!inClass && !location.hash && !child) welcome();
