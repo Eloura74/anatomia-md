@@ -13,12 +13,17 @@ export class Tracer {
       side: THREE.DoubleSide, clipping: true, clippingPlanes: viewer.planes, uniforms: { uId: { value: 0 } },
       vertexShader: /* glsl */`
         #include <clipping_planes_pars_vertex>
+        #include <skinning_pars_vertex>
         varying vec3 vNormalView; varying float vFar;
         void main() {
+          vec3 objectNormal = normal;
+          #include <skinbase_vertex>
+          #include <skinnormal_vertex>
           #include <begin_vertex>
+          #include <skinning_vertex>
           #include <project_vertex>
           #include <clipping_planes_vertex>
-          vNormalView = normalMatrix * normal; vFar = -mvPosition.z;
+          vNormalView = normalMatrix * objectNormal; vFar = -mvPosition.z;
         }`,
       fragmentShader: /* glsl */`
         #include <clipping_planes_pars_fragment>

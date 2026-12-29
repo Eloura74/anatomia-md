@@ -318,12 +318,17 @@ export function glassMaterial(layer, { planes, fade, lift, skin = 0.55 }) {
     uniforms: { uColor: { value: new THREE.Color(tints[layer]) }, uStrength: { value: layer === 0 ? skin : layer === 1 ? 0.55 : 0.85 }, uFade: fade, uLift: lift },
     vertexShader: /* glsl */`
       #include <clipping_planes_pars_vertex>
+      #include <skinning_pars_vertex>
       varying vec3 vNormalView; varying vec3 vView;
       void main() {
+        vec3 objectNormal = normal;
+        #include <skinbase_vertex>
+        #include <skinnormal_vertex>
         #include <begin_vertex>
+        #include <skinning_vertex>
         #include <project_vertex>
         #include <clipping_planes_vertex>
-        vNormalView = normalize(normalMatrix * normal); vView = -mvPosition.xyz;
+        vNormalView = normalize(normalMatrix * objectNormal); vView = -mvPosition.xyz;
       }`,
     fragmentShader: /* glsl */`
       #include <clipping_planes_pars_fragment>

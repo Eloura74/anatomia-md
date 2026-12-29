@@ -3,6 +3,7 @@
 // Tout est illustratif : durees, amplitudes et trajets sont simplifies.
 
 import { female } from '../../body/sex.js';
+import { GAITS } from './gait-rules.js';
 import { JOINTS, shownDuring, acting, framing } from './motion.js';
 
 const en = re => part => re.test(part.en);
@@ -444,5 +445,16 @@ export const SCENARIOS = {
     view: [-0.75, 0.75, 0.6],
     frame: part => eyes(part) || occipital(part),
   },
+  // Le corps entier en mouvement : os et muscles, les muscles actifs s'allument a leur moment du cycle.
+  ...Object.fromEntries(Object.entries(GAITS).map(([id, { phases }]) => [id, {
+    gait: id,
+    show: part => (part.layer === 1 || part.layer === 2 ? 'solid' : false),
+    base: [],
+    legend: [[css(ACTIVE), 'muscle actif à ce moment']],
+    phases: Object.fromEntries(Object.keys(phases).map(phase => [phase, []])),
+    view: [-1, 0.1, 0.55],
+    frame: part => part.layer === 1 || part.layer === 2,
+    space: id === 'saut' ? [[0, 0, -0.1], [0, 0.3, 0.3]] : [[0, 0, -0.1], [0, 0, 0.1]],
+  }])),
   ...Object.fromEntries(Object.keys(JOINTS).map(id => [id, movement(id)])),
 };

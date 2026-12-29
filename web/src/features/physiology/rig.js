@@ -10,7 +10,7 @@ const RIGHT_HAND = /^right (scaphoid|lunate|triquetral|pisiform|trapezium|trapez
 const mean = list => list.reduce((sum, p) => sum.add(p), new THREE.Vector3()).divideScalar(list.length);
 
 // Outils de mesure sur les os du modele.
-function measure(viewer, parts) {
+export function measure(viewer, parts) {
   const points = en => {
     const item = viewer.parts[parts.findIndex((p, i) => p.en === en && viewer.parts[i])];
     if (!item) throw new Error(`piece absente : ${en}`);
