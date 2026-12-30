@@ -1,6 +1,6 @@
 // Petites recompenses et accueil du primaire : confettis, organes qui s'assemblent, le corps qui dit bonjour.
 import * as THREE from 'three';
-import { app } from '../../core/app.js';
+import { app, original } from '../../core/app.js';
 import { el } from '../../core/dom.js';
 import { createWalker } from '../physiology/walker.js';
 
@@ -67,7 +67,7 @@ function hello(t) {
 export async function waveHello(at) {
   const { viewer, meta } = app;
   if (at === undefined && calm.matches || waving) return;
-  const walker = await createWalker(viewer, meta.parts);
+  const walker = await createWalker(viewer, original(meta.parts));
   // Pendant la preparation, l'enfant a pu partir ailleurs.
   const { classList } = document.body;
   if (at === undefined && (classList.contains('physiology') || classList.contains('gaming') || document.documentElement.dataset.world !== 'corps')) return walker.release();

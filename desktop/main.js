@@ -75,7 +75,7 @@ async function about() {
   await dialog.showMessageBox(window, {
     type: 'info', title: 'À propos', message: `Anatomia MD ${app.getVersion()}`,
     detail: 'Atlas anatomique 3D en français, à but pédagogique. Contenu non validé par un professionnel de santé ; aucun usage diagnostique.\n\n'
-      + 'Modèles : BodyParts3D © The Database Center for Life Science (CC BY-SA 2.1 Japon) ; Human Reference Atlas, HuBMAP (CC BY 4.0).\n\n'
+      + 'Modèles : BodyParts3D © The Database Center for Life Science (CC BY-SA 2.1 Japon) ; Z-Anatomy (CC BY-SA 4.0) ; Human Reference Atlas, HuBMAP (CC BY 4.0).\n\n'
       + 'L’application fonctionne sans Internet et n’envoie aucune donnée.',
   });
 }

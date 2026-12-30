@@ -1,18 +1,19 @@
 // Materiaux du rendu holographique et du rendu rayons X. Purement illustratif : la couleur indique
 // toujours le systeme (os, artere, veine, nerf...), aucune information n'est ajoutee au modele.
 import * as THREE from 'three';
-import { EFFECT_PARS, wave } from '../effects.js';
+import { EFFECT_PARS, THIN, THIN_PARS, wave } from '../effects.js';
 import { MARK_PARS } from '../materials.js';
 
 const VERTEX = /* glsl */`
 #include <clipping_planes_pars_vertex>
 #include <skinning_pars_vertex>
-varying vec3 vNormalView; varying vec3 vView; varying vec3 vWorld; varying vec3 vObject;
+varying vec3 vNormalView; varying vec3 vView; varying vec3 vWorld; varying vec3 vObject; ${THIN_PARS}
 void main() {
   vec3 objectNormal = normal;
   #include <skinbase_vertex>
   #include <skinnormal_vertex>
   #include <begin_vertex>
+  ${THIN}
   #include <skinning_vertex>
   vObject = position;
   vWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;
@@ -105,7 +106,7 @@ export function holoMaterial(item, { kind, shared, planes, strength, fade, weigh
   const state = item.solid.userData.uniforms; // selection et survol sont communs a tous les rendus
   const uniforms = {
     uColor: { value: vivid(item.solid.color) }, uSelected: state.uSelected, uHover: state.uHover, ...shared,
-    uGlow: state.uGlow, uFlow: state.uFlow, uAlpha: state.uAlpha, ...wave,
+    uGlow: state.uGlow, uFlow: state.uFlow, uAlpha: state.uAlpha, uThin: state.uThin, ...wave,
   };
   Object.assign(uniforms, { uMarkAt: state.uMarkAt, uMarkSize: state.uMarkSize });
   if (kind === 'surface') return material(SOLID, uniforms, planes, { side: THREE.DoubleSide });

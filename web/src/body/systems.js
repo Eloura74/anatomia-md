@@ -6,7 +6,7 @@ import { select } from './selection.js';
 import { leaveModes } from './modes.js';
 
 export function renderLayers() {
-  const counts = new Array(8).fill(0);
+  const counts = new Array(LAYERS.length).fill(0);
   for (const p of app.meta.parts) if (!p.skip) counts[p.layer]++;
   $('layers').replaceChildren(...LAYERS.filter(l => counts[l.id]).map(l => {
     const mode = state.layers[l.id];

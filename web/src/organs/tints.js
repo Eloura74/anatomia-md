@@ -17,9 +17,6 @@ export const BRAIN = [
   [/olfactory|piriform/, '#cdb46f', 'Régions olfactives'],
   [/pons|pontine|medulla|midbrain|substantia|colliculus|peduncle|red_nucleus|olive/, '#c9a08a', 'Tronc cérébral'],
 ];
-const DIRECTIONS = { cerveau: [1, 0.22, 0.62], genou: [0.45, 0.12, 1], rachis: [0.85, 0.1, 0.55], oeil: [0.45, 0.25, 1], reins: [0, 0.06, 1], pelvis: [0.6, 0.18, 1] };
-const directionOf = id => new THREE.Vector3(...(DIRECTIONS[id] || [0.22, 0.12, 1]));
-
 // Couleurs conventionnelles des planches d'anatomie ; a defaut, celle de la source.
 const TINTS = [
   [/portal_vein/, '#5b63b0'],
@@ -40,6 +37,7 @@ const TINTS = [
 ];
 export function tint(part) {
   const id = part.id.toLowerCase();
+  if (part.tint) return new THREE.Color(part.tint);
   if (part.unverified) return new THREE.Color('#8b8d92');
   // Segments pulmonaires : une teinte par segment, comme sur les planches.
   if (part.group === 'VH_M_lungs') {

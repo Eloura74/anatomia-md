@@ -61,7 +61,12 @@ test('Android : fichier garde dans Documents, partage annule sans erreur, retour
 test('lentille au doigt : elle suit le glissement et garde le corps immobile', async () => {
   const s = open[0], { page } = s;
   await page.evaluate(() => document.getElementById('btn-lens').click());
-  await page.waitForFunction(() => document.getElementById('lens').getBoundingClientRect().width > 100);
+  // le canevas mesure 300 × 150 tant qu'aucune image n'est dessinée : attendre une place stable
+  await page.waitForFunction(() => {
+    const b = document.getElementById('lens').getBoundingClientRect(), key = [b.x, b.y, b.width, b.height].map(Math.round).join();
+    const same = window.lensKey === key; window.lensKey = key;
+    return same && b.width > 100 && Math.abs(b.width - b.height) < 4;
+  }, null, { polling: 300 });
   const before = await page.evaluate(() => { const b = document.getElementById('lens').getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2, eye: window.atlas.viewer.camera.position.toArray() }; });
   const touch = await page.context().newCDPSession(page), send = (type, x, y) => touch.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
   await send('touchStart', before.x, before.y);

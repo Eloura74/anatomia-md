@@ -42,7 +42,7 @@ test('organes : chaque atelier et chaque piece ont un texte', async () => {
       organ.parts.forEach((part, i) => {
         studio.state.selection.clear();
         studio.pick(i);
-        if (!document.querySelector('#picked-card .lead')) out.push(`${organ.id} : ${part.en}`);
+        if (!document.querySelector('#picked-card .lead, #picked-card dl.muscle')) out.push(`${organ.id} : ${part.en}`);
       });
       return out;
     }));

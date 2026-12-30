@@ -192,7 +192,7 @@ uterus | L'utérus | L'artère utérine, branche de l'artère iliaque interne, m
 = StatPearls, « Physiology, Swallowing », NBK541071
 > https://www.ncbi.nlm.nih.gov/books/NBK541071/
 mastication | Préparer | Les dents broient les aliments pendant que la salive les humidifie : le bol alimentaire se forme. Cette partie reste volontaire.
-propulsion | Pousser vers l'arrière | La langue presse le bol contre le palais et l'envoie vers le pharynx. La langue et le pharynx manquent dans ce modèle : seul le trajet du bol est figuré.
+propulsion | Pousser vers l'arrière | La langue presse le bol contre le palais et l'envoie vers le pharynx. Ces pièces ne bougent pas ici : seul le trajet du bol est figuré.
 pharynx | Protéger les voies aériennes | Le réflexe prend le relais et la respiration s'interrompt un court instant. Les muscles situés au-dessus de l'os hyoïde le tirent vers le haut et l'avant, avec le larynx : l'entrée de l'œsophage s'ouvre.
 oesophage | Descendre | Le larynx reprend sa place. Une onde de contraction, le péristaltisme, pousse le bol de haut en bas, à quelques centimètres par seconde.
 estomac | Arriver dans l'estomac | Le sphincter inférieur de l'œsophage se relâche pour laisser passer le bol, puis se referme, ce qui limite les remontées acides.
@@ -216,8 +216,8 @@ reperfusion | Le sang revient | Le muscle encore vivant récupère. La partie d�
 @avc | Accident vasculaire cérébral
 = StatPearls, « Middle Cerebral Artery Stroke », NBK556132 ; signes d'alerte : ministère de la Santé
 > https://www.ncbi.nlm.nih.gov/books/NBK556132/
-normal | Un cerveau bien irrigué | Le sang monte par les carotides, dans le cou, puis se répartit dans le cerveau. Les artères du cerveau elles-mêmes manquent dans ce modèle.
-trajet | Un caillot se détache | Il peut venir du cœur ou d'une artère du cou. Le sang l'emporte vers le cerveau. Le pointillé figure son trajet là où le modèle n'a pas d'artère.
+normal | Un cerveau bien irrigué | Le sang monte par les carotides, dans le cou, puis se répartit dans le cerveau.
+trajet | Un caillot se détache | Il peut venir du cœur ou d'une artère du cou. Le sang l'emporte vers le cerveau. Le pointillé figure son trajet, simplifié.
 occlusion | L'artère se bouche | Le caillot se coince le plus souvent dans l'artère cérébrale moyenne. La région qu'elle dessert ne reçoit plus assez de sang.
 penombre | La lésion s'étend | Au centre, les cellules sont vite perdues. Autour, la zone de pénombre souffre mais peut encore récupérer : c'est elle que l'on cherche à sauver. Le partage montré est illustratif.
 signes | Un bras qui retombe | Chaque côté du cerveau commande le côté opposé du corps. Une atteinte à gauche peut affaiblir le bras et le visage à droite, et troubler la parole.
@@ -226,7 +226,7 @@ retrait | Retirer le caillot | Selon les cas, un médicament le dissout, ou un c
 * Signes | Ils apparaissent d'un coup : visage déformé d'un côté, bras ou jambe faible, parole troublée, vision perdue. Même s'ils disparaissent, il faut appeler.
 * Prise en charge | Une imagerie distingue d'abord l'artère bouchée du saignement, car les traitements s'opposent. Si l'artère est bouchée, on cherche à dissoudre ou à retirer le caillot dans les délais. La rééducation commence tôt.
 * À retenir | le cœur de la lésion est perdu vite, la pénombre peut encore être sauvée ; un côté du cerveau commande l'autre côté du corps ; l'heure du début des signes est une information capitale
-* Limites | Les artères du cerveau manquent dans le modèle : le trajet du caillot est figuré en pointillé. La lésion est un volume calculé autour de l'insula, pas une image réelle. Seul l'AVC par artère bouchée est montré, pas l'hémorragie.
+* Limites | Le trajet du caillot est figuré en pointillé : il ne suit pas exactement une artère du modèle. La lésion est un volume calculé autour de l'insula, pas une image réelle. Seul l'AVC par artère bouchée est montré, pas l'hémorragie.
 ? Une lésion à gauche donne surtout des signes… | à droite du corps | à gauche du corps | des deux côtés | 4.3 | Les voies motrices se croisent dans le bas du tronc cérébral.
 ? Quelle zone cherche-t-on à sauver ? | La pénombre | Le cœur de la lésion | Le crâne | 3.6 | Ses cellules souffrent, mais elles ne sont pas encore mortes.
 ? Que faire devant une bouche déformée d'un coup ? | Appeler le 15 ou le 112 | Attendre le lendemain | Dormir | 5.5 | Certains traitements ne sont possibles que dans les premières heures.
@@ -298,7 +298,7 @@ traitement | Les bronches se rouvrent | Un bronchodilatateur inhalé relâche le
 = StatPearls, « Acute Pulmonary Embolism », NBK560551
 > https://www.ncbi.nlm.nih.gov/books/NBK560551/
 normal | Le retour du sang | Le sang pauvre en oxygène remonte par les veines jusqu'au cœur droit, qui l'envoie vers les poumons.
-thrombose | Un caillot dans une veine | Immobilité, opération, cancer ou terrain familial : le sang peut coaguler dans une veine profonde. Il naît le plus souvent dans la jambe. Le modèle n'en a pas les veines : le caillot est montré dans le bassin.
+thrombose | Un caillot dans une veine | Immobilité, opération, cancer ou terrain familial : le sang peut coaguler dans une veine profonde. Il naît le plus souvent dans la jambe ; il est montré ici dans le bassin.
 migration | Il se détache | Un fragment part avec le courant et remonte la veine cave inférieure.
 coeur | À travers le cœur droit | Il passe de l'oreillette au ventricule droit, puis franchit la valve pulmonaire.
 obstruction | Une artère se bouche | Les artères du poumon se divisent et rétrécissent : le caillot s'y coince. La région desservie ne reçoit plus assez de sang.
@@ -307,8 +307,8 @@ traitement | Empêcher le caillot de grossir | Un anticoagulant évite que le ca
 * Signes | Essoufflement ou douleur dans la poitrine apparus d'un coup, parfois toux, malaise. Un mollet gonflé et douloureux peut révéler la phlébite. Ces signes ne sont pas propres à l'embolie, mais ils imposent d'appeler le 15 ou le 112.
 * Prise en charge | Anticoagulants, le plus souvent plusieurs mois. Si la circulation s'effondre : dissoudre le caillot, l'aspirer par cathéter ou l'opérer. Marcher tôt après une opération aide à prévenir la phlébite.
 * À retenir | phlébite et embolie sont deux temps de la même maladie ; le caillot traverse le cœur droit avant d'atteindre le poumon ; la gravité dépend surtout de la façon dont le ventricule droit résiste
-* Limites | Le caillot est dessiné et grossi. Les veines de la jambe manquent dans le modèle. La zone mal irriguée est calculée d'après la distance aux branches de l'artère. La dilatation du ventricule est exagérée.
-? D'où vient le plus souvent le caillot ? | D'une veine profonde de la jambe | D'une artère du bras | De l'estomac | 1.7 | Il est montré ici dans le bassin, faute de veines de jambe dans le modèle.
+* Limites | Le caillot est dessiné et grossi, et montré dans le bassin alors qu'il naît surtout dans la jambe. La zone mal irriguée est calculée d'après la distance aux branches de l'artère. La dilatation du ventricule est exagérée.
+? D'où vient le plus souvent le caillot ? | D'une veine profonde de la jambe | D'une artère du bras | De l'estomac | 1.7 | Il est montré ici dans le bassin pour raccourcir le trajet.
 ? Quel ventricule traverse-t-il ? | Le droit | Le gauche | Aucun | 3.5 | Le cœur droit envoie le sang veineux vers les poumons.
 ? Que fait surtout un anticoagulant ? | Il empêche le caillot de grossir | Il retire aussitôt le caillot | Il dilate les bronches | 6.5 | C'est ensuite l'organisme qui dissout le caillot.
 @hernie | Hernie discale lombaire
@@ -318,13 +318,13 @@ normal | Un disque souple | Entre deux vertèbres, le disque amortit et permet l
 charge | Sous la charge | Quand on se penche ou qu'on porte, la pression écrase un peu le disque et repousse le noyau vers l'arrière.
 fissure | L'anneau se fissure | Avec l'âge, le disque perd de l'eau et son anneau se fragilise. Des fissures s'y ouvrent, parfois sans aucune douleur.
 hernie | Le noyau sort | Une partie du noyau passe par la fissure et déborde, le plus souvent en arrière et sur le côté. Presque toutes les hernies lombaires touchent les deux derniers disques.
-conflit | Une racine est irritée | La hernie peut comprimer ou enflammer la racine d'un nerf voisin. La douleur descend alors dans la jambe : c'est la sciatique. La racine manque dans ce modèle, son passage est figuré.
+conflit | Une racine est irritée | La hernie peut comprimer ou enflammer la racine d'un nerf voisin. La douleur descend alors dans la jambe : c'est la sciatique. Le passage de la racine est figuré.
 evolution | Souvent, cela passe | La plupart des hernies douloureuses s'améliorent en quelques semaines sans opération, et la hernie peut diminuer.
 traitement | Quand opérer | Si la douleur persiste ou si la force baisse, retirer le fragment libère la racine. Perte de force brutale, ou troubles pour uriner : c'est une urgence.
 * Signes | Douleur du bas du dos, puis de la jambe, avec fourmillements ou faiblesse dans une zone précise. Une hernie peut aussi ne donner aucun signe et être découverte par hasard.
 * Prise en charge | Rester actif autant que possible, soulager la douleur, rééducation. Infiltration ou chirurgie si cela ne suffit pas.
 * À retenir | le disque a un anneau fibreux et un noyau gélatineux ; la hernie est le passage du noyau à travers l'anneau ; la plupart guérissent sans opération
-* Limites | Le noyau, la fissure et la hernie sont dessinés. Les racines des nerfs et la queue de cheval manquent dans le modèle masculin. L'écrasement du disque est exagéré.
+* Limites | Le noyau, la fissure et la hernie sont dessinés. Le trajet de la racine est figuré. L'écrasement du disque est exagéré.
 ? Qu'est-ce qui sort du disque ? | Son noyau | Un os | Du liquide articulaire | 3.8 | Il passe par une fissure de l'anneau fibreux.
 ? Dans quelle direction, le plus souvent ? | En arrière et sur le côté | En avant | Vers le haut | 3.8 | C'est là que passent les racines des nerfs.
 ? Que deviennent la plupart des hernies douloureuses ? | Elles s'améliorent sans opération | Elles exigent toutes une opération | Elles paralysent | 5.7 | L'amélioration se fait souvent en quelques semaines.

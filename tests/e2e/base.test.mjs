@@ -11,7 +11,7 @@ const visible = () => run(() => window.atlas.viewer.parts.filter(p => p && p.mes
 
 test('le corps entier se charge', async () => {
   assert.ok(await visible() > 400);
-  assert.equal(await s.page.locator('#layers li').count(), 8);
+  assert.equal(await s.page.locator('#layers li').count(), 10);
 });
 
 test('recherche au clavier puis fiche', async () => {
@@ -62,12 +62,12 @@ test('exercices : localiser et nommer', async () => {
   await s.page.click('#quiz-quit');
 });
 
-test('les quinze ensembles d organes s ouvrent', async () => {
+test('les quinze ensembles d organes et les sept regions s ouvrent', async () => {
   const ids = await run(async () => {
     await window.atlas.setMode('studio', 'coeur');
     return [...document.querySelectorAll('#organ-list button')].map(b => b.dataset.id);
   });
-  assert.equal(ids.length, 15);
+  assert.equal(ids.length, 22);
   for (const id of ids) {
     await run(id => window.atlas.studio.open(id), id);
     const [open, count] = await run(() => [window.atlas.studio.organ.id, window.atlas.studio.viewer.parts.filter(Boolean).length]);

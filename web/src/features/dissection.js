@@ -10,17 +10,17 @@ import { conceptOfPart } from '../body/concepts.js';
 import { select } from '../body/selection.js';
 import { addCommands } from './commands.js';
 
-// Etats par couche [peau, muscles, squelette, arteres, veines, nerfs, organes, non classe] : 0 plein, 1 verre, 2 retire.
+// Etats par couche [peau, muscles, squelette, arteres, veines, nerfs, organes, non classe, articulations, lymphatique] : 0 plein, 1 verre, 2 retire.
 export const STEPS = [
-  ['Corps entier', [0, 0, 0, 0, 0, 0, 0, 0]],
-  ['Peau translucide', [1, 0, 0, 0, 0, 0, 0, 0]],
-  ['Peau retirée : muscles', [2, 0, 0, 0, 0, 0, 0, 0]],
-  ['Muscles translucides', [2, 1, 0, 0, 0, 0, 0, 0]],
-  ['Muscles retirés : organes, vaisseaux, nerfs, os', [2, 2, 0, 0, 0, 0, 0, 0]],
-  ['Organes translucides', [2, 2, 0, 0, 0, 0, 1, 2]],
-  ['Organes retirés : vaisseaux, nerfs, os', [2, 2, 0, 0, 0, 0, 2, 2]],
-  ['Système nerveux et squelette', [2, 2, 0, 2, 2, 0, 2, 2]],
-  ['Squelette seul', [2, 2, 0, 2, 2, 2, 2, 2]],
+  ['Corps entier', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]],
+  ['Peau translucide', [1, 0, 0, 0, 0, 0, 0, 0, 0, 0]],
+  ['Peau retirée : muscles', [2, 0, 0, 0, 0, 0, 0, 0, 0, 0]],
+  ['Muscles translucides', [2, 1, 0, 0, 0, 0, 0, 0, 0, 0]],
+  ['Muscles retirés : organes, vaisseaux, nerfs, os', [2, 2, 0, 0, 0, 0, 0, 0, 0, 0]],
+  ['Organes translucides', [2, 2, 0, 0, 0, 0, 1, 2, 0, 2]],
+  ['Organes retirés : vaisseaux, nerfs, os', [2, 2, 0, 0, 0, 0, 2, 2, 0, 2]],
+  ['Système nerveux et squelette', [2, 2, 0, 2, 2, 0, 2, 2, 0, 2]],
+  ['Squelette seul', [2, 2, 0, 2, 2, 2, 2, 2, 2, 2]],
 ];
 let timer = 0, blade = false;
 const SKELETON = 2;

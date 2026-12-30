@@ -95,7 +95,7 @@ export const MORE = {
     const core = add(lump('#6fd0e8', 0.0098, 0.12)), bud = add(lump('#6fd0e8', 0.0052, 0.3)); core.scale.set(1.25, 0.42, 1);
     for (const m of [core, bud]) { Object.assign(m.material, { transparent: true, opacity: 0.94, emissiveIntensity: 0.12, side: THREE.DoubleSide }); m.material.color.set('#3fa9cc'); }
     const crack = hose([centre.clone().lerp(exit, 0.45), centre.clone().lerp(exit, 0.7).add(V(0.001, 0.0008, 0)), exit.clone().addScaledVector(aim, 0.0005)], 0.0007); crack.mesh.material.color.set('#ff5a3a'); crack.mesh.material.emissive.set('#ff5a3a'); add(crack.mesh);
-    // La racine nerveuse manque dans le modele : son passage est figure en pointille, pas dessine comme un nerf.
+    // Le passage de la racine est figure en pointille ; les racines du complement restent immobiles a cote.
     const root = curveOf([exit.clone().add(V(0.004, 0.03, -0.009)), exit.clone().add(V(0.0015, 0.012, -0.0065)), exit.clone().addScaledVector(aim, 0.0055).add(V(0, -0.002, 0)), exit.clone().add(V(-0.008, -0.022, 0.0)), exit.clone().add(V(-0.018, -0.04, 0.012))]);
     const dots = add(new THREE.InstancedMesh(new THREE.SphereGeometry(0.0011, 8, 6), new THREE.MeshBasicMaterial({ color: '#ffe0a0', transparent: true }), 26)), m = new THREE.Matrix4(), v = V(), near = C('#ff4630'), calmDot = C('#ffe0a0'), tint = C();
     dots.renderOrder = 6; dots.frustumCulled = false;
@@ -114,7 +114,7 @@ export const MORE = {
         dots.instanceMatrix.needsUpdate = dots.instanceColor.needsUpdate = true;
       },
       cut: { normal: V(0, -1, 0), point: centre.clone().add(V(0, -high * 0.14, 0)) },
-      notes: [{ from: 0.2, to: 0.98, text: 'Disque entre L4 et L5', at: centre.clone().add(V(-0.018, 0, 0.012)) }, { from: 1.2, to: 2, text: 'Noyau comprimé', at: () => core.position }, { from: 2.3, to: 3, text: 'Fissure de l’anneau', at: centre.clone().lerp(exit, 0.8) }, { from: 3.4, to: 4, text: 'Hernie', at: () => bud.position }, { from: 4.1, to: 5, text: 'Passage de la racine (figuré : absente du modèle)', at: root.getPointAt(0.5) }],
+      notes: [{ from: 0.2, to: 0.98, text: 'Disque entre L4 et L5', at: centre.clone().add(V(-0.018, 0, 0.012)) }, { from: 1.2, to: 2, text: 'Noyau comprimé', at: () => core.position }, { from: 2.3, to: 3, text: 'Fissure de l’anneau', at: centre.clone().lerp(exit, 0.8) }, { from: 3.4, to: 4, text: 'Hernie', at: () => bud.position }, { from: 4.1, to: 5, text: 'Passage de la racine (figuré)', at: root.getPointAt(0.5) }],
       poses: { spine: { box: boxOf([l4, l5, ...above]), view: [-0.9, 0.12, 0.35] }, disc: { box: boxOf([l4, l5]), view: [-1, 0.16, 0.1] }, back: { at: exit, radius: 0.034, view: [-0.75, 0.22, -0.8] }, cut: { at: centre, radius: 0.04, view: [-0.12, 1, -0.28] } },
       camera: [[0, 'spine'], [0.85, 'spine'], [1.25, 'disc'], [2, 'disc'], [2.5, 'back'], [5.2, 'back'], [5.7, 'disc'], [6.2, 'back'], [6.9, 'spine']],
     };

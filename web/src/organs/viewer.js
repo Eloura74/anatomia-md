@@ -50,7 +50,7 @@ export class StudioViewer extends Viewer {
   }
 
   material(part, axis) {
-    const muscle = /ventricle$|heart_|atrium|papillary|muscle|rectus|oblique_extraocular|interventricular/.test(part.id.toLowerCase())
+    const muscle = part.cat === 1 || /ventricle$|heart_|atrium|papillary|muscle|rectus|oblique_extraocular|interventricular/.test(part.id.toLowerCase())
       && part.group !== 'Allen_brain';
     const color = tint(part);
     const material = new THREE.MeshPhysicalMaterial({

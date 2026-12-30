@@ -5,6 +5,10 @@ import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 
 const SCREEN = 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
 
+// Un demi-flottant ne compte juste que jusqu'a 2048 : au-dela, le numero de piece passe en negatif. 0 = vide.
+export const encode = id => (id <= 2048 ? id : 2048 - id);
+export const decode = value => { const id = Math.round(value); return id < 0 ? 2048 - id : id; };
+
 export class Tracer {
   constructor(viewer) {
     this.viewer = viewer;
@@ -41,19 +45,22 @@ export class Tracer {
         uniform sampler2D map; uniform vec2 uStep; uniform float uPixel; varying vec2 vUv;
         void main() {
           vec4 here = texture2D(map, vUv);
-          float line = 0.0, outline = 0.0;
+          float line = 0.0, outline = 0.0, crowd = 0.0, full = step(0.5, abs(here.z));
           for (int i = 0; i < 8; i++) {
             float a = float(i) * 0.7853982;
             vec2 way = vec2(cos(a), sin(a)) * uStep;
-            vec4 near = texture2D(map, vUv + way * 0.75), wide = texture2D(map, vUv + way * 1.7);
+            vec4 near = texture2D(map, vUv + way * 0.75), wide = texture2D(map, vUv + way * 1.7), away = texture2D(map, vUv + way * 4.5);
             float other = step(0.5, abs(near.z - here.z));
             float crease = smoothstep(0.55, 1.1, distance(near.xy, here.xy)) * 0.8;
-            float gap = smoothstep(0.012, 0.03, abs(near.w - here.w) / max(0.05, min(near.w, here.w) + step(near.z, 0.5) * 9.0));
+            float gap = smoothstep(0.012, 0.03, abs(near.w - here.w) / max(0.05, min(near.w, here.w) + step(abs(near.z), 0.5) * 9.0));
             line += max(other, max(crease, gap));
             // Silhouette : devant le vide ou loin devant le reste, le trait s'epaissit.
-            outline += step(wide.z, 0.5) * step(0.5, here.z) + step(here.z, 0.5) * step(0.5, wide.z);
+            outline += abs(step(0.5, abs(wide.z)) - full);
+            crowd += step(0.5, abs(away.z - here.z)) * step(0.5, abs(away.z)) / 8.0;
           }
-          float ink = clamp(line / 4.0, 0.0, 1.0) * mix(0.86, 0.34, smoothstep(0.0009, 0.0030, uPixel * (here.z < 0.5 ? 3.0 : here.w))) + clamp(outline / 4.0, 0.0, 1.0) * 0.5;
+          // Pieces plus petites que quelques traits (mains, pieds) : le trait s'efface au lieu de tout noircir.
+          float ink = clamp(line / 4.0, 0.0, 1.0) * mix(0.86, 0.34, smoothstep(0.0009, 0.0030, uPixel * (full < 0.5 ? 3.0 : here.w)))
+            * mix(1.0, 0.22, smoothstep(0.5, 0.9, crowd)) + clamp(outline / 4.0, 0.0, 1.0) * 0.5;
           gl_FragColor = vec4(0.115, 0.085, 0.075, clamp(ink, 0.0, 0.94));
         }`,
     }));
@@ -72,7 +79,7 @@ export class Tracer {
       hide(item.veil);
       if (item.traced) continue;
       item.traced = true; // vaut pour toutes les passes de cette vue
-      item.mesh.onBeforeRender = (r, s, c, g, used) => { if (used.isTracer) { used.uniforms.uId.value = item.index + 1; used.uniformsNeedUpdate = true; } };
+      item.mesh.onBeforeRender = (r, s, c, g, used) => { if (used.isTracer) { used.uniforms.uId.value = encode(item.index + 1); used.uniformsNeedUpdate = true; } };
     }
     const { background, overrideMaterial } = scene, before = renderer.getRenderTarget(), shadows = renderer.shadowMap.autoUpdate;
     scene.background = null;
@@ -106,7 +113,7 @@ export class Tracer {
     const raw = new Uint16Array(width * height * 4);
     this.viewer.renderer.readRenderTargetPixels(this.target, 0, 0, width, height, raw);
     const half = THREE.DataUtils.fromHalfFloat, ids = new Uint16Array(width * height);
-    for (let i = 0; i < ids.length; i++) ids[i] = Math.round(half(raw[i * 4 + 2]));
+    for (let i = 0; i < ids.length; i++) ids[i] = decode(half(raw[i * 4 + 2]));
     return deepest(ids, width, height).map(({ id, area, at }) => ({
       index: id - 1, area: area / ids.length, x: (at % width + 0.5) / width, y: 1 - (Math.floor(at / width) + 0.5) / height, far: half(raw[at * 4 + 3]),
     }));

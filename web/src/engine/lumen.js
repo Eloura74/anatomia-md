@@ -22,6 +22,8 @@ const LIGHTS = [
   { core: '#5a1296', rim: '#c66bff', base: 0.08, edge: 0.6, sharp: 2.0, web: 0.1 },                 // rate
   { core: '#8a1c66', rim: '#ff94c4', base: 0.09, edge: 0.85, sharp: 1.9, web: 0.2 },               // digestif, autres organes
   { core: '#2c4f78', rim: '#a8ccff', base: 0.03, edge: 0.3, sharp: 2.0, web: 0 },                   // non classe
+  null,                                                                                             // 16 : areole, lue comme la peau
+  { core: '#2f7a1e', rim: '#c8ff9a', base: 0.3, edge: 0.85, sharp: 1.7, web: 0.1, solid: true },    // noeud lymphatique
 ];
 
 const VERTEX = /* glsl */`
@@ -102,7 +104,7 @@ export function lumenMaterial(item, cat, { ghost, shared, planes, fade, crowd })
       uCore: color(look.core), uRim: color(look.rim), uBase: { value: ghost && !skin ? 0 : look.base }, uEdge: { value: look.edge },
       uSharp: { value: look.sharp }, uWeb: { value: ghost ? 0 : look.web }, uOwn: { value: look.own && !ghost ? 1 : 0 },
       uPower: skin ? { value: 1 } : ghost ? { value: 0.3 } : crowd, uFade: skin ? { value: 1 } : fade,
-      uSelected: state.uSelected, uHover: state.uHover, uGlow: state.uGlow, uFlow: state.uFlow, uAlpha: state.uAlpha, uFlex: state.uFlex, uBelly: state.uBelly,
+      uSelected: state.uSelected, uHover: state.uHover, uGlow: state.uGlow, uFlow: state.uFlow, uAlpha: state.uAlpha, uFlex: state.uFlex, uBelly: state.uBelly, uThin: state.uThin,
       uFlowLive: { value: cat === 5 ? 1 : 0 }, ...shared, ...wave,
     },
     transparent: !solid, depthWrite: !!solid, side: solid ? THREE.DoubleSide : THREE.FrontSide,

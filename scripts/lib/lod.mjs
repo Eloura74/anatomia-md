@@ -27,8 +27,12 @@ export async function lighten(meta, files) {
       if (part.layer !== Number(layer)) continue;
       const { positions, index } = decode(part.mesh, bytes);
       part.mesh.closed = closed(positions, index) ? 1 : 0;
+      // Une piece du complement a peine plus epaisse que l'ecart admis s'effondrerait : elle garde son maillage, et une largeur minimale a l'ecran.
+      const radius = part.x ? halfThickness(positions, index) : Infinity;
+      if ([3, 4, 5, 9].includes(part.layer) && radius < 0.004) part.mesh.thin = +radius.toFixed(5);
       let last = index.length;
       part.mesh.lod = ERRORS.map(error => {
+        if (error > radius * 0.8) return 0;
         const [simple] = MeshoptSimplifier.simplify(index, positions, 3, 0, error, ['ErrorAbsolute']);
         // Un niveau qui n'allege pas d'un quart le precedent ne vaut pas sa place.
         if (!simple.length || simple.length > last * 0.75) return 0;
@@ -42,6 +46,18 @@ export async function lighten(meta, files) {
     out[layer] = Buffer.concat(chunks);
   }
   return out;
+}
+
+// Demi-epaisseur moyenne : deux fois le volume sur l'aire, exacte pour un long cylindre.
+export function halfThickness(p, index) {
+  let volume = 0, area = 0;
+  for (let t = 0; t < index.length; t += 3) {
+    const [a, b, c] = [index[t] * 3, index[t + 1] * 3, index[t + 2] * 3];
+    const [ax, ay, az, bx, by, bz, cx, cy, cz] = [a, b, c].flatMap(i => [p[i], p[i + 1] - 1, p[i + 2]]);
+    volume += ax * (by * cz - bz * cy) + ay * (bz * cx - bx * cz) + az * (bx * cy - by * cx);
+    area += Math.hypot((by - ay) * (cz - az) - (bz - az) * (cy - ay), (bz - az) * (cx - ax) - (bx - ax) * (cz - az), (bx - ax) * (cy - ay) - (by - ay) * (cx - ax));
+  }
+  return 2 * (Math.abs(volume) / 6) / (area / 2 || 1);
 }
 
 // Une surface est fermee si chaque arete orientee a son inverse (sommets confondus reunis). Seules ces pieces ont une section pleine.

@@ -1,7 +1,7 @@
 // Comparaison homme / femme : le corps deja charge dans une moitie de l'ecran, l'autre corps dans la seconde.
 // Une seule camera pour les deux : memes angle, distance et decalage. L'echelle est donc la meme des deux cotes.
 import * as THREE from 'three';
-import { app, state, initialState } from '../../core/app.js';
+import { app, state, initialState, original } from '../../core/app.js';
 import { $, el } from '../../core/dom.js';
 import { toast } from '../../core/toast.js';
 import { female, switchBody } from '../../body/sex.js';
@@ -21,7 +21,7 @@ const loaded = new Map();
 const texts = () => app.meta.comparison;
 
 function sides() {
-  return { mine: { viewer: app.viewer, parts: app.meta.parts, sex: MINE }, other: other && { viewer: other.viewer, parts: other.meta.parts, sex: OTHER.sex } };
+  return { mine: { viewer: app.viewer, parts: original(app.meta.parts), sex: MINE }, other: other && { viewer: other.viewer, parts: original(other.meta.parts), sex: OTHER.sex } };
 }
 
 async function openOther() {

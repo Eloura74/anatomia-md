@@ -106,7 +106,7 @@ export function bindVitrine() {
   const box = el('section', null, { id: 'vitrine', hidden: true }), words = el('div', null, { id: 'vitrine-words' });
   box.setAttribute('aria-label', 'Présentation automatique');
   words.append(el('h2', '', { id: 'vitrine-title' }), el('p', '', { id: 'vitrine-text' }));
-  box.append(words, el('div', null, { id: 'vitrine-bar' }), el('p', 'Touchez l’écran pour prendre la main · BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japon · outil pédagogique, non validé médicalement', { id: 'vitrine-note' }));
+  box.append(words, el('div', null, { id: 'vitrine-bar' }), el('p', 'Touchez l’écran pour prendre la main · BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japon · Z-Anatomy, CC BY-SA 4.0 · outil pédagogique, non validé médicalement', { id: 'vitrine-note' }));
   document.body.append(box);
   $('vitrine-run').onclick = () => { $('btn-look').click(); startVitrine(); };
   if (!child) addCommands(() => [{ group: 'Présentation', title: 'Mode vitrine (présentation automatique en boucle)', keywords: 'demo demonstration salon stand kiosque', run: startVitrine }]);

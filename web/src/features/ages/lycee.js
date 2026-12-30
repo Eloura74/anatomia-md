@@ -1,7 +1,7 @@
 // Laboratoires du lycee : reflexe rotulien, glycemie, sarcomere. Chacun prend la scene, et rend une fonction qui la libere.
 // Regles dans lycee-rules.js. Le nerf, le marteau, le siege et le sarcomere sont dessines : ils ne sont pas dans le modele.
 import * as THREE from 'three';
-import { app, state } from '../../core/app.js';
+import { app, state, original } from '../../core/app.js';
 import { el } from '../../core/dom.js';
 import { toast } from '../../core/toast.js';
 import { refresh } from '../../body/visibility.js';
@@ -40,10 +40,10 @@ function loop(host, step) {
 let release = null;
 export function stopLycee() { const f = release; release = null; LYCEE.now = null; f?.(); }
 function scene(show, style = 'lumiere') {
-  const { meta, viewer } = app;
+  const { meta, viewer } = app, all = original(meta.parts);
   state.selection = new Set(); state.isolated = null; state.hidden = new Set(); state.explode = 0;
   viewer.setStyle(style);
-  state.scene = i => { const how = show(meta.parts[i], i); return { shown: !!how, ghost: how === 'ghost', selected: false }; };
+  state.scene = i => { const how = !all[i].mute && show(all[i], i); return { shown: !!how, ghost: how === 'ghost', selected: false }; };
   refresh();
   document.body.classList.add('lab');
   return () => { state.scene = null; clearEffects(viewer); viewer.setStyle(app.prefs.get().render); document.body.classList.remove('lab'); refresh(); };
@@ -60,7 +60,7 @@ const INWARD = [0.12, 0.85, 1], OUTWARD = [1, 0.5, 0.06];
 
 export async function startReflex(host) {
   stopLycee();
-  const { viewer, meta } = app, { parts } = meta;
+  const { viewer, meta } = app, parts = original(meta.parts);
   if (!viewer.bound) toast('Préparation du mouvement…');
   const walker = await createWalker(viewer, parts);
   if (!host.isConnected) return walker.release();
@@ -113,7 +113,7 @@ export async function startReflex(host) {
   const table = el('p', '', { id: 'reflex-rows', className: 'hint' });
   host.replaceChildren(choices('État du nerf', [['Nerf intact', null], ['Voie sensitive coupée', 'in'], ['Voie motrice coupée', 'out']], value => { mine.cut = value; wires[0].material.opacity = value === 'in' ? 0.08 : 0.45; wires[1].material.opacity = value === 'out' ? 0.08 : 0.45; }),
     line('Force du choc', force, saidForce), line('Vitesse du message', speed, saidSpeed), tap, gauge, says, table,
-    el('p', `Trajet dessiné : ${length.toFixed(2).replace('.', ',')} m dans chaque sens. Le nerf fémoral et la moelle manquent dans le modèle.`, { className: 'meta' }));
+    el('p', `Trajet dessiné : ${length.toFixed(2).replace('.', ',')} m dans chaque sens. Le trajet est simplifié : il ne suit pas la pièce « nerf fémoral », et la moelle épinière manque dans le modèle.`, { className: 'meta' }));
 
   const glow = kick => {
     for (const item of quads) { const e = rest(); e.glow = kick > 0.01 ? [1, 0.34, 0.02, 0.2 + kick] : [0, 0, 0, 0]; setEffect(item, e); }
@@ -165,7 +165,7 @@ export async function startGlucose(host) {
   stopLycee();
   const { viewer, meta } = app, role = p => Object.keys(ROLE).find(k => ROLE[k].test(p.en) && (k !== 'muscle' || p.layer === 1));
   const close = scene(p => (role(p) ? 'solid' : p.layer === 2 ? 'ghost' : p.layer === 0 && p.en === 'skin' ? 'ghost' : false));
-  const items = meta.parts.map((p, i) => viewer.parts[i] && role(p) && { item: viewer.parts[i], role: role(p) }).filter(Boolean);
+  const items = original(meta.parts).map((p, i) => viewer.parts[i] && role(p) && { item: viewer.parts[i], role: role(p) }).filter(Boolean);
   viewer.flyTo(new THREE.Box3(new THREE.Vector3(-0.3, 0.86, -0.1), new THREE.Vector3(0.3, 1.36, 0.15)), new THREE.Vector3(0.12, 0.04, 1));
   const mine = LYCEE.now = { who: 'sain', blood: newBlood('sain'), t: 0, effort: 0, dose: 0, points: [] };
   const value = el('b', ''), chart = el('canvas', null, { id: 'glucose-chart' }), says = el('p', '', { className: 'hint', role: 'status' }), hormones = el('canvas', null, { id: 'hormone-chart' });

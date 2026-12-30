@@ -1,7 +1,7 @@
 // Point d'entree : charge les donnees, cree la vue 3D puis branche les fonctionnalites.
 import * as THREE from 'three';
 import { BODY_FILES, bindSex, female } from './body/sex.js';
-import { app, state, LAYERS, PRESETS } from './core/app.js';
+import { app, state, LAYERS, PRESETS, original } from './core/app.js';
 import { $ } from './core/dom.js';
 import { toast } from './core/toast.js';
 import { readJson, readBinary, embedded, VERSION, desktop } from './data/loader.js';
@@ -10,7 +10,7 @@ import { buildConcepts, conceptOfPart, concepts } from './body/concepts.js';
 import { refresh } from './body/visibility.js';
 import { bindSystems, preset } from './body/systems.js';
 import { names } from './core/text.js';
-import { active, applyLevel, child, level } from './core/level.js';
+import { active, applyLevel, child, level, school } from './core/level.js';
 import { bindKid, enter, greet } from './features/ages/enfant.js';
 import { gameState, startGame } from './features/ages/jeux.js';
 import { bindTeen, labState, openInquiry, openLab, openBench, openSchema } from './features/ages/college.js';
@@ -165,7 +165,7 @@ function bindUi() {
 // Le squelette d'abord, pour voir quelque chose au plus vite ; la suite arrive pendant qu'on explore.
 async function streamBody() {
   const { meta, viewer } = app;
-  const order = [2, 6, 3, 4, 5, 7, 1, 0].filter(l => meta.files[l]);
+  const order = [2, 6, 3, 4, 5, 7, 1, 0, 8, 9].filter(l => meta.files[l]);
   const total = order.reduce((n, l) => n + meta.files[l].bytes, 0);
   const front = new THREE.Vector3(0.16, 0.04, 1);
   let done = 0, moved = false, first = true;
@@ -204,11 +204,13 @@ async function streamLight() {
 // Les liens entre os et muscles se calculent pendant les temps morts : la premiere marche part alors sans attendre.
 function prepareMoves() {
   if (app.viewer.software || female) return;
-  (window.requestIdleCallback || (f => setTimeout(f, 1500)))(() => bindBody(app.viewer, app.meta.parts).catch(() => {}));
+  (window.requestIdleCallback || (f => setTimeout(f, 1500)))(() => bindBody(app.viewer, original(app.meta.parts)).catch(() => {}));
 }
 
 async function loadStudio() {
   app.catalog = await readJson('organs');
+  // Les regions montrent des pieces que le primaire et le college ne chargent pas.
+  if (school) app.catalog.organs = app.catalog.organs.filter(o => !o.region);
   app.account = await createAccount({ toast, onPlan: () => app.studio?.renderList() });
   app.studio = createStudio({
     catalog: app.catalog, cards: app.meta.cards, toast, save: saveImage, quiz,

@@ -25,6 +25,7 @@ const LOOKS = [
   { color: '#bb7c66', rough: 0.44 },              // digestif et autres organes
   { color: '#8c7468', rough: 0.50 },              // non classe
   { color: '#a5695c', rough: 0.58 },              // areole, mamelon (corps feminin)
+  { color: '#7c9a58', rough: 0.46 },              // noeud lymphatique : vert de convention
 ];
 
 // Cheveux et sourcils des deux corps.
@@ -244,7 +245,7 @@ const DISSOLVE = /* glsl */`
 if (uGone > 0.0 && noise3(vObject * 140.0) * 0.65 + noise3(vObject * 420.0) * 0.35 < mix(0.12, 0.88, uGone)) discard;
 `;
 // Qui l'emporte quand deux sections se chevauchent : os, cartilage, vaisseaux, organes, muscles, peau.
-export const RANK = { 2: 6, 3: 5, 5: 4, 6: 4, 7: 4, 1: 1, 0: 0 };
+export const RANK = { 2: 6, 3: 5, 5: 4, 6: 4, 7: 4, 4: 3, 17: 4, 1: 1, 0: 0 };
 const SURFACE_END = /* glsl */`
 if (!gl_FrontFacing) {
   vec3 cap = uInk > 0.5 ? uCapColor : section(uCapColor);
@@ -263,8 +264,8 @@ if (!gl_FrontFacing) {
 `;
 
 // Humidite et teinte de la lumiere diffusee, par categorie : peau, muscle, os, cartilage, tendon, artere, veine, nerf, encephale, coeur…
-const WET = [0.12, 0.35, 0.04, 0.55, 0.3, 0.6, 0.55, 0.35, 0.55, 0.75, 0.85, 0.5, 0.8, 0.8, 0.7, 0.2, 0.2];
-const BLEED = [[1.5, 0.55, 0.4], [1.3, 0.4, 0.32], [1.05, 0.95, 0.8], [0.9, 1, 1.05], [1.1, 1, 0.85], [1.4, 0.35, 0.3], [0.6, 0.7, 1.3], [1.1, 1, 0.7], [1.3, 0.7, 0.6], [1.4, 0.4, 0.34], [1.3, 0.45, 0.35], [1.35, 0.7, 0.65], [1.3, 0.5, 0.4], [1.2, 0.5, 0.7], [1.35, 0.65, 0.5], [1, 0.9, 0.8], [1.4, 0.6, 0.5]];
+const WET = [0.12, 0.35, 0.04, 0.55, 0.3, 0.6, 0.55, 0.35, 0.55, 0.75, 0.85, 0.5, 0.8, 0.8, 0.7, 0.2, 0.2, 0.5];
+const BLEED = [[1.5, 0.55, 0.4], [1.3, 0.4, 0.32], [1.05, 0.95, 0.8], [0.9, 1, 1.05], [1.1, 1, 0.85], [1.4, 0.35, 0.3], [0.6, 0.7, 1.3], [1.1, 1, 0.7], [1.3, 0.7, 0.6], [1.4, 0.4, 0.34], [1.3, 0.45, 0.35], [1.35, 0.7, 0.65], [1.3, 0.5, 0.4], [1.2, 0.5, 0.7], [1.35, 0.65, 0.5], [1, 0.9, 0.8], [1.4, 0.6, 0.5], [0.8, 1.3, 0.6]];
 
 export function surfaceMaterial(part, axis, planes) {
   const look = /\bhairs$|^set of eyebrows$/.test(part.en) ? HAIR : LOOKS[part.cat] || LOOKS[15];
@@ -312,7 +313,7 @@ export function decorate(material, look, axis, extra) {
 
 // Contours denses, centre clair (aspect radiographique) : un materiau par couche.
 export function glassMaterial(layer, { planes, fade, lift, skin = 0.55 }) {
-  const tints = ['#d9b7a4', '#c4766c', '#cfd9e6', '#d9605a', '#6d8fe0', '#e0c566', '#c99b93', '#b9a69c'];
+  const tints = ['#d9b7a4', '#c4766c', '#cfd9e6', '#d9605a', '#6d8fe0', '#e0c566', '#c99b93', '#b9a69c', '#cfd9e6', '#9cc47e'];
   return new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, side: THREE.FrontSide, clipping: true, clippingPlanes: planes,
     uniforms: { uColor: { value: new THREE.Color(tints[layer]) }, uStrength: { value: layer === 0 ? skin : layer === 1 ? 0.55 : 0.85 }, uFade: fade, uLift: lift },
