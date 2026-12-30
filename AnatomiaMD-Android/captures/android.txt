@@ -1,0 +1,266 @@
+OK demarrage : 2456 pieces, android, 412x839, Android Emulator OpenGL ES Translator (Google SwiftShader)
+VUE corps
+OK organes : 22 sur 22
+OK voix : 4934 textes, opus, 4.2 s, decode 4.2 s
+OK fichier : file:///storage/emulated/0/Documents/Anatomia%20MD/essai.txt
+OK organe : Foie, 12 % de l'image
+VUE foie
+OK gravure : choisie
+VUE gravure
+OK planche : 16 noms
+VUE planche
+OK animation : coude
+VUE animation
+FIN 0
+
+--- fin du journal
+W/ndroid.settings( 1088): ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.extservices/priv-app/GoogleExtServices@350820300/GoogleExtServices.apk' with 1 weak references
+W/ndroid.settings( 1088): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cuZysJGu8Q7JO7oEmsD5tQ==/fr.anatomiamd.atlas-gI6xgBQh1zSoEuatj2g1aQ==/base.apk' with 1 weak references
+W/ndroid.settings( 1088): ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/DevicePersonalizationPrebuiltPixel2021-aiai_20240329.00_RC16/DevicePersonalizationPrebuiltPixel2021-aiai_20240329.00_RC16.apk' with 1 weak references
+W/ndroid.settings( 1088): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/GoogleTTS/GoogleTTS.apk' with 1 weak references
+W/ndroid.settings( 1088): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/talkback/talkback.apk' with 1 weak references
+W/ndroid.settings( 1088): ApkAssets: Deleting an ApkAssets object '/vendor/overlay/EmulatorTalkBackOverlay/EmulatorTalkBackOverlay.apk' with 1 weak references
+I/HWUI    (  914): Davey! duration=7169ms; Flags=0, FrameTimelineVsyncId=40406, IntendedVsync=168699616705, Vsync=168699616705, InputEventId=0, HandleInputStart=168704098720, AnimationStart=168704099391, PerformTraversalsStart=168704099581, DrawStart=168707130323, FrameDeadline=168716283371, FrameInterval=168704096495, FrameStartTime=16666666, SyncQueued=168707246691, SyncStart=168707287170, Issue
+I/Capacitor/Console( 2518): File: https://localhost/probe.js - Line 4 - Msg: ESSAI OK planche : 16 noms
+I/resolv  (  355): GetAddrInfoHandler::run: {101 101 101 983141 10209 0}
+I/resolv  (  355): res_nmkquery: (QUERY, IN, AAAA)
+I/resolv  (  355): res_nmkquery: (QUERY, IN, A)
+I/resolv  (  355): resolv_cache_lookup: FOUND IN CACHE entry=0x741b744d7770
+I/resolv  (  355): doQuery: rcode=0, ancount=8, return value=177
+I/resolv  (  355): res_nsend: used send_dg 273 terrno: 0
+I/resolv  (  355): doQuery: rcode=0, ancount=8, return value=273
+D/EGL_emulation( 2518): app_time_stats: avg=15043.57ms min=15043.57ms max=15043.57ms count=1
+I/Capacitor/Console( 2518): File: https://localhost/probe.js - Line 4 - Msg: ESSAI VUE planche
+I/Choreographer( 2518): Skipped 229 frames!  The application may be doing too much work on its main thread.
+I/HWUI    ( 2518): Davey! duration=3999ms; Flags=0, FrameTimelineVsyncId=44334, IntendedVsync=178082949663, Vsync=178082949663, InputEventId=0, HandleInputStart=178083117860, AnimationStart=178083118581, PerformTraversalsStart=178083340065, DrawStart=178083380781, FrameDeadline=178099616329, FrameInterval=178083112489, FrameStartTime=16666666, SyncQueued=178083483392, SyncStart=178085695204, Issue
+W/BpBinder( 4427): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+W/ProcessState( 4427): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+I/hwservicemanager(  144): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+I/Gralloc4( 4427): mapper 4.x is not supported
+I/servicemanager(    0): Caller(pid=4427,uid=2000,sid=u:r:shell:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+D/OomAdjuster(  559): Not killing cached processes
+I/netd    (  355): tetherGetStats() -> {[]} <0.40ms>
+W/healthd (    0): battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+D/OomAdjuster(  559): Not killing cached processes
+D/BoundBrokerSvc( 1433): onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+D/Capacitor( 2518): Handling local request: https://localhost/voice/q8511mrqif.opus?v=1
+D/ActivityManager(  559): freezing 1088 com.android.settings
+D/ActivityManager(  559): freezing 3107 com.android.dynsystem:dynsystem
+D/ActivityManager(  559): freezing 3073 com.android.dynsystem
+D/ActivityManager(  559): freezing 1622 com.android.keychain
+D/ActivityManager(  559): freezing 1935 com.android.localtransport
+D/EGL_emulation( 2518): app_time_stats: avg=7338.56ms min=685.30ms max=13991.82ms count=2
+I/Choreographer( 2518): Skipped 48 frames!  The application may be doing too much work on its main thread.
+I/HWUI    ( 2518): Davey! duration=902ms; Flags=0, FrameTimelineVsyncId=50139, IntendedVsync=195866282285, Vsync=195866282285, InputEventId=0, HandleInputStart=195866478729, AnimationStart=195866479450, PerformTraversalsStart=195876780414, DrawStart=195876832181, FrameDeadline=195882948951, FrameInterval=195866470083, FrameStartTime=16666666, SyncQueued=195877009052, SyncStart=195877030952, IssueD
+I/AAudio  ( 2518): AAudioStreamBuilder_openStream() called ----------------------------------------
+I/AudioStreamBuilder( 2518): rate   =  48000, channels  = 1, channelMask = 0x80000001, format   = 5, sharing = SH, dir = OUTPUT
+I/AudioStreamBuilder( 2518): device =      0, sessionId = -1, perfMode = 11, callback: ON with frames = 4360
+I/AudioStreamBuilder( 2518): usage  =      1, contentType = 0, inputPreset = 0, allowedCapturePolicy = 0
+I/AudioStreamBuilder( 2518): privacy sensitive = false, opPackageName = (null), attributionTag = (null)
+D/AudioStreamBuilder( 2518): build() MMAP not used because AAUDIO_PERFORMANCE_MODE_LOW_LATENCY not requested.
+D/natomiamd.atlas( 2518): PlayerBase::PlayerBase()
+D/AudioStreamTrack( 2518): open(), request notificationFrames = 0, frameCount = 0
+W/AudioFlinger(  422): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000002)
+D/AudioFlinger(  422): Client defaulted notificationFrames to 2180 for frameCount 4360
+D/AudioStreamTrack( 2518): open() flags changed from 0x00000008 to 0x00000000
+D/AudioStreamTrack( 2518): open() perfMode changed from 11 to 10
+D/AAudioStream( 2518): setState(s#3) from 0 to 2
+I/AAudio  ( 2518): AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#3 ----------------
+D/AAudio  ( 2518): AAudioStream_requestStart(s#3) called --------------
+D/AAudioStream( 2518): setState(s#3) from 2 to 3
+D/audioserver(  422): logFgsApiBegin: FGS Logger Transaction failed, -129
+D/AAudio  ( 2518): AAudioStream_requestStart(s#3) returned 0 ---------
+D/AudioStreamLegacy( 2518): onAudioDeviceUpdate(deviceId = 2)
+D/AAudioStream( 2518): setState(s#3) from 3 to 4
+D/AudioFlinger(  422): mixer(0x704cf10168e0) throttle end: throttle time(28)
+W/android.hardware.audio@7.1-impl.ranchu(  367): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+E/android.hardware.audio@7.1-impl.ranchu(  367): pcmWrite:260 failure: -1
+I/HWUI    ( 2518): Davey! duration=1148ms; Flags=0, FrameTimelineVsyncId=50174, IntendedVsync=195949615615, Vsync=196749615583, InputEventId=0, HandleInputStart=196763050442, AnimationStart=196763051584, PerformTraversalsStart=196770201681, DrawStart=196770255131, FrameDeadline=197032948905, FrameInterval=196762521571, FrameStartTime=16666666, SyncQueued=196770397628, SyncStart=197004855603, Issue
+I/MediaFocusControl(  559): requestAudioFocus() from uid/pid 10209/2518 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@4769f6borg.chromium.content.browser.AudioFocusDelegate@2d6aac8 callingPack=fr.anatomiamd.atlas req=1 flags=0x0 sdk=37
+I/AS.FadeOutManager(  559): unfadeOutUid() uid:10209
+D/OomAdjuster(  559): Not killing cached processes
+D/ActivityManager(  559): sync unfroze 1540 com.google.android.googlequicksearchbox:search for 6
+D/ActivityManager(  559): sync unfroze 3468 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 for 6
+W/ProcessStats(  559): Tracking association SourceState{db65498 system/1000 ImpBg #7077} whose proc state 6 is better than process ProcessState{b8f13c3 com.google.android.googlequicksearchbox:search/10144 pkg=com.google.android.googlequicksearchbox} proc state 14 (0 skipped)
+D/FileUtils(  559): Rounded bytes from 4110737408 to 8000000000
+I/netd    (  355): tetherGetStats() -> {[]} <0.47ms>
+I/BgTaskExecutorImpl( 1540): (REDACTED) Starting %s background task %s.
+D/FileUtils(  559): Rounded bytes from 4110737408 to 8000000000
+I/NetworkScheduler.Stats( 1218): Task com.google.android.gms/com.google.android.gms.auth.account.be.legacy.AuthCronService started execution. cause:4 exec_start_elapsed_seconds: 199 [CONTEXT service_id=218 ]
+D/ActivityManager(  559): sync unfroze 2232 com.google.android.gms.unstable for 6
+I/NetworkRecognitionRnr( 1540): Using pair HTTP connection
+I/A       ( 1540): [Upload] Connected
+E/A       ( 1540): onError
+E/A       ( 1540): com.google.android.apps.gsa.shared.speech.b.l: errorCode: 65561, engine: 2
+E/A       ( 1540): 	at com.google.android.apps.gsa.staticplugins.bp.a.f.a(PG:23)
+E/A       ( 1540): 	at com.google.android.apps.gsa.s3.o.hi(PG:13)
+E/A       ( 1540): 	at com.google.ci.g.a.f.e(PG:9)
+E/A       ( 1540): 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:162)
+E/A       ( 1540): 	at com.google.android.apps.gsa.speech.k.a.g.iO(PG:26)
+E/A       ( 1540): 	at com.google.android.apps.gsa.s3.p.c(PG:102)
+E/A       ( 1540): 	at com.google.android.apps.gsa.s3.q.run(PG:1)
+E/A       ( 1540): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+E/A       ( 1540): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+E/A       ( 1540): 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:12)
+E/A       ( 1540): 	at com.google.android.apps.gsa.shared.util.c.a.bg.run(PG:3)
+E/A       ( 1540): 	at com.google.android.apps.gsa.shared.util.c.a.bg.run(PG:3)
+E/A       ( 1540): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+E/A       ( 1540): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+E/A       ( 1540): 	at java.lang.Thread.run(Thread.java:1012)
+E/A       ( 1540): 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:42)
+E/A       ( 1540): Caused by: com.google.android.apps.gsa.shared.speech.b.n: errorCode: 65586, engine: 2
+E/A       ( 1540): 	at com.google.android.apps.gsa.s3.o.hi(PG:6)
+E/A       ( 1540): 	... 14 more
+E/A       ( 1540): Caused by: com.google.android.apps.gsa.shared.speech.b.j: errorCode: 401, engine: 2
+E/A       ( 1540): 	at com.google.android.apps.gsa.assistant.shared.n.i.b(PG:30)
+E/A       ( 1540): 	at com.google.android.apps.gsa.s3.producers.j.hs(PG:11)
+E/A       ( 1540): 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:135)
+E/A       ( 1540): 	... 12 more
+I/NetworkRecognitionRnr( 1540): Using pair HTTP connection
+I/A       ( 1540): [Upload] Connected
+W/A       ( 1540): Failed to sync device settings.
+I/A       ( 1540): Retrying to sync device settings.
+W/JobInfo ( 1540): Job 'com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService#-353' has a deadline with functional constraints and an extremely short time window of 0 ms (delay=120000, deadline=120000). The functional constraints are not likely to be satisfied when the job runs.
+W/JobInfo (  559): Job 'com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService#-353' has a deadline with functional constraints and an extremely short time window of 0 ms (delay=120000, deadline=120000). The functional constraints are not likely to be satisfied when the job runs.
+W/JobInfo (  559): Job 'com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService#-353' has a deadline with functional constraints and an extremely short time window of 0 ms (delay=120000, deadline=120000). The functional constraints are not likely to be satisfied when the job runs.
+W/JobScheduler(  559): Job didn't exist in JobStore: c165424 #u0a144/-353 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+W/libc    ( 2232): Access denied finding property "persist.adb.tls_server.enable"
+W/libc    ( 2232): Access denied finding property "service.adb.tls.port"
+W/binder:2232_3( 2232): type=1400 audit(0.0:52): avc:  denied  { read } for  name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=318 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+I/resolv  (  355): GetAddrInfoHandler::run: {101 786533 101 983141 10143 0}
+D/TrafficStats( 2232): tagSocket(97) with statsTag=0x1809, statsUid=-1
+D/FileUtils(  559): Rounded bytes from 4110737408 to 8000000000
+W/binder:2232_3( 2232): type=1400 audit(0.0:53): avc:  denied  { read } for  name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=63 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+W/GmsUrlRequestImpl( 1218): Content-Type header is overwritten.
+I/resolv  (  355): GetAddrInfoHandler::run: {101 786533 101 983141 10143 0}
+I/resolv  (  355): res_nmkquery: (QUERY, IN, AAAA)
+I/resolv  (  355): resolv_cache_lookup: FOUND IN CACHE entry=0x741c944d8790
+I/resolv  (  355): doQuery: rcode=0, ancount=8, return value=264
+I/resolv  (  355): res_nmkquery: (QUERY, IN, A)
+I/resolv  (  355): resolv_cache_lookup: FOUND IN CACHE entry=0x741b744d8270
+I/resolv  (  355): doQuery: rcode=0, ancount=8, return value=168
+D/TrafficStats( 1218): tagSocket(199) with statsTag=0x401, statsUid=10143
+W/GLSUser ( 1218): [AppCertManager] Exception while requesting key: 
+W/GLSUser ( 1218): java.util.concurrent.ExecutionException: bpcw: Parse Proto Exception with response code 400
+W/GLSUser ( 1218): 	at etvr.s(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+W/GLSUser ( 1218): 	at etvr.get(:com.google.android.gms@242335041@24.23.35 (190800-646585959):10)
+W/GLSUser ( 1218): 	at yfw.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):477)
+W/GLSUser ( 1218): 	at yfu.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):31)
+W/GLSUser ( 1218): 	at yfp.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):1)
+W/GLSUser ( 1218): 	at yfs.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):58)
+W/GLSUser ( 1218): 	at uou.call(:com.google.android.gms@242335041@24.23.35 (190800-646585959):56)
+W/GLSUser ( 1218): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+W/GLSUser ( 1218): 	at angs.c(:com.google.android.gms@242335041@24.23.35 (190800-646585959):50)
+W/GLSUser ( 1218): 	at angs.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):76)
+W/GLSUser ( 1218): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/GLSUser ( 1218): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/GLSUser ( 1218): 	at anmg.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+W/GLSUser ( 1218): 	at java.lang.Thread.run(Thread.java:1012)
+W/GLSUser ( 1218): Caused by: bpcw: Parse Proto Exception with response code 400
+W/GLSUser ( 1218): 	at bpdw.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):80)
+W/GLSUser ( 1218): 	at bpgb.e(:com.google.android.gms@242335041@24.23.35 (190800-646585959):17)
+W/GLSUser ( 1218): 	at bpgp.onSucceeded(:com.google.android.gms@242335041@24.23.35 (190800-646585959):7)
+W/GLSUser ( 1218): 	at m.mw.onSucceeded(:com.google.android.gms.dynamite_cronetdynamite@242335041@24.23.35 (190800-0):3)
+W/GLSUser ( 1218): 	at m.lt.run(:com.google.android.gms.dynamite_cronetdynamite@242335041@24.23.35 (190800-0):25)
+W/GLSUser ( 1218): 	... 6 more
+W/GLSUser ( 1218): Caused by: fkhe: Protocol message contained an invalid tag (zero).
+W/GLSUser ( 1218): 	at fkea.k(:com.google.android.gms@242335041@24.23.35 (190800-646585959):39)
+W/GLSUser ( 1218): 	at fkid.c(:com.google.android.gms@242335041@24.23.35 (190800-646585959):309)
+W/GLSUser ( 1218): 	at fkid.i(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+W/GLSUser ( 1218): 	at fkgi.fe(:com.google.android.gms@242335041@24.23.35 (190800-646585959):25)
+W/GLSUser ( 1218): 	at fkgc.g(:com.google.android.gms@242335041@24.23.35 (190800-646585959):3)
+W/GLSUser ( 1218): 	at fkdw.e(:com.google.android.gms@242335041@24.23.35 (190800-646585959):1)
+W/GLSUser ( 1218): 	at fkdw.d(:com.google.android.gms@242335041@24.23.35 (190800-646585959):3)
+W/GLSUser ( 1218): 	at fkdw.p(:com.google.android.gms@242335041@24.23.35 (190800-646585959):1)
+W/GLSUser ( 1218): 	at bpdw.g(:com.google.android.gms@242335041@24.23.35 (190800-646585959):68)
+W/GLSUser ( 1218): 	at bpdw.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):11)
+W/GLSUser ( 1218): 	... 10 more
+I/NetworkScheduler.Stats( 1218): Task com.google.android.gms/com.google.android.gms.auth.account.be.legacy.AuthCronService finished executing. cause:4 result: 3 elapsed_millis: 172 uptime_millis: 172 exec_start_elapsed_seconds: 199 [CONTEXT service_id=218 ]
+I/Capacitor/Console( 2518): File: https://localhost/probe.js - Line 4 - Msg: ESSAI OK animation : coude
+I/Capacitor/Console( 2518): File: https://localhost/probe.js - Line 4 - Msg: ESSAI VUE animation
+W/BpBinder( 4451): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+W/ProcessState( 4451): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+I/hwservicemanager(  144): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+I/Gralloc4( 4451): mapper 4.x is not supported
+I/servicemanager(    0): Caller(pid=4451,uid=2000,sid=u:r:shell:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+W/A       ( 1540): (REDACTED) [%s] response code: %d
+I/IPCThreadState( 1540): oneway function results for code 2 on binder at 0x7c761cb53450 will be dropped but finished with status UNKNOWN_TRANSACTION
+D/OomAdjuster(  559): Not killing cached processes
+D/BoundBrokerSvc( 1218): onUnbind: Intent { act=com.google.android.gms.scheduler.ACTION_PROXY_SCHEDULE dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentDirectBootAwareApiService }
+I/NetworkScheduler.Stats( 1218): Task com.google.android.gms/com.google.android.gms.telephonyspam.sync.SpamListSyncTaskService started execution. cause:4 exec_start_elapsed_seconds: 204 [CONTEXT service_id=218 ]
+I/TelephonySpamChimeraSer( 1433): Running Telephony Spam Chimera Service [CONTEXT service_id=150 ]
+I/NetworkScheduler.Stats( 1218): Task com.google.android.gms/com.google.android.gms.telephonyspam.sync.SpamListSyncTaskService finished executing. cause:4 result: 2 elapsed_millis: 6 uptime_millis: 6 exec_start_elapsed_seconds: 204 [CONTEXT service_id=218 ]
+I/BugleDataModel( 3530): ActionExecutorImpl: Starting ActionService
+I/BugleDataModel( 3530): ActionExecutorImpl: ACTION_EXECUTE_QUEUED_CountryCodeDetectorAction
+I/BugleDataModel( 3530): ActionExecutorImpl: ACTION_EXECUTE_QUEUED_SelfParticipantsRefreshAction
+I/BugleDataModel( 3530): ExecuteActionRunnable: running action CountryCodeDetectorAction
+I/BugleDataModel( 3530): ActionExecutorImpl: ACTION_BACKGROUND_QUEUED_CountryCodeDetectorAction
+I/BugleDataModel( 3530): ExecuteActionRunnable: running action SelfParticipantsRefreshAction
+I/BugleDataModel( 3530): ActionExecutorImpl: ACTION_BACKGROUND_QUEUED_SelfParticipantsRefreshAction
+I/Bugle   ( 3530): CountryCodeDetector: updateSmsNetworkCountry from default subscription network country. detected country: us
+I/BugleDataModel( 3530): ActionExecutorImpl: ACTION_RESPONSE_QUEUED_CountryCodeDetectorAction
+I/BugleDataModel( 3530): ParticipantRefresh: ContactContentObserver created
+I/BugleDataModel( 3530): ParticipantFullRefresh: Start participant refresh. refreshMode: SELF_ONLY
+I/BugleDataModel( 3530): SubscriptionsTracker#refreshSelfParticipantList([1])
+I/BugleDataModel( 3530): SubscriptionsTracker: insertSelfParticipant. participantId: 2, selfParticipantId: 2, subId: 1
+I/Bugle   ( 3530): getRawTelephonyPhoneNumber redacted-pii[12-chars] [CONTEXT sub_id=1 ]
+I/Bugle   ( 3530): SubscriptionUtils.getCanonicalForSelf: self=redacted-pii[12-chars], country=US [CONTEXT sub_id=1 ]
+I/Bugle   ( 3530): CountryCodeDetector: updateSmsNetworkCountry from default subscription network country. detected country: us
+I/Bugle   ( 3530): getRawTelephonyPhoneNumber redacted-pii[12-chars] [CONTEXT sub_id=1 ]
+I/Bugle   ( 3530): getRawTelephonyPhoneNumber redacted-pii[12-chars] [CONTEXT sub_id=1 ]
+I/Bugle   ( 3530): SubscriptionUtils.getCanonicalForSelf: self=redacted-pii[12-chars], country=US [CONTEXT sub_id=1 ]
+I/Bugle   ( 3530): getRawTelephonyPhoneNumber redacted-pii[12-chars] [CONTEXT sub_id=1 ]
+I/BugleDataModel( 3530): SubscriptionsTracker bindToTrackingMap bound participants: [ParticipantId=1 subId=-1, ParticipantId=2 subId=1]
+I/Bugle   ( 3530): getRawTelephonyPhoneNumber redacted-pii[12-chars] [CONTEXT sub_id=1 ]
+I/Bugle   ( 3530): SubscriptionUtils.getCanonicalForSelf: self=redacted-pii[12-chars], country=US [CONTEXT sub_id=1 ]
+I/netd    (  355): tetherGetStats() -> {[]} <0.58ms>
+I/BugleDataModel( 3530): ParticipantRefresh: No match contact, clear contact info
+I/Bugle   ( 3530): getRawTelephonyPhoneNumber redacted-pii[12-chars] [CONTEXT sub_id=1 ]
+I/Bugle   ( 3530): SubscriptionUtils.getCanonicalForSelf: self=redacted-pii[12-chars], country=US [CONTEXT sub_id=1 ]
+I/BugleDataModel( 3530): ParticipantRefresh: No match contact, clear contact info
+I/BugleDataModel( 3530): ParticipantFullRefresh: Number of participants refreshed: 2
+I/BugleDataModel( 3530): ActionExecutorImpl: ACTION_RESPONSE_QUEUED_SelfParticipantsRefreshAction
+I/BugleDataModel( 3530): ActionExecutorImpl: Stopping ActionService
+I/Bugle   ( 3530): getRawTelephonyPhoneNumber redacted-pii[12-chars] [CONTEXT sub_id=1 ]
+I/Bugle   ( 3530): SubscriptionUtils.getCanonicalForSelf: self=redacted-pii[12-chars], country=US [CONTEXT sub_id=1 ]
+W/Bugle   ( 3530): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+I/BugleSelfIdentity( 3530): Create new MyIdentity 47f5862b-834d-488a-9af4-e75909839713, existing identities on SIM 0 [CONTEXT sub_id=1 ]
+I/MediaFocusControl(  559): abandonAudioFocus() from uid/pid 10209/2518 clientId=android.media.AudioManager@4769f6borg.chromium.content.browser.AudioFocusDelegate@2d6aac8
+D/EGL_emulation( 2518): app_time_stats: avg=2288.58ms min=247.93ms max=8328.01ms count=4
+I/BugleDataModel( 3530): ActionExecutorImpl: Starting ActionService
+I/BugleDataModel( 3530): ExecuteActionRunnable: running action GenericWorkerQueueAction
+I/BugleDataModel( 3530): ActionExecutorImpl: ACTION_EXECUTE_QUEUED_GenericWorkerQueueAction
+I/BugleDataModel( 3530): ActionExecutorImpl: ACTION_BACKGROUND_QUEUED_GenericWorkerQueueAction
+I/BugleJobs( 3530): GenericWorkerQueueAction: Work found
+I/BugleJobs( 3530): GenericWorkerQueueAction: Rescheduling immediately to continue processing since we didn't yet reach the end.
+W/JobInfo ( 3530): Job 'com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionJobService#302' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+W/JobInfo (  559): Job 'com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionJobService#302' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+I/BugleDataModel( 3530): ActionExecutorImpl: ACTION_RESPONSE_QUEUED_GenericWorkerQueueAction
+I/BugleDataModel( 3530): ActionExecutorImpl: Stopping ActionService
+W/Bugle   ( 3530): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+I/BugleDataModel( 3530): ActionExecutorImpl: Starting ActionService
+I/BugleDataModel( 3530): ActionExecutorImpl: ACTION_EXECUTE_QUEUED_GenericWorkerQueueAction
+I/netd    (  355): tetherGetStats() -> {[]} <0.92ms>
+I/BugleDataModel( 3530): ExecuteActionRunnable: running action GenericWorkerQueueAction
+I/BugleDataModel( 3530): ActionExecutorImpl: ACTION_BACKGROUND_QUEUED_GenericWorkerQueueAction
+I/BugleJobs( 3530): GenericWorkerQueueAction: Bailing early, no work found, no failed work found
+I/BugleDataModel( 3530): ActionExecutorImpl: ACTION_RESPONSE_QUEUED_GenericWorkerQueueAction
+I/BugleDataModel( 3530): ActionExecutorImpl: Stopping ActionService
+W/Bugle   ( 3530): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+I/.apps.messaging( 3530): Compiler allocated 5707KB to compile java.lang.Object aflc.d()
+D/ActivityManager(  559): freezing 1540 com.google.android.googlequicksearchbox:search
+D/ActivityManager(  559): freezing 3468 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+D/InetDiagMessage(  559): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+D/InetDiagMessage(  559): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+D/InetDiagMessage(  559): Destroyed live tcp sockets for uids={99001} in 1ms
+D/OomAdjuster(  559): Not killing cached processes
+D/ActivityManager(  559): freezing 2232 com.google.android.gms.unstable
+D/AAudio  ( 2518): AAudioStream_requestStop(s#3) called
+D/AAudioStream( 2518): setState(s#3) from 4 to 9
+D/AudioTrack( 2518): stop(18): called with 900340 frames delivered
+D/AAudioStream( 2518): setState(s#3) from 9 to 10
+D/audioserver(  422): logFgsApiEnd: FGS Logger Transaction failed, -129
+D/ActivityManager(  559): freezing 1433 com.google.android.gms
+D/ActivityManager(  559): freezing 3530 com.google.android.apps.messaging
+D/ActivityManager(  559): freezing 1652 android.process.acore
+I/Capacitor/Console( 2518): File: https://localhost/probe.js - Line 4 - Msg: ESSAI FIN 0
