@@ -1,6 +1,7 @@
 // Atelier d'organes : un organe a la fois, en pleine finesse (Human Reference Atlas, CC BY 4.0).
 import * as THREE from 'three';
 import { anatomyCard, anatomyNodes } from '../body/fiche.js';
+import { muscleBlock, muscleNamed } from '../body/muscle.js';
 import { studioCredit } from '../body/sex.js';
 import { CREDIT, organCard, school } from '../core/level.js';
 import { $, el, isSmall } from '../core/dom.js';
@@ -198,8 +199,8 @@ export function createStudio({ catalog, cards, loadOrgan, toast, save, quiz, loc
       $('picked-card').replaceChildren(...(simple ? [el('p', simple.what, { className: 'lead' }), el('p', simple.role), el('p', CREDIT, { className: 'meta' })] : [el('p', 'Cette partie n’a pas encore d’explication à ce niveau.', { className: 'meta' })]));
       return;
     }
-    const card = state.selection.size === 1 ? anatomyCard(part.en) : null;
-    $('picked-card').replaceChildren(...(card ? anatomyNodes(card) : []));
+    const one = state.selection.size === 1, card = one ? anatomyCard(part.en) : null, muscle = one ? muscleNamed(part.en) : null;
+    $('picked-card').replaceChildren(...(card ? anatomyNodes(card) : []), ...(muscle ? muscleBlock(muscle) : []));
   }
 
   function choose(i, add, recentre) {

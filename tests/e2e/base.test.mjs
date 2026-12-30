@@ -11,7 +11,7 @@ const visible = () => run(() => window.atlas.viewer.parts.filter(p => p && p.mes
 
 test('le corps entier se charge', async () => {
   assert.ok(await visible() > 400);
-  assert.equal(await s.page.locator('#layers li').count(), 8);
+  assert.equal(await s.page.locator('#layers li').count(), 10);
 });
 
 test('recherche au clavier puis fiche', async () => {

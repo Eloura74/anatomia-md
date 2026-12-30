@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { pdf } from '../../web/src/features/plate/pdf.js';
-import { deepest } from '../../web/src/engine/tracer.js';
+import { deepest, encode, decode } from '../../web/src/engine/tracer.js';
+import { DataUtils } from 'three';
 
 test('PDF : une page par image, table des objets exacte', () => {
   const jpeg = new Uint8Array([255, 216, 255, 217]), bytes = pdf([{ jpeg, width: 10, height: 20 }, { jpeg, width: 10, height: 20 }], [595.28, 841.89], 'Œil (muet)');
@@ -24,4 +25,8 @@ test('point d’une etiquette : toujours dans la piece, au plus large', () => {
   assert.equal(ids[big.at], 5);
   assert.ok(big.at % w >= 2 && big.at % w <= 4 && Math.floor(big.at / w) > 3, String(big.at));
   assert.equal(small.id, 9);
+});
+
+test('numero de piece : juste au-dela de 2048, malgre le demi-flottant', () => {
+  for (let id = 0; id <= 4000; id++) assert.equal(decode(DataUtils.fromHalfFloat(DataUtils.toHalfFloat(encode(id)))), id);
 });

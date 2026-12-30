@@ -1,4 +1,5 @@
 // Structures nommees : pieces seules et ensembles ("poumon droit" = plusieurs pieces).
+import { muscleNamed } from './muscle.js';
 import { app } from '../core/app.js';
 import { female } from './sex.js';
 import { fold } from '../core/text.js';
@@ -38,10 +39,7 @@ export function cardFor(concept) {
 
 // Fiche musculaire : les cotes partagent la meme ; certaines parties reprennent celle du muscle entier.
 export function muscleFor(concept) {
-  const base = concept.en.replace(/\b(left|right)\s+/i, '');
-  const { list, index } = app.meta.muscles, at = index[base];
-  if (at === undefined || !concept.els.every(i => app.meta.parts[i].layer === 1)) return null;
-  return { ...list[at], shared: list[at].name !== base };
+  return concept.els.every(i => app.meta.parts[i].layer === 1) ? muscleNamed(concept.en) : null;
 }
 
 export const containing = concept => concepts.filter(c => c.els.length > concept.els.length && concept.els.every(i => c.set.has(i)));

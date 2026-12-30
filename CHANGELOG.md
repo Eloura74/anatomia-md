@@ -7,6 +7,8 @@
 - **Une fiche sourcée pour chaque pièce ajoutée** (OpenStax, Uberon), non relue.
 - Animations : circulation et pouls jusqu'aux membres et au cerveau ; artères du cerveau dans l'AVC, veines des jambes dans l'embolie, racines nerveuses dans la hernie, langue et pharynx dans la déglutition. Textes et voix corrigés en conséquence.
 - Pièces très fines : largeur minimale à l'écran vues de loin, taille réelle de près.
+- Style « Gravure » : les traits s'effacent là où les pièces sont minuscules (mains et pieds devenaient noirs). Planches légendées : numéros de pièces exacts au-delà de 2 048.
+- Atelier : la fiche des muscles (origine, terminaison, innervation, action) s'affiche aussi pour une pièce de région.
 - Écartés : oreille interne et rein de Z-Anatomy (licences sans usage commercial), encéphale et substance blanche (origine sans licence indiquée), grands fascias (ils cacheraient les muscles).
 
 ## 5.2.0 (29/12/2026, branche `v3`)

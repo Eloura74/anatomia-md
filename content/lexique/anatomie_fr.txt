@@ -4321,3 +4321,66 @@ F Leur hormone, la parathormone, relève le taux de calcium dans le sang.
 D Conduit cholédoque : il réunit le conduit hépatique commun et le conduit cystique.
 F Il amène la bile du foie et de la vésicule dans le duodénum.
 > 23.7
+
+; ---- Ensembles du complement
+@ dural folds
+D Replis de la dure-mère à l'intérieur du crâne : la faux du cerveau et la tente du cervelet.
+P La faux sépare les deux hémisphères ; la tente sépare les lobes occipitaux et le cervelet.
+> 13.4
+
+@ azygos system
+D Veines placées le long de la colonne vertébrale : azygos à droite, hémi-azygos et hémi-azygos accessoire à gauche.
+F Elles ramènent notamment le sang des espaces intercostaux vers la veine cave supérieure.
+> 20.6
+
+@ retinacula
+D Bandes fibreuses solides qui passent en pont sur des tendons, au poignet et à la cheville.
+F Elles maintiennent les tendons en place pendant les mouvements.
+> 11.5
+
+@ dural venous sinuses
+D Sinus veineux de la dure-mère : ils recueillent le sang qui a traversé l'encéphale.
+P Le sinus sagittal supérieur rejoint le confluent, puis le sang passe par les sinus transverses et sigmoïdes jusqu'aux veines jugulaires.
+F Le sinus sagittal supérieur reçoit aussi le liquide cérébrospinal réabsorbé.
+> 13.3
+
+@ arteries of brain
+D Artères de l'encéphale : elles viennent des deux carotides internes et des deux vertébrales, réunies en artère basilaire.
+P Leurs branches communiquent à la base du cerveau par le cercle artériel, ou polygone de Willis.
+> 20.6
+
+@ arteries of head and neck
+D Artères issues surtout de la carotide externe : linguale, faciale, occipitale, maxillaire et temporale superficielle.
+F Elles irriguent la face, la mâchoire inférieure et le cou.
+> 20.6
+
+@ veins of head and neck
+D Veines de la face, du cuir chevelu et du cou.
+P La jugulaire interne reçoit surtout le sang de l'encéphale et celui de la veine faciale ; la jugulaire externe, celui des régions plus superficielles, qu'elle verse dans la veine subclavière.
+> 20.6
+
+@ arteries of upper limb
+D Suite de l'artère subclavière : axillaire, puis brachiale, qui se divise en radiale et ulnaire.
+P Les artères radiale et ulnaire forment les arcades palmaires, d'où partent les artères des doigts.
+> 20.6
+
+@ veins of upper limb
+D Veines qui ramènent le sang de la main, de l'avant-bras et du bras.
+P Les veines des doigts rejoignent les arcades palmaires, puis les veines radiale, ulnaire et médiane de l'avant-bras.
+> 20.6
+
+@ arteries of lower limb
+D Suite de l'artère iliaque externe : elle prend le nom de fémorale en entrant dans la cuisse, puis de poplitée derrière le genou.
+F Elles irriguent la cuisse, la jambe et le pied.
+> 20.6
+
+@ veins of lower limb
+D Veines qui ramènent le sang du pied, de la jambe et de la cuisse.
+P Les veines des orteils et de la plante communiquent par les arcades veineuses du pied. La grande veine saphène, superficielle, se jette dans la veine fémorale.
+> 20.6
+
+@ tongue
+D Organe musculaire de la bouche, couvert de papilles.
+F Elle sert à goûter, à mâcher, à avaler et à parler.
+P Les papilles portent des bourgeons du goût.
+> 23.3

@@ -34,6 +34,7 @@
 | Toujours absents du corps masculin | Moelle épinière dans le corps entier (présente dans l'organe « Moelle et rachis »), oreille interne et moyenne détaillées, vaisseaux lymphatiques et conduit thoracique, nerf phrénique, péricarde, plèvre, grands fascias |
 | Corps féminin | **Inchangé en 5.3.0** : muscles du haut du corps, nerfs et vaisseaux des membres manquent toujours. Aucune source féminine libre trouvée pour eux ; le corps masculin n'est pas transposé |
 | Sept régions en détail (5.3.0) | Mêmes pièces que le corps entier, réunies ; ouvertes et regardées en rendu logiciel. Membres : côté droit seulement |
+| Sections des pièces ajoutées | 781 sur 1 522 ont une surface ouverte dans la source : coupées, elles paraissent creuses |
 | Coût du complément (5.3.0) | 2 453 appels de rendu au lieu de 931. **Fluidité non mesurée sur carte graphique ni sur téléphone.** Au doigt, articulations et lymphatique sont masquées à l'ouverture |
 | Frise d'activité musculaire (5.2.0) | Fenêtres simplifiées, relevées dans des pages citées puis arrondies. **Pas un enregistrement électromyographique**, non relue |
 | Essais 5.2.0 | 92 tests unitaires passent. Navigateur : 219 tests, 213 passent, 5 ignorés (casque VR), 1 échec dû au test de la loupe au doigt (mesure trop tôt), corrigé puis fichier relancé trois fois sans échec |
