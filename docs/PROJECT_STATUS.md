@@ -37,6 +37,7 @@
 | Sections des pièces ajoutées | 781 sur 1 522 ont une surface ouverte dans la source : coupées, elles paraissent creuses |
 | Coût du complément (5.3.0) | 2 453 appels de rendu au lieu de 931. **Fluidité non mesurée sur carte graphique ni sur téléphone.** Au doigt, articulations et lymphatique sont masquées à l'ouverture |
 | Frise d'activité musculaire (5.2.0) | Fenêtres simplifiées, relevées dans des pages citées puis arrondies. **Pas un enregistrement électromyographique**, non relue |
+| Essais 5.3.0 | 93 tests unitaires passent. Navigateur, batterie complète sur `6ec89c3` : 225 tests, 212 passent, 5 ignorés (casque VR), 8 échecs : nombre de systèmes attendu périmé dans un test, 11 ensembles sans fiche, muscles sans fiche dans l'atelier, gravure trop noire et ses suites. Tous corrigés dans `d911d69` ; les fichiers en échec et 9 fichiers voisins relancés passent. **La batterie complète n'a pas été relancée après ces corrections.** Android : essai dans l'émulateur sans échec |
 | Essais 5.2.0 | 92 tests unitaires passent. Navigateur : 219 tests, 213 passent, 5 ignorés (casque VR), 1 échec dû au test de la loupe au doigt (mesure trop tôt), corrigé puis fichier relancé trois fois sans échec |
 | Clignotements (5.2.0) | L'éclat du cœur est réduit quand le rythme monte. **Aucun contrôle de photosensibilité n'a été fait** avec un outil dédié |
 | Film de présentation | Images de l'application, sous CC BY-SA 2.1 Japon comme les modèles : un tiers peut le réutiliser en citant la source. Voix de synthèse, musique calculée pour ce film |
