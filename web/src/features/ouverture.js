@@ -25,6 +25,8 @@ function prepare() {
     const { layer, cat } = parts[i], far = item.center.distanceTo(centre), high = 1 - item.center.y / 1.7;
     if (cat === 9 && layer === 6) return { at: 0, dim: 0, heart: true };
     if (layer === 3 || layer === 4) return { at: 1.35 + far * 2.1, dim: 0.35, glow: layer === 3 ? [1, 0.16, 0.05] : [0.12, 0.2, 1] };
+    if (layer === 8) return { at: 3.3 + high * 1.5, dim: 0.4, glow: [0.5, 0.85, 1] };
+    if (layer === 9) return { at: 3.8 + high * 1.2, dim: 0.2, glow: [0.3, 0.8, 0.2] };
     if (layer === 2) return { at: 2.7 + high * 1.5, dim: 0.5, glow: [0.5, 0.85, 1] };
     if (layer === 5) return { at: 3.5 + high * 1.2, dim: 0.3, glow: [0.5, 0.2, 0.42] };
     if (layer === 1) return { at: 4.5 + Math.abs(item.center.y - 1.2) * 1.3, dim: 0.4, glow: [1, 0.3, 0.12] };

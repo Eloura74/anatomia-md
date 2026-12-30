@@ -1,6 +1,6 @@
 // Ce qui est affiche, ou, et comment la camera le cadre.
 import * as THREE from 'three';
-import { app, state } from '../core/app.js';
+import { app, state, LAYERS } from '../core/app.js';
 import { discreet } from '../core/level.js';
 import { $ } from '../core/dom.js';
 import { spread } from '../engine/layout.js';
@@ -22,6 +22,8 @@ function covered() {
 const drawnEye = part => drawn(part) && part.en === 'eyeball';
 
 export function refresh() {
+  // Un ancien lien ou un monde du primaire ne decrit que huit systemes : les suivants sont masques.
+  for (const { id } of LAYERS) state.layers[id] ??= 2;
   const { viewer } = app;
   if (state.scene) viewer.apply(state.scene); // animation de physiologie : elle choisit ce qui est montre
   else if (state.tour) {

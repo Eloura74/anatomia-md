@@ -1,7 +1,7 @@
 // Point d'entree : charge les donnees, cree la vue 3D puis branche les fonctionnalites.
 import * as THREE from 'three';
 import { BODY_FILES, bindSex, female } from './body/sex.js';
-import { app, state, LAYERS, PRESETS } from './core/app.js';
+import { app, state, LAYERS, PRESETS, original } from './core/app.js';
 import { $ } from './core/dom.js';
 import { toast } from './core/toast.js';
 import { readJson, readBinary, embedded, VERSION, desktop } from './data/loader.js';
@@ -165,7 +165,7 @@ function bindUi() {
 // Le squelette d'abord, pour voir quelque chose au plus vite ; la suite arrive pendant qu'on explore.
 async function streamBody() {
   const { meta, viewer } = app;
-  const order = [2, 6, 3, 4, 5, 7, 1, 0].filter(l => meta.files[l]);
+  const order = [2, 6, 3, 4, 5, 7, 1, 0, 8, 9].filter(l => meta.files[l]);
   const total = order.reduce((n, l) => n + meta.files[l].bytes, 0);
   const front = new THREE.Vector3(0.16, 0.04, 1);
   let done = 0, moved = false, first = true;
@@ -204,7 +204,7 @@ async function streamLight() {
 // Les liens entre os et muscles se calculent pendant les temps morts : la premiere marche part alors sans attendre.
 function prepareMoves() {
   if (app.viewer.software || female) return;
-  (window.requestIdleCallback || (f => setTimeout(f, 1500)))(() => bindBody(app.viewer, app.meta.parts).catch(() => {}));
+  (window.requestIdleCallback || (f => setTimeout(f, 1500)))(() => bindBody(app.viewer, original(app.meta.parts)).catch(() => {}));
 }
 
 async function loadStudio() {

@@ -47,7 +47,7 @@ export async function restoreView(raw, { smooth = false } = {}) {
   if ((view.f === '1') !== female && switchBody(!female, encodeView(view))) return;
   await setMode('body');
   reset();
-  if (/^[012]{8}$/.test(view.l || '')) state.layers = [...view.l].map(Number);
+  if (/^[012]{8}([012]{2})?$/.test(view.l || '')) state.layers = [...view.l].map(Number);
   const concept = conceptByName.get(view.s);
   if (concept) {
     for (const i of concept.els) if (state.layers[app.meta.parts[i].layer] === 2) state.layers[app.meta.parts[i].layer] = 0;

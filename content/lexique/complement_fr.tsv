@@ -1,0 +1,832 @@
+;Pieces ajoutees au corps masculin, prises dans Z-Anatomy (CC BY-SA 4.0). Cette table fait foi : une piece absente d'ici n'est pas integree.
+;Noms francais : fichier de traduction de Z-Anatomy, revu par une IA (fautes, abreviations, contresens). NON VALIDES par un professionnel.
+;Ecartes : oreille interne et rein (licences sans usage commercial), encephale et substance blanche (origine sans licence indiquee).
+;fichier	nom dans la source	nom anglais	nom francais
+CardioVascular41	(Deep branch of transverse cervical artery)	deep branch of transverse cervical artery	branche profonde de l'artère transverse du cou
+CardioVascular41	(Superficial branch of transverse cervical artery)	superficial branch of transverse cervical artery	branche superficielle de l'artère transverse du cou
+CardioVascular41	(Ulnar recurrent artery)	ulnar recurrent artery	artère récurrente ulnaire
+CardioVascular41	Accessory hemi-azygos vein	accessory hemi-azygos vein	veine hémi-azygos accessoire
+CardioVascular41	Angular artery	angular artery	artère angulaire
+CardioVascular41	Angular vein	angular vein	veine angulaire
+CardioVascular41	Anterior cerebral artery	anterior cerebral artery	artère cérébrale antérieure
+CardioVascular41	Anterior circumflex humeral artery	anterior circumflex humeral artery	artère circonflexe antérieure de l'humérus
+CardioVascular41	Anterior circumflex humeral vein	anterior circumflex humeral vein	veine circonflexe antérieure de l'humérus
+CardioVascular41	Anterior communicating artery	anterior communicating artery	artère communiquante antérieure
+CardioVascular41	Anterior deep temporal artery	anterior deep temporal artery	artère temporale profonde antérieure
+CardioVascular41	Anterior division of internal iliac artery	anterior division of internal iliac artery	division antérieure de l'artère iliaque interne
+CardioVascular41	Anterior division of retromandibular vein	anterior division of retromandibular vein	division antérieure de la veine rétromandibulaire
+CardioVascular41	Anterior ethmoidal artery	anterior ethmoidal artery	artère ethmoïdale antérieure
+CardioVascular41	Anterior inferior cerebellar artery	anterior inferior cerebellar artery	artère cérébelleuse inféro-antérieure
+CardioVascular41	Anterior inferior pancreaticoduodenal artery	anterior inferior pancreaticoduodenal artery	artère pancréaticoduodénale inféro-antérieure
+CardioVascular41	Anterior intercavernous sinus	anterior intercavernous sinus	sinus intercaverneux antérieur
+CardioVascular41	Anterior jugular vein	anterior jugular vein	veine jugulaire antérieure
+CardioVascular41	Anterior septal branches of anterior ethmoidal artery	anterior septal branches of anterior ethmoidal artery	branches septales antérieures de l'artère ethmoïdale antérieure
+CardioVascular41	Anterior spinal artery	anterior spinal artery	artère spinale antérieure
+CardioVascular41	Anterior temporal branch	anterior temporal branch	branche temporale antérieure
+CardioVascular41	Anterior tibial artery	anterior tibial artery	artère tibiale antérieure
+CardioVascular41	Anterior tibial veins	anterior tibial veins	veines tibiales antérieures
+CardioVascular41	Arcuate artery	arcuate artery	artère arquée
+CardioVascular41	Artery of central sulcus	artery of central sulcus	artère du sillon central
+CardioVascular41	Artery of precentral sulcus	artery of precentral sulcus	artère du sillon précentral
+CardioVascular41	Artery of pterygoid canal	artery of pterygoid canal	artère du canal ptérygoïdien
+CardioVascular41	Ascending branch of left colic artery	ascending branch of left colic artery	branche ascendante de l'artère colique gauche
+CardioVascular41	Ascending pharyngeal artery	ascending pharyngeal artery	artère pharyngienne ascendante
+CardioVascular41	Axillary artery	axillary artery	artère axillaire
+CardioVascular41	Axillary vein	axillary vein	veine axillaire
+CardioVascular41	Azygos vein	azygos vein	veine azygos
+CardioVascular41	Basilar artery	basilar artery	artère basilaire
+CardioVascular41	Basilar venous plexus	basilar venous plexus	plexus veineux basilaire
+CardioVascular41	Basilic vein	basilic vein	veine basilique
+CardioVascular41	Brachial artery	brachial artery	artère brachiale
+CardioVascular41	Brachial veins	brachial veins	veines brachiales
+CardioVascular41	Branch to angular gyrus	branch to angular gyrus	branche du gyrus angulaire
+CardioVascular41	Buccal artery	buccal artery	artère buccale
+CardioVascular41	Calcaneal branches of fibular artery	calcaneal branches of fibular artery	branches calcanéennes de l'artère fibulaire
+CardioVascular41	Calcaneal branches of posterior tibial artery	calcaneal branches of posterior tibial artery	branches calcanéennes de l'artère tibiale postérieure
+CardioVascular41	Callosomarginal artery	callosomarginal artery	artère callosomarginale
+CardioVascular41	Cavernous sinus	cavernous sinus	sinus caverneux
+CardioVascular41	Cephalic vein	cephalic vein	veine céphalique
+CardioVascular41	Circumflex scapular artery	circumflex scapular artery	artère circonflexe de la scapula
+CardioVascular41	Circumflex scapular vein	circumflex scapular vein	veine circonflexe de la scapula
+CardioVascular41	Colic branch of ileocolic artery	colic branch of ileocolic artery	branche colique de l'artère iléocolique
+CardioVascular41	Common facial vein	common facial vein	veine faciale commune
+CardioVascular41	Common interosseous artery	common interosseous artery	artère interosseuse commune
+CardioVascular41	Common palmar digital arteries	common palmar digital arteries	artères digitales palmaires communes
+CardioVascular41	Common plantar digital arteries	common plantar digital arteries	artères digitales plantaires communes
+CardioVascular41	Costocervical trunk	costocervical trunk	tronc costocervical
+CardioVascular41	Deep artery of penis	deep artery of penis	artère profonde du pénis
+CardioVascular41	Deep brachial artery	deep brachial artery	artère brachiale profonde
+CardioVascular41	Deep cervical artery	deep cervical artery	artère cervicale profonde
+CardioVascular41	Deep dorsal vein of penis	deep dorsal vein of penis	veine dorsale profonde du pénis
+CardioVascular41	Deep external pudendal artery	deep external pudendal artery	artère pudendale externe profonde
+CardioVascular41	Deep femoral artery	deep femoral artery	artère fémorale profonde
+CardioVascular41	Deep femoral vein	deep femoral vein	veine fémorale profonde
+CardioVascular41	Deep palmar arch	deep palmar arch	arcade palmaire profonde
+CardioVascular41	Deep plantar artery	deep plantar artery	artère plantaire profonde
+CardioVascular41	Deep venous palmar arch	deep venous palmar arch	arcade veineuse palmaire profonde
+CardioVascular41	Descending branch of lateral circumflex femoral artery	descending branch of lateral circumflex femoral artery	branche descendante de l'artère circonflexe latérale de la cuisse
+CardioVascular41	Descending branch of left colic artery	descending branch of left colic artery	branche descendante de l'artère colique gauche
+CardioVascular41	Descending palatine artery	descending palatine artery	artère palatine descendante
+CardioVascular41	Distal lateral striate branches	distal lateral striate branches	branches striées latérales distales
+CardioVascular41	Dorsal artery of penis	dorsal artery of penis	artère dorsale du pénis
+CardioVascular41	Dorsal carpal anastomosis	dorsal carpal anastomosis	réseau carpien dorsal
+CardioVascular41	Dorsal carpal branch of ulnar artery	dorsal carpal branch of ulnar artery	branche carpienne dorsale de l'artère ulnaire
+CardioVascular41	Dorsal digital arteries of foot	dorsal digital arteries of foot	artères digitales dorsales du pied
+CardioVascular41	Dorsal digital arteries of hand	dorsal digital arteries of hand	artères digitales dorsales de la main
+CardioVascular41	Dorsal digital veins of foot	dorsal digital veins of foot	veines digitales dorsales du pied
+CardioVascular41	Dorsal digital veins of hand	dorsal digital veins of hand	veines digitales dorsales de la main
+CardioVascular41	Dorsal metacarpal arteries	dorsal metacarpal arteries	artères métacarpiennes dorsales
+CardioVascular41	Dorsal metatarsal arteries	dorsal metatarsal arteries	artères métatarsiennes dorsales
+CardioVascular41	Dorsal metatarsal veins	dorsal metatarsal veins	veines métatarsiennes dorsales
+CardioVascular41	Dorsal venous arch of foot	dorsal venous arch of foot	arcade veineuse dorsale du pied
+CardioVascular41	Dorsal venous network of hand	dorsal venous network of hand	réseau veineux dorsal de la main
+CardioVascular41	Dorsalis pedis artery	dorsalis pedis artery	artère dorsale du pied
+CardioVascular41	External carotid artery	external carotid artery	artère carotide externe
+CardioVascular41	External jugular vein	external jugular vein	veine jugulaire externe
+CardioVascular41	External pudendal veins	external pudendal veins	veines pudendales externes
+CardioVascular41	Facial artery	facial artery	artère faciale
+CardioVascular41	Facial vein	facial vein	veine faciale
+CardioVascular41	Femoral artery	femoral artery	artère fémorale
+CardioVascular41	Femoral vein	femoral vein	veine fémorale
+CardioVascular41	Fibular artery	fibular artery	artère fibulaire
+CardioVascular41	Fibular veins	fibular veins	veines fibulaires
+CardioVascular41	First posterior intercostal artery	first posterior intercostal artery	première artère intercostale postérieure
+CardioVascular41	Frontal branch of superficial temporal artery	frontal branch of superficial temporal artery	branche frontale de l'artère temporale superficielle
+CardioVascular41	Frontal branches of callosomarginal artery	frontal branches of callosomarginal artery	branches frontales de l'artère callosomarginale
+CardioVascular41	Gastroduodenal artery	gastroduodenal artery	artère gastroduodénale
+CardioVascular41	Genicular veins	genicular veins	veines du genou
+CardioVascular41	Great saphenous vein	great saphenous vein	veine grande saphène
+CardioVascular41	Greater palatine artery	greater palatine artery	artère grande palatine
+CardioVascular41	Hemi-azygos vein	hemi-azygos vein	veine hémi-azygos
+CardioVascular41	Hepatic portal vein	hepatic portal vein	veine porte
+CardioVascular41	Hepatic veins	hepatic veins	veines hépatiques
+CardioVascular41	Ileal branch of ileocolic artery	ileal branch of ileocolic artery	branche iléale de l'artère iléocolique
+CardioVascular41	Ileocolic artery	ileocolic artery	artère iléocolique
+CardioVascular41	Iliacus branch of iliolumbar artery	iliacus branch of iliolumbar artery	branche iliaque de l'artère iliolombaire
+CardioVascular41	Iliolumbar artery	iliolumbar artery	artère iliolombaire
+CardioVascular41	Iliolumbar vein	iliolumbar vein	veine iliolombaire
+CardioVascular41	Inferior alveolar artery	inferior alveolar artery	artère alvéolaire inférieure
+CardioVascular41	Inferior epigastric artery	inferior epigastric artery	artère épigastrique inférieure
+CardioVascular41	Inferior epigastric vein	inferior epigastric vein	veine épigastrique inférieure
+CardioVascular41	Inferior gluteal artery	inferior gluteal artery	artère glutéale inférieure
+CardioVascular41	Inferior gluteal veins	inferior gluteal veins	veines glutéales inférieures
+CardioVascular41	Inferior labial artery	inferior labial artery	artère labiale inférieure
+CardioVascular41	Inferior labial veins	inferior labial veins	veines labiales inférieures
+CardioVascular41	Inferior lateral genicular artery	inferior lateral genicular artery	artère inférieure latérale du genou
+CardioVascular41	Inferior medial genicular artery	inferior medial genicular artery	artère inférieure médiale du genou
+CardioVascular41	Inferior mesenteric vein	inferior mesenteric vein	veine mésentérique inférieure
+CardioVascular41	Inferior ophthalmic vein	inferior ophthalmic vein	veine ophtalmique inférieure
+CardioVascular41	Inferior petrosal sinus	inferior petrosal sinus	sinus pétreux inférieur
+CardioVascular41	Inferior phrenic artery	inferior phrenic artery	artère phrénique inférieure
+CardioVascular41	Inferior sagittal sinus	inferior sagittal sinus	sinus sagittal inférieur
+CardioVascular41	Inferior thyroid artery	inferior thyroid artery	artère thyroïdienne inférieure
+CardioVascular41	Inferior ulnar collateral artery	inferior ulnar collateral artery	artère collatérale ulnaire inférieure
+CardioVascular41	Infra-orbital artery	infra-orbital artery	artère infra-orbitaire
+CardioVascular41	Insular branches of middle cerebral artery (M2)	insular branches of middle cerebral artery, M2 segment	branches insulaires de l'artère cérébrale moyenne, segment M2
+CardioVascular41	Insular branches of middle cerebral artery (M2-segment)	insular branches of middle cerebral artery, M2 segment	branches insulaires de l'artère cérébrale moyenne, segment M2
+CardioVascular41	Intercapitular veins of foot	intercapitular veins of foot	veines intercapitales du pied
+CardioVascular41	Internal carotid artery	internal carotid artery	artère carotide interne
+CardioVascular41	Internal pudendal artery	internal pudendal artery	artère pudendale interne
+CardioVascular41	Internal pudendal vein	internal pudendal vein	veine pudendale interne
+CardioVascular41	Internal thoracic artery	internal thoracic artery	artère thoracique interne
+CardioVascular41	Internal thoracic veins	internal thoracic veins	veines thoraciques internes
+CardioVascular41	Lacrimal artery	lacrimal artery	artère lacrymale
+CardioVascular41	Lateral circumflex femoral artery	lateral circumflex femoral artery	artère circonflexe latérale de la cuisse
+CardioVascular41	Lateral circumflex femoral veins	lateral circumflex femoral veins	veines circonflexes latérales de la cuisse
+CardioVascular41	Lateral frontobasal artery	lateral frontobasal artery	artère frontobasale latérale
+CardioVascular41	Lateral occipital artery	lateral occipital artery	artère occipitale latérale
+CardioVascular41	Lateral plantar artery	lateral plantar artery	artère plantaire latérale
+CardioVascular41	Lateral plantar veins	lateral plantar veins	veines plantaires latérales
+CardioVascular41	Lateral pontine branches of basilar artery	lateral pontine branches of basilar artery	branches pontines latérales de l'artère basilaire
+CardioVascular41	Lateral sacral veins	lateral sacral veins	veines sacrales latérales
+CardioVascular41	Lateral tarsal artery	lateral tarsal artery	artère tarsienne latérale
+CardioVascular41	Lateral thoracic artery	lateral thoracic artery	artère thoracique latérale
+CardioVascular41	Lateral thoracic vein	lateral thoracic vein	veine thoracique latérale
+CardioVascular41	Left ascending lumbar vein	left ascending lumbar vein	veine lombaire ascendante gauche
+CardioVascular41	Left colic artery	left colic artery	artère colique gauche
+CardioVascular41	Left gastro-omental vein	left gastro-omental vein	veine gastro-omentale gauche
+CardioVascular41	Left subcostal vein	left subcostal vein	veine subcostale gauche
+CardioVascular41	Left superior intercostal vein	left superior intercostal vein	veine intercostale supérieure gauche
+CardioVascular41	Left testicular artery	left testicular artery	artère testiculaire gauche
+CardioVascular41	Left testicular vein	left testicular vein	veine testiculaire gauche
+CardioVascular41	Lingual vein	lingual vein	veine linguale
+CardioVascular41	Long posterior ciliary arteries	long posterior ciliary arteries	artères ciliaires postérieures longues
+CardioVascular41	Lumbar arteries	lumbar arteries	artères lombaires
+CardioVascular41	Lumbar branch of iliolumbar artery	lumbar branch of iliolumbar artery	branche lombaire de l'artère iliolombaire
+CardioVascular41	Lumbar veins	lumbar veins	veines lombaires
+CardioVascular41	Marginal artery	marginal artery of colon	artère marginale du côlon
+CardioVascular41	Maxillary artery	maxillary artery	artère maxillaire
+CardioVascular41	Maxillary veins	maxillary veins	veines maxillaires
+CardioVascular41	Medial circumflex femoral artery	medial circumflex femoral artery	artère circonflexe médiale de la cuisse
+CardioVascular41	Medial circumflex femoral veins	medial circumflex femoral veins	veines circonflexes médiales de la cuisse
+CardioVascular41	Medial occipital artery	medial occipital artery	artère occipitale médiale
+CardioVascular41	Medial plantar artery	medial plantar artery	artère plantaire médiale
+CardioVascular41	Medial plantar veins	medial plantar veins	veines plantaires médiales
+CardioVascular41	Medial pontine branches of basilar artery	medial pontine branches of basilar artery	branches pontines médiales de l'artère basilaire
+CardioVascular41	Median antebrachial vein	median antebrachial vein	veine antébrachiale médiane
+CardioVascular41	Median cubital vein	median cubital vein	veine médiane du coude
+CardioVascular41	Median sacral artery	median sacral artery	artère sacrale médiane
+CardioVascular41	Mental branch of inferior alveolar artery	mental branch of inferior alveolar artery	branche mentonnière de l'artère alvéolaire inférieure
+CardioVascular41	Middle cerebral artery (M1-segment)	middle cerebral artery, M1 segment	artère cérébrale moyenne, segment M1
+CardioVascular41	Middle cerebral artery (M3 segment)	middle cerebral artery, M3 segment	artère cérébrale moyenne, segment M3
+CardioVascular41	Middle cerebral artery (M3-segment)	middle cerebral artery, M3 segment	artère cérébrale moyenne, segment M3
+CardioVascular41	Middle colic artery	middle colic artery	artère colique moyenne
+CardioVascular41	Middle colic vein	middle colic vein	veine colique moyenne
+CardioVascular41	Middle collateral artery	middle collateral artery	artère collatérale moyenne
+CardioVascular41	Middle genicular artery	middle genicular artery	artère moyenne du genou
+CardioVascular41	Middle meningeal artery	middle meningeal artery	artère méningée moyenne
+CardioVascular41	Musculophrenic artery	musculophrenic artery	artère musculophrénique
+CardioVascular41	Musculophrenic veins	musculophrenic veins	veines musculophréniques
+CardioVascular41	Mylohyoid branch of inferior alveolar artery	mylohyoid branch of inferior alveolar artery	branche mylohyoïdienne de l'artère alvéolaire inférieure
+CardioVascular41	Obturator artery	obturator artery	artère obturatrice
+CardioVascular41	Occipital artery	occipital artery	artère occipitale
+CardioVascular41	Occipital sinus	occipital sinus	sinus occipital
+CardioVascular41	Occipital vein	occipital vein	veine occipitale
+CardioVascular41	Ophthalmic artery	ophthalmic artery	artère ophtalmique
+CardioVascular41	Orbitofrontal branches of anterior cerebral artery	orbitofrontal branches of anterior cerebral artery	branches orbitofrontales de l'artère cérébrale antérieure
+CardioVascular41	Palmar carpal branch of radial artery	palmar carpal branch of radial artery	branche carpienne palmaire de l'artère radiale
+CardioVascular41	Palmar digital veins	palmar digital veins	veines digitales palmaires
+CardioVascular41	Palmar metacarpal arteries	palmar metacarpal arteries	artères métacarpiennes palmaires
+CardioVascular41	Parietal branches of middle cerebral artery	parietal branches of middle cerebral artery	branches pariétales de l'artère cérébrale moyenne
+CardioVascular41	Parieto-occipital artery	parieto-occipital artery	artère pariéto-occipitale
+CardioVascular41	Patellar anastomosis	patellar anastomosis	réseau patellaire
+CardioVascular41	Pectoral branches of thoraco-acromial artery	pectoral branches of thoraco-acromial artery	branches pectorales de l'artère thoraco-acromiale
+CardioVascular41	Perforating branches of plantar metatarsal arteries	perforating branches of plantar metatarsal arteries	branches perforantes des artères métatarsiennes plantaires
+CardioVascular41	Perforating femoral arteries	perforating femoral arteries	artères fémorales perforantes
+CardioVascular41	Perforating veins	perforating veins	veines perforantes
+CardioVascular41	Pericallosal artery	pericallosal artery	artère péricalleuse
+CardioVascular41	Plantar arch	plantar arch	arcade plantaire
+CardioVascular41	Plantar digital veins	plantar digital veins	veines digitales plantaires
+CardioVascular41	Plantar metatarsal arteries	plantar metatarsal arteries	artères métatarsiennes plantaires
+CardioVascular41	Plantar metatarsal veins	plantar metatarsal veins	veines métatarsiennes plantaires
+CardioVascular41	Plantar venous arch	plantar venous arch	arcade veineuse plantaire
+CardioVascular41	Popliteal artery	popliteal artery	artère poplitée
+CardioVascular41	Popliteal vein	popliteal vein	veine poplitée
+CardioVascular41	Postcentral arterial branch	postcentral arterial branch	branche artérielle postcentrale
+CardioVascular41	Posterior auricular vein	posterior auricular vein	veine auriculaire postérieure
+CardioVascular41	Posterior cerebral artery	posterior cerebral artery	artère cérébrale postérieure
+CardioVascular41	Posterior circumflex humeral artery	posterior circumflex humeral artery	artère circonflexe postérieure de l'humérus
+CardioVascular41	Posterior circumflex humeral vein	posterior circumflex humeral vein	veine circonflexe postérieure de l'humérus
+CardioVascular41	Posterior communicating artery	posterior communicating artery	artère communiquante postérieure
+CardioVascular41	Posterior deep temporal artery	posterior deep temporal artery	artère temporale profonde postérieure
+CardioVascular41	Posterior division of internal iliac artery	posterior division of internal iliac artery	division postérieure de l'artère iliaque interne
+CardioVascular41	Posterior division of retromandibular vein	posterior division of retromandibular vein	division postérieure de la veine rétromandibulaire
+CardioVascular41	Posterior ethmoidal artery	posterior ethmoidal artery	artère ethmoïdale postérieure
+CardioVascular41	Posterior inferior cerebellar artery	posterior inferior cerebellar artery	artère cérébelleuse inféropostérieure
+CardioVascular41	Posterior intercavernous sinus	posterior intercavernous sinus	sinus intercaverneux postérieur
+CardioVascular41	Posterior intercostal arteries	posterior intercostal arteries	artères intercostales postérieures
+CardioVascular41	Posterior interosseous artery	posterior interosseous artery	artère interosseuse postérieure
+CardioVascular41	Posterior lateral nasal branches of sphenopalatine artery.	posterior lateral nasal branches of sphenopalatine artery	branches nasales postérieures latérales de l'artère sphénopalatine
+CardioVascular41	Posterior parietal artery	posterior parietal artery	artère pariétale postérieure
+CardioVascular41	Posterior septal branches of sphenopalatine artery	posterior septal branches of sphenopalatine artery	branches septales postérieures de l'artère sphénopalatine
+CardioVascular41	Posterior superior alveolar artery	posterior superior alveolar artery	artère alvéolaire supérieure postérieure
+CardioVascular41	Posterior temporal branch	posterior temporal branch	branche temporale postérieure
+CardioVascular41	Posterior tibial artery	posterior tibial artery	artère tibiale postérieure
+CardioVascular41	Posterior tibial veins	posterior tibial veins	veines tibiales postérieures
+CardioVascular41	Prefrontal artery	prefrontal artery	artère préfrontale
+CardioVascular41	Proper hepatic artery	proper hepatic artery	artère hépatique propre
+CardioVascular41	Proper palmar digital arteries	proper palmar digital arteries	artères digitales palmaires propres
+CardioVascular41	Proper plantar digital arteries	proper plantar digital arteries	artères digitales plantaires propres
+CardioVascular41	Proximal lateral striate branches	proximal lateral striate branches	branches striées latérales proximales
+CardioVascular41	Radial artery	radial artery	artère radiale
+CardioVascular41	Radial collateral artery	radial collateral artery	artère collatérale radiale
+CardioVascular41	Radial veins	radial veins	veines radiales
+CardioVascular41	Recurrent interosseous artery	recurrent interosseous artery	artère interosseuse récurrente
+CardioVascular41	Retromandibular vein	retromandibular vein	veine rétromandibulaire
+CardioVascular41	Right ascending lumbar vein	right ascending lumbar vein	veine lombaire ascendante droite
+CardioVascular41	Right colic artery	right colic artery	artère colique droite
+CardioVascular41	Right colic vein	right colic vein	veine colique droite
+CardioVascular41	Right gastro-omental vein	right gastro-omental vein	veine gastro-omentale droite
+CardioVascular41	Right subcostal vein	right subcostal vein	veine subcostale droite
+CardioVascular41	Right superior intercostal vein	right superior intercostal vein	veine intercostale supérieure droite
+CardioVascular41	Right superior phrenic vein	right superior phrenic vein	veine phrénique supérieure droite
+CardioVascular41	Right testicular artery	right testicular artery	artère testiculaire droite
+CardioVascular41	Right testicular vein	right testicular vein	veine testiculaire droite
+CardioVascular41	Second posterior intercostal artery	second posterior intercostal artery	deuxième artère intercostale postérieure
+CardioVascular41	Septal branches of posterior ethmoidal artery	septal branches of posterior ethmoidal artery	branches septales de l'artère ethmoïdale postérieure
+CardioVascular41	Short posterior ciliary arteries	short posterior ciliary arteries	artères ciliaires postérieures courtes
+CardioVascular41	Sigmoid arteries	sigmoid arteries	artères sigmoïdes
+CardioVascular41	Sigmoid sinus	sigmoid sinus	sinus sigmoïde
+CardioVascular41	Sigmoid veins	sigmoid veins	veines sigmoïdes
+CardioVascular41	Small saphenous vein	small saphenous vein	veine petite saphène
+CardioVascular41	Spinal branch of iliolumbar artery	spinal branch of iliolumbar artery	branche spinale de l'artère iliolombaire
+CardioVascular41	Straight sinus	straight sinus	sinus droit
+CardioVascular41	Subcostal artery	subcostal artery	artère subcostale
+CardioVascular41	Submental artery	submental artery	artère submentale
+CardioVascular41	Submental vein	submental vein	veine submentale
+CardioVascular41	Subscapular artery	subscapular artery	artère subscapulaire
+CardioVascular41	Subscapular vein	subscapular vein	veine subscapulaire
+CardioVascular41	Superficial branch of medial plantar artery	superficial branch of medial plantar artery	branche superficielle de l'artère plantaire médiale
+CardioVascular41	Superficial dorsal veins of penis	superficial dorsal veins of penis	veines dorsales superficielles du pénis
+CardioVascular41	Superficial epigastric artery	superficial epigastric artery	artère épigastrique superficielle
+CardioVascular41	Superficial epigastric vein	superficial epigastric vein	veine épigastrique superficielle
+CardioVascular41	Superficial external pudendal artery	superficial external pudendal artery	artère pudendale externe superficielle
+CardioVascular41	Superficial palmar arch	superficial palmar arch	arcade palmaire superficielle
+CardioVascular41	Superficial temporal artery	superficial temporal artery	artère temporale superficielle
+CardioVascular41	Superficial temporal veins	superficial temporal veins	veines temporales superficielles
+CardioVascular41	Superficial venous palmar arch	superficial venous palmar arch	arcade veineuse palmaire superficielle
+CardioVascular41	Superior anorectal artery	superior anorectal artery	artère anorectale supérieure
+CardioVascular41	Superior cerebellar artery	superior cerebellar artery	artère cérébelleuse supérieure
+CardioVascular41	Superior epigastric artery	superior epigastric artery	artère épigastrique supérieure
+CardioVascular41	Superior epigastric veins	superior epigastric veins	veines épigastriques supérieures
+CardioVascular41	Superior gluteal artery	superior gluteal artery	artère glutéale supérieure
+CardioVascular41	Superior gluteal veins	superior gluteal veins	veines glutéales supérieures
+CardioVascular41	Superior labial artery	superior labial artery	artère labiale supérieure
+CardioVascular41	Superior labial vein	superior labial vein	veine labiale supérieure
+CardioVascular41	Superior lateral genicular artery	superior lateral genicular artery	artère supérieure latérale du genou
+CardioVascular41	Superior medial genicular artery	superior medial genicular artery	artère supérieure médiale du genou
+CardioVascular41	Superior ophthalmic vein	superior ophthalmic vein	veine ophtalmique supérieure
+CardioVascular41	Superior petrosal sinus	superior petrosal sinus	sinus pétreux supérieur
+CardioVascular41	Superior phrenic arteries	superior phrenic arteries	artères phréniques supérieures
+CardioVascular41	Superior sagittal sinus	superior sagittal sinus	sinus sagittal supérieur
+CardioVascular41	Superior thyroid vein	superior thyroid vein	veine thyroïdienne supérieure
+CardioVascular41	Superior ulnar collateral artery	superior ulnar collateral artery	artère collatérale ulnaire supérieure
+CardioVascular41	Supra-orbital artery	supra-orbital artery	artère supra-orbitaire
+CardioVascular41	Suprascapular artery	suprascapular artery	artère suprascapulaire
+CardioVascular41	Suprascapular vein	suprascapular vein	veine suprascapulaire
+CardioVascular41	Supratrochlear artery	supratrochlear artery	artère supratrochléaire
+CardioVascular41	Supreme intercostal artery	supreme intercostal artery	artère intercostale suprême
+CardioVascular41	Temporal branches of middle cerebral artery	temporal branches of middle cerebral artery	branches temporales de l'artère cérébrale moyenne
+CardioVascular41	Temporo-occipital branch	temporo-occipital branch	branche temporo-occipitale
+CardioVascular41	Thoraco-acromial artery	thoraco-acromial artery	artère thoraco-acromiale
+CardioVascular41	Thoracodorsal artery	thoracodorsal artery	artère thoracodorsale
+CardioVascular41	Thoracodorsal vein	thoracodorsal vein	veine thoracodorsale
+CardioVascular41	Thyrocervical trunk	thyrocervical trunk	tronc thyrocervical
+CardioVascular41	Transverse cervical artery	transverse cervical artery	artère transverse du cou
+CardioVascular41	Transverse facial artery	transverse facial artery	artère faciale transverse
+CardioVascular41	Transverse sinus	transverse sinus	sinus transverse
+CardioVascular41	Ulnar artery	ulnar artery	artère ulnaire
+CardioVascular41	Ulnar veins	ulnar veins	veines ulnaires
+CardioVascular41	Vertebral artery	vertebral artery	artère vertébrale
+CardioVascular41	Vertebral vein	vertebral vein	veine vertébrale
+NervousSystem100	(Communicating branch of median nerve with ulnar nerve)	communicating branch of median nerve with ulnar nerve	branche communiquante du nerf médian avec le nerf ulnaire
+NervousSystem100	Abducens nerve (VI)	abducens nerve	nerf abducens
+NervousSystem100	Accessory nerve (XI)	accessory nerve	nerf accessoire
+NervousSystem100	Anterior branch of medial antebrachial cutaneous nerve	anterior branch of medial antebrachial cutaneous nerve	branche antérieure du nerf cutané médial de l'avant-bras
+NervousSystem100	Anterior branch of obturator nerve	anterior branch of obturator nerve	branche antérieure du nerf obturateur
+NervousSystem100	Anterior cutaneous branches of femoral nerve	anterior cutaneous branches of femoral nerve	branches cutanées antérieures du nerf fémoral
+NervousSystem100	Anterior division of inferior trunk of brachial plexus	anterior division of inferior trunk of brachial plexus	division antérieure du tronc inférieur du plexus brachial
+NervousSystem100	Anterior division of mandibular nerve	anterior division of mandibular nerve	division antérieure du nerf mandibulaire
+NervousSystem100	Anterior division of middle trunk of brachial plexus	anterior division of middle trunk of brachial plexus	division antérieure du tronc moyen du plexus brachial
+NervousSystem100	Anterior division of superior trunk of brachial plexus	anterior division of superior trunk of brachial plexus	division antérieure du tronc supérieur du plexus brachial
+NervousSystem100	Anterior interosseous nerve of forearm	anterior interosseous nerve of forearm	nerf interosseux antérieur de l'avant-bras
+NervousSystem100	Anterior root of posterior femoral cutaneous nerve	anterior root of posterior femoral cutaneous nerve	racine antérieure du nerf cutané postérieur de la cuisse
+NervousSystem100	Anterior root of spinal nerve	anterior root of spinal nerve	racines antérieures des nerfs spinaux
+NervousSystem100	Axillary nerve	axillary nerve	nerf axillaire
+NervousSystem100	Buccal nerve	buccal nerve	nerf buccal
+NervousSystem100	Cauda equina	cauda equina	queue-de-cheval
+NervousSystem100	Common fibular nerve	common fibular nerve	nerf fibulaire commun
+NervousSystem100	Common palmar digital branches of median nerve	common palmar digital branches of median nerve	branches digitales palmaires communes du nerf médian
+NervousSystem100	Common palmar digital branches of ulnar nerve	common palmar digital branches of ulnar nerve	branches digitales palmaires communes du nerf ulnaire
+NervousSystem100	Common plantar digital branches of lateral plantar nerve	common plantar digital branches of lateral plantar nerve	branches digitales plantaires communes du nerf plantaire latéral
+NervousSystem100	Common plantar digital branches of medial plantar nerve	common plantar digital branches of medial plantar nerve	branches digitales plantaires communes du nerf plantaire médial
+NervousSystem100	Deep branch of radial nerve	deep branch of radial nerve	branche profonde du nerf radial
+NervousSystem100	Deep branch of ulnar nerve	deep branch of ulnar nerve	branche profonde du nerf ulnaire
+NervousSystem100	Deep fibular nerve	deep fibular nerve	nerf fibulaire profond
+NervousSystem100	Dorsal branch of ulnar nerve	dorsal branch of ulnar nerve	branche dorsale du nerf ulnaire
+NervousSystem100	Dorsal digital branches of deep fibular nerve	dorsal digital branches of deep fibular nerve	branches digitales dorsales du nerf fibulaire profond
+NervousSystem100	Dorsal digital branches of radial nerve	dorsal digital branches of radial nerve	branches digitales dorsales du nerf radial
+NervousSystem100	Dorsal digital branches of superficial fibular nerve	dorsal digital branches of superficial fibular nerve	branches digitales dorsales du nerf fibulaire superficiel
+NervousSystem100	Dorsal digital branches of ulnar nerve	dorsal digital branches of ulnar nerve	branches digitales dorsales du nerf ulnaire
+NervousSystem100	Dorsal scapular nerve	dorsal scapular nerve	nerf dorsal de la scapula
+NervousSystem100	Facial nerve (VII)	facial nerve	nerf facial
+NervousSystem100	Falx cerebri	falx cerebri	faux du cerveau
+NervousSystem100	Femoral branch of genitofemoral nerve	femoral branch of genitofemoral nerve	branche fémorale du nerf génitofémoral
+NervousSystem100	Femoral nerve	femoral nerve	nerf fémoral
+NervousSystem100	Ganglia of sympathetic trunk	ganglia of sympathetic trunk	ganglions du tronc sympathique
+NervousSystem100	Genital branch of genitofemoral nerve	genital branch of genitofemoral nerve	branche génitale du nerf génitofémoral
+NervousSystem100	Genitofemoral nerve	genitofemoral nerve	nerf génitofémoral
+NervousSystem100	Glossopharyngeal nerve (IX)	glossopharyngeal nerve	nerf glossopharyngien
+NervousSystem100	Hypoglossal nerve (XII)	hypoglossal nerve	nerf hypoglosse
+NervousSystem100	Ilio-inguinal nerve	ilio-inguinal nerve	nerf ilio-inguinal
+NervousSystem100	Iliohypogastric nerve	iliohypogastric nerve	nerf iliohypogastrique
+NervousSystem100	Inferior alveolar nerve	inferior alveolar nerve	nerf alvéolaire inférieur
+NervousSystem100	Inferior lateral brachial cutaneous nerve	inferior lateral brachial cutaneous nerve	nerf cutané latéral inférieur du bras
+NervousSystem100	Inferior subscapular nerve	inferior subscapular nerve	nerf subscapulaire inférieur
+NervousSystem100	Inferior trunk of brachial plexus	inferior trunk of brachial plexus	tronc inférieur du plexus brachial
+NervousSystem100	Infrapatellar branch of saphenous nerve	infrapatellar branch of saphenous nerve	branche infrapatellaire du nerf saphène
+NervousSystem100	Intercostal nerves	intercostal nerves	nerfs intercostaux
+NervousSystem100	Intermediate dorsal cutaneous nerve of foot	intermediate dorsal cutaneous nerve of foot	nerf cutané dorsal intermédiaire du pied
+NervousSystem100	Lacrimal canaliculus	lacrimal canaliculus	canalicule lacrymal
+NervousSystem100	Lacrimal gland	lacrimal gland	glande lacrymale
+NervousSystem100	Lacrimal sac	lacrimal sac	sac lacrymal
+NervousSystem100	Lateral antebrachial cutaneous nerve	lateral antebrachial cutaneous nerve	nerf cutané antébrachial latéral
+NervousSystem100	Lateral femoral cutaneous nerve	lateral femoral cutaneous nerve	nerf cutané fémoral latéral
+NervousSystem100	Lateral pectoral nerve	lateral pectoral nerve	nerf pectoral latéral
+NervousSystem100	Lateral plantar nerve	lateral plantar nerve	nerf plantaire latéral
+NervousSystem100	Lingual nerve	lingual nerve	nerf lingual
+NervousSystem100	Long thoracic nerve	long thoracic nerve	nerf thoracique long
+NervousSystem100	Maxillary nerve	maxillary nerve	nerf maxillaire
+NervousSystem100	Medial antebrachial cutaneous nerve	medial antebrachial cutaneous nerve	nerf cutané médial de l'avant-bras
+NervousSystem100	Medial brachial cutaneous nerve	medial brachial cutaneous nerve	nerf cutané médial du bras
+NervousSystem100	Medial crural cutaneous branches of saphenous nerve	medial crural cutaneous branches of saphenous nerve	branches cutanées crurales médiales du nerf saphène
+NervousSystem100	Medial dorsal cutaneous nerve of foot	medial dorsal cutaneous nerve of foot	nerf cutané dorsal médial du pied
+NervousSystem100	Medial pectoral nerve	medial pectoral nerve	nerf pectoral médial
+NervousSystem100	Medial plantar nerve	medial plantar nerve	nerf plantaire médial
+NervousSystem100	Medial sural cutaneous nerve	medial sural cutaneous nerve	nerf cutané sural médial
+NervousSystem100	Median nerve	median nerve	nerf médian
+NervousSystem100	Meningeal branch of maxillary nerve	meningeal branch of maxillary nerve	branche méningée du nerf maxillaire
+NervousSystem100	Mental nerve	mental nerve	nerf mentonnier
+NervousSystem100	Middle trunk of brachial plexus	middle trunk of brachial plexus	tronc moyen du plexus brachial
+NervousSystem100	Motor root of trigeminal nerve	motor root of trigeminal nerve	racine motrice du nerf trijumeau
+NervousSystem100	Muscular branches of axillary nerve	muscular branches of axillary nerve	branches musculaires du nerf axillaire
+NervousSystem100	Muscular branches of deep fibular nerve	muscular branches of deep fibular nerve	branches musculaires du nerf fibulaire profond
+NervousSystem100	Muscular branches of median nerve	muscular branches of median nerve	branches musculaires du nerf médian
+NervousSystem100	Muscular branches of radial nerve	muscular branches of radial nerve	branches musculaires du nerf radial
+NervousSystem100	Muscular branches of ulnar nerve	muscular branches of ulnar nerve	branches musculaires du nerf ulnaire
+NervousSystem100	Musculocutaneous nerve	musculocutaneous nerve	nerf musculocutané
+NervousSystem100	Nasolacrimal duct	nasolacrimal duct	canal lacrymonasal
+NervousSystem100	Obturator nerve	obturator nerve	nerf obturateur
+NervousSystem100	Oculomotor nerve (III)	oculomotor nerve	nerf oculomoteur
+NervousSystem100	Olfactory nerve (I)	olfactory nerve	nerf olfactif
+NervousSystem100	Ophthalmic nerve	ophthalmic nerve	nerf ophtalmique
+NervousSystem100	Palmar branch of median nerve	palmar branch of median nerve	branche palmaire du nerf médian
+NervousSystem100	Palmar branch of ulnar nerve	palmar branch of ulnar nerve	branche palmaire du nerf ulnaire
+NervousSystem100	Posterior antebrachial cutaneous nerve	posterior antebrachial cutaneous nerve	nerf cutané postérieur de l'avant-bras
+NervousSystem100	Posterior branch of medial antebrachial cutaneous nerve	posterior branch of medial antebrachial cutaneous nerve	branche postérieure du nerf cutané médial de l'avant-bras
+NervousSystem100	Posterior branch of obturator nerve	posterior branch of obturator nerve	branche postérieure du nerf obturateur
+NervousSystem100	Posterior cord of brachial plexus	posterior cord of brachial plexus	faisceau postérieur du plexus brachial
+NervousSystem100	Posterior division of inferior trunk of brachial plexus	posterior division of inferior trunk of brachial plexus	division postérieure du tronc inférieur du plexus brachial
+NervousSystem100	Posterior division of mandibular nerve	posterior division of mandibular nerve	division postérieure du nerf mandibulaire
+NervousSystem100	Posterior division of middle trunk of brachial plexus	posterior division of middle trunk of brachial plexus	division postérieure du tronc moyen du plexus brachial
+NervousSystem100	Posterior division of superior trunk of brachial plexus	posterior division of superior trunk of brachial plexus	division postérieure du tronc supérieur du plexus brachial
+NervousSystem100	Posterior femoral cutaneous nerve	posterior femoral cutaneous nerve	nerf cutané postérieur de la cuisse
+NervousSystem100	Posterior interosseous nerve of forearm	posterior interosseous nerve of forearm	nerf interosseux postérieur de l'avant-bras
+NervousSystem100	Posterior root of posterior femoral cutaneous nerve	posterior root of posterior femoral cutaneous nerve	racine postérieure du nerf cutané postérieur de la cuisse
+NervousSystem100	Posterior root of spinal nerve	posterior root of spinal nerve	racines postérieures des nerfs spinaux
+NervousSystem100	Proper palmar digital branches of median nerve	proper palmar digital branches of median nerve	branches digitales palmaires propres du nerf médian
+NervousSystem100	Proper palmar digital branches of ulnar nerve	proper palmar digital branches of ulnar nerve	branches digitales palmaires propres du nerf ulnaire
+NervousSystem100	Proper plantar digital branches of lateral plantar nerve	proper plantar digital branches of lateral plantar nerve	branches digitales plantaires propres du nerf plantaire latéral
+NervousSystem100	Proper plantar digital branches of medial plantar nerve	proper plantar digital branches of medial plantar nerve	branches digitales plantaires propres du nerf plantaire médial
+NervousSystem100	Pudendal nerve	pudendal nerve	nerf pudendal
+NervousSystem100	Radial nerve	radial nerve	nerf radial
+NervousSystem100	Roots of brachial plexus	roots of brachial plexus	racines du plexus brachial
+NervousSystem100	Saphenous nerve	saphenous nerve	nerf saphène
+NervousSystem100	Sciatic nerve	sciatic nerve	nerf sciatique
+NervousSystem100	Sensory root of trigeminal nerve	sensory root of trigeminal nerve	racine sensitive du nerf trijumeau
+NervousSystem100	Spinal dura	spinal dura	dure-mère spinale
+NervousSystem100	Spinal ganglion	spinal ganglion	ganglions spinaux
+NervousSystem100	Subclavian nerve	subclavian nerve	nerf subclavier
+NervousSystem100	Superficial branch of radial nerve	superficial branch of radial nerve	branche superficielle du nerf radial
+NervousSystem100	Superficial branch of ulnar nerve	superficial branch of ulnar nerve	branche superficielle du nerf ulnaire
+NervousSystem100	Superficial fibular nerve	superficial fibular nerve	nerf fibulaire superficiel
+NervousSystem100	Superior gluteal nerve	superior gluteal nerve	nerf glutéal supérieur
+NervousSystem100	Superior lateral brachial cutaneous nerve	superior lateral brachial cutaneous nerve	nerf cutané latéral supérieur du bras
+NervousSystem100	Superior subscapular nerve	superior subscapular nerve	nerf subscapulaire supérieur
+NervousSystem100	Superior trunk of brachial plexus	superior trunk of brachial plexus	tronc supérieur du plexus brachial
+NervousSystem100	Suprascapular nerve	suprascapular nerve	nerf suprascapulaire
+NervousSystem100	Sural communicating branch of common fibular nerve	sural communicating branch of common fibular nerve	branche surale communiquante du nerf fibulaire commun
+NervousSystem100	Sural nerve	sural nerve	nerf sural
+NervousSystem100	Sympathetic nerves	sympathetic nerves	nerfs sympathiques
+NervousSystem100	Sympathetic trunk	sympathetic trunk	tronc sympathique
+NervousSystem100	Tentorium cerebelli	tentorium cerebelli	tente du cervelet
+NervousSystem100	Thoracodorsal nerve	thoracodorsal nerve	nerf thoracodorsal
+NervousSystem100	Tibial nerve	tibial nerve	nerf tibial
+NervousSystem100	Trigeminal nerve (V)	trigeminal nerve	nerf trijumeau
+NervousSystem100	Trochlear nerve (IV)	trochlear nerve	nerf trochléaire
+NervousSystem100	Ulnar nerve	ulnar nerve	nerf ulnaire
+NervousSystem100	Vagus nerve (X)	vagus nerve	nerf vague
+NervousSystem100	Vestibulocochlear nerve (VIII)	vestibulocochlear nerve	nerf vestibulocochléaire
+Joints100	Acetabular labrum	acetabular labrum	labrum acétabulaire
+Joints100	Acromioclavicular ligament	acromioclavicular ligament	ligament acromioclaviculaire
+Joints100	Annular ligament of radius	annular ligament of radius	ligament annulaire du radius
+Joints100	Anterior cruciate ligament	anterior cruciate ligament	ligament croisé antérieur
+Joints100	Anterior ligament of fibular head	anterior ligament of fibular head	ligament antérieur de la tête fibulaire
+Joints100	Anterior longitudinal ligament	anterior longitudinal ligament	ligament longitudinal antérieur
+Joints100	Anterior meniscotibial ligament (Lateral meniscus)	anterior meniscotibial ligament (Lateral meniscus)	ligament méniscotibial antérieur du ménisque latéral
+Joints100	Anterior meniscotibial ligament (Medial meniscus)	anterior meniscotibial ligament (Medial meniscus)	ligament méniscotibial antérieur du ménisque médial
+Joints100	Anterior sacro-iliac ligament	anterior sacro-iliac ligament	ligament sacro-iliaque antérieur
+Joints100	Anterior sternoclavicular ligament	anterior sternoclavicular ligament	ligament sternoclaviculaire antérieur
+Joints100	Anterior talocalcaneal ligament	anterior talocalcaneal ligament	ligament talocalcanéen antérieur
+Joints100	Anterior talofibular ligament	anterior talofibular ligament	ligament talofibulaire antérieur
+Joints100	Anterior tibiofibular ligament	anterior tibiofibular ligament	ligament tibiofibulaire antérieur
+Joints100	Arcuate popliteal ligament	arcuate popliteal ligament	ligament poplité arqué
+Joints100	Articular capsule of acromioclavicular joint	articular capsule of acromioclavicular joint	capsule de l'articulation acromioclaviculaire
+Joints100	Articular capsule of elbow joint	articular capsule of elbow joint	capsule de l'articulation du coude
+Joints100	Articular capsule of glenohumeral joint	articular capsule of glenohumeral joint	capsule de l'articulation de l'épaule
+Joints100	Articular capsule of hip joint	articular capsule of hip joint	capsule de l'articulation de la hanche
+Joints100	Articular capsule of interphalangeal joint of great toe	articular capsule of interphalangeal joint of great toe	capsule de l'articulation interphalangienne du gros orteil
+Joints100	Articular capsule of knee joint	articular capsule of knee joint	capsule de l'articulation du genou
+Joints100	Articular capsule of radiocarpal joint	articular capsule of radiocarpal joint	capsule de l'articulation radiocarpienne
+Joints100	Articular capsule of sternoclavicular joint	articular capsule of sternoclavicular joint	capsule de l'articulation sternoclaviculaire
+Joints100	Articular capsule of superior tibiofibular joint	articular capsule of superior tibiofibular joint	capsule de l'articulation tibiofibulaire supérieure
+Joints100	Articular capsule of temporomandibular joint	articular capsule of temporomandibular joint	capsule de l'articulation temporomandibulaire
+Joints100	Articular capsules of distal interphalangeal joints of foot	articular capsules of distal interphalangeal joints of foot	capsules des articulations interphalangiennes distales du pied
+Joints100	Articular capsules of distal interphalangeal joints	articular capsules of distal interphalangeal joints	capsules des articulations interphalangiennes distales de la main
+Joints100	Articular capsules of metacarpophalangeal joints	articular capsules of metacarpophalangeal joints	capsules des articulations métacarpophalangiennes
+Joints100	Articular capsules of metatarsophalangeal joints	articular capsules of metatarsophalangeal joints	capsules des articulations métatarsophalangiennes
+Joints100	Articular capsules of proximal interphalangeal joints of foot	articular capsules of proximal interphalangeal joints of foot	capsules des articulations interphalangiennes proximales du pied
+Joints100	Articular capsules of proximal interphalangeal joints	articular capsules of proximal interphalangeal joints	capsules des articulations interphalangiennes proximales de la main
+Joints100	Articular disc of acromioclavicular joint	articular disc of acromioclavicular joint	disque de l'articulation acromioclaviculaire
+Joints100	Articular disc of distal radio-ulnar joint	articular disc of distal radio-ulnar joint	disque de l'articulation radio-ulnaire distale
+Joints100	Articular disc of sternoclavicular joint	articular disc of sternoclavicular joint	disque de l'articulation sternoclaviculaire
+Joints100	Articular disc of temporomandibular joint	articular disc of temporomandibular joint	disque de l'articulation temporomandibulaire
+Joints100	Calcaneocuboid ligament	calcaneocuboid ligament	ligament calcanéocuboïdien
+Joints100	Calcaneofibular ligament	calcaneofibular ligament	ligament calcanéofibulaire
+Joints100	Calcaneonavicular ligament	calcaneonavicular ligament	ligament calcanéonaviculaire
+Joints100	Capitohamate interosseous ligament	capitohamate interosseous ligament	ligament interosseux capito-hamatal
+Joints100	Collateral interphalangeal ligaments of foot	collateral interphalangeal ligaments of foot	ligaments collatéraux interphalangiens du pied
+Joints100	Collateral interphalangeal ligaments of hand	collateral interphalangeal ligaments of hand	ligaments collatéraux interphalangiens de la main
+Joints100	Collateral metacarpophalangeal ligaments	collateral metacarpophalangeal ligaments	ligaments collatéraux métacarpophalangiens
+Joints100	Collateral metatarsophalangeal ligaments	collateral metatarsophalangeal ligaments	ligaments collatéraux métatarsophalangiens
+Joints100	Conoid ligament	conoid ligament	ligament conoïde de la clavicule
+Joints100	Coraco-acromial ligament	coraco-acromial ligament	ligament coraco-acromial
+Joints100	Coracohumeral ligament	coracohumeral ligament	ligament coracohuméral
+Joints100	Costoclavicular ligament	costoclavicular ligament	ligament costoclaviculaire
+Joints100	Costotransverse ligament	costotransverse ligament	ligament costotransversaire
+Joints100	Cricopharyngeal ligament	cricopharyngeal ligament	ligament cricopharyngien
+Joints100	Cuneocuboid interosseous ligament	cuneocuboid interosseous ligament	ligament interosseux cunéocuboïdien
+Joints100	Cuneometatarsal interosseous ligaments	cuneometatarsal interosseous ligaments	ligaments cunéométatarsiens interosseux
+Joints100	Deep part of tibial collateral ligament	deep part of tibial collateral ligament	partie profonde du ligament collatéral tibial
+Joints100	Deep transverse metacarpal ligament	deep transverse metacarpal ligament	ligament métacarpien transverse profond
+Joints100	Deep transverse metatarsal ligament	deep transverse metatarsal ligament	ligament métatarsien transverse profond
+Joints100	Descending part of iliofemoral ligament	descending part of iliofemoral ligament	partie descendante du ligament iliofémoral
+Joints100	Dorsal calcaneocuboid ligament	dorsal calcaneocuboid ligament	ligament calcanéocuboïdien dorsal
+Joints100	Dorsal carpometacarpal ligaments	dorsal carpometacarpal ligaments	ligaments carpométacarpiens dorsaux
+Joints100	Dorsal cuboideonavicular ligament	dorsal cuboideonavicular ligament	ligament cuboïdonaviculaire dorsal
+Joints100	Dorsal cuneocuboid ligament	dorsal cuneocuboid ligament	ligament cunéocuboïdien dorsal
+Joints100	Dorsal cuneonavicular ligaments	dorsal cuneonavicular ligaments	ligaments cunéonaviculaires dorsaux
+Joints100	Dorsal intercarpal ligaments	dorsal intercarpal ligaments	ligaments intercarpiens dorsaux
+Joints100	Dorsal intercuneiform ligaments	dorsal intercuneiform ligaments	ligaments intercunéiformes dorsaux
+Joints100	Dorsal metacarpal ligaments	dorsal metacarpal ligaments	ligaments métacarpiens dorsaux
+Joints100	Dorsal metatarsal ligaments	dorsal metatarsal ligaments	ligaments métatarsiens dorsaux
+Joints100	Dorsal radio-ulnar ligament	dorsal radio-ulnar ligament	ligament radio-ulnaire dorsal
+Joints100	Dorsal radiocarpal ligament	dorsal radiocarpal ligament	ligament radiocarpien dorsal
+Joints100	Dorsal scaphotriquetral ligament	dorsal scaphotriquetral ligament	ligament scapho-triquétral dorsal
+Joints100	Dorsal tarsometatarsal ligaments	dorsal tarsometatarsal ligaments	ligaments tarsométatarsiens dorsaux
+Joints100	Dorsal ulnocarpal ligament	dorsal ulnocarpal ligament	ligament ulnocarpien dorsal
+Joints100	Fibular collateral ligament	fibular collateral ligament	ligament collatéral fibulaire
+Joints100	Frenula capsulae	frenula capsulae	freins de la capsule de la hanche
+Joints100	Glenoid labrum	glenoid labrum	labrum glénoïdal
+Joints100	Iliolumbar ligament	iliolumbar ligament	ligament iliolombaire
+Joints100	Inferior glenohumeral ligament	inferior glenohumeral ligament	ligament glénohuméral inférieur
+Joints100	Inferior pubic ligament	inferior pubic ligament	ligament pubien inférieur
+Joints100	Inferior transverse scapular ligament	inferior transverse scapular ligament	ligament transverse inférieur de la scapula
+Joints100	Interclavicular ligament	interclavicular ligament	ligament interclaviculaire
+Joints100	Intercornual ligament	intercornual ligament	ligament intercornual
+Joints100	Intercuneiform interosseous ligaments	intercuneiform interosseous ligaments	ligaments intercunéiformes interosseux
+Joints100	Interosseous metacarpal ligaments	interosseous metacarpal ligaments	ligaments métacarpiens interosseux
+Joints100	Interosseous sacro-iliac ligament	interosseous sacro-iliac ligament	ligament sacro-iliaque interosseux
+Joints100	Interpubic disc	interpubic disc	disque interpubien
+Joints100	Intersesamoid ligament	intersesamoid ligament	ligament intersésamoïde
+Joints100	Interspinous ligaments	interspinous ligaments	ligaments interépineux
+Joints100	Intertransverse ligaments	intertransverse ligaments	ligaments intertransversaires
+Joints100	Intra-articular ligament of head of rib	intra-articular ligament of head of rib	ligament intra-articulaire de la tête costale
+Joints100	Ischiofemoral ligament	ischiofemoral ligament	ligament ischiofémoral
+Joints100	Lateral meniscus	lateral meniscus	ménisque latéral
+Joints100	Lateral talocalcaneal ligament	lateral talocalcaneal ligament	ligament talocalcanéen latéral
+Joints100	Lateral temporomandibular ligament	lateral temporomandibular ligament	ligament temporomandibulaire latéral
+Joints100	Lateral thyrohyoid ligament	lateral thyrohyoid ligament	ligament thyrohyoïdien latéral
+Joints100	Ligament of head of femur	ligament of head of femur	ligament de la tête du fémur
+Joints100	Ligamenta flava	ligamenta flava	ligaments jaunes
+Joints100	Lunotriquetral interosseous ligament	lunotriquetral interosseous ligament	ligament interosseux luno-triquétral
+Joints100	Medial meniscus	medial meniscus	ménisque médial
+Joints100	Medial talocalcaneal ligament	medial talocalcaneal ligament	ligament talocalcanéen médial
+Joints100	Meniscopatellar ligament	meniscopatellar ligament	ligament méniscopatellaire
+Joints100	Metatarsal interosseous ligaments	metatarsal interosseous ligaments	ligaments métatarsiens interosseux
+Joints100	Middle glenohumeral ligament	middle glenohumeral ligament	ligament glénohuméral moyen
+Joints100	Nuchal ligament	nuchal ligament	ligament nuchal
+Joints100	Oblique cord	oblique cord	corde oblique de l'avant-bras
+Joints100	Oblique popliteal ligament	oblique popliteal ligament	ligament poplité oblique
+Joints100	Obturator membrane	obturator membrane	membrane obturatrice
+Joints100	Palmar capitohamate ligament	palmar capitohamate ligament	ligament capito-hamatal palmaire
+Joints100	Palmar carpometacarpal ligaments	palmar carpometacarpal ligaments	ligaments carpométacarpiens palmaires
+Joints100	Palmar interphalangeal ligaments	palmar interphalangeal ligaments	ligaments interphalangiens palmaires
+Joints100	Palmar lunotriquetral ligament	palmar lunotriquetral ligament	ligament luno-triquétral palmaire
+Joints100	Palmar metacarpal ligaments	palmar metacarpal ligaments	ligaments métacarpiens palmaires
+Joints100	Palmar radio-ulnar ligament	palmar radio-ulnar ligament	ligament radio-ulnaire palmaire
+Joints100	Palmar scaphotriquetral ligament	palmar scaphotriquetral ligament	ligament scapho-triquétral palmaire
+Joints100	Palmar trapezoideocapitate ligament	palmar trapezoideocapitate ligament	ligament trapézoïdo-capital palmaire
+Joints100	Pisohamate ligament	pisohamate ligament	ligament pisi-hamatal
+Joints100	Pisometacarpal ligament	pisometacarpal ligament	ligament pisi-métacarpien
+Joints100	Pisotriquetral ligament	pisotriquetral ligament	ligament pisi-triquétral
+Joints100	Plantar calcaneocuboid ligament	plantar calcaneocuboid ligament	ligament calcanéocuboïdien plantaire
+Joints100	Plantar calcaneonavicular ligament	plantar calcaneonavicular ligament	ligament calcanéonaviculaire plantaire
+Joints100	Plantar cuboideonavicular ligament	plantar cuboideonavicular ligament	ligament cuboïdonaviculaire plantaire
+Joints100	Plantar cuneocuboid ligament	plantar cuneocuboid ligament	ligament cunéocuboïdien plantaire
+Joints100	Plantar cuneonavicular ligaments	plantar cuneonavicular ligaments	ligaments cunéonaviculaires plantaires
+Joints100	Plantar intercuneiform ligaments	plantar intercuneiform ligaments	ligaments intercunéiformes plantaires
+Joints100	Plantar interphalangeal ligaments	plantar interphalangeal ligaments	ligaments interphalangiens plantaires
+Joints100	Plantar metatarsal ligaments	plantar metatarsal ligaments	ligaments métatarsiens plantaires
+Joints100	Plantar metatarsophalangeal ligaments	plantar metatarsophalangeal ligaments	ligaments métatarsophalangiens plantaires
+Joints100	Plantar tarsometatarsal ligaments	plantar tarsometatarsal ligaments	ligaments tarsométatarsiens plantaires
+Joints100	Popliteofibular ligament	popliteofibular ligament	ligament poplitéofibulaire
+Joints100	Posterior cruciate ligament	posterior cruciate ligament	ligament croisé postérieur
+Joints100	Posterior ligament of fibular head	posterior ligament of fibular head	ligament postérieur de la tête fibulaire
+Joints100	Posterior longitudinal ligament	posterior longitudinal ligament	ligament longitudinal postérieur
+Joints100	Posterior meniscotibial ligament (Lateral meniscus)	posterior meniscotibial ligament (Lateral meniscus)	ligament méniscotibial postérieur du ménisque latéral
+Joints100	Posterior meniscotibial ligament (Medial meniscus)	posterior meniscotibial ligament (Medial meniscus)	ligament méniscotibial postérieur du ménisque médial
+Joints100	Posterior sacro-iliac ligament	posterior sacro-iliac ligament	ligament sacro-iliaque postérieur
+Joints100	Posterior sternoclavicular ligament	posterior sternoclavicular ligament	ligament sternoclaviculaire postérieur
+Joints100	Posterior talocalcaneal ligament	posterior talocalcaneal ligament	ligament talocalcanéen postérieur
+Joints100	Posterior talofibular ligament	posterior talofibular ligament	ligament talofibulaire postérieur
+Joints100	Posterior tibiofibular ligament	posterior tibiofibular ligament	ligament tibiofibulaire postérieur
+Joints100	Posterior tibiotalar ligament	posterior tibiotalar ligament	ligament tibiotalaire postérieur
+Joints100	Pterygospinous ligament	pterygospinous ligament	ligament ptérygo-épineux
+Joints100	Pubic symphysis	pubic symphysis	symphyse pubienne
+Joints100	Pubofemoral ligament	pubofemoral ligament	ligament pubofémoral
+Joints100	Quadrangular membrane	quadrangular membrane	membrane quadrangulaire
+Joints100	Quadrate ligament	quadrate ligament	ligament carré du coude
+Joints100	Radial collateral ligament of wrist joint	radial collateral ligament of wrist joint	ligament collatéral radial du carpe
+Joints100	Radial collateral ligament	radial collateral ligament	ligament collatéral radial du coude
+Joints100	Radiate carpal ligament	radiate carpal ligament	ligament radié du carpe
+Joints100	Radiate ligament of head of rib	radiate ligament of head of rib	ligament radié de la tête costale
+Joints100	Radiocapitate ligament	radiocapitate ligament	ligament radio-capital
+Joints100	Radioscaphocapitate ligament	radioscaphocapitate ligament	ligament radio-scapho-capital
+Joints100	Sacrococcygeal symphysis	sacrococcygeal symphysis	symphyse sacrococcygienne
+Joints100	Sacrospinous ligament	sacrospinous ligament	ligament sacro-épineux
+Joints100	Sacrotuberous ligament	sacrotuberous ligament	ligament sacrotubéral
+Joints100	Scaphocapitate ligament	scaphocapitate ligament	ligament scapho-capital
+Joints100	Scapholunate interosseous ligament	scapholunate interosseous ligament	ligament interosseux scapho-lunaire
+Joints100	Scaphotrapeziotrapezoidal ligament	scaphotrapeziotrapezoidal ligament	ligament scapho-trapézo-trapézoïdien
+Joints100	Sphenomandibular ligament	sphenomandibular ligament	ligament sphénomandibulaire
+Joints100	Stylohyoid ligament	stylohyoid ligament	ligament stylohyoïdien
+Joints100	Stylomandibular ligament	stylomandibular ligament	ligament stylomandibulaire
+Joints100	Superficial part of tibial collateral ligament	superficial part of tibial collateral ligament	partie superficielle du ligament collatéral tibial
+Joints100	Superior glenohumeral ligament	superior glenohumeral ligament	ligament glénohuméral supérieur
+Joints100	Superior pubic ligament	superior pubic ligament	ligament pubien supérieur
+Joints100	Superior transverse scapular ligament	superior transverse scapular ligament	ligament transverse supérieur de la scapula
+Joints100	Supraspinous ligament	supraspinous ligament	ligament supra-épineux
+Joints100	Talocalcaneal interosseous ligament	talocalcaneal interosseous ligament	ligament talocalcanéen interosseux
+Joints100	Talonavicular ligament	talonavicular ligament	ligament talonaviculaire
+Joints100	Tibiocalcaneal ligament	tibiocalcaneal ligament	ligament tibiocalcanéen
+Joints100	Tibionavicular ligament	tibionavicular ligament	ligament tibionaviculaire
+Joints100	Transverse acetabular ligament	transverse acetabular ligament	ligament acétabulaire transverse
+Joints100	Transverse humeral ligament	transverse humeral ligament	ligament transverse de l'humérus
+Joints100	Transverse ligament of knee	transverse ligament of knee	ligament transverse du genou
+Joints100	Transverse part of iliofemoral ligament	transverse part of iliofemoral ligament	partie transverse du ligament iliofémoral
+Joints100	Transverse tibiofibular ligament	transverse tibiofibular ligament	ligament tibiofibulaire transverse
+Joints100	Trapeziotrapezoidal interosseous ligament	trapeziotrapezoidal interosseous ligament	ligament interosseux trapézo-trapézoïdien
+Joints100	Trapezoid ligament	trapezoid ligament	ligament trapézoïde de la clavicule
+Joints100	Trapezoideocapitate interosseous ligament	trapezoideocapitate interosseous ligament	ligament interosseux trapézoïdo-capital
+Joints100	Triquetrocapitate ligament	triquetrocapitate ligament	ligament triquétro-capital
+Joints100	Triquetrohamate ligament	triquetrohamate ligament	ligament triquétro-hamatal
+Joints100	Ulnar collateral ligament of wrist joint	ulnar collateral ligament of wrist joint	ligament collatéral ulnaire du carpe
+Joints100	Ulnar collateral ligament	ulnar collateral ligament	ligament collatéral ulnaire du coude
+Joints100	Ulnocapitate ligament	ulnocapitate ligament	ligament ulno-capital
+Joints100	Ulnolunate ligament	ulnolunate ligament	ligament ulno-lunaire
+Joints100	Ulnopisiform ligament	ulnopisiform ligament	ligament ulno-pisiforme
+Joints100	Ulnotriquetral ligament	ulnotriquetral ligament	ligament ulno-triquétral
+Joints100	Zona orbicularis	zona orbicularis	zone orbiculaire de la hanche
+LymphoidOrgans100	(Anterior tibial node)	anterior tibial node	nœud lymphatique tibial antérieur
+LymphoidOrgans100	(Fibular node)	fibular node	nœud lymphatique fibulaire
+LymphoidOrgans100	(Intermediate deep inguinal node)	intermediate deep inguinal node	nœud lymphatique inguinal profond intermédiaire
+LymphoidOrgans100	(Intermediate lacunar node)	intermediate lacunar node	nœud lymphatique lacunaire intermédiaire
+LymphoidOrgans100	(Lateral lacunar node)	lateral lacunar node	nœud lymphatique lacunaire latéral
+LymphoidOrgans100	(Medial lacunar node)	medial lacunar node	nœud lymphatique lacunaire médial
+LymphoidOrgans100	(Posterior tibial node)	posterior tibial node	nœud lymphatique tibial postérieur
+LymphoidOrgans100	(Proximal deep inguinal node)	proximal deep inguinal node	nœud lymphatique inguinal profond proximal
+LymphoidOrgans100	(Retropyloric nodes)	retropyloric nodes	nœuds lymphatiques rétropyloriques
+LymphoidOrgans100	(Subpyloric nodes)	subpyloric nodes	nœuds lymphatiques subpyloriques
+LymphoidOrgans100	(Suprapyloric node)	suprapyloric node	nœud lymphatique suprapylorique
+LymphoidOrgans100	Anterior axillary nodes	anterior axillary nodes	nœuds lymphatiques axillaires antérieurs
+LymphoidOrgans100	Anterior inferior jugular nodes	anterior inferior jugular nodes	nœuds lymphatiques jugulaires antéro-inférieurs
+LymphoidOrgans100	Apical axillary nodes	apical axillary nodes	nœuds lymphatiques axillaires apicaux
+LymphoidOrgans100	Appendicular nodes	appendicular nodes	nœuds lymphatiques appendiculaires
+LymphoidOrgans100	Brachial nodes	brachial nodes	nœuds lymphatiques brachiaux
+LymphoidOrgans100	Brachiocephalic nodes	brachiocephalic nodes	nœuds lymphatiques brachiocéphaliques
+LymphoidOrgans100	Bucinator node	bucinator node	nœud lymphatique buccinateur
+LymphoidOrgans100	Central axillary nodes	central axillary nodes	nœuds lymphatiques axillaires centraux
+LymphoidOrgans100	Central superior mesenteric nodes	central superior mesenteric nodes	nœuds lymphatiques mésentériques supérieurs centraux
+LymphoidOrgans100	Coeliac nodes	coeliac nodes	nœuds lymphatiques cœliaques
+LymphoidOrgans100	Cubital nodes	cubital nodes	nœuds lymphatiques cubitaux
+LymphoidOrgans100	Cystic node	cystic node	nœud lymphatique cystique
+LymphoidOrgans100	Deep popliteal nodes	deep popliteal nodes	nœuds lymphatiques poplités profonds
+LymphoidOrgans100	Ileocolic nodes	ileocolic nodes	nœuds lymphatiques iléocoliques
+LymphoidOrgans100	Inferior deep lateral cervical nodes	inferior deep lateral cervical nodes	nœuds lymphatiques cervicaux latéraux profonds inférieurs
+LymphoidOrgans100	Inferior diaphragmatic nodes	inferior diaphragmatic nodes	nœuds lymphatiques diaphragmatiques inférieurs
+LymphoidOrgans100	Inferior epigastric nodes	inferior epigastric nodes	nœuds lymphatiques épigastriques inférieurs
+LymphoidOrgans100	Inferior gluteal nodes	inferior gluteal nodes	nœuds lymphatiques glutéaux inférieurs
+LymphoidOrgans100	Inferior pancreatic nodes	inferior pancreatic nodes	nœuds lymphatiques pancréatiques inférieurs
+LymphoidOrgans100	Inferior superficial inguinal nodes	inferior superficial inguinal nodes	nœuds lymphatiques inguinaux superficiels inférieurs
+LymphoidOrgans100	Inferior tracheobronchial nodes	inferior tracheobronchial nodes	nœuds lymphatiques trachéobronchiques inférieurs
+LymphoidOrgans100	Infra-auricular nodes	infra-auricular nodes	nœuds lymphatiques infra-auriculaires
+LymphoidOrgans100	Infraclavicular nodes	infraclavicular nodes	nœuds lymphatiques infraclaviculaires
+LymphoidOrgans100	Intercostal nodes	intercostal nodes	nœuds lymphatiques intercostaux
+LymphoidOrgans100	Intermediate common iliac nodes	intermediate common iliac nodes	nœuds lymphatiques iliaques communs intermédiaires
+LymphoidOrgans100	Intermediate external iliac nodes	intermediate external iliac nodes	nœuds lymphatiques iliaques externes intermédiaires
+LymphoidOrgans100	Intermediate lumbar nodes	intermediate lumbar nodes	nœuds lymphatiques lombaires intermédiaires
+LymphoidOrgans100	Interpectoral nodes	interpectoral nodes	nœuds lymphatiques interpectoraux
+LymphoidOrgans100	Intraglandular parotid nodes	intraglandular parotid nodes	nœuds lymphatiques parotidiens intraglandulaires
+LymphoidOrgans100	Intrapulmonary nodes	intrapulmonary nodes	nœuds lymphatiques intrapulmonaires
+LymphoidOrgans100	Jugulodigastric node	jugulodigastric node	nœud lymphatique jugulodigastrique
+LymphoidOrgans100	Juxta-intestinal mesenteric nodes	juxta-intestinal mesenteric nodes	nœuds lymphatiques mésentériques juxta-intestinaux
+LymphoidOrgans100	Juxta-oesophageal nodes	juxta-oesophageal nodes	nœuds lymphatiques juxta-œsophagiens
+LymphoidOrgans100	Lateral aortic nodes	lateral aortic nodes	nœuds lymphatiques aortiques latéraux
+LymphoidOrgans100	Lateral axillary nodes	lateral axillary nodes	nœuds lymphatiques axillaires latéraux
+LymphoidOrgans100	Lateral caval nodes	lateral caval nodes	nœuds lymphatiques caves latéraux
+LymphoidOrgans100	Lateral common iliac nodes	lateral common iliac nodes	nœuds lymphatiques iliaques communs latéraux
+LymphoidOrgans100	Lateral pericardial nodes	lateral pericardial nodes	nœuds lymphatiques péricardiques latéraux
+LymphoidOrgans100	Lateral sacral nodes	lateral sacral nodes	nœuds lymphatiques sacraux latéraux
+LymphoidOrgans100	Lateral superior jugular node	lateral superior jugular node	nœud lymphatique jugulaire latérosupérieur
+LymphoidOrgans100	Lateral vesical nodes	lateral vesical nodes	nœuds lymphatiques vésicaux latéraux
+LymphoidOrgans100	Left colic nodes	left colic nodes	nœuds lymphatiques coliques gauches
+LymphoidOrgans100	Mandibular node	mandibular node	nœud lymphatique mandibulaire
+LymphoidOrgans100	Mastoid nodes	mastoid nodes	nœuds lymphatiques mastoïdiens
+LymphoidOrgans100	Medial common iliac nodes	medial common iliac nodes	nœuds lymphatiques iliaques communs médiaux
+LymphoidOrgans100	Medial external iliac nodes	medial external iliac nodes	nœuds lymphatiques iliaques externes médiaux
+LymphoidOrgans100	Median sacral nodes	median sacral nodes	nœuds lymphatiques sacraux médians
+LymphoidOrgans100	Middle colic nodes	middle colic nodes	nœuds lymphatiques coliques moyens
+LymphoidOrgans100	Nasolabial node	nasolabial node	nœud lymphatique nasolabial
+LymphoidOrgans100	Node of arch of azygos vein	node of arch of azygos vein	nœud lymphatique de l'arc de la veine azygos
+LymphoidOrgans100	Node of ligamentum arteriosum	node of ligamentum arteriosum	nœud lymphatique du ligament artériel
+LymphoidOrgans100	Obturator nodes	obturator nodes	nœuds lymphatiques obturateurs
+LymphoidOrgans100	Occipital nodes	occipital nodes	nœuds lymphatiques occipitaux
+LymphoidOrgans100	Palatine tonsil	palatine tonsil	tonsille palatine
+LymphoidOrgans100	Paracolic superior mesenteric nodes	paracolic superior mesenteric nodes	nœuds lymphatiques paracoliques
+LymphoidOrgans100	Pararectal nodes	pararectal nodes	nœuds lymphatiques pararectaux
+LymphoidOrgans100	Parasternal nodes	parasternal nodes	nœuds lymphatiques parasternaux
+LymphoidOrgans100	Paratracheal cervical nodes	paratracheal cervical nodes	nœuds lymphatiques cervicaux paratrachéaux
+LymphoidOrgans100	Paratracheal thoracic nodes	paratracheal thoracic nodes	nœuds lymphatiques thoraciques paratrachéaux
+LymphoidOrgans100	Posterior axillary nodes	posterior axillary nodes	nœuds lymphatiques axillaires postérieurs
+LymphoidOrgans100	Postvesical nodes	postvesical nodes	nœuds lymphatiques rétrovésicaux
+LymphoidOrgans100	Pre-aortic nodes	pre-aortic nodes	nœuds lymphatiques pré-aortiques
+LymphoidOrgans100	Pre-auricular nodes	pre-auricular nodes	nœuds lymphatiques pré-auriculaires
+LymphoidOrgans100	Precaecal nodes	precaecal nodes	nœuds lymphatiques précæcaux
+LymphoidOrgans100	Precaval nodes	precaval nodes	nœuds lymphatiques précaves
+LymphoidOrgans100	Prepericardial nodes	prepericardial nodes	nœuds lymphatiques prépéricardiques
+LymphoidOrgans100	Pretracheal nodes	pretracheal nodes	nœuds lymphatiques prétrachéaux
+LymphoidOrgans100	Prevertebral nodes	prevertebral nodes	nœuds lymphatiques prévertébraux
+LymphoidOrgans100	Prevesical nodes	prevesical nodes	nœuds lymphatiques prévésicaux
+LymphoidOrgans100	Retro-aortic nodes	retro-aortic nodes	nœuds lymphatiques rétro-aortiques
+LymphoidOrgans100	Retrocaecal nodes	retrocaecal nodes	nœuds lymphatiques rétrocæcaux
+LymphoidOrgans100	Retrocaval nodes	retrocaval nodes	nœuds lymphatiques rétrocaves
+LymphoidOrgans100	Retropharyngeal nodes	retropharyngeal nodes	nœuds lymphatiques rétropharyngiens
+LymphoidOrgans100	Right colic nodes	right colic nodes	nœuds lymphatiques coliques droits
+LymphoidOrgans100	Right gastric nodes	right gastric nodes	nœuds lymphatiques gastriques droits
+LymphoidOrgans100	Right gastro-omental nodes	right gastro-omental nodes	nœuds lymphatiques gastro-omentaux droits
+LymphoidOrgans100	Sigmoid nodes	sigmoid nodes	nœuds lymphatiques sigmoïdiens
+LymphoidOrgans100	Splenic nodes	splenic nodes	nœuds lymphatiques spléniques
+LymphoidOrgans100	Subaortic nodes	subaortic nodes	nœuds lymphatiques subaortiques
+LymphoidOrgans100	Submandibular nodes	submandibular nodes	nœuds lymphatiques submandibulaires
+LymphoidOrgans100	Submental nodes	submental nodes	nœuds lymphatiques submentaux
+LymphoidOrgans100	Superficial anterior cervical nodes	superficial anterior cervical nodes	nœuds lymphatiques cervicaux antérieurs superficiels
+LymphoidOrgans100	Superficial lateral cervical nodes	superficial lateral cervical nodes	nœuds lymphatiques cervicaux latéraux superficiels
+LymphoidOrgans100	Superficial parotid nodes	superficial parotid nodes	nœuds lymphatiques parotidiens superficiels
+LymphoidOrgans100	Superficial popliteal nodes	superficial popliteal nodes	nœuds lymphatiques poplités superficiels
+LymphoidOrgans100	Superior diaphragmatic nodes	superior diaphragmatic nodes	nœuds lymphatiques diaphragmatiques supérieurs
+LymphoidOrgans100	Superior gluteal nodes	superior gluteal nodes	nœuds lymphatiques glutéaux supérieurs
+LymphoidOrgans100	Superior pancreatic nodes	superior pancreatic nodes	nœuds lymphatiques pancréatiques supérieurs
+LymphoidOrgans100	Superior pancreaticoduodenal nodes	superior pancreaticoduodenal nodes	nœuds lymphatiques pancréaticoduodénaux supérieurs
+LymphoidOrgans100	Superior tracheobronchial nodes	superior tracheobronchial nodes	nœuds lymphatiques trachéobronchiques supérieurs
+LymphoidOrgans100	Superolateral superficial inguinal nodes	superolateral superficial inguinal nodes	nœuds lymphatiques inguinaux superficiels supérolatéraux
+LymphoidOrgans100	Superomedial superficial inguinal nodes	superomedial superficial inguinal nodes	nœuds lymphatiques inguinaux superficiels supéromédiaux
+LymphoidOrgans100	Supraclavicular nodes	supraclavicular nodes	nœuds lymphatiques supraclaviculaires
+LymphoidOrgans100	Supratrochlear nodes	supratrochlear nodes	nœuds lymphatiques supratrochléaires
+LymphoidOrgans100	Thyroid nodes	thyroid nodes	nœuds lymphatiques thyroïdiens
+MuscularSystem100	(Iliopectineal bursa)	iliopectineal bursa	bourse iliopectinée
+MuscularSystem100	Anserine bursa	anserine bursa	bourse ansérine
+MuscularSystem100	Ary-epiglottic part of oblique arytenoid muscle	ary-epiglottic part of oblique arytenoid muscle	partie ary-épiglottique du muscle aryténoïdien oblique
+MuscularSystem100	Bicipitoradial bursa	bicipitoradial bursa	bourse bicipitoradiale
+MuscularSystem100	Bursa of piriformis muscle	bursa of piriformis muscle	bourse du muscle piriforme
+MuscularSystem100	Common flexor tendon sheath	common flexor tendon sheath	gaine tendineuse commune des fléchisseurs
+MuscularSystem100	Common tendinous ring	common tendinous ring	anneau tendineux commun
+MuscularSystem100	Common tendon sheath of fibularis muscles	common tendon sheath of fibularis muscles	gaine tendineuse commune des muscles fibulaires
+MuscularSystem100	Coracobrachial bursa	coracobrachial bursa	bourse du muscle coracobrachial
+MuscularSystem100	Deep infrapatellar bursa	deep infrapatellar bursa	bourse infrapatellaire profonde
+MuscularSystem100	Extensor retinaculum of wrist	extensor retinaculum of wrist	rétinaculum des extenseurs du poignet
+MuscularSystem100	External part of thyro-arytenoid muscle	external part of thyro-arytenoid muscle	partie externe du muscle thyro-aryténoïdien
+MuscularSystem100	Flexor retinaculum of ankle	flexor retinaculum of ankle	rétinaculum des fléchisseurs de la cheville
+MuscularSystem100	Flexor retinaculum of wrist	flexor retinaculum of wrist	rétinaculum des fléchisseurs du poignet
+MuscularSystem100	Genioglossus muscle	genioglossus muscle	muscle génioglosse
+MuscularSystem100	Hyoglossus muscle	hyoglossus muscle	muscle hyoglosse
+MuscularSystem100	Iliopectineal arch	iliopectineal arch	arcade iliopectinée
+MuscularSystem100	Inferior extensor retinaculum of ankle	inferior extensor retinaculum of ankle	rétinaculum inférieur des extenseurs de la cheville
+MuscularSystem100	Inferior fibular retinaculum	inferior fibular retinaculum	rétinaculum inférieur des fibulaires
+MuscularSystem100	Inferior oblique muscle	inferior oblique muscle	muscle oblique inférieur de l'œil
+MuscularSystem100	Inferior pharyngeal constrictor	inferior pharyngeal constrictor	constricteur inférieur du pharynx
+MuscularSystem100	Inferior rectus muscle	inferior rectus muscle	muscle droit inférieur de l'œil
+MuscularSystem100	Inferior subtendinous bursa of biceps femoris muscle	inferior subtendinous bursa of biceps femoris muscle	bourse subtendineuse inférieure du muscle biceps fémoral
+MuscularSystem100	Intermuscular gluteal bursae	intermuscular gluteal bursae	bourses glutéales intermusculaires
+MuscularSystem100	Intertubercular tendon sheath	intertubercular tendon sheath	gaine tendineuse intertuberculaire
+MuscularSystem100	Lateral crico-arytenoid muscle	lateral crico-arytenoid muscle	muscle crico-aryténoïdien latéral
+MuscularSystem100	Lateral patellar retinaculum	lateral patellar retinaculum	rétinaculum patellaire latéral
+MuscularSystem100	Lateral rectus muscle	lateral rectus muscle	muscle droit latéral de l'œil
+MuscularSystem100	Lateral subtendinous bursa of gastrocnemius muscle	lateral subtendinous bursa of gastrocnemius muscle	bourse subtendineuse latérale du muscle gastrocnémien
+MuscularSystem100	Levator palpebrae superioris	levator palpebrae superioris	muscle élévateur de la paupière supérieure
+MuscularSystem100	Medial patellar retinaculum	medial patellar retinaculum	rétinaculum patellaire médial
+MuscularSystem100	Medial rectus muscle	medial rectus muscle	muscle droit médial de l'œil
+MuscularSystem100	Medial subtendinous bursa of gastrocnemius muscle	medial subtendinous bursa of gastrocnemius muscle	bourse subtendineuse médiale du muscle gastrocnémien
+MuscularSystem100	Middle pharyngeal constrictor	middle pharyngeal constrictor	constricteur moyen du pharynx
+MuscularSystem100	Oblique part of cricothyroid muscle	oblique part of cricothyroid muscle	partie oblique du muscle cricothyroïdien
+MuscularSystem100	Palatopharyngeus muscle	palatopharyngeus muscle	muscle palatopharyngien
+MuscularSystem100	Palmar aponeurosis	palmar aponeurosis	aponévrose palmaire
+MuscularSystem100	Plantar aponeurosis	plantar aponeurosis	aponévrose plantaire
+MuscularSystem100	Plantar tendon sheath of fibularis longus muscle	plantar tendon sheath of fibularis longus muscle	gaine tendineuse plantaire du muscle long fibulaire
+MuscularSystem100	Posterior crico-arytenoid muscle	posterior crico-arytenoid muscle	muscle crico-aryténoïdien postérieur
+MuscularSystem100	Sciatic bursa of gluteus maximus muscle	sciatic bursa of gluteus maximus muscle	bourse ischiatique du muscle grand fessier
+MuscularSystem100	Sciatic bursa of obturator internus	sciatic bursa of obturator internus	bourse ischiatique de l'obturateur interne
+MuscularSystem100	Semimembranosus bursa	semimembranosus bursa	bourse du muscle semimembraneux
+MuscularSystem100	Straight part of cricothyroid muscle	straight part of cricothyroid muscle	partie droite du muscle cricothyroïdien
+MuscularSystem100	Stylopharyngeus muscle	stylopharyngeus muscle	muscle stylopharyngien
+MuscularSystem100	Subacromial bursa	subacromial bursa	bourse subacromiale
+MuscularSystem100	Subcutaneous acromial bursa	subcutaneous acromial bursa	bourse sous-cutanée acromiale
+MuscularSystem100	Subcutaneous bursa of lateral malleolus	subcutaneous bursa of lateral malleolus	bourse sous-cutanée de la malléole latérale
+MuscularSystem100	Subcutaneous bursa of medial malleolus	subcutaneous bursa of medial malleolus	bourse sous-cutanée de la malléole médiale
+MuscularSystem100	Subcutaneous bursa of tuberosity of tibia	subcutaneous bursa of tuberosity of tibia	bourse sous-cutanée de la tubérosité tibiale
+MuscularSystem100	Subcutaneous calcaneal bursa	subcutaneous calcaneal bursa	bourse sous-cutanée calcanéenne
+MuscularSystem100	Subcutaneous infrapatellar bursa	subcutaneous infrapatellar bursa	bourse sous-cutanée infrapatellaire
+MuscularSystem100	Subcutaneous prepatellar bursa	subcutaneous prepatellar bursa	bourse prépatellaire sous-cutanée
+MuscularSystem100	Subcutaneous trochanteric bursa	subcutaneous trochanteric bursa	bourse trochantérique sous-cutanée
+MuscularSystem100	Subdeltoid bursa	subdeltoid bursa	bourse subdeltoïdienne
+MuscularSystem100	Subfacial prepatellar bursa	subfacial prepatellar bursa	bourse prépatellaire subfasciale
+MuscularSystem100	Subtendinous bursa of iliacus muscle	subtendinous bursa of iliacus muscle	bourse subtendineuse du muscle iliaque
+MuscularSystem100	Subtendinous bursa of infraspinatus muscle	subtendinous bursa of infraspinatus muscle	bourse subtendineuse du muscle infra-épineux
+MuscularSystem100	Subtendinous bursa of obturator internus	subtendinous bursa of obturator internus	bourse subtendineuse de l'obturateur interne
+MuscularSystem100	Subtendinous bursa of sartorius muscle	subtendinous bursa of sartorius muscle	bourse subtendineuse du muscle sartorius
+MuscularSystem100	Subtendinous bursa of teres major muscle	subtendinous bursa of teres major muscle	bourse subtendineuse du muscle grand rond
+MuscularSystem100	Subtendinous bursa of tibialis anterior	subtendinous bursa of tibialis anterior	bourse subtendineuse du muscle tibial antérieur
+MuscularSystem100	Subtendinous bursa of trapezius muscle	subtendinous bursa of trapezius muscle	bourse subtendineuse du muscle trapèze
+MuscularSystem100	Subtendinous bursa of triceps brachii muscle	subtendinous bursa of triceps brachii muscle	bourse subtendineuse du muscle triceps brachial
+MuscularSystem100	Subtendinous calcaneal bursa	subtendinous calcaneal bursa	bourse subtendineuse calcanéenne
+MuscularSystem100	Subtendinous prepatellar bursa	subtendinous prepatellar bursa	bourse subtendineuse prépatellaire
+MuscularSystem100	Superficial transverse metacarpal ligament	superficial transverse metacarpal ligament	ligament métacarpien transverse superficiel
+MuscularSystem100	Superficial transverse metatarsal ligament	superficial transverse metatarsal ligament	ligament métatarsien transverse superficiel
+MuscularSystem100	Superior bursa of biceps femoris muscle	superior bursa of biceps femoris muscle	bourse supérieure du muscle biceps fémoral
+MuscularSystem100	Superior extensor retinaculum of ankle	superior extensor retinaculum of ankle	rétinaculum supérieur des extenseurs de la cheville
+MuscularSystem100	Superior fibular retinaculum	superior fibular retinaculum	rétinaculum supérieur des fibulaires
+MuscularSystem100	Superior oblique muscle	superior oblique muscle	muscle oblique supérieur de l'œil
+MuscularSystem100	Superior pharyngeal constrictor	superior pharyngeal constrictor	constricteur supérieur du pharynx
+MuscularSystem100	Superior rectus muscle	superior rectus muscle	muscle droit supérieur de l'œil
+MuscularSystem100	Suprapatellar bursa	suprapatellar bursa	bourse suprapatellaire
+MuscularSystem100	Tendon sheath - abd. pollicis longus - ext. pollicis brevis	tendon sheath - abd. pollicis longus - ext. pollicis brevis	gaine tendineuse du long abducteur et du court extenseur du pouce
+MuscularSystem100	Tendon sheath of extensor carpi ulnaris	tendon sheath of extensor carpi ulnaris	gaine tendineuse de l'extenseur ulnaire du carpe
+MuscularSystem100	Tendon sheath of extensor digiti minimi manus	tendon sheath of extensor digiti minimi manus	gaine tendineuse de l'extenseur du petit doigt
+MuscularSystem100	Tendon sheath of extensor digitorum and extensor indicis	tendon sheath of extensor digitorum and extensor indicis	gaine tendineuse des extenseurs des doigts et de l'index
+MuscularSystem100	Tendon sheath of extensor digitorum longus	tendon sheath of extensor digitorum longus	gaine tendineuse du long extenseur des doigts
+MuscularSystem100	Tendon sheath of extensor hallucis longus	tendon sheath of extensor hallucis longus	gaine tendineuse du long extenseur du gros orteil
+MuscularSystem100	Tendon sheath of extensor pollicis longus	tendon sheath of extensor pollicis longus	gaine tendineuse du muscle long extenseur du pouce
+MuscularSystem100	Tendon sheath of extensors carpi radialis	tendon sheath of extensors carpi radialis	gaine tendineuse des extenseurs radiaux du carpe
+MuscularSystem100	Tendon sheath of flexor carpi radialis	tendon sheath of flexor carpi radialis	gaine tendineuse du fléchisseur radial du carpe
+MuscularSystem100	Tendon sheath of flexor digitorum longus	tendon sheath of flexor digitorum longus	gaine tendineuse du long fléchisseur des orteils
+MuscularSystem100	Tendon sheath of flexor hallucis longus	tendon sheath of flexor hallucis longus	gaine tendineuse du long fléchisseur du gros orteil
+MuscularSystem100	Tendon sheath of flexor pollicis longus	tendon sheath of flexor pollicis longus	gaine tendineuse du long fléchisseur du pouce
+MuscularSystem100	Tendon sheath of tibialis anterior	tendon sheath of tibialis anterior	gaine tendineuse du muscle tibial antérieur
+MuscularSystem100	Tendon sheath of tibialis posterior muscle	tendon sheath of tibialis posterior muscle	gaine tendineuse du muscle tibial postérieur
+MuscularSystem100	Thyro-epiglottic part of thyro-arytenoid muscle	thyro-epiglottic part of thyro-arytenoid muscle	partie thyro-épiglottique du muscle thyro-aryténoïdien
+MuscularSystem100	Transverse arytenoid muscle	transverse arytenoid muscle	muscle aryténoïdien transverse
+MuscularSystem100	Trochanteric bursa of gluteus maximus muscle	trochanteric bursa of gluteus maximus muscle	bourse trochantérique du muscle grand fessier
+MuscularSystem100	Trochanteric bursa of gluteus medius muscle	trochanteric bursa of gluteus medius muscle	bourse trochantérique du muscle moyen fessier
+MuscularSystem100	Trochanteric bursa of gluteus minimus muscle	trochanteric bursa of gluteus minimus muscle	bourse trochantérique du muscle petit fessier
+VisceralSystem100	(Accessory parotid gland)	accessory parotid gland	glande parotide accessoire
+VisceralSystem100	Bile duct	bile duct	conduit cholédoque
+VisceralSystem100	Ejaculatory duct	ejaculatory duct	conduit éjaculateur
+VisceralSystem100	Epiglottis	epiglottis	epiglotte
+VisceralSystem100	Inferior parathyroid gland	inferior parathyroid gland	glande parathyroïde inférieure
+VisceralSystem100	Laryngopharynx	laryngopharynx	laryngopharynx
+VisceralSystem100	Mucosa of nasal cavity	mucosa of nasal cavity	muqueuse de la cavité nasale
+VisceralSystem100	Nasopharynx	nasopharynx	nasopharynx
+VisceralSystem100	Oropharynx	oropharynx	oropharynx
+VisceralSystem100	Parotid duct	parotid duct	conduit parotidien
+VisceralSystem100	Parotid gland	parotid gland	glande parotide
+VisceralSystem100	Soft palate	soft palate	palais mou (voile du palais)
+VisceralSystem100	Sublingual gland	sublingual gland	glande sublinguale
+VisceralSystem100	Submandibular duct	submandibular duct	conduit submandibulaire
+VisceralSystem100	Submandibular gland	submandibular gland	glande submandibulaire
+VisceralSystem100	Superior parathyroid gland	superior parathyroid gland	glande parathyroïde supérieure
+VisceralSystem100	Thyroid gland	thyroid gland	glande thyroïde
+VisceralSystem100	Tongue	tongue	langue
+VisceralSystem100	Uvula of palate	uvula of palate	uvule palatine (luette)
+SkeletalSystem100	Arytenoid cartilage	arytenoid cartilage	cartilage aryténoïde
+SkeletalSystem100	Corniculate cartilage	corniculate cartilage	cartilage corniculé
+SkeletalSystem100	Cricoid cartilage	cricoid cartilage	cartilage cricoïde

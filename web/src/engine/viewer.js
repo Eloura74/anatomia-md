@@ -18,14 +18,15 @@ import { createPyramid, createAnaglyph } from './projection.js';
 import { isSoftware, rendererName } from './gpu.js';
 import { Still } from './still.js';
 import { Tracer } from './tracer.js';
+import { wave } from './effects.js';
 import { Caps } from './caps.js';
 import { addLevels, thin } from './lod.js';
 import { lumenBackdrop, lumenMaterial, skinVeil } from './lumen.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-// Rayons X : opacite relative de chaque systeme (peau, muscles, os, arteres, veines, nerfs, organes, autre).
-const XRAY_WEIGHT = [0.8, 0.9, 5.5, 3, 3, 2, 1.8, 1];
+// Rayons X : opacite relative de chaque systeme (peau, muscles, os, arteres, veines, nerfs, organes, autre, articulations, lymphatique).
+const XRAY_WEIGHT = [0.8, 0.9, 5.5, 3, 3, 2, 1.8, 1, 1.2, 1.6];
 // Couleurs de l'image exportee quand le rendu n'est pas classique.
 const NIGHT = { stops: ['#071f36', '#031020', '#01060e'], credit: 'rgba(190,232,255,0.75)', light: false };
 
@@ -269,6 +270,7 @@ export class Viewer {
       const geometry = decodePart(part.mesh, bytes);
       const mesh = new THREE.Mesh(geometry, this.material(part, principalAxis(geometry.attributes.position.array)));
       mesh.userData.index = index;
+      if (part.mesh.thin) mesh.material.userData.uniforms.uThin.value.set(part.mesh.thin, part.cat === 17 ? 1.5 : 0.7);
       mesh.visible = false; // affiche par apply() : rien ne clignote pendant le chargement
       const item = {
         index, mesh, solid: mesh.material, offset: new THREE.Vector3(), goal: new THREE.Vector3(),
@@ -661,6 +663,7 @@ export class Viewer {
   draw(sharp) {
     if (this.flat) return this.flat.render(this.projection === 'pyramid' ? [this.floor, this.projector].filter(o => o?.visible) : []);
     tissue.uInk.value = this.style === 'gravure' ? 1 : 0;
+    wave.uPixel.value = 2 / (this.camera.projectionMatrix.elements[5] * (this.canvas.clientHeight || 800));
     // Zone de la lentille (sa taille en pixels) : un dessin direct, sans passe d'ecran entier.
     if (this.lensing) {
       tissue.uInkScale.value = Math.max(1, this.ratio * 0.9);

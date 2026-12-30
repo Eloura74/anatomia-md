@@ -17,7 +17,7 @@ import { mistakes, progress } from './progress.js';
 
 const KEY = 'anatomia.seances', KEPT = 400;
 const layerOf = c => app.meta.parts[c.els[0]].layer;
-const askable = c => c.fr && c.els.length <= 2 && layerOf(c) > 0 && layerOf(c) < 7 && (muscleFor(c) || anatomyCard(c.en) || cardFor(c)?.of === null);
+const askable = c => c.fr && c.els.length <= 2 && layerOf(c) > 0 && layerOf(c) !== 7 && (muscleFor(c) || anatomyCard(c.en) || cardFor(c)?.of === null);
 const item = c => ({ name: label(c), ids: c.set, group: layerOf(c), concept: c, seance: true });
 let running = null;
 

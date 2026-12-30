@@ -14,6 +14,7 @@ export const SHOWS = {
   organes: { label: 'Organes', layers: [3, 4, 5, 6] },
   vaisseaux: { label: 'Vaisseaux', layers: [2, 3, 4] },
   nerfs: { label: 'Encéphale et nerfs', layers: [5] },
+  articulations: { label: 'Articulations', layers: [2, 8] },
 };
 const lens = { on: false, show: 'os', zoom: 1, size: 260, x: 0, y: 0 };
 export const lensOn = () => lens.on;

@@ -7,8 +7,8 @@ const male = load('atlas'), title = (l, en) => male.levels[l].cards[male.levels[
 const PRIVATE = /penis|testis|scrotum|epididymis|deferent duct|seminal vesicle|prostate|urethra|pubic|^skin$|eyebrows|head hairs/;
 
 test('chaque pièce masculine a une explication, au collège comme en primaire (hors pièces non chargées)', () => {
-  assert.deepEqual(male.parts.filter(p => male.levels.college.index[p.en] === undefined).map(p => p.en), []);
-  assert.deepEqual(male.parts.filter(p => !PRIVATE.test(p.en) && !/iliotibial|intermediate tendon/.test(p.en) && male.levels.primaire.index[p.en] === undefined).map(p => p.en), []);
+  assert.deepEqual(male.parts.filter(p => !p.x && male.levels.college.index[p.en] === undefined).map(p => p.en), []);
+  assert.deepEqual(male.parts.filter(p => !p.x && !PRIVATE.test(p.en) && !/iliotibial|intermediate tendon/.test(p.en) && male.levels.primaire.index[p.en] === undefined).map(p => p.en), []);
 });
 test('la bonne explication sur les cas pièges', () => {
   assert.equal(title('primaire', 'anterior papillary muscle of right ventricle'), 'Le cœur');

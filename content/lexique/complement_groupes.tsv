@@ -1,0 +1,48 @@
+;Ensembles formes avec les pieces ajoutees au corps masculin. Expression appliquee au nom anglais sans le cote.
+;S = un ensemble par cote en plus de l'ensemble complet, - = ensemble complet seulement
+;nom anglais	nom francais	couche	S ou -	expression
+cranial nerves	nerfs crâniens	5	S	^(olfactory|oculomotor|trochlear|trigeminal|abducens|facial|vestibulocochlear|glossopharyngeal|vagus|accessory|hypoglossal|ophthalmic|maxillary|buccal|lingual|inferior alveolar|mental) nerve$|(division of mandibular|root of trigeminal|branch of maxillary) nerve$|^nerve to mylohyoid muscle$
+trigeminal nerve and branches	nerf trijumeau et ses branches	5	S	^(trigeminal|ophthalmic|maxillary|buccal|lingual|inferior alveolar|mental) nerve$|(division of mandibular|root of trigeminal|branch of maxillary) nerve$|^nerve to mylohyoid muscle$
+brachial plexus	plexus brachial	5	S	brachial plexus$
+nerves of upper limb	nerfs du membre supérieur	5	S	brachial plexus$|(median|ulnar|radial|axillary|musculocutaneous|suprascapular|subscapular|thoracodorsal|pectoral|long thoracic|subclavian|dorsal scapular) nerve$|(ante)?brachial cutaneous nerve$|interosseous nerve of forearm$
+sciatic nerve and branches	nerf sciatique et ses branches	5	S	^(sciatic|tibial|sural|medial sural cutaneous) nerve$|fibular nerve$|plantar nerve$|dorsal cutaneous nerve of foot$
+nerves of lower limb	nerfs du membre inférieur	5	S	^(sciatic|tibial|sural|medial sural cutaneous|superior gluteal|lateral femoral cutaneous) nerve$|fibular nerve$|plantar nerve$|dorsal cutaneous nerve of foot$|(femoral|saphenous|obturator|posterior femoral cutaneous) nerve$|^nerve to (piriformis|quadratus)
+lumbar plexus branches	branches du plexus lombaire	5	S	^(iliohypogastric|ilio-inguinal|genitofemoral|femoral|lateral femoral cutaneous|obturator|saphenous) nerve$|branch(es)? of (genitofemoral|femoral|obturator|saphenous) nerve$
+sympathetic nervous system	système nerveux sympathique	5	S	sympathetic
+spinal nerve roots	racines des nerfs spinaux	5	S	root of spinal nerve$|^spinal ganglion$
+dural folds	replis de la dure-mère crânienne	5	-	^falx cerebri$|^tentorium cerebelli$
+arteries of brain	artères de l'encéphale	3	S	cerebral artery|cerebellar artery|communicating artery$|^basilar artery$|^vertebral artery$|^internal carotid artery$|basilar artery$|callosomarginal|pericallosal|choroidal|striate branch|frontobasal|^(lateral|medial) occipital artery$|parieto-occipital|postcentral|prefrontal|central sulcus|precentral sulcus|angular gyrus|^(anterior|posterior) temporal branch$|temporo-occipital|posterior parietal artery|^anterior spinal artery$
+arterial circle of brain	cercle artériel du cerveau (polygone de Willis)	3	-	^anterior cerebral artery$|^posterior cerebral artery$|communicating artery$|^internal carotid artery$
+dural venous sinuses	sinus veineux de la dure-mère	4	S	(sagittal|straight|transverse|sigmoid|occipital|cavernous|petrosal|intercavernous) sinus$|basilar venous plexus
+arteries of head and neck	artères de la tête et du cou	3	S	^(external carotid|facial|angular|maxillary|occipital|superficial temporal|transverse facial|ascending pharyngeal|submental|buccal|middle meningeal|infra-orbital|greater palatine|descending palatine|inferior alveolar|ophthalmic|supra-orbital|supratrochlear|lacrimal|inferior thyroid|transverse cervical|deep cervical) artery$|labial artery$|deep temporal artery$|ethmoidal artery$|sphenopalatine|alveolar artery$|temporal artery$|pterygoid canal|ciliary arter
+veins of head and neck	veines de la tête et du cou	4	S	jugular vein$|facial vein$|angular vein$|retromandibular vein$|^(lingual|occipital|submental|vertebral|posterior auricular|superior thyroid) vein$|labial vein|maxillary veins|superficial temporal veins|ophthalmic vein$
+arteries of upper limb	artères du membre supérieur	3	S	^(axillary|brachial|deep brachial|radial|ulnar|subscapular|thoracodorsal|suprascapular|thoraco-acromial|lateral thoracic|circumflex scapular) artery$|circumflex humeral artery$|interosseous artery$|collateral artery$|ulnar recurrent|palmar arch$|palmar (digital|metacarpal) arter|carpal (branch|anastomosis)|dorsal metacarpal arteries|dorsal digital arteries of hand|branches of thoraco-acromial
+veins of upper limb	veines du membre supérieur	4	S	^(axillary|basilic|cephalic|median cubital|median antebrachial|suprascapular|subscapular|thoracodorsal|circumflex scapular|lateral thoracic) vein$|^(brachial|radial|ulnar) veins$|circumflex humeral vein$|palmar arch$|palmar digital veins|of hand$
+arteries of lower limb	artères du membre inférieur	3	S	^(femoral|deep femoral|popliteal|anterior tibial|posterior tibial|fibular|dorsalis pedis|arcuate|lateral tarsal|deep plantar) artery$|genicular artery$|plantar artery$|^plantar arch$|circumflex femoral artery$|perforating femoral|patellar anastomosis|calcaneal branches|metatarsal arteries$|plantar digital arteries$|dorsal digital arteries of foot
+veins of lower limb	veines du membre inférieur	4	S	^(femoral|deep femoral|popliteal|great saphenous|small saphenous) vein$|tibial veins$|^(fibular|genicular|perforating) veins$|circumflex femoral veins$|plantar (digital|metatarsal) veins|lateral plantar veins|medial plantar veins|venous arch|of foot$|dorsal metatarsal veins
+hepatic portal system	système porte	4	-	^hepatic portal vein$|mesenteric vein$|splenic vein$|colic vein$|gastro-omental vein$|sigmoid veins
+azygos system	système azygos	4	-	azygos vein$|ascending lumbar vein$|superior intercostal vein$|subcostal vein$
+ligaments and capsule of shoulder	ligaments et capsule de l'épaule	8	S	glenohumeral|glenoid labrum|coracohumeral|coraco-acromial|acromioclavicular|conoid|trapezoid ligament$|transverse humeral|transverse scapular
+ligaments and capsule of elbow	ligaments et capsule du coude	8	S	elbow joint$|annular ligament of radius|^(radial|ulnar) collateral ligament$|quadrate ligament|oblique cord
+ligaments of wrist and hand	ligaments du poignet et de la main	8	S	carpal|triquetr|capit|hamate|lunate|pisiform|piso|scaph|trapezoidal|trapezoideo|metacarp|interphalangeal ligaments of hand|palmar interphalangeal|radiocarpal|radio-ulnar|wrist joint|interphalangeal joints$
+ligaments and capsule of hip	ligaments et capsule de la hanche	8	S	hip joint$|iliofemoral|ischiofemoral|pubofemoral|head of femur|acetabular|zona orbicularis|frenula
+ligaments of pelvis	ligaments du bassin	8	S	sacro-iliac|sacrospinous|sacrotuberous|iliolumbar ligament|obturator membrane|pubic (ligament|disc|symphysis)|interpubic
+ligaments of knee	ligaments, ménisques et capsule du genou	8	S	knee|cruciate|menisc|(fibular|tibial) collateral ligament$|popliteal ligament|popliteofibular|patellar retinaculum
+cruciate ligaments of knee	ligaments croisés du genou	8	S	cruciate ligament$
+menisci of knee	ménisques du genou	8	S	^(medial|lateral) meniscus$
+ligaments of ankle and foot	ligaments de la cheville et du pied	8	S	talo|calcaneo|cunei|cuneo|cuboid|metatars|tibionavicular|tibiocalcaneal|plantar interphalangeal|interphalangeal ligaments of foot|joints of foot|great toe|intersesamoid
+ligaments of vertebral column	ligaments de la colonne vertébrale	8	-	longitudinal ligament$|ligamenta flava|interspinous|supraspinous|nuchal|intertransverse
+synovial bursae	bourses synoviales	8	S	bursa
+tendon sheaths	gaines tendineuses	8	S	tendon sheath
+retinacula	rétinaculums	8	S	retinaculum
+lymph nodes	nœuds lymphatiques (ganglions)	9	-	\bnodes?\b
+lymph nodes of head and neck	nœuds lymphatiques de la tête et du cou	9	-	cervical nodes|jugular|jugulodigastric|submandibular nodes|submental nodes|parotid nodes|auricular nodes|mastoid nodes|occipital nodes|bucinator|mandibular node|nasolabial|retropharyngeal|thyroid nodes|pretracheal|supraclavicular
+axillary lymph nodes	nœuds lymphatiques axillaires	9	S	axillary nodes|interpectoral|infraclavicular
+inguinal lymph nodes	nœuds lymphatiques inguinaux	9	S	inguinal node|lacunar node
+extraocular muscles	muscles de l'œil	1	S	^(superior|inferior|medial|lateral) rectus muscle$|^(superior|inferior) oblique muscle$|levator palpebrae
+muscles of pharynx	muscles du pharynx	1	S	pharyngeal constrictor|stylopharyngeus|palatopharyngeus
+muscles of larynx	muscles du larynx	1	S	arytenoid muscle|cricothyroid muscle
+pharynx	pharynx	6	-	pharynx$
+salivary glands	glandes salivaires	6	S	parotid gland|submandibular gland|sublingual gland
+parathyroid glands	glandes parathyroïdes	6	-	parathyroid gland
+lacrimal apparatus	appareil lacrymal	6	S	lacrimal (gland|sac|canaliculus)|nasolacrimal duct

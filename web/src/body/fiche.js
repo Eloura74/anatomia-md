@@ -105,7 +105,7 @@ export function neighbours(concept, kept = 8) {
   if (!app.meta.near || concept.els.length > 40) return [];
   const own = new Set(concept.els), score = new Map();
   for (const i of concept.els) app.meta.near[i].forEach((j, rank) => {
-    if (!own.has(j)) score.set(j, (score.get(j) || 0) + 10 - rank);
+    if (!own.has(j) && !app.meta.parts[j].skip) score.set(j, (score.get(j) || 0) + 10 - rank);
   });
   const found = new Map();
   for (const [j] of [...score].sort((a, b) => b[1] - a[1])) {
@@ -117,7 +117,7 @@ export function neighbours(concept, kept = 8) {
 }
 
 const KINDS = [['élément de peau ou de poils', 'éléments de peau ou de poils'], ['muscle', 'muscles'], ['os, cartilage ou ligament', 'os, cartilages et ligaments'],
-  ['artère', 'artères'], ['veine', 'veines'], ['pièce du système nerveux', 'pièces du système nerveux'], ['pièce d’organe', 'pièces d’organes'], ['autre', 'autres']];
+  ['artère', 'artères'], ['veine', 'veines'], ['pièce du système nerveux', 'pièces du système nerveux'], ['pièce d’organe', 'pièces d’organes'], ['autre', 'autres'], ['ligament ou pièce d’articulation', 'ligaments et pièces d’articulation'], ['groupe de nœuds lymphatiques', 'groupes de nœuds lymphatiques']];
 
 // Ce que le modele range sous ce nom : un ensemble peut etre incomplet (le "genou" n'y compte que la patella).
 function content(concept) {

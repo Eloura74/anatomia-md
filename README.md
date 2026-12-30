@@ -1,6 +1,6 @@
 # Anatomia MD
 
-Atlas anatomique 3D en français : corps masculin (934 pièces), corps féminin composite, incomplet (1 007 pièces), 15 ensembles d'organes,
+Atlas anatomique 3D en français : corps masculin (2 458 pièces), corps féminin composite, incomplet (1 007 pièces), 15 ensembles d'organes,
 coupes, atlas de tranches nommées, sonde de profondeur, dissection, physiologie illustrée, fiches sur chaque structure (rédigées par une IA, non relues), repères mesurés et voisins, recherche dans le texte, fiches imprimables, exercices, cours, classe en direct, examens notés, réalité virtuelle et
 augmentée, rendu classique, holographique ou rayons X.
 
@@ -38,4 +38,4 @@ Node 22 ou plus. Aucune variable d'environnement n'est nécessaire (comptes et p
 - [État réel](docs/PROJECT_STATUS.md) · [Validation médicale](docs/MEDICAL_VALIDATION.md) ·
   [Licences](docs/ASSET_LICENSES.md) · [Performances](docs/PERFORMANCE_BENCHMARKS.md)
 
-Modèles : BodyParts3D (CC BY-SA 2.1 JP) et Human Reference Atlas (CC BY 4.0).
+Modèles : BodyParts3D (CC BY-SA 2.1 JP), Z-Anatomy (CC BY-SA 4.0) et Human Reference Atlas (CC BY 4.0).

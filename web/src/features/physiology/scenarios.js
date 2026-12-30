@@ -172,8 +172,9 @@ export const SCENARIOS = {
       frame: key === 'tete' ? any(organ, vessels) : organ, view }])),
     phases: Object.fromEntries(Object.entries(SUPPLY).map(([key, { organ, vessels }]) => [key, [[organ, { alpha: 0.35 }], ...lightVessels(vessels)]])),
   },
-  // Le modele masculin n'a ni langue, ni pharynx, ni epiglotte : seuls l'os hyoide, le larynx et leurs muscles bougent.
+  // Seuls l'os hyoide, le larynx et leurs muscles bougent ; la langue, le palais mou et le pharynx (complement) servent de reperes.
   deglutition: {
+    more: { ghost: /^(tongue|soft palate|uvula of palate|epiglottis)$|pharynx$/ },
     props: 'deglutition',
     show: part => (any(teeth, hyoid, thyroid, lifters, thyrohyoid, lowerers, esophagus, stomach, chewers)(part) ? 'solid' : mandible(part) || trachea(part) || part.layer === 2 ? 'ghost' : false),
     wave: { around: teeth, frequency: 80 },
@@ -199,11 +200,13 @@ export const SCENARIOS = {
     legend: [[css(HURT), 'muscle privé de sang'], [css([0.8, 0.55, 0.1]), 'plaque'], [css(RED), 'sang']],
     phases: {},
   },
+  // more : pieces du complement montrees telles quelles, sans effet ni mesure.
   avc: {
+    more: { solid: /cerebral artery|communicating artery$|^(left |right )?(internal carotid|vertebral) artery$|^basilar artery$/ },
     clinical: true,
     show: part => (brain(part) || (arm(part) && (part.layer === 2 || /deltoid/.test(part.en))) || reads(/common carotid/)(part) || /^right (scapula|clavicle)$/.test(part.en) ? 'solid' : part.layer === 2 ? 'ghost' : false),
     base: [[brain, { glow: [0, 0, 0, -0.45] }], [arm, { alpha: 0.7 }], [reads(/common carotid/), { flow: 1, alpha: 0.6, ...glow(RED, 0.7) }]],
-    legend: [[css(HURT), 'zone de pénombre'], [css([1, 0.1, 0.05]), 'cœur de la lésion'], [css([1, 0.82, 0.45]), 'trajet figuré : artère absente']],
+    legend: [[css(HURT), 'zone de pénombre'], [css([1, 0.1, 0.05]), 'cœur de la lésion'], [css([1, 0.82, 0.45]), 'trajet figuré du caillot']],
     phases: {},
   },
   fracture: {
@@ -235,6 +238,7 @@ export const SCENARIOS = {
     phases: {},
   },
   embolie: {
+    more: { solid: /(femoral|popliteal|saphenous) vein$|(tibial|fibular) veins$/ },
     clinical: true,
     show: part => (cat(9)(part) || cardiacWall(part) || lungs(part) || reads(/pulmonary/)(part) || en(/iliac vein$|^(inferior|superior) vena cava|^tricuspid valve$|^pulmonary valve$/)(part) ? 'solid' : part.layer === 2 ? 'ghost' : false),
     base: [[lungs, { alpha: 0.28 }], [part => cat(9)(part) || cardiacWall(part), { alpha: 0.35, glow: [0, 0, 0, -0.6] }], [en(/iliac vein$|vena cava/), { flow: 1, alpha: 0.5, from: 'bottom', ...glow(BLUE, 0.8) }], [pulmonaryArtery, { flow: 1, alpha: 0.4, ...glow(BLUE, 0.35) }], [pulmonaryVein, { alpha: 0.12, glow: [0, 0, 0, -0.85] }]],
@@ -242,10 +246,11 @@ export const SCENARIOS = {
     phases: {},
   },
   hernie: {
+    more: { solid: /^cauda equina$|root of spinal nerve$|spinal ganglion$|sciatic nerve$/ },
     clinical: true, look: 'classic',
     show: part => (en(/lumbar vertebra$|^sacrum$|disk of \w+ lumbar vertebra$/)(part) ? 'solid' : part.layer === 2 ? 'ghost' : false),
     base: [[en(/disk of fourth lumbar vertebra$/), { alpha: 0.5 }]],
-    legend: [[css([0.16, 0.63, 0.8]), 'noyau du disque'], [css([1, 0.75, 0.35]), 'trajet figuré : racine absente']],
+    legend: [[css([0.16, 0.63, 0.8]), 'noyau du disque'], [css([1, 0.75, 0.35]), 'trajet figuré de la racine']],
     phases: {},
   },
   ligament: {
@@ -318,7 +323,9 @@ export const SCENARIOS = {
     },
     trace: { remplissage: [0, 0.44], atriale: [0.44, 0.56], isovolumique: [0.56, 0.62], ejection: [0.62, 0.9], relaxation: [0.9, 1] },
   },
+  // extra : l'animation porte aussi sur les vaisseaux du complement (membres, tete).
   circulation: {
+    extra: true,
     // Les organes en verre s'additionnaient en une masse opaque : seul le squelette sert de repere.
     show: part => (heart(part) || part.layer === 3 || part.layer === 4 ? 'solid' : part.layer === 2 ? 'ghost' : false),
     legend: [[css(RED), 'sang riche en oxygène'], [css(BLUE), 'sang pauvre en oxygène']],
@@ -336,6 +343,7 @@ export const SCENARIOS = {
   },
   // Onde de pouls : le front lumineux va bien plus lentement que dans la realite, sinon on ne le verrait pas.
   pouls: {
+    extra: true,
     beating: heart,
     show: part => (heart(part) || arteries(part) ? 'solid' : part.layer === 2 ? 'ghost' : false),
     base: [],

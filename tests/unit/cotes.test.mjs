@@ -18,7 +18,8 @@ function check(name, parts, bytesOf, least) {
   }
   const full = [...pairs].filter(([, p]) => p.left && p.right);
   assert.ok(full.length >= least, `${name} : ${full.length} paires`);
-  assert.deepEqual(full.filter(([, p]) => middle(p.left.mesh, bytesOf(p.left)) <= middle(p.right.mesh, bytesOf(p.right))).map(([key]) => key), [], name);
+  // Le nerf vague droit passe a gauche de la ligne mediane dans l'abdomen : son milieu ne dit pas son cote.
+  assert.deepEqual(full.filter(([key]) => key !== 'nerf vague *').filter(([, p]) => middle(p.left.mesh, bytesOf(p.left)) <= middle(p.right.mesh, bytesOf(p.right))).map(([key]) => key), [], name);
 }
 test('deux corps', () => {
   for (const [file, prefix] of [['atlas.json', ''], ['atlas_f.json', 'f_']]) {

@@ -10,6 +10,7 @@ export const wave = {
   uLive: { value: 0 },       // 1 : le coeur bat
   uBeat: { value: 0 },       // secondes depuis le battement
   uBeatSpeed: { value: 1.7 },// metres par seconde, ralenti pour etre visible
+  uPixel: { value: 0 },      // taille d'un pixel, en metres, a un metre de l'oeil
 };
 
 export const partUniforms = () => ({
@@ -17,10 +18,15 @@ export const partUniforms = () => ({
   uFlow: { value: 0 },                            // +1 : l'onde s'eloigne de l'origine, -1 : elle y revient
   uAlpha: { value: 1 },
   uFlex: { value: 0 },                            // contraction : le ventre du muscle s'epaissit (illustratif)
+  uThin: { value: new THREE.Vector2(0, 0) },      // piece tres fine : demi-epaisseur reelle, et minimum a l'ecran en pixels
   uBelly: { value: new THREE.Vector4(0, 0, 0, 1) }, // milieu du muscle et demi-longueur
 });
-export const FLEX_PARS = 'uniform float uFlex; uniform vec4 uBelly;';
-export const FLEX = 'if (uFlex > 0.0) { float far_ = min(1.0, distance(position, uBelly.xyz) / uBelly.w); transformed += objectNormal * uFlex * 0.0055 * (1.0 - far_ * far_); }';
+// Un nerf d'un millimetre disparaitrait vu de loin : il garde une largeur minimale a l'ecran, sans effet des qu'on s'approche.
+export const THIN_PARS = 'uniform vec2 uThin; uniform float uPixel;';
+export const THIN = 'if (uThin.y > 0.0) transformed += objectNormal * clamp(-(modelViewMatrix * vec4(position, 1.0)).z * uPixel * uThin.y - uThin.x, 0.0, 0.005);';
+export const FLEX_PARS = `uniform float uFlex; uniform vec4 uBelly; ${THIN_PARS}`;
+export const FLEX = 'if (uFlex > 0.0) { float far_ = min(1.0, distance(position, uBelly.xyz) / uBelly.w); transformed += objectNormal * uFlex * 0.0055 * (1.0 - far_ * far_); }'
+  + ` ${THIN}`;
 
 export const EFFECT_PARS = /* glsl */`
 uniform vec4 uGlow; uniform float uFlow; uniform float uAlpha;

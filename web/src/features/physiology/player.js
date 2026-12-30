@@ -1,6 +1,6 @@
 // Lecteur des animations de physiologie : enchaine les phases et applique les effets aux pieces.
 import * as THREE from 'three';
-import { app, state } from '../../core/app.js';
+import { app, state, original } from '../../core/app.js';
 import { female } from '../../body/sex.js';
 import { $, el } from '../../core/dom.js';
 import { read, write } from '../../core/store.js';
@@ -148,7 +148,7 @@ export async function startPhysiology(id, at = 0) {
   closePopovers();
   $('physio-resume').hidden = true;
   const viewer = scenario.organ ? app.studio.viewer : app.viewer;
-  const parts = scenario.organ ? app.studio.organ.parts : app.meta.parts;
+  const parts = scenario.organ ? app.studio.organ.parts : scenario.extra ? app.meta.parts : original(app.meta.parts);
   // Une piece deformee par un cas doit d'abord avoir retrouve sa forme.
   if (run) stopPhysiology();
   const call = ++calls;
@@ -463,8 +463,10 @@ function drift(viewer, now) {
 function showScene() {
   if (run.scenario.organ) return;
   const current = run.targets[run.phase], { motion } = run.scenario, { show } = shot(), light = run.viewer.style === 'lumiere';
+  // Pieces du complement : l'animation ne les connait pas, mais peut les montrer.
+  const { solid: plain, ghost: faint } = run.scenario.more || {}, added = i => { const { en } = app.meta.parts[i]; return plain?.test(en) ? 'solid' : faint?.test(en) ? 'ghost' : false; };
   state.scene = i => {
-    const part = run?.parts[i] || app.meta.parts[i], how = show(part), solid = current[i]?.solid;
+    const part = run?.parts[i] || app.meta.parts[i], how = part.mute ? added(i) : show(part), solid = current[i]?.solid;
     const muscle = motion && muscleOf(motion, part);
     const away = (run?.focus && motion && !muscle && !run.motion.near(i)) || (run?.only && muscle && !run.only.set.has(i));
     // En lumiere, l'enveloppe de verre reste autour de tout.
@@ -655,7 +657,7 @@ function frame(viewer, now) {
 // Organe dont l'animation « irrigation » montre les vaisseaux : toutes les pieces de la structure doivent en faire partie.
 function suppliedBy(concept) {
   const phases = info('irrigation')?.phases.map(p => p.id) || [];
-  return phases.find(id => concept.els.every(i => SUPPLY[id].organ(app.meta.parts[i])));
+  return phases.find(id => concept.els.every(i => SUPPLY[id].organ(original(app.meta.parts)[i])));
 }
 
 // Raccourci propose sur la fiche des organes qui ont une animation.

@@ -3084,3 +3084,1245 @@ F Ils participent à la protection et à la sensibilité.
 D Pancréas : glande longue, placée derrière l'estomac.
 F Ses hormones, dont l'insuline et le glucagon, règlent le sucre du sang ; son suc digestif se déverse dans le duodénum.
 > 17.10
+
+; ---- Complement du corps masculin (30/12/2026) : vaisseaux des membres et de la tete, nerfs, articulations, lymphe, gorge.
+; Une branche partage la fiche de son tronc ; une famille de petits ligaments, celle de sa region.
+
+; ---- Arteres de la tete et du cou
+@ external carotid artery
+D Branche de la carotide commune.
+F Elle irrigue la face, la mâchoire inférieure, le cou, l'œsophage et le larynx.
+> 20.6
+U UBERON:0001070
+
+@ internal carotid artery
+D Branche de la carotide commune, qui commence par une dilatation, le sinus carotidien.
+S Elle traverse le canal carotidien de l'os temporal pour gagner la base du cerveau.
+F Elle irrigue le cerveau et participe au cercle artériel.
+> 20.6
+U UBERON:0001532
+
+@ vertebral artery
+D Branche de la subclavière.
+S Elle monte dans les foramens transversaires des vertèbres cervicales, puis entre dans le crâne par le foramen magnum.
+F Elle irrigue le cerveau et la moelle épinière ; les deux vertébrales se réunissent en artère basilaire.
+> 20.6
+
+@ basilar artery
+D Artère née de la réunion des deux artères vertébrales.
+F Principal apport de sang du tronc cérébral ; elle donne aussi des branches au cervelet et les artères cérébrales postérieures.
+> 20.6
+U UBERON:0001633
+
+@~ ^anterior cerebral artery$|^callosomarginal artery$|^pericallosal artery$|(callosomarginal|anterior cerebral) artery$|^lateral frontobasal artery$
+D Territoire de l'artère cérébrale antérieure, branche de la carotide interne.
+F Il couvre surtout la face médiale du lobe frontal et le haut de la face médiale du lobe pariétal.
+P Les deux artères cérébrales antérieures sont reliées par la communicante antérieure.
+> 20.6
+U UBERON:0001624
+
+@~ middle cerebral artery|^artery of (central|precentral) sulcus$|angular gyrus|^(anterior|posterior) temporal branch$|temporo-occipital branch|posterior parietal artery|^prefrontal artery$|postcentral arterial branch|striate branches$
+D Territoire de l'artère cérébrale moyenne, branche de la carotide interne.
+F Elle irrigue les lobes temporal et pariétal.
+P M1, M2 et M3 désignent ses segments successifs dans le modèle ; ses branches portent le nom du sillon ou du gyrus qu'elles rejoignent.
+> 20.6
+
+@~ ^posterior cerebral artery$|^(lateral|medial) occipital artery$|^parieto-occipital artery$
+D Territoire de l'artère cérébrale postérieure, branche de la basilaire.
+F Il couvre l'arrière du cerveau et une partie du tronc cérébral.
+> 20.6
+U UBERON:0001636
+
+@ anterior communicating artery
+D Courte artère qui relie les deux artères cérébrales antérieures.
+F Elle ferme en avant le cercle artériel du cerveau.
+> 20.6
+U UBERON:0006764
+
+@ posterior communicating artery
+D Artère de la partie postérieure du cercle artériel du cerveau, une de chaque côté.
+F Elle relie la circulation issue des carotides internes à celle des vertébrales.
+> 20.6
+U UBERON:0001628
+
+@ arterial circle of brain
+D Anneau d'artères à la base du cerveau, aussi appelé polygone de Willis.
+F Formé par les branches des carotides internes et des vertébrales, il aide à maintenir l'arrivée du sang.
+> 20.6
+
+@~ cerebellar artery$
+D Artère du cervelet : supérieure, inféro-antérieure ou inféro-postérieure.
+S La supérieure et l'inféro-antérieure naissent de la basilaire, l'inféro-postérieure de la vertébrale, dont elle est la plus grosse branche.
+> 20.6
+U UBERON:0009688
+
+@~ branches of basilar artery$
+D Petites branches de l'artère basilaire destinées au pont.
+> 20.6
+
+@ anterior spinal artery
+D Artère née de branches des artères vertébrales.
+F Elle irrigue la partie antérieure de la moelle épinière.
+U UBERON:0005431
+
+@~ ^ophthalmic artery$|ciliary arteries$|^lacrimal artery$|^supra-orbital artery$|^supratrochlear artery$
+D Artère ophtalmique ou l'une de ses branches. Elle vient de la carotide interne.
+S Elle entre dans l'orbite avec le nerf optique.
+F Elle irrigue l'œil et les autres structures de l'orbite.
+> 20.6
+U UBERON:0001619
+
+@~ ethmoidal artery$
+D Artère ethmoïdale, branche de l'ophtalmique, ou l'un de ses rameaux.
+S L'antérieure traverse le canal ethmoïdal antérieur avec le nerf nasociliaire ; la postérieure est plus petite.
+U UBERON:0012318
+
+@~ ^(facial|angular|submental) artery$|labial artery$
+D Artère faciale ou l'une de ses branches. Elle vient de la carotide externe.
+F Elle irrigue les structures superficielles de la face ; les labiales suivent les lèvres, l'angulaire monte jusqu'à l'angle médial de l'œil.
+U UBERON:0001612
+
+@~ ^maxillary artery$|^(buccal|infra-orbital|greater palatine|descending palatine|posterior superior alveolar) artery$|inferior alveolar artery$|deep temporal artery$|sphenopalatine artery$|pterygoid canal$
+D Artère maxillaire ou l'une de ses branches. C'est une branche terminale de la carotide externe.
+S Elle naît derrière le col de la mandibule.
+F Elle irrigue les structures profondes de la face, dont les dents, le palais et la cavité nasale.
+U UBERON:0001616
+
+@~ middle meningeal artery$
+D Branche de l'artère maxillaire.
+S Elle entre dans le crâne par le foramen épineux.
+F Elle irrigue la dure-mère et la voûte du crâne.
+U UBERON:0010250
+
+@~ superficial temporal artery$|^transverse facial artery$
+D Artère temporale superficielle ou l'une de ses branches. C'est une branche terminale de la carotide externe.
+P Son pouls se sent au-dessus de l'arcade zygomatique, en avant de l'oreille.
+U UBERON:0001614
+
+@ occipital artery
+D Branche de la carotide externe, née en face de l'artère faciale.
+F Elle irrigue l'arrière du cuir chevelu et le muscle sternocléidomastoïdien.
+U UBERON:0001613
+
+@ ascending pharyngeal artery
+D Petite branche de la carotide externe, qui irrigue la gorge et le cou.
+U UBERON:0001070
+
+@~ ^thyrocervical trunk$|^inferior thyroid artery$|transverse cervical artery$
+D Tronc thyrocervical ou l'une de ses branches. Il naît de la subclavière.
+F Il irrigue la thyroïde, le cou, le haut du dos et l'épaule.
+> 20.6
+
+@~ ^costocervical trunk$|^deep cervical artery$|^supreme intercostal artery$|^(first|second) posterior intercostal artery$
+D Territoire du tronc costocervical, branche de la subclavière qui se divise en artères cervicale profonde et intercostale suprême.
+F Il irrigue l'arrière du cou et les premiers espaces intercostaux.
+U UBERON:0004688
+
+; ---- Arteres du tronc
+@~ ^internal thoracic artery$|^superior epigastric artery$|^musculophrenic artery$
+D Artère thoracique interne ou l'une de ses deux branches terminales. Elle vient de la subclavière.
+S Elle descend de chaque côté du sternum, puis se divise en épigastrique supérieure et musculophrénique.
+F Elle irrigue le thymus, le péricarde, la paroi antérieure du thorax ; ses branches gagnent l'abdomen et le diaphragme.
+> 20.6
+U UBERON:0002456
+
+@~ ^posterior intercostal arteries$|^subcostal artery$
+D Branches de l'aorte thoracique, une par espace intercostal ; la subcostale suit le bord inférieur de la douzième côte.
+F Elles irriguent les muscles de la paroi du thorax et la colonne vertébrale.
+> 20.6
+U UBERON:0001561
+
+@~ phrenic arter(y|ies)$
+D Artère du diaphragme : les supérieures viennent de l'aorte thoracique, les inférieures de l'aorte abdominale.
+F Chacune irrigue la face correspondante du muscle.
+> 20.6
+
+@ lumbar arteries
+D Branches de l'aorte abdominale.
+F Elles irriguent la région lombaire, la paroi de l'abdomen et la moelle épinière.
+> 20.6
+
+@ median sacral artery
+D Petite artère qui prolonge l'aorte devant le sacrum.
+> 20.6
+U UBERON:0005464
+
+@~ ^(gastroduodenal|anterior inferior pancreaticoduodenal|inferior pancreaticoduodenal) artery$
+D Artère du carrefour entre l'estomac, le duodénum et la tête du pancréas.
+F La gastroduodénale irrigue directement le pylore et le début du duodénum, et indirectement la tête du pancréas.
+U UBERON:0010132
+
+@~ of ileocolic artery$|^appendicular artery$
+D Branche de l'artère iléocolique, elle-même issue de la mésentérique supérieure.
+S Elle rejoint la fin de l'iléon, le début du côlon ou l'appendice, selon le nom.
+U UBERON:0001197
+
+@~ branch of colic artery$|^marginal artery of colon$|^sigmoid arteries$|^superior anorectal artery$
+D Artère du gros intestin, dans le territoire de la mésentérique inférieure.
+F La colique gauche irrigue la fin du côlon transverse et le côlon descendant ; les autres poursuivent vers le côlon sigmoïde et le rectum.
+P La marginale longe le bord du côlon et relie ces artères entre elles.
+> 20.6
+
+@ testicular artery
+D Branche de l'aorte abdominale destinée au testicule.
+S Elle sort de l'abdomen dans le cordon spermatique.
+> 20.6
+
+@~ division of internal iliac artery$|^(superior|inferior) gluteal artery$|^obturator artery$|iliolumbar artery$
+D Artère iliaque interne : division ou branche.
+F L'iliaque interne irrigue la vessie, la paroi du bassin, les organes génitaux externes et le haut médial de la cuisse. La glutéale supérieure en est la plus grosse branche.
+> 20.6
+U UBERON:0001315
+
+@~ ^internal pudendal artery$|artery of penis$
+D Artère pudendale interne, branche de l'iliaque interne, ou l'une de ses branches terminales.
+F Elle irrigue les organes génitaux externes ; l'artère profonde du pénis gagne le corps caverneux.
+U UBERON:0007315
+
+@~ external pudendal artery$|^superficial epigastric artery$
+D Petite branche de l'artère fémorale, juste sous l'aine.
+F Elle irrigue la peau des organes génitaux externes ou du bas de l'abdomen.
+U UBERON:0034964
+
+@ inferior epigastric artery
+D Branche de l'iliaque externe.
+S Elle monte derrière le muscle droit de l'abdomen et rejoint l'épigastrique supérieure.
+U UBERON:0001354
+
+; ---- Arteres du membre superieur
+@ axillary artery
+D Suite de la subclavière dans le creux de l'aisselle.
+F Elle irrigue la région de la tête de l'humérus, puis continue dans le bras sous le nom d'artère brachiale.
+> 20.6
+
+@~ thoraco-acromial artery$|^lateral thoracic artery$|^subscapular artery$|^thoracodorsal artery$|^circumflex scapular artery$|circumflex humeral artery$
+D Branche de l'artère axillaire, ou rameau de l'une d'elles.
+F Selon le nom, elle rejoint le thorax, la scapula ou la tête de l'humérus. La subscapulaire est la plus grosse.
+> 20.6
+U UBERON:0001397
+
+@ suprascapular artery
+D Artère de l'arrière de l'épaule, dans le territoire du tronc thyrocervical.
+> 20.6
+
+@ brachial artery
+D Suite de l'artère axillaire dans le bras.
+S Elle descend sur la face antérieure du bras et se divise au coude en artères radiale et ulnaire.
+F Elle irrigue l'essentiel du bras.
+> 20.6
+U UBERON:0001398
+
+@~ ^deep brachial artery$|collateral artery$
+D Branche de l'artère brachiale : brachiale profonde ou collatérale.
+F Ces branches apportent le sang à l'arrière du bras et au pourtour du coude.
+> 20.6
+U UBERON:0001399
+
+@~ ^radial artery$|branch of radial artery$
+D Branche de division de l'artère brachiale, côté pouce.
+S Elle longe le radius jusqu'au poignet, puis rejoint l'ulnaire dans la paume pour former les arcades palmaires.
+F Elle irrigue l'avant-bras et le carpe.
+> 20.6
+U UBERON:0001404
+
+@~ ^ulnar artery$|ulnar recurrent artery$|branch of ulnar artery$|interosseous artery$
+D Artère ulnaire, branche de division de l'artère brachiale côté petit doigt, ou l'une de ses branches.
+S Elle longe l'ulna jusqu'au poignet et participe aux arcades palmaires.
+F Elle irrigue l'avant-bras et le carpe.
+> 20.6
+
+@~ ^(deep|superficial) palmar arch$
+D Arcade formée dans la paume par la réunion des artères radiale et ulnaire.
+F Elle irrigue la main et donne les artères des doigts.
+> 20.6
+U UBERON:0006564
+
+@~ palmar (digital|metacarpal) arteries$|^dorsal metacarpal arteries$|^dorsal digital arteries of hand$|^dorsal carpal anastomosis$
+D Petites artères de la main et des doigts.
+F Celles de la paume naissent des arcades palmaires ; celles du dos, du réseau carpien dorsal.
+> 20.6
+U UBERON:0002454
+
+; ---- Arteres du membre inferieur
+@ femoral artery
+D Suite de l'iliaque externe dans la cuisse.
+S Elle entre sous le ligament inguinal, descend dans la cuisse et devient poplitée derrière le genou.
+F Principale artère du membre inférieur.
+> 20.6
+U UBERON:0002060
+
+@~ ^deep femoral artery$|circumflex femoral artery$|^perforating femoral arteries$
+D Artère profonde de la cuisse, branche de la fémorale, ou l'une de ses branches.
+F Elle irrigue les muscles profonds de la cuisse ; la circonflexe médiale participe à l'irrigation du col du fémur.
+> 20.6
+U UBERON:0001356
+
+@~ genicular artery$|^patellar anastomosis$
+D Artère du genou, ou réseau que ces artères forment autour de la patella.
+F Elles irriguent la région du genou.
+> 20.6
+
+@ popliteal artery
+D Suite de l'artère fémorale derrière le genou.
+F Elle se divise en artères tibiales antérieure et postérieure.
+> 20.6
+U UBERON:0002250
+
+@ anterior tibial artery
+D Branche de l'artère poplitée.
+F Elle irrigue l'avant de la jambe, puis devient l'artère dorsale du pied.
+> 20.6
+U UBERON:0001537
+
+@~ ^posterior tibial artery$|branches of posterior tibial artery$
+D Branche de l'artère poplitée.
+F Elle irrigue l'arrière de la jambe et la plante du pied, et donne l'artère fibulaire.
+> 20.6
+U UBERON:0001538
+
+@~ ^fibular artery$|branches of fibular artery$
+D Branche habituelle de la tibiale postérieure.
+F Elle irrigue le compartiment latéral de la jambe.
+> 20.6
+U UBERON:0001540
+
+@~ ^dorsalis pedis artery$|^arcuate artery$|^lateral tarsal artery$|^dorsal metatarsal arteries$|^dorsal digital arteries of foot$
+D Artère dorsale du pied ou l'une de ses branches.
+S Elle prolonge la tibiale antérieure en avant de la cheville.
+F Elle irrigue le tarse et le dos du pied.
+> 20.6
+U UBERON:0001539
+
+@~ plantar artery$|^plantar arch$|plantar (digital|metatarsal) arteries$
+D Artère de la plante du pied.
+S Les plantaires médiale et latérale naissent de la division de la tibiale postérieure ; l'arcade plantaire les relie à l'artère dorsale du pied.
+F Leurs branches irriguent l'avant du pied et les orteils.
+> 20.6
+
+; ---- Veines de la tete et du cou
+@ external jugular vein
+D Veine superficielle du cou.
+F Elle recueille le sang du cuir chevelu et des parties superficielles de la tête, et rejoint la veine subclavière.
+> 20.6
+U UBERON:0001101
+
+@ anterior jugular vein
+D Veine de l'avant du cou, qui commence près de l'os hyoïde.
+S Elle descend entre la ligne médiane et le bord antérieur du muscle sternocléidomastoïdien.
+U UBERON:0001104
+
+@~ facial vein$|^angular vein$|labial veins?$|^submental vein$
+D Veine de la face : veine faciale ou affluent.
+S La faciale prolonge la veine angulaire, née près de l'angle de l'œil, et descend derrière l'artère faciale.
+> 20.6
+U UBERON:0001653
+
+@~ retromandibular vein$|^maxillary veins$|^superficial temporal veins$|^posterior auricular vein$|^occipital vein$
+D Veines du côté de la tête.
+S La temporale superficielle et la maxillaire s'unissent en veine rétromandibulaire, qui descend dans la glande parotide.
+F Leur sang gagne surtout la jugulaire externe.
+> 20.6
+U UBERON:0001656
+
+@~ ^lingual vein$|^superior thyroid vein$
+D Affluent de la veine jugulaire interne : elle draine la langue ou la thyroïde, selon le nom.
+U UBERON:0006634
+
+@ vertebral vein
+D Veine qui accompagne l'artère vertébrale.
+F Elle draine la région cervicale et rejoint la veine brachiocéphalique.
+> 20.6
+
+@~ sagittal sinus$
+D Sinus veineux de la dure-mère, sur la ligne médiane, dans la faux du cerveau.
+F Le supérieur reçoit la plus grande part du sang de la face supérieure du cerveau, et du liquide cérébrospinal ; l'inférieur suit le bord libre de la faux.
+> 20.6
+U UBERON:0001642
+
+@~ ^(straight|transverse|sigmoid|occipital) sinus$
+D Sinus veineux de la dure-mère, à l'arrière du crâne.
+S Le sinus droit et l'occipital se jettent dans les sinus transverses, qui continuent en sinus sigmoïdes jusqu'à la veine jugulaire interne.
+> 20.6
+U UBERON:0005475
+
+@~ ^cavernous sinus$|petrosal sinus$|intercavernous sinus$|^basilar venous plexus$
+D Sinus veineux de la base du crâne.
+S Le caverneux est placé de chaque côté de la selle turcique ; il reçoit des veines de l'orbite et du cerveau.
+F Son sang gagne la jugulaire interne par les sinus pétreux.
+> 20.6
+U UBERON:0003712
+
+; ---- Veines du tronc
+@ azygos vein
+D Veine impaire, à droite de la colonne vertébrale.
+F Elle reçoit les veines intercostales, œsophagiennes et bronchiques, et rejoint la veine cave supérieure.
+> 20.6
+
+@~ hemi-azygos vein$
+D Veine du côté gauche de la colonne, complémentaire de la veine azygos.
+F Elle draine les veines intercostales gauches et l'œsophage ; l'accessoire reçoit environ les espaces 5 à 8.
+> 20.6
+U UBERON:0006665
+
+@~ ascending lumbar vein$|^lumbar veins$
+D Veines de la paroi lombaire de l'abdomen et de la moelle.
+F Les lombaires ascendantes rejoignent la veine azygos à droite et l'hémi-azygos à gauche ; les autres vont à la veine cave inférieure.
+> 20.6
+
+@~ superior intercostal vein$|^subcostal vein$
+D Veine de la paroi du thorax.
+F Les veines intercostales drainent les muscles de cette paroi vers le système azygos ; la subcostale longe la douzième côte.
+> 20.6
+
+@~ ^internal thoracic veins$|^superior epigastric veins$|^musculophrenic veins$
+D Veines qui accompagnent l'artère thoracique interne et ses branches.
+F Elles drainent la face antérieure du thorax et le haut de l'abdomen vers la veine brachiocéphalique.
+> 20.6
+U UBERON:0001589
+
+@ superior phrenic vein
+D Veine de la face supérieure du diaphragme.
+> 20.6
+
+@ hepatic veins
+D Veines qui sortent du foie.
+F Elles rendent à la veine cave inférieure le sang que le foie a traité.
+> 23.7
+U UBERON:0001143
+
+@ hepatic portal system
+D Veines qui portent au foie le sang venu du tube digestif, du pancréas et de la rate.
+F Le foie en traite les nutriments et les substances toxiques avant de rendre le sang à la circulation générale.
+> 23.7
+
+@ gastro-omental vein
+D Veine de la grande courbure de l'estomac, affluent du système porte.
+> 20.6
+
+@ testicular vein
+D Veine du testicule, dans le cordon spermatique.
+P La droite se jette dans la veine cave inférieure, la gauche dans la veine rénale gauche.
+> 20.6
+
+@~ gluteal veins$|^lateral sacral veins$|^iliolumbar vein$
+D Veine de la paroi du bassin.
+F Avec les autres veines du bassin, elle forme la veine iliaque interne ou s'y rattache.
+> 20.6
+
+@~ veins? of penis$|^external pudendal veins$
+D Veine des organes génitaux externes.
+S La dorsale profonde chemine sous le fascia, sur la ligne médiane, entre les deux artères dorsales ; les pudendales externes rejoignent la grande saphène.
+U UBERON:0006656
+
+@~ ^(inferior|superficial) epigastric vein$
+D Veine de la paroi antérieure de l'abdomen.
+S L'inférieure rejoint la veine iliaque externe ; la superficielle accompagne l'artère du même nom.
+U UBERON:0007154
+
+; ---- Veines du membre superieur
+@ axillary vein
+D Grosse veine de l'aisselle.
+F Elle draine le membre supérieur et devient la veine subclavière.
+> 20.6
+
+@~ ^(subscapular|thoracodorsal|circumflex scapular|lateral thoracic|suprascapular) vein$|circumflex humeral vein$
+D Veine de l'épaule ou du côté du thorax.
+F Elle suit l'artère du même nom ; la plupart rejoignent la veine axillaire.
+> 20.6
+U UBERON:0001420
+
+@ brachial veins
+D Veines profondes du bras, le long de l'artère brachiale.
+S Elles naissent de la réunion des veines radiales et ulnaires et rejoignent la veine axillaire.
+> 20.6
+U UBERON:0001413
+
+@~ ^(radial|ulnar) veins$
+D Veines profondes de l'avant-bras, parallèles à l'artère et à l'os du même nom.
+S Elles viennent des arcades palmaires et vont aux veines brachiales.
+> 20.6
+
+@ cephalic vein
+D Veine superficielle du côté latéral du bras.
+S Elle communique au coude avec la basilique et rejoint la veine axillaire.
+> 20.6
+U UBERON:0001106
+
+@ basilic vein
+D Veine superficielle du côté médial de l'avant-bras et du bras.
+F Avec la veine brachiale, elle forme la veine axillaire.
+> 20.6
+U UBERON:0001411
+
+@ median cubital vein
+D Veine superficielle du pli du coude, qui relie la céphalique à la basilique.
+C C'est un point habituel de prise de sang.
+> 20.6
+
+@ median antebrachial vein
+D Veine superficielle de la face antérieure de l'avant-bras.
+S Elle vient de la paume et rejoint la veine basilique.
+> 20.6
+
+@~ venous palmar arch$|^palmar digital veins$|^dorsal digital veins of hand$|^dorsal venous network of hand$
+D Veines de la main et des doigts.
+F Elles recueillent le sang des doigts et le conduisent aux veines de l'avant-bras.
+> 20.6
+U UBERON:0006140
+
+; ---- Veines du membre inferieur
+@ femoral vein
+D Grosse veine de la cuisse, à côté de l'artère fémorale.
+S Elle prolonge la poplitée, reçoit la grande saphène et la fémorale profonde, puis devient l'iliaque externe.
+> 20.6
+U UBERON:0001361
+
+@~ ^deep femoral vein$|circumflex femoral veins$|^perforating veins$
+D Veines profondes de la cuisse.
+F Elles drainent les muscles de la cuisse et le pourtour du col du fémur vers la veine fémorale.
+> 20.6
+
+@ popliteal vein
+D Veine située derrière le genou.
+S Elle naît de la réunion des veines tibiales et fibulaires et devient la veine fémorale.
+> 20.6
+U UBERON:0001544
+
+@ genicular veins
+D Veines du genou, qui accompagnent les artères du même nom.
+> 20.6
+
+@~ tibial veins$|^fibular veins$
+D Veines profondes de la jambe, qui suivent l'artère du même nom.
+F Elles se jettent dans la veine poplitée.
+> 20.6
+U UBERON:0001545
+
+@ great saphenous vein
+D Grande veine superficielle de la face médiale de la jambe et de la cuisse.
+F Elle draine ces régions superficielles et se jette dans la veine fémorale.
+> 20.6
+U UBERON:0001363
+
+@ small saphenous vein
+D Veine superficielle de l'arrière de la jambe.
+F Elle draine la surface de la jambe et du pied vers la veine poplitée.
+> 20.6
+U UBERON:0001547
+
+@~ ^dorsal venous arch of foot$|plantar venous arch$|plantar veins$|plantar (digital|metatarsal) veins$|^dorsal (digital|metatarsal) veins|^intercapitular veins
+D Veines du pied et des orteils.
+F L'arcade dorsale relie la grande et la petite saphène ; les veines plantaires rejoignent les tibiales.
+> 20.6
+U UBERON:0008783
+
+; ---- Nerfs craniens
+@ cranial nerves
+D Les douze paires de nerfs attachées à l'encéphale.
+F Trois sont purement sensitives (I, II, VIII), cinq motrices (III, IV, VI, XI, XII) et quatre mixtes (V, VII, IX, X).
+P Le modèle ne montre pas le nerf optique dans cet ensemble : il est rangé avec l'encéphale.
+> 13.5
+
+@ olfactory nerve
+D Première paire crânienne (I), purement sensitive.
+F Elle porte l'odorat, de la muqueuse nasale au bulbe olfactif.
+C Un choc à la tête peut rompre ses fibres et supprimer l'odorat (anosmie).
+> 13.5
+U UBERON:0001579
+
+@ oculomotor nerve
+D Troisième paire crânienne (III), motrice.
+F Elle commande quatre des six muscles de l'œil et l'élévateur de la paupière, et resserre la pupille.
+> 13.5
+
+@ trochlear nerve
+D Quatrième paire crânienne (IV), motrice.
+F Elle commande le muscle oblique supérieur de l'œil.
+> 14.2
+
+@ abducens nerve
+D Sixième paire crânienne (VI), motrice.
+F Elle commande le muscle droit latéral, qui tourne l'œil vers l'extérieur.
+> 14.2
+
+@~ ^trigeminal nerve( and branches)?$|root of trigeminal nerve$
+D Cinquième paire crânienne (V), mixte.
+F Elle porte la sensibilité de la face et commande les muscles de la mastication.
+P Trois branches : ophtalmique, maxillaire et mandibulaire.
+> 13.5
+U UBERON:0001645
+
+@ ophthalmic nerve
+D Première branche du trijumeau, sensitive.
+F Elle porte la sensibilité de l'orbite, de la cavité nasale, de la peau du nez et du front.
+U UBERON:0000348
+
+@~ maxillary nerve$
+D Deuxième branche du trijumeau, sensitive.
+F Elle porte la sensibilité du palais, des dents et de la gencive du haut, de la peau entre la fente des paupières et la bouche, de la cavité nasale et des sinus maxillaires.
+U UBERON:0000377
+
+@~ mandibular nerve$|^inferior alveolar nerve$|^mental nerve$|^buccal nerve$|^nerve to mylohyoid muscle$
+D Nerf mandibulaire, troisième branche du trijumeau, ou l'un de ses rameaux.
+F Le nerf buccal porte la sensibilité de la joue ; le mentonnier, celle du menton, de la lèvre inférieure et de la gencive voisine.
+U UBERON:0018406
+
+@ lingual nerve
+D Branche du nerf mandibulaire.
+F Il porte la sensibilité de la langue, et transporte des fibres du nerf facial pour le goût de ses deux tiers antérieurs.
+U UBERON:0003721
+
+@ facial nerve
+D Septième paire crânienne (VII), mixte.
+F Elle commande les muscles de l'expression du visage, porte une partie du goût et déclenche la salivation.
+> 13.5
+
+@ vestibulocochlear nerve
+D Huitième paire crânienne (VIII), purement sensitive.
+F Elle porte l'audition et l'équilibre, de l'oreille interne au tronc cérébral.
+> 13.5
+U UBERON:0001648
+
+@ glossopharyngeal nerve
+D Neuvième paire crânienne (IX), mixte.
+F Elle commande des muscles de la gorge, porte une partie du goût et la sensibilité du pharynx, et fait sécréter la glande parotide.
+> 16.4
+
+@ vagus nerve
+D Dixième paire crânienne (X), mixte.
+F Elle règle les organes du thorax et du haut de l'abdomen, dont le cœur, et participe à la contraction du pharynx.
+P C'est le nerf crânien qui descend jusqu'aux organes du thorax et de l'abdomen.
+> 13.5
+
+@ accessory nerve
+D Onzième paire crânienne (XI), motrice.
+F Elle commande les muscles sternocléidomastoïdien et trapèze.
+C On la teste en demandant de hausser les épaules.
+> 16.4
+
+@ hypoglossal nerve
+D Douzième paire crânienne (XII), motrice.
+F Elle commande les muscles de la langue, sauf le palatoglosse.
+C On la teste en demandant de tirer la langue.
+> 16.4
+
+@ falx cerebri
+D Repli de la dure-mère, en forme de faucille.
+S Il descend entre les deux hémisphères du cerveau, dans la fissure longitudinale.
+> 13.4
+U UBERON:0006059
+
+@ tentorium cerebelli
+D Repli de la dure-mère, tendu comme une tente.
+S Il sépare les lobes occipitaux du cerveau et le cervelet.
+> 13.4
+U UBERON:0006691
+
+; ---- Moelle, racines, systeme autonome
+@ spinal dura
+D Fourreau de dure-mère autour de la moelle épinière et des racines.
+F Membrane épaisse et résistante, la plus externe des méninges.
+P La moelle elle-même n'est pas dans ce corps : voir l'organe « Moelle et rachis ».
+> 13.4
+
+@ cauda equina
+D Queue de cheval : faisceau de racines nerveuses au bas du canal vertébral.
+S La moelle s'arrête plus haut ; ces racines descendent jusqu'à leur niveau de sortie.
+> 13.4
+U UBERON:0012337
+
+@~ root of spinal nerve$|^spinal ganglion$|^spinal nerve roots$
+D Racines des nerfs spinaux : l'antérieure est motrice, la postérieure sensitive.
+F Le ganglion spinal, renflement de la racine postérieure, contient les corps des neurones sensitifs.
+P Il y a 31 paires de nerfs spinaux ; chacune sort par un foramen intervertébral.
+> 13.5
+U UBERON:0000044
+
+@~ sympathetic
+D Chaîne de ganglions reliés entre eux de chaque côté de la colonne, avec ses rameaux.
+F Relais du système sympathique, qui prépare le corps à l'effort.
+P Environ 23 ganglions de chaque côté, de la base du crâne au coccyx.
+> 15.2
+U UBERON:0000407
+
+@ intercostal nerves
+D Nerfs issus des nerfs spinaux thoraciques, sans passer par un plexus.
+S Ils cheminent entre les côtes.
+> 13.5
+U UBERON:0003727
+
+; ---- Nerfs du membre superieur
+@~ brachial plexus$|^nerves of upper limb$
+D Réseau formé par les nerfs spinaux du bas du cou et du haut du thorax.
+F Il redistribue leurs fibres dans les nerfs du membre supérieur.
+P Dans l'ordre : racines, troncs, divisions, faisceaux, puis branches.
+> 13.5
+
+@~ median nerve$
+D Nerf médian ou l'une de ses branches. Il vient du plexus brachial.
+S Il descend le bras avec l'artère brachiale, puis l'avant-bras jusqu'à la paume.
+F Son rameau palmaire porte la sensibilité du centre de la paume et de la base du pouce.
+> 13.5
+U UBERON:0001148
+
+@~ ulnar nerve$
+D Nerf ulnaire ou l'une de ses branches. Il vient du plexus brachial.
+S Il longe l'ulna jusqu'au côté du petit doigt.
+> 13.5
+U UBERON:0001494
+
+@~ radial nerve$|^posterior (interosseous nerve of forearm|antebrachial cutaneous nerve)$|^inferior lateral brachial cutaneous nerve$
+D Nerf radial ou l'une de ses branches. C'est un gros nerf du plexus brachial.
+F Il commande le triceps et les muscles de l'arrière de l'avant-bras, et porte la sensibilité de la peau voisine.
+> 13.5
+U UBERON:0001492
+
+@~ axillary nerve$|^superior lateral brachial cutaneous nerve$
+D Nerf axillaire ou l'un de ses rameaux. Il vient du faisceau postérieur du plexus brachial.
+S Ses fibres viennent de C5 et C6 ; il passe derrière le haut de l'humérus.
+U UBERON:0001493
+
+@~ ^musculocutaneous nerve$|^lateral antebrachial cutaneous nerve$
+D Nerf musculocutané, grosse branche du plexus brachial, ou son prolongement sous la peau.
+F Il commande les fléchisseurs du bras et porte la sensibilité de la peau de l'avant-bras.
+U UBERON:0003724
+
+@ anterior interosseous nerve of forearm
+D Rameau profond du nerf médian, devant la membrane interosseuse de l'avant-bras.
+> 13.5
+
+@~ medial (ante)?brachial cutaneous nerve$
+D Nerf de la peau de la face médiale du bras ou de l'avant-bras, issu du plexus brachial.
+> 13.5
+
+@~ ^(dorsal scapular|long thoracic|suprascapular|subclavian|superior subscapular|inferior subscapular|thoracodorsal|medial pectoral|lateral pectoral) nerve$
+D Branche du plexus brachial destinée aux muscles de l'épaule et du thorax.
+P Son nom indique la région ou le muscle qu'il rejoint.
+> 13.5
+
+; ---- Nerfs du membre inferieur
+@~ ^lumbar plexus branches$|^(ilio-inguinal|iliohypogastric) nerve$|genitofemoral nerve$|^lateral femoral cutaneous nerve$
+D Branche du plexus lombaire.
+F Ce plexus, formé par les nerfs lombaires, innerve le bassin et l'avant du membre inférieur.
+> 13.5
+
+@~ ^femoral nerve$|branches of femoral nerve$
+D Principal nerf du plexus lombaire, issu des nerfs L2 à L4.
+S Il traverse le muscle grand psoas et passe dans la cuisse sous le ligament inguinal.
+P Il donne le nerf saphène.
+> 13.5
+U UBERON:0001267
+
+@~ saphenous nerve$
+D Plus grosse branche cutanée du nerf fémoral.
+S Il descend sur la face médiale de la jambe.
+> 13.5
+U UBERON:0002475
+
+@~ obturator nerve$
+D Nerf du plexus lombaire, issu des nerfs L2 à L4, ou l'une de ses branches.
+S Il passe par le foramen obturé pour gagner la face médiale de la cuisse.
+U UBERON:0005465
+
+@~ ^sciatic nerve( and branches)?$|^nerves of lower limb$
+D Le nerf le plus important du plexus sacral, réunion des nerfs tibial et fibulaire.
+S Il passe derrière l'articulation de la hanche et descend à l'arrière de la cuisse.
+F Il commande l'arrière de la cuisse, la jambe et le pied, et porte presque toute la sensibilité de la peau de la jambe.
+C Son irritation, ou celle d'une de ses racines, donne la sciatique.
+> 13.5
+U UBERON:0001322
+
+@ tibial nerve
+D Branche du nerf sciatique.
+S Il traverse le creux poplité, puis descend derrière le tibia.
+F Il commande notamment le gastrocnémien, le soléaire, le poplité et le plantaire.
+> 13.5
+U UBERON:0001323
+
+@ common fibular nerve
+D Branche du nerf sciatique, née près du creux poplité.
+S Il contourne le col de la fibula.
+P Il se partage en nerfs fibulaires superficiel et profond.
+U UBERON:0001324
+
+@~ deep fibular nerve$
+D Branche du nerf fibulaire commun.
+F Il rejoint l'avant de la jambe, la cheville et les orteils.
+U UBERON:0035207
+
+@~ superficial fibular nerve$|dorsal cutaneous nerve of foot$
+D Branche du nerf fibulaire commun, ou son prolongement sur le dos du pied.
+F Elle commande les muscles long et court fibulaires et porte la sensibilité d'une partie du dos du pied.
+U UBERON:0035526
+
+@~ ^(sural|medial sural cutaneous) nerve$|^sural communicating branch
+D Nerf de la peau de l'arrière et du bord latéral de la jambe.
+S Le nerf sural naît de la réunion d'un rameau du tibial et d'un rameau du fibulaire commun ; il passe près du tendon calcanéen.
+U UBERON:0015488
+
+@~ plantar nerve$
+D Nerf plantaire médial ou latéral, ou l'une de leurs branches pour les orteils.
+F Le médial innerve la plante du côté du gros orteil, le latéral du côté du petit.
+U UBERON:0035111
+
+@~ ^superior gluteal nerve$|^nerve to (piriformis|quadratus femoris) muscle$|posterior femoral cutaneous nerve$
+D Branche du plexus sacral, formé par les nerfs L4 à S4.
+P Son nom indique la région ou le muscle qu'elle rejoint : fesse, muscle profond de la hanche, ou peau de l'arrière de la cuisse.
+> 13.5
+
+@ pudendal nerve
+D Nerf du bassin.
+F Il innerve les organes génitaux externes et commande les sphincters de la vessie et du rectum.
+U UBERON:0011390
+
+; ---- Articulations : epaule, coude, poignet, main
+@~ glenohumeral|^coracohumeral ligament$|^ligaments and capsule of shoulder$
+D Capsule de l'épaule ou l'un de ses ligaments.
+P La capsule est mince et lâche, ce qui permet de grands mouvements. Les ligaments glénohuméraux et coracohuméral en renforcent l'avant et le haut.
+F Le soutien principal vient des muscles de la coiffe des rotateurs.
+> 9.7
+
+@ glenoid labrum
+D Anneau de fibrocartilage au bord de la cavité glénoïdale de la scapula.
+F Il creuse un peu la cavité où tourne la tête de l'humérus.
+C Il peut se déchirer lors de gestes répétés du bras, comme le lancer.
+> 9.7
+
+@~ ^(conoid|trapezoid) ligament$
+D L'une des deux parties du ligament coracoclaviculaire.
+S Il relie le processus coracoïde de la scapula à la clavicule.
+F C'est le principal soutien de l'articulation acromioclaviculaire.
+> 8.2
+
+@~ acromioclavicular
+D Articulation entre l'acromion et la clavicule : capsule, ligament ou disque.
+P Ces ligaments sont assez faibles ; une chute sur le coude ou la main peut les étirer ou les rompre.
+> 8.2
+
+@~ ^coraco-acromial ligament$|transverse scapular ligament$|^transverse humeral ligament$
+D Ligament qui relie deux reliefs voisins d'un même os de l'épaule, scapula ou humérus.
+> 9.5
+
+@~ sternoclavicular|^costoclavicular ligament$|^interclavicular ligament$
+D Attache de l'extrémité sternale de la clavicule : capsule, disque ou ligament.
+F Le ligament costoclaviculaire l'amarre à la première côte.
+> 8.2
+
+@~ ^articular capsule of elbow joint$|^ligaments and capsule of elbow$
+D Capsule qui enferme les trois articulations du coude.
+P Mince en avant et en arrière, elle est épaissie sur les côtés par des ligaments.
+> 9.7
+
+@ ulnar collateral ligament
+D Ligament triangulaire du côté médial du coude, de l'épicondyle médial de l'humérus à l'ulna.
+F Il empêche les mouvements latéraux ; sa partie antérieure, la plus forte, limite l'extension.
+C Il souffre des extensions répétées, comme chez les lanceurs.
+> 9.7
+
+@ radial collateral ligament
+D Ligament du côté latéral du coude.
+S De l'épicondyle latéral de l'humérus au ligament annulaire du radius.
+> 9.7
+
+@~ ^annular ligament of radius$|^quadrate ligament$|^oblique cord$
+D Attache entre le haut du radius et l'ulna.
+P Le ligament annulaire entoure la tête du radius et la maintient contre l'ulna pendant que l'avant-bras tourne.
+> 9.7
+U UBERON:0007657
+
+@~ metacarpophalangeal|carpometacarpal|metacarpal ligaments?$|interphalangeal ligaments of hand$|^palmar interphalangeal ligaments$|^articular capsules of (distal|proximal) interphalangeal joints$
+D Capsules et ligaments des articulations de la main et des doigts.
+F Ces bandes de tissu conjonctif unissent les os voisins et limitent les mouvements excessifs.
+> 9.5
+
+@~ ^ligaments of wrist and hand$|radio-?ulnar|radiocarpal|wrist joint$|carpal|triquetr|capit|hamate|lunate|pisiform|^piso|scaph|trapezoidal|trapezoideo
+D Capsule, disque ou ligament du poignet et du carpe.
+F Des ligaments unissent les os du carpe en deux rangées et les attachent aux os de l'avant-bras.
+P Leur nom indique les os qu'ils relient.
+> 8.3
+
+@ palmar aponeurosis
+D Lame de tissu conjonctif dense sous la peau de la paume.
+P Le nom d'aponévrose désigne un tendon étalé en nappe.
+> 11.6
+
+@~ extensor retinaculum of wrist
+D Bande fibreuse au dos du poignet.
+F Elle maintient les tendons extenseurs contre les os.
+> 11.6
+
+; ---- Bassin et hanche
+@~ sacro-iliac ligament$|^ligaments of pelvis$|^iliolumbar ligament$
+D Ligament puissant qui attache l'os coxal au sacrum ou à la colonne lombaire.
+F Il stabilise l'articulation sacro-iliaque, presque immobile, qui porte le poids du tronc.
+> 8.4
+
+@~ ^sacrospinous ligament$|^sacrotuberous ligament$
+D Ligament qui relie le sacrum à l'ischium : à l'épine ischiatique (sacro-épineux) ou à la tubérosité (sacrotubéral).
+F Il maintient le sacrum sous le poids du corps.
+P Ces deux ligaments bordent les foramens sciatiques, par où passent nerfs et vaisseaux.
+> 8.4
+
+@~ ^pubic symphysis$|^interpubic disc$|pubic ligament$
+D Symphyse pubienne : union des deux pubis en avant, avec son disque et ses ligaments.
+P Un disque de fibrocartilage relie les os ; les ligaments pubiens la renforcent en haut et en bas.
+> 9.4
+U UBERON:0003699
+
+@ obturator membrane
+D Lame fibreuse qui ferme presque tout le foramen obturé de l'os coxal.
+> 9.5
+
+@~ hip joint$|iliofemoral ligament$|^(ischio|pubo)femoral ligament$|^zona orbicularis$|^frenula capsulae$|^ligaments and capsule of hip$
+D Capsule de la hanche ou l'un de ses ligaments.
+S Ils vont du bord de l'acétabulum au col du fémur, en spirale.
+F Ils se tendent en extension : on tient debout avec peu d'effort musculaire.
+> 9.7
+
+@~ ^acetabular labrum$|^transverse acetabular ligament$
+D Bord de fibrocartilage de l'acétabulum, complété en bas par un ligament transverse.
+F Il approfondit la cavité qui reçoit la tête du fémur.
+> 9.7
+U UBERON:0011958
+
+@ ligament of head of femur
+D Ligament situé dans l'articulation, entre l'acétabulum et la tête du fémur.
+P Il soutient peu l'articulation, mais guide une artère destinée à la tête du fémur.
+> 9.7
+
+@ iliopectineal arch
+D Bande fibreuse sous le ligament inguinal, entre l'ilium et le pubis.
+> 9.5
+
+; ---- Genou
+@~ ^(lateral|medial) meniscus$|^menisci of knee$
+D Lame de fibrocartilage en forme de C, entre le fémur et le tibia.
+F Elle amortit et comble l'écart entre des surfaces de formes différentes.
+C Certaines zones ne reçoivent pas de sang : une lésion y guérit mal.
+> 9.7
+
+@ anterior cruciate ligament
+D Ligament situé dans le genou, du tibia au fémur.
+F Il se tend en extension et s'oppose à l'hyperextension.
+> 9.7
+
+@ posterior cruciate ligament
+D Le plus fort des deux ligaments croisés du genou.
+F Il soutient le genou fléchi en charge, par exemple dans une descente.
+> 9.7
+
+@ cruciate ligaments of knee
+D Deux ligaments qui se croisent en X au centre du genou.
+S Ils vont de l'éminence intercondylaire du tibia aux condyles du fémur.
+> 9.7
+
+@~ tibial collateral ligament$
+D Ligament du côté médial du genou, du fémur au tibia.
+F Tendu en extension, il empêche les mouvements latéraux.
+C Attaché au ménisque médial, il peut être blessé avec lui.
+> 9.7
+
+@~ menisc|^transverse ligament of knee$
+D Petit ligament qui attache un ménisque au tibia, à la patella ou à l'autre ménisque.
+> 9.7
+
+@~ knee|popliteal ligament$|^popliteofibular ligament$|patellar retinaculum$
+D Capsule du genou ou l'un des ligaments qui la renforcent.
+P L'arrière de la capsule est épaissi par des ligaments qui limitent l'hyperextension.
+> 9.7
+
+; ---- Jambe, cheville et pied
+@~ fibular head$|superior tibiofibular joint$
+D Attache entre la tête de la fibula et le tibia : capsule ou ligament.
+> 9.5
+
+@~ tibiofibular ligament$
+D Ligament de la syndesmose qui unit le bas du tibia et de la fibula.
+C Une torsion de la jambe sur le pied fixé peut l'étirer ou le rompre : c'est l'entorse haute de la cheville.
+> 9.7
+
+@~ ^tibionavicular ligament$|^tibiocalcaneal ligament$|^posterior tibiotalar ligament$
+D Partie du ligament deltoïde, du côté médial de la cheville.
+F Il soutient la cheville et s'oppose à l'éversion excessive du pied.
+> 9.7
+
+@~ talofibular ligament$|^calcaneofibular ligament$
+D Ligament du côté latéral de la cheville, entre la fibula et le talus ou le calcanéus.
+F Il s'oppose à l'inversion excessive du pied.
+C C'est le côté le plus souvent touché par l'entorse ; le talofibulaire antérieur est le plus blessé.
+> 9.7
+
+@ plantar aponeurosis
+D Fascia profond de la plante du pied, du calcanéus aux orteils.
+F Principal soutien de l'arche longitudinale du pied.
+C Son inflammation est la fasciite plantaire.
+> 11.7
+
+@~ ^ligaments of ankle and foot$|talo|calcaneo|cunei|cuneo|cuboid|metatars|^plantar interphalangeal ligaments$|interphalangeal ligaments of foot$|joints? of (foot|great toe)$|^intersesamoid ligament$
+D Capsule ou ligament qui unit deux os voisins du pied.
+F Ces ligaments maintiennent les arches ; un peu élastiques, ils se tendent sous la charge et rendent une partie de l'énergie.
+P Leur nom indique les os qu'ils relient.
+> 8.5
+
+@~ retinaculum of ankle$|fibular retinaculum$
+D Bande fibreuse de la cheville.
+F Elle garde les tendons contre les os quand le pied bouge.
+> 11.7
+
+; ---- Colonne, cotes, machoire
+@ anterior longitudinal ligament
+D Ligament qui descend en avant de toute la colonne et unit les corps des vertèbres.
+F Il limite la flexion vers l'arrière.
+C Au cou, un mouvement brutal vers l'arrière peut l'étirer ou le déchirer (coup du lapin).
+> 7.4
+
+@ posterior longitudinal ligament
+D Ligament situé dans le canal vertébral, en avant de la moelle, contre l'arrière des corps vertébraux.
+F Il soutient la colonne penchée en avant.
+> 7.4
+
+@ ligamenta flava
+D Ligaments courts qui relient les lames des vertèbres voisines, en arrière de la moelle.
+P Leurs fibres élastiques, jaunes, leur permettent de s'étirer puis de reprendre leur longueur.
+> 7.4
+
+@ supraspinous ligament
+D Ligament qui relie les processus épineux des vertèbres thoraciques et lombaires.
+F Il soutient la colonne quand on se penche en avant.
+> 7.4
+
+@ nuchal ligament
+D Ligament de la nuque, des processus épineux cervicaux à la base du crâne.
+P Il élargit au cou le ligament supra-épineux ; il est bien plus fort chez les quadrupèdes.
+> 7.4
+U UBERON:0000351
+
+@~ ^(interspinous|intertransverse) ligaments$
+D Ligaments qui relient les processus épineux, ou les processus transverses, de deux vertèbres voisines.
+> 7.4
+
+@ ligaments of vertebral column
+D Ligaments qui unissent les vertèbres en avant, en arrière et dans le canal vertébral.
+> 7.4
+
+@~ ^costotransverse ligament$|head of rib$
+D Ligament qui attache une côte à la colonne : par sa tête, ou par son tubercule au processus transverse.
+> 9.5
+
+@~ ^sacrococcygeal symphysis$|^intercornual ligament$
+D Union du sacrum et du coccyx, peu mobile, avec l'un de ses ligaments.
+U UBERON:0011200
+
+@~ temporomandibular|^sphenomandibular ligament$|^stylomandibular ligament$
+D Articulation de la mâchoire : capsule, disque ou ligament.
+P Le disque glisse avec la mandibule quand la bouche s'ouvre et adoucit le mouvement.
+C Une ouverture trop large peut luxer la mâchoire vers l'avant.
+> 9.7
+
+@~ ^stylohyoid ligament$|^pterygospinous ligament$
+D Cordon fibreux de la base du crâne. Le stylohyoïdien relie le processus styloïde du temporal à l'os hyoïde.
+U UBERON:0004361
+
+; ---- Bourses, gaines
+@~ bursae?\b
+D Bourse séreuse : petit sac de tissu conjonctif rempli d'un liquide lubrifiant.
+F Elle évite le frottement entre un os et la peau, un muscle ou un tendon ; son nom indique sa place.
+C Son inflammation, la bursite, donne douleur et gonflement près de l'articulation.
+> 9.5
+
+@~ tendon sheath
+D Gaine synoviale : sac de tissu conjonctif qui entoure un tendon là où il croise une articulation.
+F Son liquide facilite le glissement du tendon ; son nom indique le muscle.
+> 9.5
+U UBERON:0000304
+
+; ---- Lymphe
+@ lymph nodes
+D Petits organes en forme de haricot, placés sur le trajet des vaisseaux lymphatiques.
+F Ils filtrent la lymphe et déclenchent des réponses immunitaires.
+P On en compte environ 500 à 600 ; le modèle montre leurs groupes, pas leur nombre réel. Leur vert est une convention.
+C Ils gonflent lors d'une infection.
+> 21.2
+U UBERON:0000029
+
+@~ cervical nodes$|jugular nodes?$|^jugulodigastric node$|^submandibular nodes$|^submental nodes$|parotid nodes$|auricular nodes$|^(mastoid|occipital|retropharyngeal|thyroid|pretracheal|supraclavicular) nodes$|^(bucinator|mandibular|nasolabial) node$|^lymph nodes of head and neck$
+D Nœuds lymphatiques de la tête et du cou.
+F Ils filtrent la lymphe de la face, du cuir chevelu, de la bouche et de la gorge.
+P Leur nom indique leur place : sous la mâchoire, sous le menton, autour de l'oreille, le long des veines jugulaires…
+> 21.2
+U UBERON:0002429
+
+@~ axillary (lymph )?nodes$|^(interpectoral|infraclavicular|brachial|cubital|supratrochlear) nodes$
+D Nœuds lymphatiques de l'aisselle et du membre supérieur.
+F Ils reçoivent la lymphe du membre supérieur, de l'épaule et de la région pectorale.
+> 21.2
+U UBERON:0001097
+
+@~ inguinal|lacunar node$
+D Nœuds lymphatiques de l'aine.
+S Les superficiels sont sous la peau, les profonds près de la veine fémorale.
+> 21.2
+U UBERON:0001542
+
+@~ popliteal nodes$|^(anterior tibial|posterior tibial|fibular) node$
+D Nœuds lymphatiques de la jambe et du creux poplité.
+F Ils reçoivent la lymphe de la jambe et du pied.
+> 21.2
+U UBERON:0001543
+
+@~ tracheobronchial nodes$|^(brachiocephalic|intrapulmonary|juxta-oesophageal|parasternal|intercostal|prevertebral|prepericardial|lateral pericardial|paratracheal thoracic) nodes$|diaphragmatic nodes$|^node of
+D Nœuds lymphatiques du thorax.
+S Ils entourent la trachée, les bronches, l'œsophage et les gros vaisseaux, ou longent les côtes et le sternum.
+> 21.2
+U UBERON:0002524
+
+@~ (coeliac|pyloric|gastric|gastro-omental|pancreatic|pancreaticoduodenal|splenic|mesenteric|colic|ileocolic|caecal|appendicular|sigmoid) nodes?$|^cystic node$
+D Nœuds lymphatiques des organes digestifs.
+F Ils filtrent la lymphe de l'organe ou du segment d'intestin que leur nom désigne.
+> 21.2
+U UBERON:0002509
+
+@~ (aortic|caval|lumbar) nodes$
+D Nœuds lymphatiques lombaires, autour de l'aorte et de la veine cave inférieure.
+F Ils reçoivent la lymphe du bassin et d'une partie des organes de l'abdomen.
+> 21.2
+U UBERON:0002526
+
+@~ (iliac|sacral|gluteal|vesical|rectal|epigastric) nodes$|^pararectal nodes$|^obturator nodes$
+D Nœuds lymphatiques du bassin.
+S Ils suivent surtout les vaisseaux iliaques et leurs branches, ou bordent la vessie et le rectum.
+> 21.2
+U UBERON:0015878
+
+; ---- Oeil, bouche, gorge
+@~ ^(superior|inferior|medial) rectus muscle$
+D L'un des quatre muscles droits de l'œil, né de l'anneau tendineux commun, au fond de l'orbite.
+F Quand il se contracte, l'œil tourne de son côté : en haut, en bas ou vers le nez.
+P Commandé par le nerf oculomoteur (III).
+> 14.2
+
+@ lateral rectus muscle
+D Muscle droit latéral de l'œil.
+F Il tourne l'œil vers l'extérieur.
+P Seul muscle de l'œil commandé par le nerf abducens (VI).
+> 14.2
+U UBERON:0001603
+
+@ superior oblique muscle
+D Muscle oblique supérieur de l'œil.
+P Son tendon passe dans une poulie de cartilage, la trochlée, avant de rejoindre le globe.
+F Il abaisse et fait tourner l'œil ; il est commandé par le nerf trochléaire (IV).
+> 14.2
+
+@ inferior oblique muscle
+D Muscle oblique inférieur de l'œil, attaché au plancher de l'orbite.
+F Il élève l'œil et le tourne vers l'extérieur ; il est commandé par le nerf oculomoteur (III).
+> 11.4
+
+@ levator palpebrae superioris
+D Muscle de la paupière supérieure.
+F Il la relève ; il est commandé par le nerf oculomoteur (III).
+> 14.2
+U UBERON:0001604
+
+@ extraocular muscles
+D Six muscles, quatre droits et deux obliques, vont de l'orbite à la surface du globe ; l'élévateur de la paupière les accompagne.
+F Ils orientent le regard.
+> 14.2
+
+@ common tendinous ring
+D Anneau de tissu fibreux au fond de l'orbite, autour du nerf optique.
+F Les quatre muscles droits de l'œil y prennent naissance.
+> 11.4
+U UBERON:0014796
+
+@~ ^lacrimal (gland|sac|canaliculus|apparatus)$|^nasolacrimal duct$
+D Appareil lacrymal.
+S La glande est en haut et en dehors du globe ; les larmes balaient l'œil, puis gagnent le canalicule, le sac et le conduit lacrymonasal, jusqu'au nez.
+F Les larmes nettoient la surface de l'œil.
+> 14.2
+U UBERON:0001351
+
+@~ ^genioglossus muscle$
+D Muscle de la langue, né de la mandibule.
+F Il abaisse la langue et la tire vers l'avant.
+> 11.4
+U UBERON:0001571
+
+@ hyoglossus muscle
+D Muscle de la langue, né de l'os hyoïde.
+F Il abaisse et aplatit la langue.
+> 11.4
+U UBERON:0001572
+
+@~ ^soft palate$|^uvula of palate$
+D Partie arrière du palais, musculaire et sans os ; la luette pend en son milieu.
+F Elle se relève quand on avale et ferme le passage vers le nez.
+> 23.4
+U UBERON:0001733
+
+@~ pharynx$
+D Le pharynx, tube musculaire tapissé d'une muqueuse, relie le nez et la bouche au larynx et à l'œsophage.
+P Trois étages : le nasopharynx, réservé à l'air ; l'oropharynx et le laryngopharynx, communs à l'air et aux aliments.
+> 22.2
+
+@~ pharyngeal constrictor$|^stylopharyngeus muscle$|^palatopharyngeus muscle$|^muscles of pharynx$
+D Muscle de la paroi du pharynx.
+F Les constricteurs poussent le bol alimentaire vers le bas ; les autres vont du palais ou du processus styloïde au pharynx.
+> 23.4
+U UBERON:0001570
+
+@~ arytenoid muscle$|cricothyroid muscle$|^muscles of larynx$
+D Petit muscle du larynx.
+F Selon leur place, ces muscles écartent, rapprochent ou tendent les cordes vocales, ou ferment l'entrée du larynx.
+> 22.2
+U UBERON:0008572
+
+@ epiglottis
+D Lame souple de cartilage élastique, attachée au cartilage thyroïde.
+F Elle couvre l'entrée du larynx quand on avale, pour que rien n'entre dans la trachée.
+> 22.2
+U UBERON:0000388
+
+@~ ^lateral thyrohyoid ligament$|^cricopharyngeal ligament$|^quadrangular membrane$
+D Ligament ou membrane du larynx, qui relie ses cartilages entre eux ou aux organes voisins.
+U UBERON:0010926
+
+@ mucosa of nasal cavity
+D Revêtement humide de la cavité nasale.
+F Son mucus et ses cils retiennent poussières et microbes et les poussent vers la gorge ; elle réchauffe et humidifie l'air.
+> 22.2
+
+@~ parotid gland$|^parotid duct$
+D La plus grosse des glandes salivaires, près de l'angle de la mâchoire, avec son conduit.
+F Sa salive, liquide, contient de l'amylase, qui commence à digérer l'amidon.
+C C'est elle qui gonfle dans les oreillons.
+> 23.4
+U UBERON:0001831
+
+@~ ^submandibular (gland|duct)$
+D Glande salivaire placée sous la mandibule, avec son conduit qui s'ouvre près du frein de la langue.
+F Sa salive contient de l'amylase, épaissie de mucus.
+> 23.4
+U UBERON:0001736
+
+@ sublingual gland
+D Glande salivaire placée sous la langue.
+F Sa salive est la plus épaisse et la moins riche en amylase.
+> 23.4
+U UBERON:0001832
+
+@ salivary glands
+D Trois paires de grosses glandes : parotides, submandibulaires et sublinguales.
+F Leur salive humidifie les aliments et commence à digérer l'amidon, 1 à 1,5 litre par jour en tout.
+> 23.4
+
+@~ parathyroid glands?$
+D Petites glandes rondes, le plus souvent quatre, à l'arrière de la thyroïde.
+F Leur hormone, la parathormone, relève le taux de calcium dans le sang.
+> 17.6
+
+@ bile duct
+D Conduit cholédoque : il réunit le conduit hépatique commun et le conduit cystique.
+F Il amène la bile du foie et de la vésicule dans le duodénum.
+> 23.7

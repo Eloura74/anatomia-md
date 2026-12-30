@@ -17,7 +17,7 @@ export async function saveFile(blob, filename, done) {
 export const stamp = () => new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
 export const creditLine = () => (inStudio()
   ? 'ANATOMIA MD · Human Reference Atlas (HuBMAP), CC BY 4.0'
-  : `ANATOMIA MD · ${female ? 'HuBMAP, Every Body (Solara), Andreassen et al., NLM · CC BY 4.0' : 'BodyParts3D © DBCLS, CC BY-SA 2.1 JP'}`);
+  : `ANATOMIA MD · ${female ? 'HuBMAP, Every Body (Solara), Andreassen et al., NLM · CC BY 4.0' : 'BodyParts3D © DBCLS, CC BY-SA 2.1 JP · Z-Anatomy, CC BY-SA 4.0'}`);
 
 export async function saveImage(canvas) {
   const out = document.createElement('canvas');

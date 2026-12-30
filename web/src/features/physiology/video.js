@@ -15,7 +15,7 @@ export const canRecord = () => !!kind() && !!HTMLCanvasElement.prototype.capture
 let now = null;
 export const recording = () => !!now;
 
-const credit = () => (inStudio() ? 'Human Reference Atlas (HuBMAP), CC BY 4.0' : female ? 'HuBMAP, Every Body (Solara), Andreassen et al., NLM, CC BY 4.0' : 'BodyParts3D © DBCLS, CC BY-SA 2.1 JP');
+const credit = () => (inStudio() ? 'Human Reference Atlas (HuBMAP), CC BY 4.0' : female ? 'HuBMAP, Every Body (Solara), Andreassen et al., NLM, CC BY 4.0' : 'BodyParts3D © DBCLS, CC BY-SA 2.1 JP · Z-Anatomy, CC BY-SA 4.0');
 
 function paint({ g, out }, viewer) {
   const { canvas } = viewer, box = canvas.getBoundingClientRect(), stage = viewer.backdrop(), free = 1 - (viewer.room || 0);
