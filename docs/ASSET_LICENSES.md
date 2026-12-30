@@ -4,7 +4,7 @@ Aucune ressource redistribuée dans l’archive. `unreal/Tools/telecharger_donne
 - BodyParts3D : CC BY 4.0 selon https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html (page datée du 27/02/2025).
   Attribution : « BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International ».
   Vérifier aussi les mentions contenues dans les fichiers téléchargés.
-- Z-Anatomy, Terminologia Anatomica : non vérifiés.
+- Terminologia Anatomica : non vérifiée. Z-Anatomy : voir la version web.
 - content/lexique/noms_fr.tsv : traduction française des intitulés BodyParts3D, rédigée pour ce projet, non validée.
 - content/lexique/fiches_fr.txt : textes rédigés pour ce projet à partir des faits des pages OpenStax et Oregon State
   citées dans chaque fiche (consultées le 23/12/2026). Aucun texte ni image de ces ouvrages n'est recopié.
@@ -18,6 +18,15 @@ Contrairement à l'application Unreal, la version web **redistribue** des modèl
 - Corps entier : BodyParts3D 3.0, © The Database Center for Life Science, CC BY-SA 2.1 Japon, copie
   https://github.com/Kevin-Mattheus-Moerman/BodyParts3D. Surfaces simplifiées ; les maillages dérivés restent sous
   la même licence (partage à l'identique : un tiers peut les réutiliser).
+- Complément du corps masculin (1 522 pièces, couches 1 à 9, champ `x`) : **Z-Anatomy**, CC BY-SA 4.0, lu le 30/12/2026 dans
+  https://github.com/LluisV/Z-Anatomy, commit `6c7f9016` (`LICENSE`, `Resources/Models/License.txt`, fichiers `Resources/Models/FBX`).
+  Attributions demandées : « BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan » et « Z-Anatomy - The open
+  source atlas of anatomy - CC-BY-SA 4.0 ». Nerfs crâniens : « Cranial Nerves and Foramina », University of Dundee, CAHID, CC BY 4.0.
+  Modifications : recalage, simplification, quantification, noms français (`content/lexique/complement_fr.tsv`).
+  **Non repris** : « Anatomy of the Inner Ear » (CC BY-NC-SA) et « Kidney » (CC BY-NC), interdits à la vente ; « Brainder » et « White
+  matter » (Université de Washington), sans licence indiquée : ni encéphale, ni substance blanche, ni moelle.
+  Le dépôt officiel https://github.com/Z-Anatomy renvoie, pour un usage commercial, à un document en ligne **que nous n'avons pas pu
+  lire** : la CC BY-SA 4.0 permet la vente avec mention et partage à l'identique, mais il faut lire ce document et prévenir les auteurs avant de vendre.
 - Organes en détail : Human Reference Atlas (HuBMAP, NIH), corps masculin v2.0, CC BY 4.0,
   https://github.com/hubmapconsortium/ccf-releases (v2.0/models/3d-vh-m-united.glb.zip). Visible Human (NLM) et atlas
   cérébral Allen. Modifications : quantification, retrait de triangles redondants, gros vaisseaux recoupés près du
@@ -95,6 +104,7 @@ françaises de Piper (affinées à partir d'une voix anglaise dont les données 
 | Élément | Contrainte | Effet |
 |---|---|---|
 | BodyParts3D (corps masculin) | CC BY-SA 2.1 Japon : partage à l'identique | Vente permise avec mention, mais les modèles dérivés restent sous cette licence : un client peut les redistribuer |
+| Z-Anatomy (complément du corps masculin) | CC BY-SA 4.0 ; document sur l'usage commercial non lu | Vente permise par la licence avec mention et partage à l'identique ; à confirmer auprès des auteurs |
 | OpenStax, Anatomy and Physiology 2e | Présenté comme CC BY-NC-SA 4.0 : pas d'usage commercial du **texte** | Aucun passage n'est recopié ; les fiches reformulent des faits et citent l'ouvrage. À confirmer pour une vente, ou remplacer par des sources sans clause NC |
 | StatPearls et manuel d'anatomie de l'université d'État de Washington (faits reformulés, cités sur chaque fiche), InformedHealth.org, Smithsonian (fiche sur le squelette), Kenhub, TeachMeAnatomy, Radiopaedia, tables Texas Tech, atlas de l'Université de Washington | Contenus protégés | Consultés pour comparer des faits, seulement cités par un lien |
 | Human Reference Atlas | CC BY 4.0 | Vente permise avec mention |

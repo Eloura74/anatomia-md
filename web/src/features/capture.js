@@ -1,5 +1,5 @@
 // Image enregistree : elle porte la mention de la source exigee par la licence des modeles.
-import { female } from '../body/sex.js';
+import { female, studioCredit } from '../body/sex.js';
 import { app } from '../core/app.js';
 import { el } from '../core/dom.js';
 import { saveBlob } from '../core/save.js';
@@ -16,7 +16,7 @@ export async function saveFile(blob, filename, done) {
 }
 export const stamp = () => new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
 export const creditLine = () => (inStudio()
-  ? 'ANATOMIA MD · Human Reference Atlas (HuBMAP), CC BY 4.0'
+  ? `ANATOMIA MD · ${studioCredit(app.studio.organ)}`
   : `ANATOMIA MD · ${female ? 'HuBMAP, Every Body (Solara), Andreassen et al., NLM · CC BY 4.0' : 'BodyParts3D © DBCLS, CC BY-SA 2.1 JP · Z-Anatomy, CC BY-SA 4.0'}`);
 
 export async function saveImage(canvas) {

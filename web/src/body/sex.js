@@ -33,6 +33,9 @@ export const BODY_CREDIT = female
   ? 'Human Reference Atlas (HuBMAP), The Every Body Exhibit (Solara Frequency Foundation), Andreassen et al. 2023, Visible Human Project (NLM), CC BY 4.0 ; enveloppe : MakeHuman, CC0'
   : 'BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japon ; Z-Anatomy, CC BY-SA 4.0';
 
+// Une region vient du corps entier, les organes du Human Reference Atlas.
+export const studioCredit = organ => (organ?.region ? 'BodyParts3D © DBCLS, CC BY-SA 2.1 JP ; Z-Anatomy, CC BY-SA 4.0' : 'Human Reference Atlas (HuBMAP), CC BY 4.0');
+
 // D'ou viennent les pieces d'une structure.
 export const sourcesOf = (parts, els) => [...new Set(els.map(i => PART_SOURCES[parts[i].src]?.[0] || BODY_SOURCE))].join(', ');
 

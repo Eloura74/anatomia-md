@@ -27,12 +27,12 @@ export async function lighten(meta, files) {
       if (part.layer !== Number(layer)) continue;
       const { positions, index } = decode(part.mesh, bytes);
       part.mesh.closed = closed(positions, index) ? 1 : 0;
-      // Une piece du complement plus fine que l'ecart admis s'effondrerait : elle garde son maillage, et une largeur minimale a l'ecran.
+      // Une piece du complement a peine plus epaisse que l'ecart admis s'effondrerait : elle garde son maillage, et une largeur minimale a l'ecran.
       const radius = part.x ? halfThickness(positions, index) : Infinity;
       if ([3, 4, 5, 9].includes(part.layer) && radius < 0.004) part.mesh.thin = +radius.toFixed(5);
       let last = index.length;
       part.mesh.lod = ERRORS.map(error => {
-        if (error > radius * 0.4) return 0;
+        if (error > radius * 0.8) return 0;
         const [simple] = MeshoptSimplifier.simplify(index, positions, 3, 0, error, ['ErrorAbsolute']);
         // Un niveau qui n'allege pas d'un quart le precedent ne vaut pas sa place.
         if (!simple.length || simple.length > last * 0.75) return 0;

@@ -11,8 +11,10 @@ export const LAYERS = [
 // Etats par couche : 0 visible, 1 translucide, 2 masque.
 // Corps feminin : la peau de verre dessine toujours la silhouette (les muscles du haut du corps y manquent).
 const SKIN = female ? 1 : 2;
+// Telephone et tablette : articulations et lymphatique restent a un appui, pour alleger la premiere vue de 650 pieces.
+const EXTRA = window.matchMedia('(pointer: coarse)').matches ? 2 : 0;
 export const PRESETS = [
-  { name: female ? 'Transparence' : 'Écorché', layers: [SKIN, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+  { name: female ? 'Transparence' : 'Écorché', layers: [SKIN, 0, 0, 0, 0, 0, 0, 0, EXTRA, EXTRA] },
   { name: 'Squelette', layers: [SKIN, 2, 0, 2, 2, 2, 2, 2, 2, 2] },
   { name: 'Organes', layers: [SKIN, 2, 1, 2, 2, 2, 0, 2, 2, 2] },
   { name: 'Vaisseaux', layers: [SKIN, 2, 1, 0, 0, 2, 2, 2, 2, 2] },

@@ -5,7 +5,7 @@ import { $, el } from '../../core/dom.js';
 import { saveBlob } from '../../core/save.js';
 import { toast } from '../../core/toast.js';
 import { inStudio } from '../../body/modes.js';
-import { female } from '../../body/sex.js';
+import { female, studioCredit } from '../../body/sex.js';
 import { voiceTrack } from '../speech.js';
 import { clearPanel, currentTitle, playThrough } from './player.js';
 
@@ -15,7 +15,7 @@ export const canRecord = () => !!kind() && !!HTMLCanvasElement.prototype.capture
 let now = null;
 export const recording = () => !!now;
 
-const credit = () => (inStudio() ? 'Human Reference Atlas (HuBMAP), CC BY 4.0' : female ? 'HuBMAP, Every Body (Solara), Andreassen et al., NLM, CC BY 4.0' : 'BodyParts3D © DBCLS, CC BY-SA 2.1 JP · Z-Anatomy, CC BY-SA 4.0');
+const credit = () => (inStudio() ? studioCredit(app.studio.organ) : female ? 'HuBMAP, Every Body (Solara), Andreassen et al., NLM, CC BY 4.0' : 'BodyParts3D © DBCLS, CC BY-SA 2.1 JP · Z-Anatomy, CC BY-SA 4.0');
 
 function paint({ g, out }, viewer) {
   const { canvas } = viewer, box = canvas.getBoundingClientRect(), stage = viewer.backdrop(), free = 1 - (viewer.room || 0);

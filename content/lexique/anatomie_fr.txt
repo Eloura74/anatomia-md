@@ -3941,11 +3941,6 @@ F Des ligaments unissent les os du carpe en deux rangées et les attachent aux o
 P Leur nom indique les os qu'ils relient.
 > 8.3
 
-@ palmar aponeurosis
-D Lame de tissu conjonctif dense sous la peau de la paume.
-P Le nom d'aponévrose désigne un tendon étalé en nappe.
-> 11.6
-
 @~ extensor retinaculum of wrist
 D Bande fibreuse au dos du poignet.
 F Elle maintient les tendons extenseurs contre les os.

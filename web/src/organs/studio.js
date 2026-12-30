@@ -1,6 +1,7 @@
 // Atelier d'organes : un organe a la fois, en pleine finesse (Human Reference Atlas, CC BY 4.0).
 import * as THREE from 'three';
 import { anatomyCard, anatomyNodes } from '../body/fiche.js';
+import { studioCredit } from '../body/sex.js';
 import { CREDIT, organCard, school } from '../core/level.js';
 import { $, el, isSmall } from '../core/dom.js';
 import { fold, french, label as nameOf, names } from '../core/text.js';
@@ -9,7 +10,7 @@ import { drawLabels as placeLabels } from '../engine/labels.js';
 import { StudioViewer } from './viewer.js';
 import { BRAIN, tint } from './tints.js';
 
-const DIRECTIONS = { cerveau: [1, 0.22, 0.62], genou: [0.45, 0.12, 1], rachis: [0.85, 0.1, 0.55], oeil: [0.45, 0.25, 1], reins: [0, 0.06, 1], pelvis: [0.6, 0.18, 1] };
+const DIRECTIONS = { main: [0, 0.05, 1], pied: [-0.9, 0.55, 0.7], epaule: [-0.55, 0.12, 1], hanche: [-0.75, 0.1, -0.8], gorge: [1, 0.1, 0.55], tete: [0.75, 0.2, 1], colonne: [0.9, 0.08, 0.5], cerveau: [1, 0.22, 0.62], genou: [0.45, 0.12, 1], rachis: [0.85, 0.1, 0.55], oeil: [0.45, 0.25, 1], reins: [0, 0.06, 1], pelvis: [0.6, 0.18, 1] };
 const directionOf = id => new THREE.Vector3(...(DIRECTIONS[id] || [0.22, 0.12, 1]));
 
 // Fiche de chaque atelier dans content/lexique/fiches_fr.txt.
@@ -17,7 +18,7 @@ export const CARD_KEYS = { coeur: 'heart', cerveau: 'brain', reins: 'kidney', fo
       uterus: 'female uterus', sein: 'female breast', placenta: 'female placenta', bassin: 'female pelvis' };
 
 // Ateliers sans fiche dans fiches_fr.txt : la fiche d'anatomie qui les presente.
-export const OVERVIEW = { oeil: 'eyeball', genou: 'knee', rachis: 'vertebra', rate: 'spleen' };
+export const OVERVIEW = { oeil: 'eyeball', genou: 'knee', rachis: 'vertebra', rate: 'spleen', main: 'ligaments of wrist and hand', pied: 'ligaments of ankle and foot', epaule: 'ligaments and capsule of shoulder', hanche: 'ligaments and capsule of hip', gorge: 'pharynx', tete: 'arterial circle of brain', colonne: 'spinal nerve roots' };
 
 export function createStudio({ catalog, cards, loadOrgan, toast, save, quiz, locked, onLocked, onViewer, extras = () => [] }) {
   let viewer = null, organ = null, token = 0;
@@ -70,6 +71,7 @@ export function createStudio({ catalog, cards, loadOrgan, toast, save, quiz, loc
 
     $('studio-title').textContent = organ.fr;
     $('studio-sub').textContent = organ.sub;
+    $('studio-credit').textContent = `${studioCredit(organ)}. Couleurs et grain illustratifs. Noms français non relus. Aucun usage diagnostique.`;
     const card = cardFor(organ.id);
     $('studio-card').replaceChildren(...extras(organ.id), ...card, ...(organ.id === 'cerveau' ? [legend()] : []));
     $('studio-count').textContent = `${organ.parts.length} structures · ${Math.round(organ.triangles / 1000).toLocaleString('fr-FR')} 000 triangles`;
@@ -382,6 +384,8 @@ export function createStudio({ catalog, cards, loadOrgan, toast, save, quiz, loc
     // Les ensembles propres au corps feminin sont annonces par un intertitre.
     const first = catalog.organs.findIndex(o => o.sex === 'f');
     if (first >= 0) items.splice(first, 0, Object.assign(document.createElement('h2'), { textContent: 'Anatomie féminine' }));
+    const region = catalog.organs.findIndex(o => o.region);
+    if (region >= 0) items.splice(region, 0, Object.assign(document.createElement('h2'), { textContent: 'Régions' }));
     $('organ-list').replaceChildren(...items);
   }
   renderList();
@@ -416,7 +420,7 @@ export function createStudio({ catalog, cards, loadOrgan, toast, save, quiz, loc
     if (!organ) return 'Organes en détail';
     const [first] = state.selection;
     const part = first === undefined ? null : organ.parts[first];
-    return `${organ.fr}${part ? ` › ${nameOf(part)} (${part.en}, ${part.id})` : ''} — Human Reference Atlas`;
+    return `${organ.fr}${part ? ` › ${nameOf(part)} (${part.en}, ${part.id})` : ''} — ${studioCredit(organ)}`;
   };
 
   return {

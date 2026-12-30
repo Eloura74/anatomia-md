@@ -2,7 +2,7 @@
 import { app } from '../core/app.js';
 import { $, el } from '../core/dom.js';
 import { inStudio } from '../body/modes.js';
-import { BODY_CREDIT } from '../body/sex.js';
+import { BODY_CREDIT, studioCredit } from '../body/sex.js';
 import { sheetExtensions } from '../body/selection.js';
 import { addCommands } from './commands.js';
 import { native } from '../core/native.js';
@@ -39,7 +39,7 @@ export function buildPrintSheet() {
   const picture = el('img', null, { alt: '', src: snapshot() });
   const nodes = [el('h1', $(name).textContent), el('p', $(latin).textContent, { className: 'latin' }), picture, copy($(card))];
   if (!studio) nodes.push(el('h2', 'Repères sur ce modèle'), copy($('measures')));
-  nodes.push(el('p', `Anatomia MD · ${studio ? 'Human Reference Atlas (HuBMAP), CC BY 4.0' : BODY_CREDIT} · support pédagogique non validé médicalement`, { className: 'credit' }));
+  nodes.push(el('p', `Anatomia MD · ${studio ? studioCredit(app.studio.organ) : BODY_CREDIT} · support pédagogique non validé médicalement`, { className: 'credit' }));
   sheet.replaceChildren(...nodes);
   return picture.decode().catch(() => {});
 }

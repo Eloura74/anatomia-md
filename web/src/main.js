@@ -10,7 +10,7 @@ import { buildConcepts, conceptOfPart, concepts } from './body/concepts.js';
 import { refresh } from './body/visibility.js';
 import { bindSystems, preset } from './body/systems.js';
 import { names } from './core/text.js';
-import { active, applyLevel, child, level } from './core/level.js';
+import { active, applyLevel, child, level, school } from './core/level.js';
 import { bindKid, enter, greet } from './features/ages/enfant.js';
 import { gameState, startGame } from './features/ages/jeux.js';
 import { bindTeen, labState, openInquiry, openLab, openBench, openSchema } from './features/ages/college.js';
@@ -209,6 +209,8 @@ function prepareMoves() {
 
 async function loadStudio() {
   app.catalog = await readJson('organs');
+  // Les regions montrent des pieces que le primaire et le college ne chargent pas.
+  if (school) app.catalog.organs = app.catalog.organs.filter(o => !o.region);
   app.account = await createAccount({ toast, onPlan: () => app.studio?.renderList() });
   app.studio = createStudio({
     catalog: app.catalog, cards: app.meta.cards, toast, save: saveImage, quiz,

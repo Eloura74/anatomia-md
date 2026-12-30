@@ -1,5 +1,14 @@
 # Changelog
 
+## 5.3.0 (30/12/2026, branche `v3`)
+- **Corps masculin complété : 934 → 2 456 pièces.** Nerfs crâniens et des membres, artères et veines de la tête et des membres, ligaments, capsules, bourses et gaines, nœuds lymphatiques, langue, pharynx, larynx, thyroïde, glandes salivaires, muscles de l'œil. Source : Z-Anatomy (CC BY-SA 4.0), dessinée sur le même corps, recalée sur 72 os (écart médian 0,29 mm).
+- **Deux systèmes et deux vues** : Articulations, Lymphatique. 117 ensembles nommés (plexus brachial, polygone de Willis, ligaments du genou…).
+- **Sept régions en détail** : main, pied, épaule, hanche et bassin, bouche et gorge, vaisseaux et nerfs de la tête, colonne et nerfs spinaux.
+- **Une fiche sourcée pour chaque pièce ajoutée** (OpenStax, Uberon), non relue.
+- Animations : circulation et pouls jusqu'aux membres et au cerveau ; artères du cerveau dans l'AVC, veines des jambes dans l'embolie, racines nerveuses dans la hernie, langue et pharynx dans la déglutition. Textes et voix corrigés en conséquence.
+- Pièces très fines : largeur minimale à l'écran vues de loin, taille réelle de près.
+- Écartés : oreille interne et rein de Z-Anatomy (licences sans usage commercial), encéphale et substance blanche (origine sans licence indiquée), grands fascias (ils cacheraient les muscles).
+
 ## 5.2.0 (29/12/2026, branche `v3`)
 - **Galerie des animations** : toutes les animations en images, rangées par genre, avec recherche (Voir en mouvement, bouton Physiologie ou Ctrl + K).
 - **Film de présentation dans l'application** : depuis la galerie ou Ctrl + K, et au choix au lancement (Apparence → Au lancement : ouverture courte, film complet, rien).

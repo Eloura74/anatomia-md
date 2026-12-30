@@ -1,6 +1,6 @@
 ;Pieces ajoutees au corps masculin, prises dans Z-Anatomy (CC BY-SA 4.0). Cette table fait foi : une piece absente d'ici n'est pas integree.
 ;Noms francais : fichier de traduction de Z-Anatomy, revu par une IA (fautes, abreviations, contresens). NON VALIDES par un professionnel.
-;Ecartes : oreille interne et rein (licences sans usage commercial), encephale et substance blanche (origine sans licence indiquee).
+;Ecartes : grands fascias et aponevrose palmaire (nappes qui cacheraient muscles et main) ; oreille interne et rein (licences sans usage commercial), encephale et substance blanche (origine sans licence indiquee).
 ;fichier	nom dans la source	nom anglais	nom francais
 CardioVascular41	(Deep branch of transverse cervical artery)	deep branch of transverse cervical artery	branche profonde de l'artère transverse du cou
 CardioVascular41	(Superficial branch of transverse cervical artery)	superficial branch of transverse cervical artery	branche superficielle de l'artère transverse du cou
@@ -750,7 +750,6 @@ MuscularSystem100	Medial subtendinous bursa of gastrocnemius muscle	medial subte
 MuscularSystem100	Middle pharyngeal constrictor	middle pharyngeal constrictor	constricteur moyen du pharynx
 MuscularSystem100	Oblique part of cricothyroid muscle	oblique part of cricothyroid muscle	partie oblique du muscle cricothyroïdien
 MuscularSystem100	Palatopharyngeus muscle	palatopharyngeus muscle	muscle palatopharyngien
-MuscularSystem100	Palmar aponeurosis	palmar aponeurosis	aponévrose palmaire
 MuscularSystem100	Plantar aponeurosis	plantar aponeurosis	aponévrose plantaire
 MuscularSystem100	Plantar tendon sheath of fibularis longus muscle	plantar tendon sheath of fibularis longus muscle	gaine tendineuse plantaire du muscle long fibulaire
 MuscularSystem100	Posterior crico-arytenoid muscle	posterior crico-arytenoid muscle	muscle crico-aryténoïdien postérieur
